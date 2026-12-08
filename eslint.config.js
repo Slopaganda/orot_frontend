@@ -5,7 +5,8 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // src/components/reactbits는 React Bits 원본을 그대로 둔다 (public/react-bits-LICENSE.txt)
+  globalIgnores(['dist', 'src/components/reactbits']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
