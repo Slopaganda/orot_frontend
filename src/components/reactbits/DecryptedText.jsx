@@ -8,6 +8,17 @@ const styles = {
     display: 'inline-block',
     whiteSpace: 'pre-wrap'
   },
+  button: {
+    font: 'inherit',
+    color: 'inherit',
+    letterSpacing: 'inherit',
+    textAlign: 'inherit',
+    background: 'none',
+    border: 0,
+    padding: 0,
+    margin: 0,
+    cursor: 'pointer'
+  },
   srOnly: {
     position: 'absolute',
     width: '1px',
@@ -546,14 +557,23 @@ export default function DecryptedText({
     return style;
   };
 
+  // 클릭 모드는 버튼으로 그려서 Tab으로 닿고 Enter·Space로도 풀리게 한다
+  const clickable = animateOn === 'click';
+  const Root = clickable ? motion.button : motion.span;
   const animateProps = hoverable
     ? { onMouseEnter: handleMouseEnter, onMouseMove: handleMouseMove, onMouseLeave: handleMouseLeave }
-    : animateOn === 'click'
-      ? { onClick: handleClick }
+    : clickable
+      ? { type: 'button', onClick: handleClick }
       : {};
 
   return (
-    <motion.span className={parentClassName} ref={containerRef} style={styles.wrapper} {...animateProps} {...props}>
+    <Root
+      className={parentClassName}
+      ref={containerRef}
+      style={clickable ? { ...styles.wrapper, ...styles.button } : styles.wrapper}
+      {...animateProps}
+      {...props}
+    >
       <span style={styles.srOnly}>{chars.join('')}</span>
 
       <span aria-hidden="true">
@@ -589,6 +609,6 @@ export default function DecryptedText({
           )
         )}
       </span>
-    </motion.span>
+    </Root>
   );
 }
