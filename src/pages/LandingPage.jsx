@@ -229,7 +229,7 @@ export default function LandingPage() {
             {active[2] && (
               <>
                 <Heading lines={['남는 건', '당신의 풀이뿐']} />
-                <div className="cards">
+                <div className="cards" tabIndex={0} role="region" aria-label="오롯에서 할 수 있는 일">
                   {[
                     ['연습', 'AI 연습 문제', '직무별 실무 문제를 AI가 만들어 줘요. 원하는 만큼 풀어 보며 감을 잡으세요.'],
                     ['실전', '기업 실무 문제', '기업이 실제 업무에서 가져온 문제를 내요. 풀이가 곧 지원서예요.'],

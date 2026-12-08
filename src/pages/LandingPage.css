@@ -44,6 +44,7 @@
 .chip .enc{color:#ffd9c9}
 
 .cards{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;text-align:left}
+.cards:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:8px;border-radius:28px}
 .cards .glass-surface__content{display:block;padding:20px 20px 22px}
 .card{color:#fff}
 .card b{display:block;font-size:17px;margin-bottom:6px}
@@ -53,6 +54,7 @@
 @media (max-width:700px){
   .cards{display:flex;align-self:stretch;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,18px));padding:0 max(5vw,18px) 6px;scroll-padding-inline:max(5vw,18px)}
   .cards::-webkit-scrollbar{display:none}
+  .cards:focus-visible{outline-offset:-2px;border-radius:0}
   .cards > .glass-surface{flex:0 0 78%;scroll-snap-align:start}
 }
 
