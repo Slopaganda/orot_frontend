@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import LandingPage from './pages/LandingPage.jsx'
+import LandingPage from './pages/landing/LandingPage.jsx'
 
 function App() {
   return (

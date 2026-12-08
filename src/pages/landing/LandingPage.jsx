@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
-import GlassSurface from '../components/reactbits/GlassSurface.jsx';
-import SpecularButton from '../components/reactbits/SpecularButton.jsx';
-import DecryptedText from '../components/reactbits/DecryptedText.jsx';
-import BlurText from '../components/reactbits/BlurText.jsx';
+import GlassSurface from '../../components/reactbits/GlassSurface.jsx';
+import SpecularButton from '../../components/reactbits/SpecularButton.jsx';
+import DecryptedText from '../../components/reactbits/DecryptedText.jsx';
+import BlurText from '../../components/reactbits/BlurText.jsx';
 import './LandingPage.css';
 
 const VIDEO_LEN = 16.16;
