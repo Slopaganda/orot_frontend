@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>메인</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+body{margin:0;background:#F6F7F9}
+a{color:inherit;text-decoration:none}
+.o{font-family:'Pretendard Variable',Pretendard,-apple-system,'Noto Sans KR',sans-serif;color:#121B23;background:#F6F7F9;word-break:keep-all;-webkit-font-smoothing:antialiased;font-size:14px}
+.o *{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.hd{background:#fff;border-bottom:1px solid #E6E8EC;position:relative;z-index:10}
+.hd .bar{display:flex;align-items:center;gap:28px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo i{width:24px;height:24px;border-radius:50%;background:#121B23;color:#fff;font-style:normal;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.gnb{display:flex;gap:4px}
+.gnb a{position:relative;padding:0 12px;min-height:64px;display:flex;align-items:center;font-size:15px;font-weight:600;color:#5F6B78}
+.gnb a:hover{color:#121B23}
+.gnb a.on{color:#121B23;font-weight:800}
+.gnb a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:#121B23}
+.util{margin-left:auto;display:flex;align-items:center;gap:6px}
+.util .t{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#5F6B78;cursor:pointer}
+.util .t:hover,.util .t.on{background:#F1F3F5;color:#121B23}
+.cnt{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#D65A2B;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.card{background:#fff;border:1px solid #E6E8EC;border-radius:16px}
+.pad{padding:24px}
+.h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:0}
+.h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0}
+.h3{font-size:15px;font-weight:800;margin:0}
+.muted{color:#5F6B78}
+.small{font-size:12.5px;color:#5F6B78;line-height:1.6}
+.lab{display:block;font-size:13px;font-weight:700;color:#3A4450;margin:0 0 8px}
+.in{width:100%;min-height:46px;border-radius:10px;border:1px solid #D9DDE3;background:#fff;padding:0 14px;font:inherit;font-size:14.5px;color:#121B23;outline:none}
+.in:focus{border-color:#121B23;box-shadow:0 0 0 3px rgba(18,27,35,.08)}
+.in[readonly]{background:#F3F4F6;color:#5F6B78}
+.ta{width:100%;border-radius:10px;border:1px solid #D9DDE3;background:#fff;padding:14px;font:inherit;font-size:14px;line-height:1.7;color:#121B23;outline:none;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:10px;font:inherit;font-size:14.5px;font-weight:700;border:1px solid #D3D8DE;background:#fff;color:#121B23;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#F7F8FA}
+.btn.pr{background:#121B23;border-color:#121B23;color:#fff}
+.btn.pr:hover{background:#26313B}
+.btn.dg{color:#B42318;border-color:#F3C3BE}
+.btn.dg.pr{background:#B42318;border-color:#B42318;color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn.w{width:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;border:1px solid #E6E8EC;background:#fff;color:#3A4450;cursor:pointer}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#475260;background:#F1F3F6;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.tag.lock{color:#8A3A18;background:#FCEEE6}
+.pill{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.dd{font-weight:800;color:#D65A2B}
+.row{display:flex;align-items:center;gap:12px}
+.sec{margin-top:16px}
+.dash{border:1.5px dashed #CDD3DA;border-radius:12px;background:#FAFBFC}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-size:12.5px;font-weight:700;color:#5F6B78;padding:10px 12px;background:#F6F7F9;border-bottom:1px solid #E6E8EC}
+.tbl td{padding:12px;border-bottom:1px solid #EFF1F4;vertical-align:middle}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:#EFF1F4}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:transparent;color:#5F6B78}
+.foot{margin-top:56px;border-top:1px solid #E6E8EC;background:#fff}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:20px;padding-bottom:24px;font-size:12.5px;color:#5F6B78}
+.sr{position:absolute;left:-9999px}
+</style>
+</helmet>
+<div class="o" style="min-height:100vh">
+<div style="min-height:100vh;display:flex;flex-direction:column"><header class="hd"><div class="wrap bar"><a href="01-main.html" class="logo"><i>O</i>Orot</a><nav class="gnb" aria-label="주 메뉴"><a href="#" data-todo="05-problem-list" class="">문제 목록</a><a href="#" data-todo="OPractice" class="">연습 문제</a><a href="#" data-todo="OBoard" class="">내 풀이</a><a href="#" data-todo="OHex" class="">육각형</a><a href="#" data-todo="OSpace" class="">내 공간</a></nav>
+<div class="util"><button class="t {{notiOn}}" onClick="{{toggleNoti}}" aria-expanded="{{notiX}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 4.5 1.6 6.3 2.2 7H3.8c.6-.7 2.2-2.5 2.2-7z"/><path d="M10 20.2a2.2 2.2 0 0 0 4 0"/></svg>알림<span class="cnt">3</span></button><a href="#" data-todo="OMy" class="t">마이페이지</a><a href="02-login.html" class="btn sm pr" style="margin-left:6px">로그인</a></div></div>
+<div class="wrap" style="position:relative"><div class="card" role="dialog" aria-label="알림" style="display:{{notiD}};position:absolute;right:32px;top:8px;width:360px;padding:16px;box-shadow:0 16px 40px rgba(18,27,35,.12)">
+<div class="row" style="justify-content:space-between"><b style="font-size:15px">알림</b><button class="btn sm" style="min-height:30px;border:0;color:#5F6B78">모두 읽음</button></div><p class="small" style="margin:2px 0 4px">안 읽은 알림 3개 · 누르면 읽음으로 바뀌고 관련 화면으로 이동해요</p><a href="#" data-todo="OBoard" style="display:block;padding:12px 14px;border-radius:10px;margin-top:6px;background:#F6F7F9;box-shadow:inset 3px 0 0 #D65A2B"><b style="display:block;font-size:13.5px">AI 1차 평가가 완료되었어요</b><span class="small">결제 장애 원인 분석 · 방금 전</span></a><a href="#" data-todo="OBoard" style="display:block;padding:12px 14px;border-radius:10px;margin-top:6px;background:#F6F7F9;box-shadow:inset 3px 0 0 #D65A2B"><b style="display:block;font-size:13.5px">기업이 이메일을 요청했어요</b><span class="small">상품 목록 렌더링 성능 개선안 · 1시간 전</span></a><a href="#" data-todo="OBoard" style="display:block;padding:12px 14px;border-radius:10px;margin-top:6px;background:#F6F7F9;box-shadow:inset 3px 0 0 #D65A2B"><b style="display:block;font-size:13.5px">참여한 문제가 취소되었어요</b><span class="small">추천 모델 응답 지연 개선 · 어제</span></a><a href="#" data-todo="06-problem-detail" style="display:block;padding:12px 14px;border-radius:10px;margin-top:6px;background:#fff;box-shadow:inset 3px 0 0 #D9DDE3"><b style="display:block;font-size:13.5px">관심 문제가 내일 마감돼요</b><span class="small">CI/CD 배포 지연 병목 진단 · 2일 전</span></a></div></div></header><main class="wrap" style="flex:1;width:100%"></main><footer class="foot" style="margin-top:0"><div class="wrap"><span>Orot · 오롯이 당신의 실력으로</span><span>팀 !Slopaganda · KOSTA 파이널 프로젝트</span></div></footer></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state={ noti:false }; }
+  toggleNoti = () => this.setState({ noti: !this.state.noti });
+  h(k,fn){ return this[k]||(this[k]=fn); }
+  renderVals(){ const s=this.state; const v={ notiD:s.noti?'block':'none', notiOn:s.noti?'on':'', notiX:s.noti?'true':'false', toggleNoti:this.toggleNoti };
+
+    return v; }
+}
+</script>
+</body>
+</html>
