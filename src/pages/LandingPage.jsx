@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'motion/react';
 import GlassSurface from '../components/reactbits/GlassSurface.jsx';
 import SpecularButton from '../components/reactbits/SpecularButton.jsx';
 import DecryptedText from '../components/reactbits/DecryptedText.jsx';
@@ -11,7 +12,13 @@ const SCENES = [
   { id: 'hide', from: 0.12, to: 0.4, white: true },
   { id: 'how', from: 0.42, to: 0.58, white: true },
   { id: 'company', from: 0.62, to: 0.86, white: true },
-  { id: 'start', from: 0.89, to: 1.01, white: true }
+  // 마지막 장면은 스크롤 끝(p=1)에서도 다 보이도록 퇴장 구간을 1 밖으로 둔다
+  { id: 'start', from: 0.89, to: 1.2, white: true }
+];
+const MENU = [
+  ['how', '이용 방법'],
+  ['start', '구직자'],
+  ['company', '기업']
 ];
 const HIDDEN = ['이름', '출신 학교', '나이', '성별', '사진', '경력 공백'];
 const HANGUL = '가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허';
@@ -42,10 +49,20 @@ function Glass({ children, className = '', width = 'auto', height = 'auto', radi
   );
 }
 
-function Heading({ lines, size = 'h2' }) {
-  return lines.map(line => (
-    <BlurText key={line} text={line} className={`hd ${size}`} animateBy="words" direction="top" delay={110} blur={12} distance={30} stepDuration={0.32} />
-  ));
+function Heading({ lines, level = 2 }) {
+  const reduceMotion = useReducedMotion();
+  const Tag = `h${level}`;
+  return (
+    <Tag className={`hd h${level}`}>
+      {lines.map(line =>
+        reduceMotion ? (
+          <span key={line} className="hd-line">{line}</span>
+        ) : (
+          <BlurText key={line} as="span" text={line} className="hd-line" animateBy="words" direction="top" delay={110} blur={12} distance={30} stepDuration={0.32} />
+        )
+      )}
+    </Tag>
+  );
 }
 
 export default function LandingPage() {
@@ -125,6 +142,17 @@ export default function LandingPage() {
     };
   }, []);
 
+  // 장면은 해시가 아니라 스크롤 진행도로 바뀌므로, 메뉴는 그 장면의 진행도 위치로 스크롤한다
+  const goTo = id => e => {
+    e.preventDefault();
+    const scene = SCENES.find(s => s.id === id);
+    const hero = heroRef.current;
+    const p = clamp((scene.from + Math.min(scene.to, 1)) / 2, 0, 1);
+    const top = hero.getBoundingClientRect().top + window.scrollY + p * (hero.offsetHeight - innerHeight);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  };
+
   const submit = e => {
     e.preventDefault();
     const input = e.currentTarget.elements.mail;
@@ -146,10 +174,9 @@ export default function LandingPage() {
           </a>
           <Glass className="menu" height={52} backdrop={vidRef} frost={0.22} distortion={-12}>
             <nav aria-label="주요 메뉴" style={{ display: 'flex', gap: 2 }}>
-              <a href="#how">이용 방법</a>
-              <a href="#seeker">구직자</a>
-              <a href="#company">기업</a>
-              <a href="#faq">FAQ</a>
+              {MENU.map(([id, label]) => (
+                <a key={id} href={`#${id}`} onClick={goTo(id)}>{label}</a>
+              ))}
             </nav>
           </Glass>
           <SpecularButton size="sm" radius={999} tint="#ffffff" tintOpacity={0.96} textColor="#111111" baseColor="#d9d9d9" lineColor="#ffffff" idleIntensity={0.5} autoAnimate>
@@ -162,7 +189,7 @@ export default function LandingPage() {
             {active[0] && (
               <>
                 <Glass className="badge" height={30} backdrop={vidRef}>블라인드 실무 채용 플랫폼</Glass>
-                <Heading size="h1" lines={['오롯이', '당신의 실력으로']} />
+                <Heading level={1} lines={['오롯이', '당신의 실력으로']} />
                 <p className="lead">이름·학교·나이 말고, 직접 푼 실무 문제로 보여 주세요. 기업은 풀이만 보고 먼저 연락합니다.</p>
                 <Glass className="ask" width="min(520px, 100%)" height={58} backdrop={vidRef} frost={0.2}>
                   <form onSubmit={submit}>
@@ -234,7 +261,7 @@ export default function LandingPage() {
               <>
                 <Heading lines={['첫 문제를', '풀어 보세요']} />
                 <p className="lead">가입하면 바로 AI 연습 문제 하나가 기다리고 있어요.</p>
-                <div className="two" id="seeker">
+                <div className="two">
                   <SpecularButton size="md" radius={999} tint="#ffffff" tintOpacity={0.96} textColor="#111111" baseColor="#d9d9d9" lineColor="#ffffff" idleIntensity={0.5} autoAnimate>
                     구직자로 시작하기
                   </SpecularButton>
@@ -242,7 +269,7 @@ export default function LandingPage() {
                     기업으로 문제 내기
                   </SpecularButton>
                 </div>
-                <p className="note" id="faq" style={{ marginTop: 22 }}>Orot · 팀 !Slopaganda · 서비스 준비 중</p>
+                <p className="note" style={{ marginTop: 22 }}>Orot · 팀 !Slopaganda · 서비스 준비 중</p>
               </>
             )}
           </div>

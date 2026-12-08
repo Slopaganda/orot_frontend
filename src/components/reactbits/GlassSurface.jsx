@@ -313,6 +313,8 @@ const GlassSurface = ({
   const [svgSupported, setSvgSupported] = useState(false);
   const [checked, setChecked] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
+  // WebGL이 첫 프레임을 그리기 전에는 폴백 유리를 보여 준다
+  const [painted, setPainted] = useState(false);
   const [boxSize, setBoxSize] = useState('');
   const [loaded, setLoaded] = useState({ src: '', image: null });
   const [art, setArt] = useState(null);
@@ -479,7 +481,8 @@ const GlassSurface = ({
     !webglFailed &&
     (renderer === 'webgl' || (renderer === 'auto' && !svgSupported));
   const refractive = !webgl && svgSupported && refraction;
-  const frosted = !webgl && !refractive;
+  const live = webgl && painted;
+  const frosted = !live && !refractive;
 
   useEffect(() => {
     if (!webgl) return undefined;
@@ -541,6 +544,7 @@ const GlassSurface = ({
     let frame = 0;
     let visible = true;
     let drawn = '';
+    let paintedOnce = false;
 
     const loadMap = url => {
       map.url = url;
@@ -667,6 +671,10 @@ const GlassSurface = ({
       gl.uniform1f(uniforms.uLod, lod);
       gl.uniform1f(uniforms.uSaturation, s.saturation);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!paintedOnce) {
+        paintedOnce = true;
+        setPainted(true);
+      }
     };
 
     const wake = () => {
@@ -741,7 +749,7 @@ const GlassSurface = ({
   return (
     <div
       ref={containerRef}
-      className={`glass-surface ${webgl ? 'glass-surface--webgl' : refractive ? 'glass-surface--svg' : 'glass-surface--fallback'} ${className}`}
+      className={`glass-surface ${live ? 'glass-surface--webgl' : refractive ? 'glass-surface--svg' : 'glass-surface--fallback'} ${className}`}
       style={containerStyle}
     >
       <svg className="glass-surface__filter" xmlns="http://www.w3.org/2000/svg">
@@ -796,7 +804,7 @@ const GlassSurface = ({
       </svg>
 
       {webgl && <canvas ref={canvasRef} className="glass-surface__canvas" aria-hidden="true" />}
-      {webgl && (
+      {live && (
         <span className="glass-surface__frame" aria-hidden="true" style={outline ? { boxShadow: 'none' } : undefined} />
       )}
       {frosted && <span className="glass-surface__sheen" aria-hidden="true" />}
