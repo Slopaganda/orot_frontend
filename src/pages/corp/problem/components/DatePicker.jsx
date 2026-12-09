@@ -13,6 +13,8 @@ export default function DatePicker({ value, onChange }) {
         required
         locale={ko}
         selected={parseDate(value) ?? undefined}
+        // 처음 보이는 달: 고른 날짜가 있으면 그 달 (돌아왔을 때 선택한 날짜가 보이게)
+        defaultMonth={parseDate(value) ?? undefined}
         onSelect={(date) => onChange(toDateString(date))}
         // 지난 날짜·지난 달은 막는다
         disabled={{ before: new Date() }}

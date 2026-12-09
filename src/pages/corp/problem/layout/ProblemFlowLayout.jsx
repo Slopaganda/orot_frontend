@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import StepBar from '../../../../components/ui/StepBar.jsx'
 
 // 단계 표시줄에 보이는 단계 이름
@@ -15,7 +14,7 @@ const BACKDROP =
 // 문제 출제 단계들이 같이 쓰는 틀: 헤더 + 단계 표시 + 본문
 // - step: 지금 몇 번째 단계인지. 단계 표시줄에서 이 번호의 단계만 진하게 보인다.
 // - saveText: 헤더의 저장 상태 문구. 예) "마지막 저장 · 2026.12.09 (수) 01:24"
-// - onClose: 헤더 오른쪽 × 버튼을 눌렀을 때 실행할 동작. 출제 화면을 나갈 때 동작
+// - onClose: 헤더의 로고나 오른쪽 × 버튼을 눌렀을 때 실행할 동작. 출제 화면을 나갈 때 동작
 export default function ProblemFlowLayout({ step, saveText, onClose, children }) {
   return (
     // 화면 높이에 고정(내용은 안에서 스크롤). 화면이 작아지면 스크롤이 생긴다
@@ -23,11 +22,11 @@ export default function ProblemFlowLayout({ step, saveText, onClose, children })
       className="flex h-screen min-h-[720px] min-w-[960px] flex-col font-sans text-ink"
       style={{ background: BACKDROP }}
     >
-      {/* 헤더: 홈 이동 · 제목 · 저장 상태와 나가기 버튼 */}
+      {/* 헤더: 로고 · 제목 · 저장 상태와 나가기 버튼. 로고도 나가기와 같은 동작(바뀐 내용이 있으면 확인 창)이다 */}
       <header className="grid h-[68px] flex-none grid-cols-[1fr_auto_1fr] items-center px-[clamp(1rem,3vw,2rem)]">
-        <Link to="/" className="justify-self-start text-lg font-black tracking-tight">
+        <button type="button" onClick={onClose} aria-label="OROT 홈으로 나가기" className="justify-self-start text-lg font-black tracking-tight">
           OROT
-        </Link>
+        </button>
         <h1 className="text-[17px] font-extrabold tracking-tight">실무 문제 출제</h1>
         <div className="flex items-center gap-3.5 justify-self-end">
           <span className="text-[12.5px] text-muted">{saveText}</span>

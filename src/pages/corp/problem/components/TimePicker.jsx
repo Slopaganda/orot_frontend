@@ -43,6 +43,13 @@ function Column({ label, items, selected, onPick }) {
 export default function TimePicker({ value, onChange }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)
+  const triggerRef = useRef(null)
+
+  // 키보드로 닫을 때(Esc, 확인)는 포커스를 칸 버튼으로 돌려준다. 바깥을 눌러 닫을 때는 누른 곳이 포커스를 가져간다
+  const closeWithFocus = () => {
+    setOpen(false)
+    triggerRef.current?.focus()
+  }
 
   // 바깥을 누르면 닫는다
   useEffect(() => {
@@ -67,9 +74,10 @@ export default function TimePicker({ value, onChange }) {
   const minuteItems = minuteValues.map((m) => ({ value: m, text: `${pad(m)}분` }))
 
   return (
-    <div ref={rootRef} className="relative" onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
+    <div ref={rootRef} className="relative" onKeyDown={(e) => e.key === 'Escape' && closeWithFocus()}>
       {/* 고른 시각. 누르면 목록이 열리고 닫힌다 */}
       <button
+        ref={triggerRef}
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
@@ -92,7 +100,7 @@ export default function TimePicker({ value, onChange }) {
           </div>
           <button
             type="button"
-            onClick={() => setOpen(false)}
+            onClick={closeWithFocus}
             className="mt-2 h-10 w-full cursor-pointer rounded-xl bg-ink text-sm font-bold text-surface"
           >
             확인
