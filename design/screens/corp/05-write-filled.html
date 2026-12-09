@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>문제 작성 · 작성 후 미리보기</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+body{margin:0;background:#F6F7F9}
+a{color:inherit;text-decoration:none}
+.o{font-family:'Pretendard Variable',Pretendard,-apple-system,'Noto Sans KR',sans-serif;color:#121B23;background:#F6F7F9;word-break:keep-all;-webkit-font-smoothing:antialiased;font-size:14px}
+.o *{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.hd{background:#fff;border-bottom:1px solid #E6E8EC;position:relative;z-index:10}
+.hd .bar{display:flex;align-items:center;gap:28px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo i{width:24px;height:24px;border-radius:50%;background:#121B23;color:#fff;font-style:normal;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.gnb{display:flex;gap:4px}
+.gnb a{position:relative;padding:0 12px;min-height:64px;display:flex;align-items:center;font-size:15px;font-weight:600;color:#5F6B78}
+.gnb a:hover{color:#121B23}
+.gnb a.on{color:#121B23;font-weight:800}
+.gnb a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:#121B23}
+.util{margin-left:auto;display:flex;align-items:center;gap:6px}
+.util .t{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#5F6B78;cursor:pointer}
+.util .t:hover,.util .t.on{background:#F1F3F5;color:#121B23}
+.cnt{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#D65A2B;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.card{background:#fff;border:1px solid #E6E8EC;border-radius:16px}
+.pad{padding:24px}
+.h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:0}
+.h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0}
+.h3{font-size:15px;font-weight:800;margin:0}
+.muted{color:#5F6B78}
+.small{font-size:12.5px;color:#5F6B78;line-height:1.6}
+.lab{display:block;font-size:13px;font-weight:700;color:#3A4450;margin:0 0 8px}
+.in{width:100%;min-height:46px;border-radius:10px;border:1px solid #D9DDE3;background:#fff;padding:0 14px;font:inherit;font-size:14.5px;color:#121B23;outline:none}
+.in:focus{border-color:#121B23;box-shadow:0 0 0 3px rgba(18,27,35,.08)}
+.in[readonly]{background:#F3F4F6;color:#5F6B78}
+.ta{width:100%;border-radius:10px;border:1px solid #D9DDE3;background:#fff;padding:14px;font:inherit;font-size:14px;line-height:1.7;color:#121B23;outline:none;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:10px;font:inherit;font-size:14.5px;font-weight:700;border:1px solid #D3D8DE;background:#fff;color:#121B23;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#F7F8FA}
+.btn.pr{background:#121B23;border-color:#121B23;color:#fff}
+.btn.pr:hover{background:#26313B}
+.btn.dg{color:#B42318;border-color:#F3C3BE}
+.btn.dg.pr{background:#B42318;border-color:#B42318;color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn.w{width:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;border:1px solid #E6E8EC;background:#fff;color:#3A4450;cursor:pointer}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#475260;background:#F1F3F6;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.tag.lock{color:#8A3A18;background:#FCEEE6}
+.pill{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.dd{font-weight:800;color:#D65A2B}
+.row{display:flex;align-items:center;gap:12px}
+.sec{margin-top:16px}
+.dash{border:1.5px dashed #CDD3DA;border-radius:12px;background:#FAFBFC}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-size:12.5px;font-weight:700;color:#5F6B78;padding:10px 12px;background:#F6F7F9;border-bottom:1px solid #E6E8EC}
+.tbl td{padding:12px;border-bottom:1px solid #EFF1F4;vertical-align:middle}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:#EFF1F4}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:transparent;color:#5F6B78}
+.foot{margin-top:56px;border-top:1px solid #E6E8EC;background:#fff}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:20px;padding-bottom:24px;font-size:12.5px;color:#5F6B78}
+.sr{position:absolute;left:-9999px}
+</style>
+</helmet>
+<div class="o" style="min-height:100vh">
+<div style="min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(1100px 700px at 0% 0%,#E1E8F0 0%,rgba(225,232,240,0) 62%),radial-gradient(1000px 700px at 100% 0%,#E6EAF0 0%,rgba(230,234,240,0) 60%),radial-gradient(1100px 800px at 100% 100%,#E8EAEE 0%,rgba(232,234,238,0) 60%),radial-gradient(1000px 700px at 0% 100%,#E4EAEE 0%,rgba(228,234,238,0) 60%),#F3F5F8">
+<header style="height:68px;flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 32px">
+<a href="#" class="logo"><i>O</i>Orot</a>
+<span style="font-size:17px;font-weight:800;letter-spacing:-.02em">실무 문제 출제</span>
+<span class="row" style="justify-self:end;gap:14px"><span class="small">{{svT}}</span><a href="#" aria-label="출제 나가기" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#121B23">×</a></span></header>
+<nav aria-label="출제 단계" class="row" style="justify-content:center;gap:16px;height:56px;flex:none"><a href="04-write.html" aria-current="step" class="row" style="gap:10px;font-size:15px;font-weight:800;color:#121B23"><span style="width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:#121B23;color:#fff;border:1.5px solid #121B23">1</span>문제 작성</a><i aria-hidden="true" style="width:90px;height:2px;border-radius:1px;background:#DDE1E6"></i><a href="06-rubric.html" class="row" style="gap:10px;font-size:15px;font-weight:700;color:#5F6B78"><span style="width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:#fff;color:#5F6B78;border:1.5px solid #D3D8DE">2</span>요구사항 · 평가 기준</a><i aria-hidden="true" style="width:90px;height:2px;border-radius:1px;background:#DDE1E6"></i><a href="08-review.html" class="row" style="gap:10px;font-size:15px;font-weight:700;color:#5F6B78"><span style="width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:#fff;color:#5F6B78;border:1.5px solid #D3D8DE">3</span>확인 · 게시</a></nav>
+<div style="flex:1;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;padding:8px 40px 40px;align-items:start">
+<section style="background:#fff;border:1px solid #E9ECF0;border-radius:26px;padding:12px">
+<div style="background:#F3F4F7;border-radius:20px;padding:22px"><style>
+.md{font-size:15px;line-height:1.8;color:#121B23;text-align:left}
+.md h3{margin:22px 0 8px;font-size:16px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.md h3:first-child{margin-top:0}
+.md p{margin:0}
+.md blockquote{margin:0;padding:14px 18px;border-left:3px solid #C9D3E0;background:#F7F9FC;border-radius:0 12px 12px 0}
+.md blockquote .meta{display:block;font-size:12.5px;color:#5F6B78;line-height:1.7}
+.md pre{margin:0;padding:14px 18px;border-radius:12px;background:#1E252C;color:#E6EDF3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;overflow:auto;white-space:pre}
+.md pre .k{color:#FF8E6E}.md pre .t{color:#8FC6FF}.md pre .n{color:#B5E28F}.md pre .s{color:#F2D38B}
+.md table{width:100%;border-collapse:collapse;font-size:13.5px}
+.md th{background:#F6F7F9;text-align:right;font-weight:700;color:#5F6B78;padding:9px 12px;border:1px solid #E6E8EC}
+.md th:first-child,.md td:first-child{text-align:left}
+.md td{padding:9px 12px;border:1px solid #E6E8EC;text-align:right;font-variant-numeric:tabular-nums}
+.md ul{margin:8px 0 0;padding-left:22px}
+.md li{margin:2px 0}
+.md strong{font-weight:800}
+</style><div style="background:#fff;border-radius:18px;border:1px solid #E9ECF0">
+<div style="padding:22px 30px 28px">
+<div class="row" style="gap:6px;margin-bottom:10px"><b style="font-size:16px">문제 제목</b><span style="width:20px;height:20px;border-radius:50%;border:1px solid #D3D8DE;font-size:11.5px;font-weight:800;color:#5F6B78;display:inline-flex;align-items:center;justify-content:center">?</span></div>
+<p style="margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em">수강료 정산 금액 불일치 수정 계획</p>
+<div style="height:1px;background:#E9ECF0;margin:14px 0 6px"></div>
+<div class="row" style="gap:6px;margin-top:10px"><b style="font-size:16px">문제 상황</b><span style="width:20px;height:20px;border-radius:50%;border:1px solid #D3D8DE;font-size:11.5px;font-weight:800;color:#5F6B78;display:inline-flex;align-items:center;justify-content:center">?</span></div>
+<div style="margin-top:10px;border:1.5px solid #ECEDF0;border-radius:16px;overflow:hidden">
+<div class="row" style="justify-content:space-between;padding:6px 10px;border-bottom:1px solid #ECEDF0;background:#FAFBFC"><div class="row" style="gap:2px;opacity:.45"><button aria-label="제목" title="제목" style="width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#3A4450;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6v12M12 6v12M4 12h8"/><path d="M17 10l2-1v9"/></svg></button><i aria-hidden="true" style="width:1px;height:18px;background:#E3E6EA;margin:0 4px"></i><button aria-label="굵게" title="굵게" style="width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#3A4450;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h6a3.5 3.5 0 010 7H7zM7 12h7a3.5 3.5 0 010 7H7z"/></svg></button><button aria-label="기울임" title="기울임" style="width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#3A4450;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h-4M14 19h-4M13 5l-2 14"/></svg></button><button aria-label="취소선" title="취소선" style="width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#3A4450;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M8 7c0-1.5 1.5-2 4-2s4 1 4 2.5M8 17c0 1.5 1.5 2 4 2s4-.5 4-2"/></svg></button><i aria-hidden="true" style="width:1px;height:18px;background:#E3E6EA;margin:0 4px"></i><button aria-label="코드" title="코드" style="width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#3A4450;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></button><button aria-label="인용" title="인용" style="width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#3A4450;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h4v6H7zM13 7h4v6h-4zM7 13c0 2-1 3-2 4M13 13c0 2-1 3-2 4"/></svg></button><i aria-hidden="true" style="width:1px;height:18px;background:#E3E6EA;margin:0 4px"></i><button aria-label="글머리 목록" title="글머리 목록" style="width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#3A4450;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button><button aria-label="번호 목록" title="번호 목록" style="width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#3A4450;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 5h1v3M4 18h2M4 15.5c.5-.7 2-.7 2 .3 0 .8-2 1.2-2 2.2"/></svg></button><i aria-hidden="true" style="width:1px;height:18px;background:#E3E6EA;margin:0 4px"></i><button aria-label="표" title="표" style="width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#3A4450;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 5v14"/></svg></button><button aria-label="링크" title="링크" style="width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#3A4450;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></button></div><div class="seg"><button style="background:transparent;color:#5F6B78">편집</button><button style="background:#fff;color:#121B23;box-shadow:0 1px 3px rgba(18,27,35,.12)">미리보기</button></div></div>
+<div style="padding:22px 26px"><div class="md">
+<h3>상황</h3><p>직원 40명 규모의 학원 관리 프로그램 회사입니다. 월 수강료 정산 시스템에서 원장용 대시보드에 표시되는 총액과 강사 전용 정산 페이지의 금액이 서로 맞지 않는다는 고객 불만이 접수되었습니다. 확인해 보니 수강료 계산 로직이 결제 모듈, 정산 배치 서비스, 프론트엔드 API 서버 세 곳에 나뉘어 구현되어 있고, 계산 방식이 조금씩 다릅니다. 현재 월 매출은 약 5억 원이며, 매월 말 수천 건의 정산 데이터가 처리됩니다.</p>
+<h3>과제</h3><p>세 군데에 흩어진 계산 로직 중 어떤 것을 기준으로 통합할지 결정하고, 데이터 불일치 문제를 해결하기 위한 구체적인 수정 계획서를 작성하세요. 서로 충돌하는 비즈니스 요구사항과 데이터 모순을 분석해서 해결책을 제시해야 합니다.</p>
+<h3>자료 1. 운영팀장 메일</h3><blockquote><span class="meta">발신: 운영팀장 · 수신: 개발팀</span><span class="meta"><b>제목: 정산 금액 불일치 긴급 건</b></span><p style="margin-top:8px">원장님들로부터 수강료 합계가 강사 정산서보다 높게 나온다는 제보가 많습니다. 특히 할인 쿠폰 적용 시점이 불분명합니다. 원장님들은 실결제액 기준으로 보고 싶어 하시고, 강사님들은 수업 횟수 기반의 정해진 비율로 정산받기를 원하십니다. 빠르게 기준을 잡아주세요.</p></blockquote>
+<h3>자료 2. 코드 조각 1 · 결제 모듈</h3><pre><code><span class="k">public</span> <span class="k">long</span> calculateTotal() {
+  <span class="k">long</span> basePrice = product.getPrice();
+  <span class="k">long</span> discount = coupon.getAmount();
+  <span class="k">return</span> basePrice - discount;
+}</code></pre>
+<h3>자료 3. 코드 조각 2 · 정산 배치 서비스</h3><pre><code><span class="k">public</span> <span class="k">long</span> calculateSettlement() {
+  <span class="k">long</span> totalAmount = payment.getActualPaidAmount();
+  <span class="k">double</span> instructorRate = <span class="n">0.6</span>;
+  <span class="k">return</span> (<span class="k">long</span>)(totalAmount * instructorRate);
+}</code></pre>
+<h3>자료 4. 코드 조각 3 · API 서버</h3><pre><code><span class="k">public</span> <span class="k">long</span> getDisplayAmount() {
+  <span class="k">long</span> amount = payment.getAmount();
+  <span class="k">if</span> (payment.getStatus().equals(<span class="s">"PARTIAL"</span>)) {
+    amount = amount * <span class="n">0.5</span>;
+  }
+  <span class="k">return</span> amount;
+}</code></pre>
+<h3>자료 5. 데이터베이스 로그 (최근 3건)</h3><table><thead><tr><th>ID</th><th>상품가</th><th>할인액</th><th>실결제액</th><th>강사정산금</th></tr></thead><tbody><tr><td>101</td><td>200,000</td><td>20,000</td><td>180,000</td><td>108,000</td></tr><tr><td>102</td><td>300,000</td><td>50,000</td><td>250,000</td><td></td></tr><tr><td>103</td><td>150,000</td><td>10,000</td><td>130,000</td><td>72,000</td></tr></tbody></table>
+</div></div></div>
+</div></div></div></section>
+<aside style="position:sticky;top:16px;height:calc(900px - 140px);display:flex;flex-direction:column;gap:12px"><div style="background:#fff;border:1px solid #E9ECF0;border-radius:20px;padding:20px;flex:1;min-height:0;overflow:auto">
+<b style="font-size:16px">게시 설정</b>
+<p class="lab" style="margin:14px 0 8px">공개 방식</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button onClick="{{pv0}}" aria-pressed="{{pvP0}}" style="text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid {{pvO0}};background:{{pvB0}};font:inherit;cursor:pointer"><span class="row" style="gap:8px;font-size:14.5px;font-weight:800;color:#121B23"><span style="width:16px;height:16px;border-radius:50%;border:2px solid {{pvO0}};box-shadow:inset 0 0 0 3px #fff;background:{{pvDot0}}"></span>공개</span><span style="display:block;margin-top:4px;font-size:12px;color:#5F6B78;white-space:nowrap">마감까지 언제든 풀어요</span></button><button onClick="{{pv1}}" aria-pressed="{{pvP1}}" style="text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid {{pvO1}};background:{{pvB1}};font:inherit;cursor:pointer"><span class="row" style="gap:8px;font-size:14.5px;font-weight:800;color:#121B23"><span style="width:16px;height:16px;border-radius:50%;border:2px solid {{pvO1}};box-shadow:inset 0 0 0 3px #fff;background:{{pvDot1}}"></span>비공개</span><span style="display:block;margin-top:4px;font-size:12px;color:#5F6B78;white-space:nowrap">참여 후 시간 안에 풀어요</span></button></div>
+<div style="display:{{limD}}"><label class="lab" for="lim" style="margin:14px 0 8px">제한 시간</label><div style="display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;height:46px;border:1px solid #D9DDE3;border-radius:14px;background:#fff;overflow:hidden">
+<button onClick="{{limDn}}" aria-label="10분 줄이기" style="height:100%;border:0;border-right:1px solid #EEF0F3;background:#F8F9FB;font:inherit;font-size:20px;font-weight:700;color:#3A4450;cursor:pointer">−</button>
+<div class="row" style="justify-content:center;gap:6px;height:100%"><input id="lim" type="text" inputmode="numeric" value="{{limV}}" aria-label="제한 시간(분)" style="width:64px;border:0;outline:none;text-align:right;font:inherit;font-size:20px;font-weight:800;color:#121B23;background:transparent"><span style="font-size:15px;font-weight:700;color:#5F6B78">분</span></div>
+<button onClick="{{limUp}}" aria-label="10분 늘리기" style="height:100%;border:0;border-left:1px solid #EEF0F3;background:#F8F9FB;font:inherit;font-size:20px;font-weight:700;color:#3A4450;cursor:pointer">+</button></div>
+</div>
+<div class="row" style="justify-content:space-between;margin:14px 0 4px"><span class="lab" style="margin:0">마감일</span><span class="row" style="gap:10px;font-size:13px;font-weight:800"><span style="color:#C4CBD3">‹</span>2026년 12월<span style="color:#121B23">›</span></span></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center"><span style="font-size:11.5px;font-weight:700;color:#D65A2B;padding:6px 0">일</span><span style="font-size:11.5px;font-weight:700;color:#5F6B78;padding:6px 0">월</span><span style="font-size:11.5px;font-weight:700;color:#5F6B78;padding:6px 0">화</span><span style="font-size:11.5px;font-weight:700;color:#5F6B78;padding:6px 0">수</span><span style="font-size:11.5px;font-weight:700;color:#5F6B78;padding:6px 0">목</span><span style="font-size:11.5px;font-weight:700;color:#5F6B78;padding:6px 0">금</span><span style="font-size:11.5px;font-weight:700;color:#5F6B78;padding:6px 0">토</span><span></span><span></span><button onClick="{{d1}}" disabled style="height:35px;border-radius:10px;border:0;background:{{dB1}};color:{{dC1}};font:inherit;font-size:13px;font-weight:{{dW1}};cursor:default">1</button><button onClick="{{d2}}" disabled style="height:35px;border-radius:10px;border:0;background:{{dB2}};color:{{dC2}};font:inherit;font-size:13px;font-weight:{{dW2}};cursor:default">2</button><button onClick="{{d3}}" disabled style="height:35px;border-radius:10px;border:0;background:{{dB3}};color:{{dC3}};font:inherit;font-size:13px;font-weight:{{dW3}};cursor:default">3</button><button onClick="{{d4}}" disabled style="height:35px;border-radius:10px;border:0;background:{{dB4}};color:{{dC4}};font:inherit;font-size:13px;font-weight:{{dW4}};cursor:default">4</button><button onClick="{{d5}}" disabled style="height:35px;border-radius:10px;border:0;background:{{dB5}};color:{{dC5}};font:inherit;font-size:13px;font-weight:{{dW5}};cursor:default">5</button><button onClick="{{d6}}" disabled style="height:35px;border-radius:10px;border:0;background:{{dB6}};color:{{dC6}};font:inherit;font-size:13px;font-weight:{{dW6}};cursor:default">6</button><button onClick="{{d7}}" disabled style="height:35px;border-radius:10px;border:0;background:{{dB7}};color:{{dC7}};font:inherit;font-size:13px;font-weight:{{dW7}};cursor:default">7</button><button onClick="{{d8}}" disabled style="height:35px;border-radius:10px;border:0;background:{{dB8}};color:{{dC8}};font:inherit;font-size:13px;font-weight:{{dW8}};cursor:default">8</button><button onClick="{{d9}}" disabled style="height:35px;border-radius:10px;border:0;background:{{dB9}};color:{{dC9}};font:inherit;font-size:13px;font-weight:{{dW9}};cursor:default">9</button><button onClick="{{d10}}" style="height:35px;border-radius:10px;border:0;background:{{dB10}};color:{{dC10}};font:inherit;font-size:13px;font-weight:{{dW10}};cursor:pointer">10</button><button onClick="{{d11}}" style="height:35px;border-radius:10px;border:0;background:{{dB11}};color:{{dC11}};font:inherit;font-size:13px;font-weight:{{dW11}};cursor:pointer">11</button><button onClick="{{d12}}" style="height:35px;border-radius:10px;border:0;background:{{dB12}};color:{{dC12}};font:inherit;font-size:13px;font-weight:{{dW12}};cursor:pointer">12</button><button onClick="{{d13}}" style="height:35px;border-radius:10px;border:0;background:{{dB13}};color:{{dC13}};font:inherit;font-size:13px;font-weight:{{dW13}};cursor:pointer">13</button><button onClick="{{d14}}" style="height:35px;border-radius:10px;border:0;background:{{dB14}};color:{{dC14}};font:inherit;font-size:13px;font-weight:{{dW14}};cursor:pointer">14</button><button onClick="{{d15}}" style="height:35px;border-radius:10px;border:0;background:{{dB15}};color:{{dC15}};font:inherit;font-size:13px;font-weight:{{dW15}};cursor:pointer">15</button><button onClick="{{d16}}" style="height:35px;border-radius:10px;border:0;background:{{dB16}};color:{{dC16}};font:inherit;font-size:13px;font-weight:{{dW16}};cursor:pointer">16</button><button onClick="{{d17}}" style="height:35px;border-radius:10px;border:0;background:{{dB17}};color:{{dC17}};font:inherit;font-size:13px;font-weight:{{dW17}};cursor:pointer">17</button><button onClick="{{d18}}" style="height:35px;border-radius:10px;border:0;background:{{dB18}};color:{{dC18}};font:inherit;font-size:13px;font-weight:{{dW18}};cursor:pointer">18</button><button onClick="{{d19}}" style="height:35px;border-radius:10px;border:0;background:{{dB19}};color:{{dC19}};font:inherit;font-size:13px;font-weight:{{dW19}};cursor:pointer">19</button><button onClick="{{d20}}" style="height:35px;border-radius:10px;border:0;background:{{dB20}};color:{{dC20}};font:inherit;font-size:13px;font-weight:{{dW20}};cursor:pointer">20</button><button onClick="{{d21}}" style="height:35px;border-radius:10px;border:0;background:{{dB21}};color:{{dC21}};font:inherit;font-size:13px;font-weight:{{dW21}};cursor:pointer">21</button><button onClick="{{d22}}" style="height:35px;border-radius:10px;border:0;background:{{dB22}};color:{{dC22}};font:inherit;font-size:13px;font-weight:{{dW22}};cursor:pointer">22</button><button onClick="{{d23}}" style="height:35px;border-radius:10px;border:0;background:{{dB23}};color:{{dC23}};font:inherit;font-size:13px;font-weight:{{dW23}};cursor:pointer">23</button><button onClick="{{d24}}" style="height:35px;border-radius:10px;border:0;background:{{dB24}};color:{{dC24}};font:inherit;font-size:13px;font-weight:{{dW24}};cursor:pointer">24</button><button onClick="{{d25}}" style="height:35px;border-radius:10px;border:0;background:{{dB25}};color:{{dC25}};font:inherit;font-size:13px;font-weight:{{dW25}};cursor:pointer">25</button><button onClick="{{d26}}" style="height:35px;border-radius:10px;border:0;background:{{dB26}};color:{{dC26}};font:inherit;font-size:13px;font-weight:{{dW26}};cursor:pointer">26</button><button onClick="{{d27}}" style="height:35px;border-radius:10px;border:0;background:{{dB27}};color:{{dC27}};font:inherit;font-size:13px;font-weight:{{dW27}};cursor:pointer">27</button><button onClick="{{d28}}" style="height:35px;border-radius:10px;border:0;background:{{dB28}};color:{{dC28}};font:inherit;font-size:13px;font-weight:{{dW28}};cursor:pointer">28</button><button onClick="{{d29}}" style="height:35px;border-radius:10px;border:0;background:{{dB29}};color:{{dC29}};font:inherit;font-size:13px;font-weight:{{dW29}};cursor:pointer">29</button><button onClick="{{d30}}" style="height:35px;border-radius:10px;border:0;background:{{dB30}};color:{{dC30}};font:inherit;font-size:13px;font-weight:{{dW30}};cursor:pointer">30</button><button onClick="{{d31}}" style="height:35px;border-radius:10px;border:0;background:{{dB31}};color:{{dC31}};font:inherit;font-size:13px;font-weight:{{dW31}};cursor:pointer">31</button></div>
+<label class="lab" for="tm" style="margin:12px 0 8px">마감 시각</label><input id="tm" type="time" value="18:00" style="width:100%;height:46px;border:1px solid #D9DDE3;border-radius:14px;padding:0 16px;font:inherit;font-size:17px;font-weight:800;color:#121B23;background:#fff;outline:none">
+<p style="margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#F3F4F7;font-size:13px;font-weight:700">{{sumT}} <span class="dd">{{ddT}}</span></p></div>
+<div class="row" style="gap:8px;margin-top:auto"><button class="btn" onClick="{{save}}" style="min-height:50px;border-radius:14px;background:#fff;flex:1">임시저장</button><a href="06-rubric.html" class="btn pr" style="min-height:50px;border-radius:14px;flex:1.4">다음&nbsp;→</a></div></aside></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1940}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state={ pv:1, lim:90, day:20, sv:false, e:0, w:false, r:false, re:0, q:0 }; }
+  h(k,fn){ return this[k]||(this[k]=fn); }
+  renderVals(){ const s=this.state; const v={};
+
+    for(let i=0;i<2;i++){ const on=i===s.e; v['e'+i]=this.h('_e'+i,()=>this.setState({ e:i })); v['eB'+i]=on?'#fff':'transparent'; v['eC'+i]=on?'#121B23':'#5F6B78'; v['eS'+i]=on?'0 1px 3px rgba(18,27,35,.12)':'none'; }
+    v.startW=this.h('_w',()=>this.setState({ w:true })); v.emD=s.w?'none':'block'; v.taD=s.w?'block':'none'; for(let k=1;k<=3;k++){ const on=s.q===k; v['q'+k]=this.h('_q'+k,()=>this.setState({ q:this.state.q===k?0:k })); v['qD'+k]=on?'block':'none'; v['qX'+k]=on?'true':'false'; v['qB'+k]=on?'#121B23':'#fff'; v['qC'+k]=on?'#fff':'#5F6B78'; }
+    v.startR=this.h('_r',()=>this.setState({ r:true })); v.emD2=s.r?'none':'flex'; v.taD2=s.r?'block':'none'; for(let i=0;i<2;i++){ const on=i===s.re; v['r'+i]=this.h('_re'+i,()=>this.setState({ re:i })); v['rB'+i]=on?'#fff':'transparent'; v['rC'+i]=on?'#121B23':'#5F6B78'; v['rS'+i]=on?'0 1px 3px rgba(18,27,35,.12)':'none'; }
+    for(let i=0;i<2;i++){ const on=i===s.pv; v['pv'+i]=this.h('_pv'+i,()=>this.setState({ pv:i })); v['pvO'+i]=on?'#121B23':'#E3E6EA'; v['pvB'+i]=on?'#F8F9FB':'#fff'; v['pvDot'+i]=on?'#121B23':'#fff'; v['pvP'+i]=on?'true':'false'; }
+    v.limD=s.pv===1?'block':'none';
+    for(let d=1;d<=31;d++){ const on=d===s.day, past=d<10; v['d'+d]=this.h('_d'+d,()=>{ if(d>=10) this.setState({ day:d }); }); v['dB'+d]=on?'#121B23':(d===9?'#F1F3F6':'transparent'); v['dC'+d]=on?'#fff':(past?'#C4CBD3':((2+d-1)%7===0?'#D65A2B':'#121B23')); v['dW'+d]=on||d===9?'800':'600'; }
+    const W='일월화수목금토'[(2+s.day-1)%7];
+    v.limV=String(s.lim); v.limDn=this.h('_ld',()=>this.setState({ lim:Math.max(10,this.state.lim-10) })); v.limUp=this.h('_lu',()=>this.setState({ lim:Math.min(300,this.state.lim+10) }));
+    v.sumT=(s.pv===1?'비공개 · '+s.lim+'분 · ':'공개 · ')+'12.'+s.day+' ('+W+') 18:00 마감'; v.ddT='D-'+(s.day-9);
+    v.save=this.h('_sv',()=>this.setState({ sv:true })); v.svT='마지막 저장 · 12.09 (수) '+(s.sv?'01:39':'01:24');
+    return v; }
+}
+</script>
+</body>
+</html>

@@ -9,6 +9,18 @@
 
 @theme {
   --font-sans: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  /* 대표 색상 (design/DESIGN.md 2장) */
+  --color-ink: #121B23;
+  --color-muted: #5F6B78;
+  --color-rust: #D65A2B;
+  --color-canvas: #F6F7F9;
+  --color-surface: #FFFFFF;
+  --color-line: #E6E8EC;
+  --color-success: #1E7A45;
+  --color-notice: #FFF6E5;
+  --color-notice-line: #F5E1B8;
+  --color-notice-ink: #5C3D0A;
 }
 
 :root {
