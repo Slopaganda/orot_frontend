@@ -34,18 +34,18 @@ design/
 
 목업 HTML에서 가장 많이 쓰는 색만 정했어요. 입력칸 테두리, 라벨 글씨 같은 작은 색은 구현하면서 필요할 때 추가해요.
 
-| 토큰 | 값 | 쓰임 |
-|---|---|---|
-| `--color-ink` | `#121B23` | 기본 글씨, 주 버튼 |
-| `--color-muted` | `#5F6B78` | 보조 글씨, 안내 문구 |
-| `--color-rust` | `#D65A2B` | 포인트 (알림 숫자 등) |
-| `--color-canvas` | `#F6F7F9` | 앱 배경 |
-| `--color-surface` | `#FFFFFF` | 카드, 헤더, 입력칸 배경 |
-| `--color-line` | `#E6E8EC` | 카드와 구분선 테두리 |
-| `--color-success` | `#1E7A45` | ✓ 확인 문구, 완료 표시 |
-| `--color-notice` | `#FFF6E5` | 안내창·강조 칸의 배경 (예: 달력의 오늘 날짜) |
-| `--color-notice-line` | `#F5E1B8` | 안내창·강조 칸의 테두리 |
-| `--color-notice-ink` | `#5C3D0A` | 안내창·강조 칸의 글씨 |
+| 토큰                    | 값         | 쓰임                          |
+|-----------------------|-----------|-----------------------------|
+| `--color-ink`         | `#121B23` | 기본 글씨, 주 버튼                 |
+| `--color-muted`       | `#5F6B78` | 보조 글씨, 안내 문구                |
+| `--color-rust`        | `#D65A2B` | 포인트 (알림 숫자 등)               |
+| `--color-canvas`      | `#F6F7F9` | 앱 배경                        |
+| `--color-surface`     | `#FFFFFF` | 카드, 헤더, 입력칸 배경              |
+| `--color-line`        | `#E6E8EC` | 카드와 구분선 테두리                 |
+| `--color-success`     | `#1E7A45` | ✓ 확인 문구, 완료 표시              |
+| `--color-notice`      | `#FFF6E5` | 안내창·강조 칸의 배경 (예: 달력의 오늘 날짜) |
+| `--color-notice-line` | `#F5E1B8` | 안내창·강조 칸의 테두리               |
+| `--color-notice-ink`  | `#5C3D0A` | 안내창·강조 칸의 글씨                |
 
 ## 3. 공통 컴포넌트
 
@@ -55,9 +55,10 @@ design/
 - `StepBar`: 회원가입(2단계), 문제 출제(3단계)
 - `AuthSplitLayout`: 로그인·회원가입 (왼쪽 사진 + 오른쪽 폼). 만들 때 `design/assets/`의 사진을 `src/assets/`로 복사해요.
 - `AppHeader` / `Footer`
-- `MarkdownEditor`: 문제 상황·요구사항·평가 기준 (편집/미리보기 전환)
-- `DatePicker`: 마감일
-- `NumberStepper`: 제한 시간 (분 단위)
+- `MarkdownEditor`: 문제 상황·요구사항·평가 기준 (편집/미리보기 전환). 정해지기 전에는 `EditorFrame`의 일반 입력칸을 써요
+- `EditorFrame`: 글 입력칸의 틀 (위쪽 도구 줄 + 입력칸). 도구 줄에 둘 내용은 쓰는 쪽이 정해요
+- `FieldLabel`: 입력칸 위의 이름 줄. 이름 옆에 작은 알약 표시(문구 + 색 `success`/`muted`)를 달 수 있어요
 - `Chip` / `Tag`: 분야 선택, 기술 태그
-- `Modal`: 게시 확인
-- `SaveStatus`: 임시저장 상태 표시
+- `ConfirmDialog`: 확인 창의 껍데기 (출제 나가기 확인, 게시 확인, 회원 탈퇴 확인). 문구와 버튼은 쓰는 쪽이 정해요
+
+아이콘은 `lucide-react`에서 필요한 것만 import해요. 디자인 HTML에 인라인 SVG로 들어 있는 아이콘도 같은 뜻의 lucide 아이콘으로 바꿔 써요(모양은 조금 달라질 수 있어요).

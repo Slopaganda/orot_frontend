@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import LandingPage from './pages/landing/LandingPage.jsx'
-import ProblemWritePage from './pages/corp/problem/ProblemWritePage.jsx'
+import ProblemFormPage from './pages/corp/problem/ProblemFormPage.jsx'
 
 function App() {
   return (
@@ -10,7 +10,8 @@ function App() {
 
         {/* 기업 화면은 /corp 아래로 모은다 */}
         <Route path="/corp">
-          <Route path="problem/new" element={<ProblemWritePage />} />
+          <Route path="problem/new" element={<ProblemFormPage />} />
+          <Route path="problem/:problemId" element={<ProblemFormPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
