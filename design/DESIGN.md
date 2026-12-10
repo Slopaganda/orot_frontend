@@ -46,6 +46,9 @@ design/
 | `--color-notice`      | `#FFF6E5` | 안내창·강조 칸의 배경 (예: 달력의 오늘 날짜) |
 | `--color-notice-line` | `#F5E1B8` | 안내창·강조 칸의 테두리               |
 | `--color-notice-ink`  | `#5C3D0A` | 안내창·강조 칸의 글씨                |
+| `--color-point`       | `#2F5597` | 포인트 파랑 글씨 (평가 기준 3단계)         |
+| `--color-point-line`  | `#C9D7EC` | 포인트 파랑 테두리                  |
+| `--color-point-light` | `#EEF3FA` | 포인트 파랑 배경                   |
 
 ## 3. 공통 컴포넌트
 

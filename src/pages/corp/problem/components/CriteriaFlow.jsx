@@ -78,14 +78,14 @@ export default function CriteriaFlow() {
           lines={['내용이 없거나 문제와 상관없는 풀이를 제외해요.', '부적절한 표현이 담긴 풀이도 제외해요.']}
         />
 
-        {/* 3단계: 지금 쓰는 기준이 쓰이는 곳이라 점선 상자로 강조 */}
+        {/* 3단계: 지금 쓰는 기준이 쓰이는 곳이라 파란 점선 상자가 깜빡이며 강조 */}
         <li className="relative grid grid-cols-[26px_minmax(0,1fr)] gap-3 pb-[18px]">
           <i aria-hidden="true" className="absolute bottom-[-4px] left-3 top-[26px] w-0.5 bg-line" />
           <Dot number={3} active />
-          <div className="rounded-[14px] border-[1.5px] border-dashed border-ink/40 bg-canvas px-[13px] pb-3 pt-[11px]">
+          <div className="animate-point-pulse rounded-[14px] border-[1.5px] border-dashed border-point-line bg-point-light px-[13px] pb-3 pt-[11px]">
             <div className="flex items-center gap-1.5">
               <b className="text-[14.5px]">AI 1차 평가</b>
-              <span className="ml-auto rounded-full bg-surface px-2 py-[3px] text-[11px] font-extrabold text-ink">
+              <span className="ml-auto rounded-full bg-surface px-2 py-[3px] text-[11px] font-extrabold text-point">
                 이 기준이 쓰여요
               </span>
             </div>

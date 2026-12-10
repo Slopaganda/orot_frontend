@@ -1,7 +1,7 @@
 import StepBar from '../../../../components/ui/StepBar.jsx'
 
 // 단계 표시줄에 보이는 단계 이름
-const STEPS = ['문제 작성', '요구사항 · 평가 기준', '분야 · 태그 · 게시']
+const STEPS = ['문제 작성', '요구 사항 · 평가 기준', '분야 · 태그 · 게시']
 
 // 배경: 네 모서리에서 번지는 푸른 회색 그라데이션
 const BACKDROP =
