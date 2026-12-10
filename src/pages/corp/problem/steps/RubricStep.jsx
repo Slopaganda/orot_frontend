@@ -13,7 +13,7 @@ const CRITERIA_GUIDE = `통과하려면 꼭 포함돼야 해요
 애매할 땐 이렇게 봐 주세요
 - `
 
-// 문제 출제 2단계: 요구사항과 평가 기준을 입력한다
+// 문제 출제 2단계: 요구 사항과 평가 기준을 입력한다
 // - form: 모든 단계의 입력값. 이 단계에서는 requirement, criteria만 쓴다
 // - onChange: 바뀐 항목만 넘겨 부른다. 예) onChange({ criteria: '...' })
 // - onPrev: [← 이전]을 눌렀을 때 실행할 동작
@@ -30,8 +30,8 @@ export default function RubricStep({ form, onChange, onPrev, onNext }) {
       <section className="flex min-h-0 flex-col rounded-[26px] border border-line bg-surface p-3">
         <div className="min-h-0 flex-1 overflow-auto rounded-[20px] bg-canvas p-[22px]">
           <div className="flex min-h-full flex-col rounded-[18px] border border-line bg-surface px-[30px] py-[22px]">
-            {/* 요구사항: 마크다운 편집기를 정하기 전까지 일반 입력칸 */}
-            <FieldLabel id="problem-requirement" title="요구사항" text="참여자에게 보여요" tone="success" />
+            {/* 요구 사항: 마크다운 편집기를 정하기 전까지 일반 입력칸 */}
+            <FieldLabel id="problem-requirement" title="요구 사항" text="참여자에게 보여요" tone="success" />
             <EditorFrame
               id="problem-requirement"
               value={requirement}
@@ -39,7 +39,7 @@ export default function RubricStep({ form, onChange, onPrev, onNext }) {
               placeholder="참여자가 풀이에 꼭 담아야 할 내용을 적어 주세요. 아래 평가 기준과 이어지게 쓰면 평가가 더 정확해져요."
               empty={{
                 icon: CircleCheck,
-                text: '아직 작성한 요구사항이 없어요.\n참여자가 풀이에 꼭 담아야 할 내용을 적어 주세요.',
+                text: '아직 작성한 요구 사항이 없어요.\n참여자가 풀이에 꼭 담아야 할 내용을 적어 주세요.',
               }}
               className="h-[277px]"
             />
