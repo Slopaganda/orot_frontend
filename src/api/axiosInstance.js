@@ -5,6 +5,7 @@ import axios from 'axios'
 const axiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? '',
   headers: { 'Content-Type': 'application/json' },
+  withCredentials: true, // Refresh Token 쿠키를 주고 받음
 })
 
 // 토큰을 어디서 읽을지는 인증 구현(AUTH-002)에서 정한다.
