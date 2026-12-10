@@ -343,7 +343,7 @@ export function useProblems(params) {
 | ---------------------------------------- | -------------------------------------------- | ------------------- |
 | 쿠키 전송, 401 자동 재발급               | 로그인이 유지되지 않는다                     | 인석 (`feat/login`) |
 | `QueryClientProvider` 연결               | `useQuery`, `useMutation`을 쓰면 오류가 난다 | 인석 (`feat/login`) |
-| `src/routes/`로 라우트 옮기기            | 모두가 `App.jsx`를 고쳐 충돌이 난다          | 인석 (`feat/login`) |
+| `src/routes/`로 라우트 옮기기            | `App.jsx`에 주소가 계속 쌓인다               | 미정 (팀 합의 후 별도 PR) |
 | `AuthSplitLayout`                        | 로그인·회원가입 화면이 각자 틀을 만든다      | 인석 (`feat/login`) |
 | `Button`, `Input`                        | 화면마다 버튼 크기와 색이 달라진다           | 미정                |
 | `AppHeader`, `Footer`                    | 메뉴와 로그아웃 버튼 자리가 없다             | 미정                |
@@ -358,6 +358,16 @@ export function useProblems(params) {
 - 커밋: `feat`, `fix`, `docs`, `refactor`, `test`, `chore` + 한글 제목 50자 이내. **백엔드와 같은 방식**이다. (예: `feat: 기업 문제 작성 1단계 화면 추가`)
 - `git add .` 대신 **파일을 지정해서** add한다.
 - 작업 전에 Garlic에 할 일과 고칠 영역을 등록한다. 방법은 `.claude/rules/garlic.md`를 따른다.
+
+### 작업 범위 규칙
+
+**자기가 맡은 작업 이외의 코드는 건드리지 않는다.**
+
+- 다른 사람이 만든 파일은 수정, 삭제, 이동, 이름 변경을 하지 않는다. 자동 정렬로 코드 모양만 바뀐 것도 커밋하지 않는다.
+- 다른 사람의 코드에서 버그나 고칠 점을 찾으면 직접 고치지 말고 **담당자에게 알린다.**
+- 함께 쓰는 파일(`App.jsx`, `main.jsx`, `index.css`, `package.json` 등)은 작업에 꼭 필요할 때만, **필요한 줄만** 고치고 PR 설명에 적는다.
+- 폴더 구조를 바꾸거나 코드를 정리하는 일은 팀과 합의한 뒤 **별도 PR**로 올린다.
+- PR을 올리기 전에 `Files changed`에서 내 작업이 아닌 파일이 없는지 확인한다.
 
 ### GitHub 보호 규칙 (`main`, `dev`)
 
