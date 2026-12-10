@@ -1,0 +1,10 @@
+# 외부 코드와 다른 담당자의 코드는 자동으로 바꾸지 않는다
+src/components/reactbits/
+src/pages/landing/
+design/
+
+# 문서와 자동으로 만들어지는 파일
+*.md
+package-lock.json
+.claude/
+.mcp.json
