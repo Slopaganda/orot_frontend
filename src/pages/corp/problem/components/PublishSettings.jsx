@@ -1,5 +1,6 @@
 import { Lightbulb } from 'lucide-react'
 import Button from '../../../../components/ui/Button.jsx'
+import { isPastDeadline } from '../utils/problemForm.js'
 import DatePicker from './DatePicker.jsx'
 import TimePicker from './TimePicker.jsx'
 
@@ -14,18 +15,14 @@ const VISIBILITY_OPTIONS = [
   { value: 'private', label: '비공개', hint: '참여 후 시간 안에 풀어요' },
 ]
 
-// 고른 마감 날짜·시각이 지금과 같거나 이미 지났는지. 날짜를 아직 안 골랐으면 false
-function isPastDeadline(deadlineDate, deadlineTime) {
-  if (!deadlineDate) return false
-  return new Date(`${deadlineDate}T${deadlineTime || '00:00'}:00`) <= new Date()
-}
-
 // 오른쪽 "게시 설정" 패널. 값은 부모가 들고 있고 여기서는 바꿔 달라고 요청만 한다
 // - value: 입력값 중 게시 설정(form.settings). visibility, timeLimit, deadlineDate, deadlineTime을 쓴다
 // - onChange: 바뀐 항목만 넘겨 부른다. 예) onChange({ visibility: 'private' })
 // - onNext: [다음 →]을 눌렀을 때 실행할 동작
 // - canSubmit: false면 [다음 →]을 막는다(제목이 비어 있을 때 등). 마감이 지났는지는 여기서 따로 확인한다
-export default function PublishSettings({ value, onChange, onNext, canSubmit }) {
+// - saving: 저장 중이면 [다음 →]을 막는다(두 번 눌러 문제가 두 개 생기지 않게)
+// - errorMessage: 저장에 실패했을 때 버튼 위에 보여 줄 문구
+export default function PublishSettings({ value, onChange, onNext, canSubmit, saving, errorMessage }) {
   const { visibility, timeLimit, deadlineDate, deadlineTime } = value
 
   // 마감이 이미 지난 시각이면 안내를 보여 주고 [다음 →]을 막는다
@@ -120,11 +117,16 @@ export default function PublishSettings({ value, onChange, onNext, canSubmit }) 
       </div>
 
       {/* 제목이 있고(canSubmit) 마감이 지나지 않았을 때만 눌린다 */}
+      {errorMessage && (
+        <p role="alert" className="break-keep text-[13px] font-semibold text-error">
+          {errorMessage}
+        </p>
+      )}
       <Button
         onClick={onNext}
-        disabled={!canSubmit || pastDeadline}
+        disabled={!canSubmit || pastDeadline || saving}
       >
-        다음 →
+        {saving ? '저장 중...' : '다음 →'}
       </Button>
     </aside>
   )

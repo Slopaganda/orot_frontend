@@ -9,7 +9,9 @@ import PublishSettings from '../components/PublishSettings.jsx'
 // - onSettingsChange: 게시 설정 중 바뀐 항목만 넘겨 부른다. 예) onSettingsChange({ timeLimit: 70 })
 // - onNext: [다음 →] 버튼을 눌렀을 때 실행할 동작
 // - canSave: 저장할 수 있는지(제목이 있는지). 부모가 정해 넘기고, false면 [다음 →]을 막는다
-export default function WriteStep({ form, onChange, onSettingsChange, onNext, canSave }) {
+// - saving: 저장 요청을 보내는 중인지
+// - errorMessage: 저장에 실패했을 때 보여 줄 문구
+export default function WriteStep({ form, onChange, onSettingsChange, onNext, canSave, saving, errorMessage }) {
   return (
     <>
       {/* 왼쪽 작성 영역. 크기는 고정이고, 글이 길어지면 입력칸 안에서 스크롤된다 */}
@@ -48,7 +50,14 @@ export default function WriteStep({ form, onChange, onSettingsChange, onNext, ca
       </section>
 
       {/* 오른쪽 게시 설정 패널 */}
-      <PublishSettings value={form.settings} onChange={onSettingsChange} onNext={onNext} canSubmit={canSave} />
+      <PublishSettings
+        value={form.settings}
+        onChange={onSettingsChange}
+        onNext={onNext}
+        canSubmit={canSave}
+        saving={saving}
+        errorMessage={errorMessage}
+      />
     </>
   )
 }

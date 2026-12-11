@@ -21,7 +21,7 @@ export default function ConfirmDialog({ id = 'confirm-dialog', title, descriptio
         <h2 id={`${id}-title`} className="text-lg font-extrabold tracking-tight">{title}</h2>
 
         {/* 설명: 있을 때만 그린다 */}
-        {description && <p className="mt-2 text-sm leading-6 text-muted">{description}</p>}
+        {description && <p className="mt-2 whitespace-pre-line break-keep text-sm leading-6 text-muted">{description}</p>}
 
         {/* 버튼 자리: 넘긴 버튼이 세로로 쌓인다 */}
         <div className="mt-5 flex flex-col gap-2">{children}</div>
