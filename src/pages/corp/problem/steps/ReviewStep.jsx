@@ -69,6 +69,7 @@ export default function ReviewStep({ form, onChange, onMove, onPublish, onDone, 
                   type="button"
                   aria-pressed={fieldNames.includes(name)}
                   onClick={() => toggleField(name)}
+                  disabled={busy}
                   className="min-h-10 rounded-full border border-line px-4 text-sm font-bold text-muted aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-surface"
                 >
                   {name}
@@ -85,7 +86,7 @@ export default function ReviewStep({ form, onChange, onMove, onPublish, onDone, 
               onChange={(e) => setTagText(e.target.value)}
               onKeyDown={addTag}
               maxLength={TAG_LENGTH}
-              disabled={tags.length >= TAG_MAX}
+              disabled={busy || tags.length >= TAG_MAX}
               placeholder="태그를 쓰고 Enter를 눌러 주세요. 예) Java"
               className="mt-3 w-full rounded-xl border border-line px-4 py-3 text-sm outline-none focus:border-ink"
             />
@@ -93,7 +94,7 @@ export default function ReviewStep({ form, onChange, onMove, onPublish, onDone, 
               {tags.map((tag) => (
                 <li key={tag} className="flex items-center gap-1.5 rounded-full bg-canvas py-1.5 pl-3.5 pr-2.5 text-sm font-bold">
                   # {tag}
-                  <button type="button" aria-label={`${tag} 태그 삭제`} onClick={() => onChange({ tags: tags.filter((t) => t !== tag) })}>
+                  <button type="button" disabled={busy} aria-label={`${tag} 태그 삭제`} onClick={() => onChange({ tags: tags.filter((t) => t !== tag) })}>
                     <X aria-hidden="true" size={14} />
                   </button>
                 </li>
