@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import Button from './Button.jsx'
 
 // 글 입력칸의 틀. 테두리 하나 안에 위쪽 도구 줄(toolbar)과 입력칸을 묶는다
 // 글이 비어 있을 때 안내 화면을 보여 주고, [작성 시작하기]를 누르면 입력칸으로 바뀐다
@@ -29,13 +30,14 @@ export default function EditorFrame({ id, value, onChange, placeholder, toolbar,
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-6 py-[18px] text-center">
           <EmptyIcon aria-hidden="true" size={44} strokeWidth={1.75} className="text-muted/50" />
           <p className="mt-3 whitespace-pre-line text-[14.5px] font-semibold leading-[1.7] text-muted/75">{empty.text}</p>
-          <button
-            type="button"
+          <Button
             onClick={() => setStarted(true)}
-            className="mt-3.5 min-h-9 rounded-[10px] border border-line bg-surface px-3 text-[13px] font-bold"
+            variant="outline"
+            size="sm"
+            className="mt-3.5"
           >
             작성 시작하기
-          </button>
+          </Button>
         </div>
       ) : (
         // 입력 화면: 틀 안을 채우고, 글이 길어지면 안에서 스크롤된다

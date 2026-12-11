@@ -54,7 +54,8 @@ design/
 
 `src/components/`에 둬요. 이름과 쓰이는 곳만 정했고, 크기는 구현하면서 정해요.
 
-- `Button`, `Input`, `Field`: 모든 폼 화면
+- `Button`: 모든 화면의 버튼. `variant`는 `primary`(진한 바탕), `outline`(테두리), `text`(글자만). `size`는 `md`, `sm`
+- `Input`, `Field`: 모든 폼 화면
 - `StepBar`: 회원가입(2단계), 문제 출제(3단계)
 - `AuthSplitLayout`: 로그인·회원가입 (왼쪽 사진 + 오른쪽 폼). 만들 때 `design/assets/`의 사진을 `src/assets/`로 복사해요.
 - `AppHeader` / `Footer`
