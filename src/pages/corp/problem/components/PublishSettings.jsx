@@ -1,8 +1,7 @@
-import { pad, parseDate, toDateString } from '../../../../utils/date.js'
+import { Lightbulb } from 'lucide-react'
+import Button from '../../../../components/ui/Button.jsx'
 import DatePicker from './DatePicker.jsx'
 import TimePicker from './TimePicker.jsx'
-
-const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
 
 // 제한 시간(분): 버튼이 한 번에 움직이는 크기, 최솟값, 최댓값
 const LIMIT_STEP = 10
@@ -19,21 +18,6 @@ const VISIBILITY_OPTIONS = [
 function isPastDeadline(deadlineDate, deadlineTime) {
   if (!deadlineDate) return false
   return new Date(`${deadlineDate}T${deadlineTime || '00:00'}:00`) <= new Date()
-}
-
-// 마감까지 남은 날 수. 날짜끼리만 비교한다(86400000은 하루의 밀리초)
-function daysLeft(deadlineDate) {
-  const deadline = parseDate(deadlineDate)
-  const today = parseDate(toDateString(new Date()))
-  return Math.round((deadline - today) / 86400000)
-}
-
-// 설정을 한 줄로 요약한 글. 예) '비공개 · 60분 · 12.20 (일) 18:00 마감'
-function summarize({ visibility, timeLimit, deadlineDate, deadlineTime }) {
-  const kind = visibility === 'private' ? `비공개 · ${timeLimit}분` : '공개'
-  const deadline = parseDate(deadlineDate)
-  if (!deadline) return `${kind} · 마감일을 골라 주세요`
-  return `${kind} · ${pad(deadline.getMonth() + 1)}.${pad(deadline.getDate())} (${WEEKDAYS[deadline.getDay()]}) ${deadlineTime} 마감`
 }
 
 // 오른쪽 "게시 설정" 패널. 값은 부모가 들고 있고 여기서는 바꿔 달라고 요청만 한다
@@ -56,31 +40,32 @@ export default function PublishSettings({ value, onChange, onNext, canSubmit }) 
       <div className="min-h-0 flex-1 overflow-auto rounded-[20px] border border-line bg-surface p-5">
         <h2 className="text-base font-extrabold">게시 설정</h2>
 
-        {/* 공개 방식: 두 버튼 중 하나를 고른다 */}
+        {/* 공개 방식: 고르기 전에 두 방식을 비교할 수 있게 위에 설명을 두고, 둘 중 하나를 고른다 */}
         <p className="mb-2 mt-3.5 text-[13px] font-bold text-muted">공개 방식</p>
-        <div className="grid grid-cols-2 gap-2">
-          {VISIBILITY_OPTIONS.map((option) => {
-            const selected = visibility === option.value
-            return (
-              <button
-                key={option.value}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => onChange({ visibility: option.value })}
-                className={`rounded-2xl border-[1.5px] px-3.5 py-3 text-left ${selected ? 'border-ink' : 'border-line'}`}
-              >
-                <span className="flex items-center gap-2 text-[14.5px] font-extrabold">
-                  <span
-                    className={`h-4 w-4 rounded-full border-2 ${
-                      selected ? 'border-ink bg-ink shadow-[inset_0_0_0_3px_#fff]' : 'border-line'
-                    }`}
-                  />
-                  {option.label}
-                </span>
-                <span className="mt-1 block whitespace-nowrap text-xs text-muted">{option.hint}</span>
-              </button>
-            )
-          })}
+        <p className="mb-2 flex items-center gap-2.5 break-keep rounded-xl border border-notice-line bg-notice px-3 py-2.5 text-[12.5px] font-semibold leading-[1.6] tracking-[-0.01em] text-notice-ink">
+          <span className="flex h-6.5 w-6.5 flex-none items-center justify-center rounded-full bg-surface">
+            <Lightbulb aria-hidden="true" size={17} />
+          </span>
+          <span>
+            {VISIBILITY_OPTIONS.map((option) => (
+              <span key={option.value} className="block">
+                {option.label}: {option.hint}
+              </span>
+            ))}
+          </span>
+        </p>
+        <div className="grid grid-cols-2 gap-1 rounded-2xl bg-canvas p-1">
+          {VISIBILITY_OPTIONS.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              aria-pressed={visibility === option.value}
+              onClick={() => onChange({ visibility: option.value })}
+              className="min-h-10 rounded-xl text-[14.5px] font-extrabold text-muted aria-pressed:bg-ink aria-pressed:text-surface"
+            >
+              {option.label}
+            </button>
+          ))}
         </div>
 
         {/* 제한 시간: 비공개일 때만 보인다 */}
@@ -89,7 +74,7 @@ export default function PublishSettings({ value, onChange, onNext, canSubmit }) 
             <label htmlFor="time-limit" className="mb-2 mt-3.5 block text-[13px] font-bold text-muted">
               제한 시간
             </label>
-            <div className="grid h-[46px] grid-cols-[48px_minmax(0,1fr)_48px] items-center overflow-hidden rounded-2xl border border-line">
+            <div className="grid h-11.5 grid-cols-[3rem_minmax(0,1fr)_3rem] items-center overflow-hidden rounded-2xl border border-line">
               <button
                 type="button"
                 aria-label={`${LIMIT_STEP}분 줄이기`}
@@ -132,27 +117,15 @@ export default function PublishSettings({ value, onChange, onNext, canSubmit }) 
         <p className="mb-2 mt-3.5 text-[13px] font-bold text-muted">마감 시각</p>
         <TimePicker value={deadlineTime} onChange={(time) => onChange({ deadlineTime: time })} />
         {pastDeadline && <p className="mt-2 text-xs font-semibold text-rust">지금보다 이후 시각으로 정해 주세요</p>}
-
-        {/* 요약 줄: 설정을 한 줄로 보여 주고, 마감일이 있으면 D-n을 붙인다 */}
-        <p className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-notice-line bg-notice px-3.5 py-3 text-[13px] font-semibold text-notice-ink">
-          <span>{summarize(value)}</span>
-          {deadlineDate && (
-            <span className="font-extrabold text-rust">
-              {daysLeft(deadlineDate) === 0 ? 'D-Day' : `D-${daysLeft(deadlineDate)}`}
-            </span>
-          )}
-        </p>
       </div>
 
       {/* 제목이 있고(canSubmit) 마감이 지나지 않았을 때만 눌린다 */}
-      <button
-        type="button"
+      <Button
         onClick={onNext}
         disabled={!canSubmit || pastDeadline}
-        className="min-h-11 rounded-[10px] border border-ink bg-ink text-[14.5px] font-bold text-surface disabled:opacity-40"
       >
         다음 →
-      </button>
+      </Button>
     </aside>
   )
 }

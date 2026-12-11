@@ -14,8 +14,8 @@ export default function WriteStep({ form, onChange, onSettingsChange, onNext, ca
     <>
       {/* 왼쪽 작성 영역. 크기는 고정이고, 글이 길어지면 입력칸 안에서 스크롤된다 */}
       <section className="flex min-h-0 flex-col rounded-[26px] border border-line bg-surface p-3">
-        <div className="flex min-h-0 flex-1 flex-col rounded-[20px] bg-canvas p-[22px]">
-          <div className="flex min-h-0 flex-1 flex-col rounded-[18px] border border-line bg-surface px-[30px] py-[22px]">
+        <div className="flex min-h-0 flex-1 flex-col rounded-[20px] bg-canvas p-5.5">
+          <div className="flex min-h-0 flex-1 flex-col rounded-[18px] border border-line bg-surface px-7.5 py-5.5">
             {/* 제목: 필수 입력(비어 있으면 다음 단계로 못 간다). 서버 제한에 맞춰 최대 200자 */}
             <FieldLabel id="problem-title" title="문제 제목" text="제목은 필수 입력이에요" tone="rust" />
             <input
@@ -41,7 +41,7 @@ export default function WriteStep({ form, onChange, onSettingsChange, onNext, ca
                 icon: FileQuestion,
                 text: '아직 작성한 문제 상황이 없어요.\n실무에서 있었던 일이나 마주할 만한 상황을 문제로 만들어 주세요.',
               }}
-              className="min-h-[317px] flex-1"
+              className="min-h-60 flex-1"
             />
           </div>
         </div>

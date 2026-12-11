@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import ExitDialog from './components/ExitDialog.jsx'
 import ProblemFlowLayout from './layout/ProblemFlowLayout.jsx'
-import ReviewStep from './steps/ReviewStep.jsx'
 import RubricStep from './steps/RubricStep.jsx'
 import WriteStep from './steps/WriteStep.jsx'
 
 // 출제 단계 순서. 주소의 ?step= 값으로 쓰인다
-const STEPS = ['write', 'rubric', 'review']
+// 3단계(분야·태그·게시)는 디자인이 바뀔 예정이라 아직 없다
+const STEPS = ['write', 'rubric']
 
 // 입력값의 처음 모양. 모든 단계의 값을 한 객체에 담는다
 const EMPTY_FORM = {
@@ -90,18 +90,6 @@ export default function ProblemFormPage() {
     }
   }
 
-  // 2단계 [다음 →]: 저장하고 3단계로 간다
-  const handleRubricNext = async () => {
-    await save()
-    goStep('review')
-  }
-
-  // 3단계 [게시하기]: 저장하고 게시한다
-  // TODO: 게시 API와 게시 확인 창이 정해지면 연결한다
-  const handlePublish = async () => {
-    await save()
-  }
-
   // 헤더의 × 버튼. 저장하지 않은 내용이 있으면 확인 창을 먼저 띄우고, 없으면 바로 나간다
   const handleClose = () => (isDirty ? setExitOpen(true) : exit())
 
@@ -113,7 +101,7 @@ export default function ProblemFormPage() {
 
   return (
     <>
-      {/* 헤더·단계 표시는 레이아웃이 그린다. 단계 번호는 STEPS 순서로 구한다(write → 1, rubric → 2, review → 3) */}
+      {/* 헤더·단계 표시는 레이아웃이 그린다. 단계 번호는 STEPS 순서로 구한다(write → 1, rubric → 2) */}
       <ProblemFlowLayout step={STEPS.indexOf(step) + 1} saveText="저장 전" onClose={handleClose}>
         {/* 주소의 step에 맞는 단계 하나만 그린다. 값과 바꾸는 함수는 부모가 넘긴다 */}
         {step === 'write' && (
@@ -130,16 +118,6 @@ export default function ProblemFormPage() {
             form={form}
             onChange={change}
             onPrev={() => goStep('write')}
-            onNext={handleRubricNext}
-          />
-        )}
-        {step === 'review' && (
-          <ReviewStep
-            form={form}
-            onChange={change}
-            onPrev={() => goStep('rubric')}
-            onSave={() => save()}
-            onPublish={handlePublish}
           />
         )}
       </ProblemFlowLayout>
