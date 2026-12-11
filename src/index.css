@@ -9,6 +9,8 @@
 
 @theme {
   --animate-point-pulse: point-pulse 2.2s ease-in-out infinite;
+  --animate-float: float 3.4s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
   --font-sans: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
   /* 대표 색상 (design/DESIGN.md 2장) */
@@ -27,10 +29,6 @@
   --color-point: #2F5597;
   --color-point-line: #C9D7EC;
   --color-point-light: #EEF3FA;
-
-  /* 남색 안내 패널 (문제 출제 3단계). 그라데이션의 시작과 끝 */
-  --color-panel: #25335E;
-  --color-panel-light: #34467D;
   
   /* 입력칸 (로그인·회원가입) */
   --color-label: #3A4450;
@@ -65,5 +63,19 @@ body {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* 마스코트가 위아래로 둥실거린다 */
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* 빈 카드 위로 빛이 지나간다 (AI 분석 중) */
+@keyframes shimmer {
+  to {
+    translate: 100% 0;
   }
 }

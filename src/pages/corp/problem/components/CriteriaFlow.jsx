@@ -1,4 +1,5 @@
-import { Lightbulb } from 'lucide-react'
+import { CircleCheckBig, CircleMinus } from 'lucide-react'
+import NoticeBox from './NoticeBox.jsx'
 
 // 문장을 한 줄씩 보여 준다
 function Lines({ lines }) {
@@ -57,12 +58,20 @@ function ResultCard({ title, lines, passed, first = false }) {
         className="absolute -left-[26px] top-0 h-1/2 w-6 rounded-bl-xl border-b-2 border-l-2 border-line"
       />
       <div
-        className={`rounded-xl border bg-surface px-[13px] py-[11px] ${passed ? 'border-success/30' : 'border-line'}`}
+        className={`flex items-center gap-2.5 rounded-xl border bg-surface px-[13px] py-[11px] ${passed ? 'border-success/30' : 'border-line'}`}
       >
-        <b className={`block text-[13.5px] ${passed ? 'text-success' : 'text-muted'}`}>{title}</b>
-        <p className="mt-0.5 text-[12.5px] leading-normal text-ink">
-          <Lines lines={lines} />
-        </p>
+        {/* 충족은 체크, 미충족은 빼기 표시 */}
+        {passed ? (
+          <CircleCheckBig aria-hidden="true" size={20} className="flex-none text-success" />
+        ) : (
+          <CircleMinus aria-hidden="true" size={20} className="flex-none text-muted/60" />
+        )}
+        <div className="min-w-0">
+          <b className={`block text-[13.5px] ${passed ? 'text-success' : 'text-muted'}`}>{title}</b>
+          <p className="mt-0.5 text-[12.5px] leading-normal text-ink">
+            <Lines lines={lines} />
+          </p>
+        </div>
       </div>
     </div>
   )
@@ -124,12 +133,7 @@ export default function CriteriaFlow() {
       </ol>
 
       {/* 안내 상자 */}
-      <p className="mt-5 flex items-center gap-2.5 rounded-xl border border-notice-line bg-notice px-[13px] py-[11px] text-[12.5px] font-semibold leading-[1.6] text-notice-ink">
-        <span className="flex h-6.5 w-6.5 flex-none items-center justify-center rounded-full bg-surface">
-          <Lightbulb aria-hidden="true" size={17} />
-        </span>
-        <span className="break-keep tracking-[-0.01em]">기준이 구체적일수록 적합한 풀이만 전달받아요.</span>
-      </p>
+      <NoticeBox className="mt-5">기준이 구체적일수록 적합한 풀이만 전달받아요.</NoticeBox>
     </div>
   )
 }

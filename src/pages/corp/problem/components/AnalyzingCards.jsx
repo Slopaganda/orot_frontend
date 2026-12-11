@@ -1,0 +1,24 @@
+// 3단계 ⓪: AI가 분석하는 동안 분야 카드 자리를 빈 모양으로 보여 준다
+export default function AnalyzingCards() {
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <b className="text-sm">직무 분야 선택</b>
+        <span className="rounded-full border border-point-line bg-point-light px-2.5 py-1 text-xs font-bold text-point">분석 중</span>
+      </div>
+
+      {/* 회색 네모는 아이콘과 이름 자리. 빛이 왼쪽에서 오른쪽으로 지나간다 */}
+      <div aria-hidden="true" className="mt-4 grid flex-1 grid-cols-2 gap-2.5">
+        {Array.from({ length: 6 }, (_, i) => (
+          <div
+            key={i}
+            className="relative flex flex-col justify-between overflow-hidden rounded-2xl border-[1.5px] border-line/70 p-3.5 after:absolute after:inset-0 after:-translate-x-full after:bg-linear-100 after:from-transparent after:via-surface/75 after:to-transparent motion-safe:after:animate-shimmer"
+          >
+            <span className="h-9 w-9 rounded-[10px] bg-line/70" />
+            <span className="h-3 w-[58%] rounded-lg bg-line/70" />
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}

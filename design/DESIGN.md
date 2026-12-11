@@ -52,8 +52,6 @@ design/
 | `--color-point`       | `#2F5597` | 포인트 파랑 글씨 (평가 기준 3단계)       |
 | `--color-point-line`  | `#C9D7EC` | 포인트 파랑 테두리                  |
 | `--color-point-light` | `#EEF3FA` | 포인트 파랑 배경                   |
-| `--color-panel`       | `#25335E` | 남색 안내 패널 (그라데이션 시작)         |
-| `--color-panel-light` | `#34467D` | 남색 안내 패널 (그라데이션 끝)          |
 
 ## 3. 공통 컴포넌트
 
@@ -68,6 +66,7 @@ design/
 - `EditorFrame`: 글 입력칸의 틀 (위쪽 도구 줄 + 입력칸). 도구 줄에 둘 내용은 쓰는 쪽이 정해요
 - `FieldLabel`: 입력칸 위의 이름 줄. 이름 옆에 작은 알약 표시(문구 + 색 `success`/`muted`)를 달 수 있어요
 - `Chip` / `Tag`: 분야 선택, 기술 태그
+- `TypingTitle`: 타자 치듯 한 글자씩 나타나는 제목. 글자 크기와 여백은 쓰는 쪽이 `className`으로 정해요
 - `ConfirmDialog`: 확인 창의 껍데기 (출제 나가기 확인, 게시 확인, 회원 탈퇴 확인). 문구와 버튼은 쓰는 쪽이 정해요
 
 아이콘은 `lucide-react`에서 필요한 것만 import해요. 디자인 HTML에 인라인 SVG로 들어 있는 아이콘도 같은 뜻의 lucide 아이콘으로 바꿔 써요(모양은 조금 달라질 수 있어요).
