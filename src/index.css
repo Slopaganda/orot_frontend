@@ -22,10 +22,16 @@
   --color-notice: #FFF6E5;
   --color-notice-line: #F5E1B8;
   --color-notice-ink: #5C3D0A;
+  
   /* 포인트 파랑 (평가 기준 3단계 강조) */
   --color-point: #2F5597;
   --color-point-line: #C9D7EC;
   --color-point-light: #EEF3FA;
+  
+  /* 입력칸 (로그인·회원가입) */
+  --color-label: #3A4450;
+  --color-field: #D9DDE3;
+  --color-error: #B42318;
 }
 
 :root {
