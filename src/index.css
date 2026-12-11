@@ -27,6 +27,10 @@
   --color-point: #2F5597;
   --color-point-line: #C9D7EC;
   --color-point-light: #EEF3FA;
+
+  /* 남색 안내 패널 (문제 출제 3단계). 그라데이션의 시작과 끝 */
+  --color-panel: #25335E;
+  --color-panel-light: #34467D;
   
   /* 입력칸 (로그인·회원가입) */
   --color-label: #3A4450;
