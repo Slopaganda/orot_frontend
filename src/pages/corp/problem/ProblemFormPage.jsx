@@ -4,34 +4,15 @@ import ExitDialog from './components/ExitDialog.jsx'
 import ProblemFlowLayout from './layout/ProblemFlowLayout.jsx'
 import RubricStep from './steps/RubricStep.jsx'
 import WriteStep from './steps/WriteStep.jsx'
+import useProblemForm from './hooks/useProblemForm.js'
 
 // 출제 단계 순서. 주소의 ?step= 값으로 쓰인다
-// 3단계(분야·태그·게시)는 디자인이 바뀔 예정이라 아직 없다
 const STEPS = ['write', 'rubric']
-
-// 입력값의 처음 모양. 모든 단계의 값을 한 객체에 담는다
-const EMPTY_FORM = {
-  title: '',
-  situation: '',
-  settings: {
-    visibility: 'public',
-    timeLimit: 60,
-    deadlineDate: '',
-    deadlineTime: '18:00',
-  },
-  requirement: '',
-  criteria: '',
-  fields: [],
-  tags: [],
-}
 
 // 출제 화면을 나가면 이동하는 곳
 const EXIT_PATH = '/'
 
-// 임시: 저장 API가 없어 서버가 주는 문제 번호를 아직 못 받는다
-const TEMP_PROBLEM_ID = 'temp'
-
-// 문제 출제 화면 전체. 모든 단계의 입력값을 여기서 들고 있고, 주소에 맞는 단계를 보여 준다
+// 문제 출제 화면 전체. 주소에 맞는 단계를 보여 주고 이동을 맡는다.
 export default function ProblemFormPage() {
   const navigate = useNavigate()
 
@@ -45,36 +26,20 @@ export default function ProblemFormPage() {
   const requestedStep = searchParams.get('step')
   const step = problemId && STEPS.includes(requestedStep) ? requestedStep : STEPS[0]
 
-  // 모든 단계의 입력값. 단계를 오가도 사라지지 않게 부모가 한 곳에서 들고 있다
-  const [form, setForm] = useState(EMPTY_FORM)
-
-  // 마지막으로 저장한 값. 저장할 때마다 그 시점의 form으로 바꾼다(처음엔 빈 값)
-  const [savedForm, setSavedForm] = useState(EMPTY_FORM)
+  // 입력값, 불러오기, 저장은 useProblemForm에 있다
+  const { form, change, changeSettings, save, ready, saving, saveError, saveText, isDirty, canSave } =
+    useProblemForm(problemId)
 
   // 나가기 확인 창을 보여 줄지
   const [exitOpen, setExitOpen] = useState(false)
 
-  // 저장하지 않은 내용이 있는지. form과 savedForm을 비교해 다르면 true
-  const isDirty = JSON.stringify(form) !== JSON.stringify(savedForm)
-
-  // 서버에서 제목은 저장할 때 필수라서 비어 있으면 저장하지 못한다
-  const canSave = form.title.trim().length > 0
-
-  // 바뀐 항목만 받아 기존 값에 합친다. 예) change({ title: '새 제목' })
-  const change = (patch) => setForm((prev) => ({ ...prev, ...patch }))
-
-  // 게시 설정 중 바뀐 항목만 받아 합친다. 예) changeSettings({ timeLimit: 70 })
-  const changeSettings = (patch) => setForm((prev) => ({ ...prev, settings: { ...prev.settings, ...patch } }))
-
-  // 지금 값을 서버에 저장한다. 번호가 없으면 새로 만들고(POST), 있으면 고친다(PUT)
-  // TODO: API가 정해지면 연결한다. 새로 만들었다면 응답의 문제 번호를 돌려준다
-  const save = async () => {
-    setSavedForm(form)
-    return problemId ?? TEMP_PROBLEM_ID
-  }
-
   // 같은 문제 안에서 단계를 바꾼다. 주소만 바꾸므로 브라우저 뒤로가기도 이전 단계로 간다
   const goStep = (name) => setSearchParams({ step: name })
+
+  // 저장에 성공하면 그 단계로 간다. 실패하면 지금 단계에 남는다
+  const saveAndGo = async (name) => {
+    if (await save()) goStep(name)
+  }
 
   // 정해진 곳(EXIT_PATH)으로 이동한다
   const exit = () => navigate(EXIT_PATH)
@@ -82,10 +47,12 @@ export default function ProblemFormPage() {
   // 1단계 [다음 →]: 저장하고 2단계로 간다
   const handleWriteNext = async () => {
     const id = await save()
+    if (!id) return
+
     if (problemId) {
       goStep('rubric')
     } else {
-      // 처음 저장해 번호가 생긴 경우. 교체 이동이라 뒤로가기로 돌아가 같은 문제가 또 만들어지지 않는다
+      // 처음 저장: 번호 주소로 바꿔치기한다. 뒤로가기로 /new에 가서 또 만들지 않게
       navigate(`/corp/problem/${id}?step=rubric`, { replace: true })
     }
   }
@@ -95,29 +62,33 @@ export default function ProblemFormPage() {
 
   // 확인 창의 [저장하고 나가기]. 저장이 끝난 뒤에 나간다(await로 기다려야 저장 전에 나가지 않는다)
   const saveAndExit = async () => {
-    await save()
-    exit()
+    if (await save()) exit()
   }
 
   return (
     <>
-      {/* 헤더·단계 표시는 레이아웃이 그린다. 단계 번호는 STEPS 순서로 구한다(write → 1, rubric → 2) */}
-      <ProblemFlowLayout step={STEPS.indexOf(step) + 1} saveText="저장 전" onClose={handleClose}>
+      {/* 헤더·단계 표시는 레이아웃이 그린다. 단계 번호는 STEPS 순서로 구한다 */}
+      <ProblemFlowLayout step={STEPS.indexOf(step) + 1} saveText={saveText} onClose={handleClose}>
         {/* 주소의 step에 맞는 단계 하나만 그린다. 값과 바꾸는 함수는 부모가 넘긴다 */}
-        {step === 'write' && (
+        {ready && step === 'write' && (
           <WriteStep
             form={form}
             onChange={change}
             onSettingsChange={changeSettings}
             onNext={handleWriteNext}
             canSave={canSave}
+            saving={saving}
+            errorMessage={saveError}
           />
         )}
-        {step === 'rubric' && (
+        {ready && step === 'rubric' && (
           <RubricStep
             form={form}
             onChange={change}
-            onPrev={() => goStep('write')}
+            onPrev={() => saveAndGo('write')}
+            onSave={save}
+            saving={saving}
+            errorMessage={saveError}
           />
         )}
       </ProblemFlowLayout>
@@ -125,7 +96,8 @@ export default function ProblemFormPage() {
       {/* 저장하지 않은 내용이 있을 때 × 를 누르면 뜨는 확인 창 */}
       {exitOpen && (
         <ExitDialog
-          canSave={canSave}
+          canSave={canSave && !saving}
+          errorMessage={saveError}
           onSaveExit={saveAndExit}
           onDiscardExit={exit}
           onCancel={() => setExitOpen(false)}

@@ -3,8 +3,9 @@ import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 
 // 출제 화면을 나갈 때 저장 여부를 묻는 확인 창(저장하지 않은 내용이 있을 때만 뜬다)
 // - canSave: false면 [저장하고 나가기]를 막는다(필수 항목인 제목이 비어있는 상태)
+// - errorMessage: 저장하지 못했을 때 보여 줄 문구
 // - onSaveExit / onDiscardExit / onCancel: 저장하고 나가기 / 저장 없이 나가기 / 계속 작성하기
-export default function ExitDialog({ canSave, onSaveExit, onDiscardExit, onCancel }) {
+export default function ExitDialog({ canSave, errorMessage, onSaveExit, onDiscardExit, onCancel }) {
   return (
     <ConfirmDialog
       id="exit-dialog"
@@ -14,6 +15,12 @@ export default function ExitDialog({ canSave, onSaveExit, onDiscardExit, onCance
       }`}
       onCancel={onCancel}
     >
+      {errorMessage && (
+        <p role="alert" className="break-keep text-[13px] font-semibold text-error">
+          {errorMessage}
+        </p>
+      )}
+
       {/* 저장하고 나가기: 제목이 없으면 누를 수 없다 */}
       <Button
         onClick={onSaveExit}

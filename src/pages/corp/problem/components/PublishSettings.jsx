@@ -25,7 +25,9 @@ function isPastDeadline(deadlineDate, deadlineTime) {
 // - onChange: 바뀐 항목만 넘겨 부른다. 예) onChange({ visibility: 'private' })
 // - onNext: [다음 →]을 눌렀을 때 실행할 동작
 // - canSubmit: false면 [다음 →]을 막는다(제목이 비어 있을 때 등). 마감이 지났는지는 여기서 따로 확인한다
-export default function PublishSettings({ value, onChange, onNext, canSubmit }) {
+// - saving: 저장 중이면 [다음 →]을 막는다(두 번 눌러 문제가 두 개 생기지 않게)
+// - errorMessage: 저장에 실패했을 때 버튼 위에 보여 줄 문구
+export default function PublishSettings({ value, onChange, onNext, canSubmit, saving, errorMessage }) {
   const { visibility, timeLimit, deadlineDate, deadlineTime } = value
 
   // 마감이 이미 지난 시각이면 안내를 보여 주고 [다음 →]을 막는다
@@ -120,11 +122,16 @@ export default function PublishSettings({ value, onChange, onNext, canSubmit }) 
       </div>
 
       {/* 제목이 있고(canSubmit) 마감이 지나지 않았을 때만 눌린다 */}
+      {errorMessage && (
+        <p role="alert" className="break-keep text-[13px] font-semibold text-error">
+          {errorMessage}
+        </p>
+      )}
       <Button
         onClick={onNext}
-        disabled={!canSubmit || pastDeadline}
+        disabled={!canSubmit || pastDeadline || saving}
       >
-        다음 →
+        {saving ? '저장 중...' : '다음 →'}
       </Button>
     </aside>
   )
