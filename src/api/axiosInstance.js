@@ -8,12 +8,48 @@ const axiosInstance = axios.create({
   withCredentials: true, // Refresh Token 쿠키를 주고 받음
 })
 
-// 토큰을 어디서 읽을지는 인증 구현(AUTH-002)에서 정한다.
-// 그때 stores/의 auth store에서 setAccessTokenGetter()로 연결한다.
+// 토큰을 읽고 저장하고 지우는 방법은 stores/authStore.js에서 연결한다.
 let getAccessToken = () => null
+let onReissue = () => {} // 재발급에 성공했을 때
+let onExpire = () => {} // 로그인이 만료됐을 때
 
 export function setAccessTokenGetter(getter) {
   getAccessToken = getter
+}
+
+export function setAuthHandlers(handlers) {
+  onReissue = handlers.onReissue
+  onExpire = handlers.onExpire
+}
+
+// 401이 와도 재발급하지 않는 주소. 로그인의 401은 비밀번호가 틀렸다는 뜻이다
+const NO_REISSUE_URLS = ['/api/auth/login', '/api/auth/reissue']
+
+// 진행 중인 재발급. Refresh Token은 한 번만 쓸 수 있어서 동시에 여러 번 보내면 안 된다
+let reissuePromise = null
+
+export function reissue() {
+  // 이미 재발급 중이면 새로 보내지 않고 그 결과를 같이 기다린다
+  if (reissuePromise) return reissuePromise
+
+  //navigator.locks: 다른 탭이 재발급 중이면 끝날 때까지 기다린다
+  reissuePromise = navigator.locks
+    .request('reissue', () => axiosInstance.post('/api/auth/reissue'))
+    .then(({ data }) => {
+      onReissue(data)
+      return data
+    })
+    .catch((error) => {
+      // 서버가 거절했을 때만 로그아웃한다. 인터넷이 잠깐 끊긴 경우에는 유지
+      const status = error.response?.status
+      if (status === 401 || status === 403) onExpire()
+      throw error
+    })
+    .finally(() => {
+      reissuePromise = null
+    })
+
+  return reissuePromise
 }
 
 axiosInstance.interceptors.request.use((config) => {
@@ -24,4 +60,17 @@ axiosInstance.interceptors.request.use((config) => {
   return config
 })
 
+// 401이 오면 토큰을 재발급받아 같은 요청을 한 번 더 보낸다
+axiosInstance.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const { config, response } = error
+    const needReissue = response?.status === 401 && !config.isRetry && !NO_REISSUE_URLS.includes(config.url)
+
+    if (!needReissue) throw error
+
+    await reissue()
+    return axiosInstance({ ...config, isRetry: true })
+  },
+)
 export default axiosInstance
