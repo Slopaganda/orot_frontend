@@ -25,7 +25,7 @@ export default function ProblemFormPage() {
   const [searchParams, setSearchParams] = useSearchParams()
 
   // 입력값, 불러오기, 저장은 useProblemForm에 있다
-  const { form, change, changeSettings, save, publish, publishing, publishError, loadStatus, loadError, reload, saving, saveError, saveText, isDirty, canSave } =
+  const { form, change, changeSettings, clearError, save, publish, publishing, publishError, loadStatus, loadError, reload, saving, saveError, saveText, isDirty, canSave } =
     useProblemForm(problemId)
 
   // 2·3단계는 저장한 문제(번호)이고 제목이 있을 때만 본다. 아니면 1단계
@@ -43,8 +43,13 @@ export default function ProblemFormPage() {
   const goStep = (name) => setSearchParams({ step: name })
 
   // 바뀐 것이 있으면 저장하고 그 단계로 간다. 저장에 실패하면 지금 단계에 남는다
+  // 화면을 옮길 때는 지난 실패 문구를 지운다
+  const saveIfChanged = async () => {
+    clearError()
+    return !isDirty || Boolean(await save())
+  }
   const saveAndGo = async (name) => {
-    if (!isDirty || (await save())) goStep(name)
+    if (await saveIfChanged()) goStep(name)
   }
 
   // 정해진 곳(EXIT_PATH)으로 이동한다
@@ -118,6 +123,7 @@ export default function ProblemFormPage() {
           <ReviewStep
             form={form}
             onChange={change}
+            onSave={saveIfChanged}
             onMove={saveAndGo}
             onPublish={publish}
             onDone={exit}

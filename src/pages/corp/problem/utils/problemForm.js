@@ -67,3 +67,11 @@ export function isPastDeadline(deadlineDate, deadlineTime) {
   if (!deadlineDate) return false
   return new Date(`${deadlineDate}T${deadlineTime || '00:00'}:00`) <= new Date()
 }
+
+// 마감일까지 남은 날. 예) 'D-11', 당일은 'D-DAY'
+export function toDday(deadlineDate) {
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const days = Math.round((new Date(`${deadlineDate}T00:00:00`) - today) / 86400000)
+  return days > 0 ? `D-${days}` : days === 0 ? 'D-DAY' : '마감'
+}

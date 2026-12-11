@@ -1,7 +1,7 @@
-import { Lightbulb } from 'lucide-react'
 import Button from '../../../../components/ui/Button.jsx'
 import { isPastDeadline } from '../utils/problemForm.js'
 import DatePicker from './DatePicker.jsx'
+import NoticeBox from './NoticeBox.jsx'
 import TimePicker from './TimePicker.jsx'
 
 // 제한 시간(분): 버튼이 한 번에 움직이는 크기, 최솟값, 최댓값
@@ -39,18 +39,13 @@ export default function PublishSettings({ value, onChange, onNext, canSubmit, sa
 
         {/* 공개 방식: 고르기 전에 두 방식을 비교할 수 있게 위에 설명을 두고, 둘 중 하나를 고른다 */}
         <p className="mb-2 mt-3.5 text-[13px] font-bold text-muted">공개 방식</p>
-        <p className="mb-2 flex items-center gap-2.5 break-keep rounded-xl border border-notice-line bg-notice px-3 py-2.5 text-[12.5px] font-semibold leading-[1.6] tracking-[-0.01em] text-notice-ink">
-          <span className="flex h-6.5 w-6.5 flex-none items-center justify-center rounded-full bg-surface">
-            <Lightbulb aria-hidden="true" size={17} />
-          </span>
-          <span>
-            {VISIBILITY_OPTIONS.map((option) => (
-              <span key={option.value} className="block">
-                {option.label}: {option.hint}
-              </span>
-            ))}
-          </span>
-        </p>
+        <NoticeBox className="mb-2">
+          {VISIBILITY_OPTIONS.map((option) => (
+            <span key={option.value} className="block">
+              {option.label}: {option.hint}
+            </span>
+          ))}
+        </NoticeBox>
         <div className="grid grid-cols-2 gap-1 rounded-2xl bg-canvas p-1">
           {VISIBILITY_OPTIONS.map((option) => (
             <button

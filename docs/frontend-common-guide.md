@@ -306,6 +306,7 @@ export function useProblems(params) {
 | `EditorFrame`   | 여러 줄 글 입력칸의 틀            |
 | `ConfirmDialog` | 확인 창                           |
 | `Button`        | 버튼 (`primary`, `outline`, `text`)|
+| `TypingTitle`   | 타자 치듯 나타나는 제목           |
 
 앞으로 만들 것: `ui/`에 `Input`, `Field`, `layout/`에 `AuthSplitLayout`, `AppHeader`, `Footer`. **만들기 전에 팀에 알려** 같은 컴포넌트를 두 번 만들지 않는다.
 

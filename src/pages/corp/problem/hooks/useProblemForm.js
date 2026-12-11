@@ -120,6 +120,7 @@ export default function useProblemForm(problemId) {
     form,
     change,
     changeSettings,
+    clearError,
     save,
     publish,
     publishing: publishing.isPending,
