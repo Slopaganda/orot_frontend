@@ -17,6 +17,10 @@ export default function useProblemForm(problemId) {
   // 입력값을 이미 갖고 있는 문제 번호. 여기서 새로 만들었거나, 불러와서 채운 문제다
   const [loadedId, setLoadedId] = useState()
 
+  // 만들기와 수정 요청. 보내는 중인지, 실패했는지도 여기서 알 수 있다
+  const create = useCreateProblem()
+  const update = useUpdateProblem()
+
   // ② 불러오기
   // 주소에 번호가 있는데 입력값이 없으면(새로고침, 다시 들어온 경우) 서버에서 불러온다
   const needsLoad = Boolean(problemId) && loadedId !== problemId
@@ -32,17 +36,29 @@ export default function useProblemForm(problemId) {
   }
 
   // ③ 입력값 바꾸기
+  // 입력을 고치면 지난 저장 실패 문구를 지운다. 보내는 중인 요청은 건드리지 않는다
+  const clearSaveError = () => {
+    if (create.isError) create.reset()
+    if (update.isError) update.reset()
+  }
+
   // 바뀐 항목만 받아 기존 값에 합친다. 예) change({ title: '새 제목' })
-  const change = (patch) => setForm((prev) => ({ ...prev, ...patch }))
+  const change = (patch) => {
+    clearSaveError()
+    setForm((prev) => ({ ...prev, ...patch }))
+  }
 
   // 게시 설정 중 바뀐 항목만 받아 합친다. 예) changeSettings({ timeLimit: 70 })
-  const changeSettings = (patch) => setForm((prev) => ({ ...prev, settings: { ...prev.settings, ...patch } }))
+  const changeSettings = (patch) => {
+    clearSaveError()
+    setForm((prev) => ({ ...prev, settings: { ...prev.settings, ...patch } }))
+  }
 
   // ④ 저장
-  // 만들기와 수정 요청. 번호가 있으면 수정, 없으면 새로 만든다
-  const create = useCreateProblem()
-  const update = useUpdateProblem()
-  const request = problemId ? update : create
+
+  // 저장한 뒤 뒤로가기로 /new에 돌아와도 또 만들지 않게 loadedId도 본다
+  const savedId = problemId ?? loadedId
+  const request = savedId ? update : create
 
   // 저장에 실패했을 때 보여 줄 문구. code가 있는 응답만 서버 문구를 쓴다
   const saveError = request.error
@@ -61,8 +77,8 @@ export default function useProblemForm(problemId) {
   // 지금 값을 서버에 저장하고 문제 번호를 돌려준다. 실패 문구는 saveError로 보여 준다
   const save = async () => {
     try {
-      const data = problemId
-        ? await update.mutateAsync({ problemId, body: toUpdateRequest(form) })
+      const data = savedId
+        ? await update.mutateAsync({ problemId: savedId, body: toUpdateRequest(form) })
         : await create.mutateAsync(toCreateRequest(form))
 
       setSavedForm(form)

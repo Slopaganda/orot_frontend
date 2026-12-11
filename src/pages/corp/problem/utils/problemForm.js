@@ -54,9 +54,10 @@ export function toForm({ title, situation, requirement, criteria, deadlineAt, ti
   }
 }
 
-// 서버의 수정 시각(updatedAt)을 "2026.12.11 (금) 14:32" 모양으로 바꾼다
+// 서버의 수정 시각(updatedAt)을 "2026.12.11 (금) 14:32:05" 모양으로 바꾼다
 export function formatSavedAt(updatedAt) {
-  const [date, time] = updatedAt.slice(0, 16).split('T')
+  const [date, time] = updatedAt.slice(0, 19).split('T')
   const day = '일월화수목금토'[new Date(`${date}T${time}`).getDay()]
-  return `${date.replaceAll('-', '.')} (${day}) ${time}`
+  const seconds = time.length === 5 ? ':00' : '' // 서버는 0초면 초를 빼고 보낸다
+  return `${date.replaceAll('-', '.')} (${day}) ${time}${seconds}`
 }
