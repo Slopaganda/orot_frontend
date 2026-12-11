@@ -1,19 +1,17 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import LandingPage from './pages/landing/LandingPage.jsx'
-import ProblemFormPage from './pages/corp/problem/ProblemFormPage.jsx'
+import { useEffect } from 'react'
+import { BrowserRouter } from 'react-router-dom'
+import { reissue } from './api/axiosInstance.js'
+import AppRoutes from './routes/index.jsx'
 
 function App() {
+  // 새로고침하면 토큰이 사라지므로, 앱을 켤 때 쿠키로 다시 받아 온다
+  useEffect(() => {
+    reissue().catch(() => {}) // 로그인하지 않은 사람은 실패하는게 정상
+  }, [])
+
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-
-        {/* 기업 화면은 /corp 아래로 모은다 */}
-        <Route path="/corp">
-          <Route path="problem/new" element={<ProblemFormPage />} />
-          <Route path="problem/:problemId" element={<ProblemFormPage />} />
-        </Route>
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   )
 }
