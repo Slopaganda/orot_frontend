@@ -11,6 +11,7 @@ export default function CorpLoginPage() {
       <LoginForm
         description="우리 팀이 실제로 겪은 문제를 내고, 스펙 대신 풀이로 인재를 만나세요."
         emailLabel="회사 이메일"
+        memberRole="COMPANY"
       />
     </AuthSplitLayout>
   )

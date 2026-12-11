@@ -11,6 +11,7 @@ function getErrorMessage(error) {
   if (data?.code === 'INVALID_CREDENTIALS') return '이메일 또는 비밀번호를 확인해 주세요.'
   if (data?.code === 'INACTIVE_MEMBER') return '탈퇴했거나 비활성화된 계정은 로그인 할 수 없어요.'
   if (data?.code === 'INVALID_INPUT') return data.message
+  if (data?.code === 'LOGIN_ROLE_MISMATCH') return data.message
   return '잠시 후 다시 시도해주세요.'
 }
 
@@ -25,7 +26,7 @@ const MEMBER_TABS = [
 
 // 구직자, 기업 로그인 폼
 // - descripton: 제목 아래 설명, emailLabel: 이메일 입력 칸 이름
-export default function LoginForm({ description, emailLabel }) {
+export default function LoginForm({ description, emailLabel, memberRole }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const role = useAuthStore((state) => state.role)
@@ -33,7 +34,7 @@ export default function LoginForm({ description, emailLabel }) {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    login.mutate({ email, password })
+    login.mutate({ email, password, role: memberRole })
   }
 
   // 로그인에 성공했거나 이미 로그인한 사람은 역할에 맞는 화면으로 보냄
