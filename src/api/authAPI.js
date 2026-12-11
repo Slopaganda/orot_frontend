@@ -6,3 +6,8 @@ export async function login({ email, password }) {
   const { data } = await axiosInstance.post('/api/auth/login', { email, password })
   return data
 }
+
+// 로그아웃이면 서버가 Refresh Token을 지우고 쿠키도 지움
+export async function logout() {
+  await axiosInstance.post('/api/auth/logout')
+}
