@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { Navigate, NavLink } from 'react-router-dom'
 import { HOME_PATH } from '../../constants/role.js'
 import { useLogin } from '../../hooks/useAuth.js'
+import useAuthStore from '../../stores/authStore.js'
 
 // 서버가 보낸 오류 코드에 맞는 안내 문구를 고른다
 function getErrorMessage(error) {
@@ -27,17 +28,16 @@ const MEMBER_TABS = [
 export default function LoginForm({ description, emailLabel }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const navigate = useNavigate()
+  const role = useAuthStore((state) => state.role)
   const login = useLogin()
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    login.mutate(
-      { email, password },
-      // 어느 화면에서 로그인 했떤 서버가 알려 준 역할에 맞는 화면으로 보냄
-      { onSuccess: ({ role }) => navigate(HOME_PATH[role] ?? '/', { replace: true }) },
-    )
+    login.mutate({ email, password })
   }
+
+  // 로그인에 성공했거나 이미 로그인한 사람은 역할에 맞는 화면으로 보냄
+  if (role) return <Navigate to={HOME_PATH[role] ?? '/'} replace />
 
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-[400px]">
