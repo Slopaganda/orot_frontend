@@ -1,5 +1,6 @@
 import { Lightbulb } from 'lucide-react'
 import Button from '../../../../components/ui/Button.jsx'
+import { isPastDeadline } from '../utils/problemForm.js'
 import DatePicker from './DatePicker.jsx'
 import TimePicker from './TimePicker.jsx'
 
@@ -13,12 +14,6 @@ const VISIBILITY_OPTIONS = [
   { value: 'public', label: '공개', hint: '마감까지 언제든 풀어요' },
   { value: 'private', label: '비공개', hint: '참여 후 시간 안에 풀어요' },
 ]
-
-// 고른 마감 날짜·시각이 지금과 같거나 이미 지났는지. 날짜를 아직 안 골랐으면 false
-function isPastDeadline(deadlineDate, deadlineTime) {
-  if (!deadlineDate) return false
-  return new Date(`${deadlineDate}T${deadlineTime || '00:00'}:00`) <= new Date()
-}
 
 // 오른쪽 "게시 설정" 패널. 값은 부모가 들고 있고 여기서는 바꿔 달라고 요청만 한다
 // - value: 입력값 중 게시 설정(form.settings). visibility, timeLimit, deadlineDate, deadlineTime을 쓴다

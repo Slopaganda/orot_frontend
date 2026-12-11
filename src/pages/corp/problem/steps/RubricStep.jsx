@@ -18,10 +18,10 @@ const CRITERIA_GUIDE = `통과하려면 꼭 포함돼야 해요
 // - form: 모든 단계의 입력값. 이 단계에서는 requirement, criteria만 쓴다
 // - onChange: 바뀐 항목만 넘겨 부른다. 예) onChange({ criteria: '...' })
 // - onPrev: [← 이전]을 눌렀을 때 실행할 동작
-// - onSave: [임시저장]을 눌렀을 때 실행할 동작
+// - onNext: [다음 →]을 눌렀을 때 실행할 동작
 // - saving: 저장 중이면 버튼을 막는다
 // - errorMessage: 저장에 실패했을 때 버튼 위에 보여 줄 문구
-export default function RubricStep({ form, onChange, onPrev, onSave, saving, errorMessage }) {
+export default function RubricStep({ form, onChange, onPrev, onNext, saving, errorMessage }) {
   const { requirement, criteria } = form
 
   return (
@@ -87,22 +87,12 @@ export default function RubricStep({ form, onChange, onPrev, onSave, saving, err
           </p>
         )}
 
-        {/* 3단계가 아직 없어 [다음 →] 대신 [임시저장]을 둔다 */}
         <div className="flex gap-2">
-          <Button
-            onClick={onPrev}
-            disabled={saving}
-            variant="outline"
-            className="flex-[0.8]"
-          >
+          <Button onClick={onPrev} disabled={saving} variant="outline" className="flex-[0.8]">
             ← 이전
           </Button>
-          <Button
-            onClick={onSave}
-            disabled={saving}
-            className="flex-[1.2]"
-          >
-            {saving ? '저장 중...' : '임시저장'}
+          <Button onClick={onNext} disabled={saving} className="flex-[1.2]">
+            {saving ? '저장 중...' : '다음 →'}
           </Button>
         </div>
       </aside>

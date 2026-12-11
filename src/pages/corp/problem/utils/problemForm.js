@@ -58,6 +58,12 @@ export function toForm({ title, situation, requirement, criteria, deadlineAt, ti
 export function formatSavedAt(updatedAt) {
   const [date, time] = updatedAt.slice(0, 19).split('T')
   const day = '일월화수목금토'[new Date(`${date}T${time}`).getDay()]
-  const seconds = time.length === 5 ? ':00' : '' // 서버는 0초면 초를 빼고 보낸다
+  const seconds = time.length === 5 ? ':00' : ''
   return `${date.replaceAll('-', '.')} (${day}) ${time}${seconds}`
+}
+
+// 고른 마감 날짜·시각이 지금과 같거나 이미 지났는지. 날짜를 아직 안 골랐으면 false
+export function isPastDeadline(deadlineDate, deadlineTime) {
+  if (!deadlineDate) return false
+  return new Date(`${deadlineDate}T${deadlineTime || '00:00'}:00`) <= new Date()
 }
