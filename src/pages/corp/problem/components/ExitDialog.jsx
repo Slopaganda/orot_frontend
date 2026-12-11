@@ -11,7 +11,7 @@ export default function ExitDialog({ canSave, errorMessage, onSaveExit, onDiscar
       id="exit-dialog"
       title="저장하고 나갈까요?"
       description={`저장하지 않고 나가면 지금까지 쓴 내용이 사라져요.${
-        canSave ? '' : ' 문제 제목을 입력하면 저장할 수 있어요.'
+        canSave ? '' : '\n문제 제목을 입력하면 저장할 수 있어요.'
       }`}
       onCancel={onCancel}
     >
