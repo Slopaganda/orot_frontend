@@ -8,7 +8,7 @@ export default function AuthSplitLayout({ title, description, children }) {
   return (
     <div className="flex min-h-screen flex-wrap break-keep bg-surface font-sans text-ink">
       {/* 왼쪽: 사진과 문구 */}
-      <section className="relative flex min-h-[900px] flex-[1_1_560px] flex-col overflow-hidden bg-ink px-12 py-10">
+      <section className="relative flex min-h-[280px] flex-[1_1_560px] flex-col overflow-hidden bg-ink px-12 py-10">
         <img src={heroImage} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_40%]" />
 
         <Link to="/" className="relative flex items-center gap-2 text-lg font-extrabold text-surface">

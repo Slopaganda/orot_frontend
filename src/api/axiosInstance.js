@@ -32,17 +32,21 @@ export function reissue() {
   // 이미 재발급 중이면 새로 보내지 않고 그 결과를 같이 기다린다
   if (reissuePromise) return reissuePromise
 
+  // 재발급하는 사이 새로 로그인했는지 확인하려고, 시작할 때의 토큰을 기억
+  const startToken = getAccessToken()
+  const isSameLogin = () => getAccessToken() === startToken
+
   //navigator.locks: 다른 탭이 재발급 중이면 끝날 때까지 기다린다
   reissuePromise = navigator.locks
     .request('reissue', () => axiosInstance.post('/api/auth/reissue'))
     .then(({ data }) => {
-      onReissue(data)
+      if (isSameLogin()) onReissue(data.accessToken)
       return data
     })
     .catch((error) => {
       // 서버가 거절했을 때만 로그아웃한다. 인터넷이 잠깐 끊긴 경우에는 유지
       const status = error.response?.status
-      if (status === 401 || status === 403) onExpire()
+      if (isSameLogin() && (status === 401 || status === 403)) onExpire()
       throw error
     })
     .finally(() => {
