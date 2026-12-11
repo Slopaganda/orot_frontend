@@ -19,10 +19,9 @@ const CRITERIA_GUIDE = `통과하려면 꼭 포함돼야 해요
 // - onChange: 바뀐 항목만 넘겨 부른다. 예) onChange({ criteria: '...' })
 // - onPrev: [← 이전]을 눌렀을 때 실행할 동작
 // - onSave: [임시저장]을 눌렀을 때 실행할 동작
-// - canSave: false면 [임시저장]을 막는다(제목이 비어 있을 때)
-// - saving: 저장 중이면 [임시저장]을 막는다
+// - saving: 저장 중이면 버튼을 막는다
 // - errorMessage: 저장에 실패했을 때 버튼 위에 보여 줄 문구
-export default function RubricStep({ form, onChange, onPrev, onSave, canSave, saving, errorMessage }) {
+export default function RubricStep({ form, onChange, onPrev, onSave, saving, errorMessage }) {
   const { requirement, criteria } = form
 
   return (
@@ -88,21 +87,22 @@ export default function RubricStep({ form, onChange, onPrev, onSave, canSave, sa
           </p>
         )}
 
-        {/* 이 단계에는 제목 칸이 없어, [임시저장]이 눌리지 않는 이유를 알려 준다 */}
-        {!canSave && (
-          <p className="break-keep text-[13px] font-semibold text-muted">1단계에서 문제 제목을 입력하면 저장할 수 있어요.</p>
-        )}
-
-        {/* 위에는 저장, 아래에는 이동. 3단계가 아직 없어 [다음 →]은 눌리지 않는다 */}
-        <Button onClick={onSave} disabled={!canSave || saving} variant="outline">
-          {saving ? '저장 중...' : '임시저장'}
-        </Button>
+        {/* 3단계가 아직 없어 [다음 →] 대신 [임시저장]을 둔다 */}
         <div className="flex gap-2">
-          <Button onClick={onPrev} variant="outline" className="flex-[0.8]">
+          <Button
+            onClick={onPrev}
+            disabled={saving}
+            variant="outline"
+            className="flex-[0.8]"
+          >
             ← 이전
           </Button>
-          <Button disabled className="flex-[1.2]">
-            다음 →
+          <Button
+            onClick={onSave}
+            disabled={saving}
+            className="flex-[1.2]"
+          >
+            {saving ? '저장 중...' : '임시저장'}
           </Button>
         </div>
       </aside>

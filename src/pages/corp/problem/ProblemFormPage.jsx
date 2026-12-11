@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import ExitDialog from './components/ExitDialog.jsx'
 import ProblemFlowLayout from './layout/ProblemFlowLayout.jsx'
@@ -26,26 +26,39 @@ export default function ProblemFormPage() {
   const { form, change, changeSettings, save, ready, saving, saveError, saveText, isDirty, canSave } =
     useProblemForm(problemId)
 
-  // 주소의 step이 없거나 모르는 값이면 1단계로 본다
+  // 2단계는 저장한 문제(번호)이고 제목이 있을 때만 본다. 아니면 1단계
+  // 2단계에는 제목 칸이 없어, 제목이 비면 저장도 이전 이동도 할 수 없다
   const requestedStep = searchParams.get('step')
-  const step = STEPS.includes(requestedStep) ? requestedStep : STEPS[0]
+  const step = problemId && canSave && STEPS.includes(requestedStep) ? requestedStep : STEPS[0]
 
   // 나가기 확인 창을 보여 줄지
   const [exitOpen, setExitOpen] = useState(false)
 
-  // [저장하고 나가기]를 누른 뒤 아직 나갈 마음이 그대로인지. 저장 중에 창을 닫으면 false가 된다
-  const wantsExit = useRef(false)
-
   // 같은 문제 안에서 단계를 바꾼다. 주소만 바꾸므로 브라우저 뒤로가기도 이전 단계로 간다
   const goStep = (name) => setSearchParams({ step: name })
+
+  // 바뀐 것이 있으면 저장하고 그 단계로 간다. 저장에 실패하면 지금 단계에 남는다
+  const saveAndGo = async (name) => {
+    if (!isDirty || (await save())) goStep(name)
+  }
 
   // 정해진 곳(EXIT_PATH)으로 이동한다
   const exit = () => navigate(EXIT_PATH)
 
-  // [임시저장]: 지금 단계에 남는다. 처음 저장하면 번호가 들어간 주소로 바꿔치기한다
-  const handleSave = async () => {
+  // 1단계 [다음 →]: 저장하고 2단계로 간다
+  const handleWriteNext = async () => {
+    // 저장한 문제를 고치지 않았으면 이동만 한다
+    if (problemId && !isDirty) return goStep('rubric')
+
     const id = await save()
-    if (id && !problemId) navigate(`/corp/problem/${id}?step=${step}`, { replace: true })
+    if (!id) return
+
+    if (problemId) {
+      goStep('rubric')
+    } else {
+      // 처음 저장: 번호 주소로 바꿔치기한다. 뒤로가기로 /new에 가서 또 만들지 않게
+      navigate(`/corp/problem/${id}?step=rubric`, { replace: true })
+    }
   }
 
   // 헤더의 × 버튼. 저장하지 않은 내용이 있으면 확인 창을 먼저 띄우고, 없으면 바로 나간다
@@ -53,20 +66,7 @@ export default function ProblemFormPage() {
 
   // 확인 창의 [저장하고 나가기]. 저장이 끝난 뒤에 나간다(await로 기다려야 저장 전에 나가지 않는다)
   const saveAndExit = async () => {
-    wantsExit.current = true
-    if ((await save()) && wantsExit.current) exit()
-  }
-
-  // 확인 창을 닫는다(계속 작성하기, Esc, 바깥 클릭). 저장이 끝나도 나가지 않는다
-  const closeExitDialog = () => {
-    wantsExit.current = false
-    setExitOpen(false)
-  }
-
-  // [저장하지 않고 나가기]. 보내는 중인 저장이 끝난 뒤 또 이동하지 않게 한다
-  const discardAndExit = () => {
-    wantsExit.current = false
-    exit()
+    if (await save()) exit()
   }
 
   return (
@@ -79,8 +79,7 @@ export default function ProblemFormPage() {
             form={form}
             onChange={change}
             onSettingsChange={changeSettings}
-            onNext={() => goStep('rubric')}
-            onSave={handleSave}
+            onNext={handleWriteNext}
             canSave={canSave}
             saving={saving}
             errorMessage={saveError}
@@ -90,9 +89,8 @@ export default function ProblemFormPage() {
           <RubricStep
             form={form}
             onChange={change}
-            onPrev={() => goStep('write')}
-            onSave={handleSave}
-            canSave={canSave}
+            onPrev={() => saveAndGo('write')}
+            onSave={save}
             saving={saving}
             errorMessage={saveError}
           />
@@ -105,8 +103,8 @@ export default function ProblemFormPage() {
           canSave={canSave && !saving}
           errorMessage={saveError}
           onSaveExit={saveAndExit}
-          onDiscardExit={discardAndExit}
-          onCancel={closeExitDialog}
+          onDiscardExit={exit}
+          onCancel={() => setExitOpen(false)}
         />
       )}
     </>

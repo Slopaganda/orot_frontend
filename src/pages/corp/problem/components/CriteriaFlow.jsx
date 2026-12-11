@@ -74,7 +74,7 @@ export default function CriteriaFlow() {
     <div className="min-h-0 flex-1 overflow-auto rounded-[20px] border border-line bg-surface p-5">
       <b className="text-base">이 기준은 이렇게 쓰여요</b>
       <p className="mt-1.5 text-[13px] leading-[1.6] text-muted">
-        AI가 마감이 끝난 뒤 이 기준으로 제출된 모든 풀이를 먼저 살펴봐요.
+        <Lines lines={['AI가 마감이 끝난 뒤 이 기준으로 제출된 모든 풀이를 먼저 살펴봐요.', '기준을 충족한 풀이만 골라서 기업에 그대로 전달해요.']} />
       </p>
 
       <ol className="mt-4.5 list-none p-0">
@@ -84,7 +84,7 @@ export default function CriteriaFlow() {
         <Step number={2}>
           <StepText
             title="자동 필터링"
-            lines={['내용이 없거나 부적절한 표현이 담긴 풀이는 제외해요.']}
+            lines={['내용이 없거나 문제와 상관없는 풀이를 제외해요.', '부적절한 표현이 담긴 풀이도 제외해요.']}
           />
         </Step>
 
