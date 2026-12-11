@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 
-// 단계 표시줄. steps는 단계 이름 배열, current는 지금 단계(1부터), label은 영역 이름(스크린 리더용)
+// 단계 표시줄. steps는 단계 이름 배열, current는 지금 단계, label은 영역 이름(스크린 리더용)
 export default function StepBar({ steps, current, label = '단계' }) {
   return (
     <nav aria-label={label} className="flex h-14 flex-none items-center justify-center gap-4">

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 
 // 글 입력칸의 틀. 테두리 하나 안에 위쪽 도구 줄(toolbar)과 입력칸을 묶는다
-// empty를 넘기면 글이 비어 있을 때 입력칸 대신 안내 화면을 보여 주고, [작성 시작하기]를 누르면 입력칸으로 바뀐다
-// - empty: { icon(lucide 아이콘), text(줄바꿈은 \n) }
+// 글이 비어 있을 때 안내 화면을 보여 주고, [작성 시작하기]를 누르면 입력칸으로 바뀐다
 export default function EditorFrame({ id, value, onChange, placeholder, toolbar, empty, className = '' }) {
   const textareaRef = useRef(null)
 
   // 작성 시작하기를 눌렀는지. 한 번 시작하면 글을 다 지워도 입력칸이 그대로 남는다
   const [started, setStarted] = useState(false)
+
   const showEmpty = empty && value === '' && !started
 
   // 시작하기를 누르면 입력칸에 바로 커서를 둔다
@@ -38,7 +38,7 @@ export default function EditorFrame({ id, value, onChange, placeholder, toolbar,
           </button>
         </div>
       ) : (
-        // 입력칸. 틀 안을 채우고, 글이 길어지면 안에서 스크롤된다
+        // 입력 화면: 틀 안을 채우고, 글이 길어지면 안에서 스크롤된다
         <textarea
           ref={textareaRef}
           id={id}

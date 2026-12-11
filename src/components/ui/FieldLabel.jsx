@@ -5,7 +5,7 @@ const TONES = {
   rust: 'bg-rust/10 text-rust',
 }
 
-// 입력칸 위의 이름 줄. id는 연결할 입력칸의 id(입력칸이 하나가 아니면 생략), text가 있으면 이름 옆에 알약을 달고 tone으로 색을 정한다
+// 항목 이름 줄. id는 연결할 입력칸의 id(없으면 생략), title은 이름, text는 알약 문구, tone은 알약 색
 export default function FieldLabel({ id, title, text, tone = 'muted' }) {
   return (
     <div className="mb-2.5 flex items-center gap-2">
