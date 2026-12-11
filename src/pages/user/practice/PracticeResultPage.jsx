@@ -134,15 +134,33 @@ function EvaluationSection({ practiceSubmissionId, evaluation, query }) {
             {regrade.isError && (
               <p className="mt-2 text-[13px] text-error">{getErrorMessage(regrade.error, REGRADE_ERROR_MESSAGES)}</p>
             )}
-            <button
-              type="button"
-              onClick={() => regrade.mutate()}
-              disabled={regrade.isPending}
-              className={`${PRIMARY_BUTTON} mt-4`}
-            >
-              <RotateCcw aria-hidden="true" size={16} />
-              {regrade.isPending ? '요청하는 중...' : '다시 채점하기'}
-            </button>
+            {/* 결과 확인이 실패했으면, 보이는 '평가 오류'가 예전 결과일 수 있다 (다른 탭에서 다시 채점한 경우 등) */}
+            {query.isError && (
+              <p className="mt-2 text-[13px] text-error">
+                최신 채점 상태를 확인하지 못했어요. {getErrorMessage(query.error)}
+              </p>
+            )}
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => regrade.mutate()}
+                disabled={regrade.isPending}
+                className={PRIMARY_BUTTON}
+              >
+                <RotateCcw aria-hidden="true" size={16} />
+                {regrade.isPending ? '요청하는 중...' : '다시 채점하기'}
+              </button>
+              {query.isError && (
+                <button
+                  type="button"
+                  onClick={() => query.refetch()}
+                  disabled={query.isFetching}
+                  className={SECONDARY_BUTTON}
+                >
+                  결과 다시 확인
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

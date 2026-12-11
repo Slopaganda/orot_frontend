@@ -4,6 +4,7 @@ import { PenLine, Send } from 'lucide-react'
 import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx'
 import EditorFrame from '../../../components/ui/EditorFrame.jsx'
 import { usePracticeProblem, useSubmitPracticeAnswer } from '../../../hooks/usePractice.js'
+import { readDraft, saveDraft } from '../../../utils/practiceDraft.js'
 import PracticeLayout from './components/PracticeLayout.jsx'
 import ProblemView from './components/ProblemView.jsx'
 import { ErrorView, LoadingView } from './components/StatusView.jsx'
@@ -20,9 +21,6 @@ const SUBMIT_ERROR_MESSAGES = {
   PRACTICE_ANSWER_TOO_LONG: '답안이 최대 글자 수를 넘었어요. 줄여서 다시 제출해 주세요.',
   PRACTICE_PROBLEM_NOT_FOUND: '이 문제는 지금 풀 수 없어요. 다른 문제를 받아 주세요.',
 }
-
-// 쓰던 답안을 잠깐 보관하는 곳. 새로고침하거나 다른 화면에 다녀와도 이 탭 안에서는 남는다. 제출하면 지운다
-const draftKey = (practiceProblemId) => `orot.practice.draft.${practiceProblemId}`
 
 // 연습 문제 풀이 화면 (/practice/problems/:practiceProblemId)
 // 왼쪽에 문제, 오른쪽에 답안 입력칸을 두고 [제출하기]를 누르면 확인 창을 띄운 뒤 제출한다
@@ -55,13 +53,12 @@ function SolveForm({ problem }) {
   const submit = useSubmitPracticeAnswer()
   const { practiceProblemId, maxAnswerLength } = problem
 
-  const [content, setContent] = useState(() => sessionStorage.getItem(draftKey(practiceProblemId)) ?? '')
+  const [content, setContent] = useState(() => readDraft(practiceProblemId))
   const [confirming, setConfirming] = useState(false)
 
-  // 쓰는 대로 보관해 둔다
+  // 쓰는 대로 보관해 둔다 (새로고침해도 이 탭 안에서는 남는다)
   useEffect(() => {
-    if (content) sessionStorage.setItem(draftKey(practiceProblemId), content)
-    else sessionStorage.removeItem(draftKey(practiceProblemId))
+    saveDraft(practiceProblemId, content)
   }, [content, practiceProblemId])
 
   const isBlank = content.trim() === ''
@@ -77,8 +74,8 @@ function SolveForm({ problem }) {
     submit.mutate(
       { practiceProblemId, content },
       {
+        // 보관한 답안 지우기는 useSubmitPracticeAnswer가 한다. 여기서는 결과 화면으로만 간다
         onSuccess: ({ practiceSubmissionId }) => {
-          sessionStorage.removeItem(draftKey(practiceProblemId))
           navigate(`/practice/submissions/${practiceSubmissionId}`, { replace: true })
         },
         onSettled: () => setConfirming(false),
