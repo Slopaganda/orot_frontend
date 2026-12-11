@@ -36,11 +36,15 @@ export function reissue() {
   const startToken = getAccessToken()
   const isSameLogin = () => getAccessToken() === startToken
 
-  //navigator.locks: 다른 탭이 재발급 중이면 끝날 때까지 기다린다
-  reissuePromise = navigator.locks
-    .request('reissue', () => axiosInstance.post('/api/auth/reissue'))
+  const sendReissue = () => axiosInstance.post('/api/auth/reissue')
+
+  // navigator.locks: 다른 탭이 재발급 중이면 끝날 때까지 기다린다
+  // 이 기능이 없는 환경(https가 아닌 주소 등)에서는 기다리지 않고 바로 보낸다
+  const request = navigator.locks ? navigator.locks.request('reissue', sendReissue) : sendReissue()
+
+  reissuePromise = request
     .then(({ data }) => {
-      if (isSameLogin()) onReissue(data.accessToken)
+      if (isSameLogin()) onReissue(data)
       return data
     })
     .catch((error) => {
