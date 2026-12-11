@@ -1,0 +1,113 @@
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  drawPracticeProblem,
+  getPracticeEvaluation,
+  getPracticeProblem,
+  getPracticeSubmission,
+  getPracticeSubmissions,
+  regradePracticeSubmission,
+  submitPracticeAnswer,
+} from '../api/practiceAPI.js'
+import { SUBMISSION_STATUS } from '../constants/practice.js'
+
+// 캐시 이름. 같은 데이터를 여러 화면이 같이 쓰도록 한곳에 모은다
+export const practiceKeys = {
+  problem: (practiceProblemId) => ['practice', 'problem', String(practiceProblemId)],
+  submissions: (params) => ['practice', 'submissions', params],
+  allSubmissions: ['practice', 'submissions'],
+  submission: (practiceSubmissionId) => ['practice', 'submission', String(practiceSubmissionId)],
+  evaluation: (practiceSubmissionId) => ['practice', 'evaluation', String(practiceSubmissionId)],
+}
+
+// 채점을 기다리는 동안 결과를 다시 물어보는 간격
+const POLL_INTERVAL_MS = 3000
+
+// 서버 오류(500)나 연결 끊김일 때만 두 번까지 다시 시도한다. 400·404처럼 다시 해도 같은 오류는 바로 보여 준다
+const retryOnServerError = (failureCount, error) => {
+  const status = error?.response?.status
+  return (status === undefined || status >= 500) && failureCount < 2
+}
+
+// 문제 하나 받기 (무작위). 받은 문제를 캐시에 넣어 두어 풀이 화면에서 다시 부르지 않게 한다
+export function useDrawPracticeProblem() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: drawPracticeProblem,
+    onSuccess: (problem) => queryClient.setQueryData(practiceKeys.problem(problem.practiceProblemId), problem),
+  })
+}
+
+// 문제 하나 보기
+export function usePracticeProblem(practiceProblemId) {
+  return useQuery({
+    queryKey: practiceKeys.problem(practiceProblemId),
+    queryFn: () => getPracticeProblem(practiceProblemId),
+    retry: retryOnServerError,
+    staleTime: Infinity, // 푸는 동안 문제가 바뀌지 않으니 다시 받지 않는다
+  })
+}
+
+// 답안 제출. 성공하면 풀이 목록을 새로 받게 한다
+export function useSubmitPracticeAnswer() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: submitPracticeAnswer,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: practiceKeys.allSubmissions }),
+  })
+}
+
+// 내 풀이 목록. 페이지를 넘기는 동안 이전 목록을 그대로 보여 준다
+export function usePracticeSubmissions(params) {
+  return useQuery({
+    queryKey: practiceKeys.submissions(params),
+    queryFn: () => getPracticeSubmissions(params),
+    placeholderData: keepPreviousData,
+    retry: retryOnServerError,
+  })
+}
+
+// 풀이 하나 (문제, 제출한 답안)
+export function usePracticeSubmission(practiceSubmissionId) {
+  return useQuery({
+    queryKey: practiceKeys.submission(practiceSubmissionId),
+    queryFn: () => getPracticeSubmission(practiceSubmissionId),
+    retry: retryOnServerError,
+  })
+}
+
+// 평가 결과. 채점 중(EVALUATING)이면 3초마다 다시 물어보고, 끝나면(DONE·FAILED) 멈춘다
+// 다른 탭을 보고 있는 동안에는 묻지 않는다 (react-query 기본 동작)
+export function usePracticeEvaluation(practiceSubmissionId) {
+  const queryClient = useQueryClient()
+
+  return useQuery({
+    queryKey: practiceKeys.evaluation(practiceSubmissionId),
+    queryFn: async () => {
+      const evaluation = await getPracticeEvaluation(practiceSubmissionId)
+      // 채점이 끝났으면 목록의 상태·점수도 바뀌었으니 새로 받게 한다
+      if (evaluation.status !== SUBMISSION_STATUS.EVALUATING) {
+        queryClient.invalidateQueries({ queryKey: practiceKeys.allSubmissions })
+      }
+      return evaluation
+    },
+    retry: retryOnServerError,
+    refetchInterval: (query) =>
+      query.state.data?.status === SUBMISSION_STATUS.EVALUATING ? POLL_INTERVAL_MS : false,
+  })
+}
+
+// 다시 채점 요청. 성공하면 화면을 바로 '채점 중'으로 바꾸고 결과를 다시 기다린다
+export function useRegradePracticeSubmission(practiceSubmissionId) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: () => regradePracticeSubmission(practiceSubmissionId),
+    onSuccess: ({ status }) => {
+      queryClient.setQueryData(practiceKeys.evaluation(practiceSubmissionId), { status })
+      queryClient.invalidateQueries({ queryKey: practiceKeys.evaluation(practiceSubmissionId) })
+      queryClient.invalidateQueries({ queryKey: practiceKeys.allSubmissions })
+    },
+  })
+}
