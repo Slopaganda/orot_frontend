@@ -268,8 +268,8 @@ export function useProblems(params) {
 | `/corp/problem/:problemId?step=` | 문제 출제 (`write`, `rubric`, `review`)      | 기업   | 있음   |
 | `/login`                         | 참여자 로그인                                | 누구나 | (제안) |
 | `/corp/login`                    | 기업 로그인                                  | 누구나 | (제안) |
-| `/signup`                        | 참여자 회원가입                              | 누구나 | (제안) |
-| `/corp/signup`                   | 기업 회원가입                                | 누구나 | (제안) |
+| `/signup`                        | 참여자 회원가입                              | 누구나 | 있음 |
+| `/corp/signup`                   | 기업 회원가입                                | 누구나 | 있음 |
 | `/problems`                      | 실무 문제 목록. **참여자가 로그인하면 이동** | 참여자 | (제안) |
 | `/corp/dashboard`                | 기업 대시보드. **기업이 로그인하면 이동**    | 기업   | (제안) |
 
@@ -301,7 +301,7 @@ export function useProblems(params) {
 
 | 이름            | 쓰임                              |
 | --------------- | --------------------------------- |
-| `StepBar`       | 단계 표시줄 (회원가입, 문제 출제) |
+| `StepBar`       | 단계 표시줄 (문제 출제) |
 | `FieldLabel`    | 입력칸 위의 이름 줄               |
 | `EditorFrame`   | 여러 줄 글 입력칸의 틀            |
 | `ConfirmDialog` | 확인 창                           |
@@ -309,6 +309,9 @@ export function useProblems(params) {
 | `TypingTitle`   | 타자 치듯 나타나는 제목           |
 | `Message`       | 로딩·에러·빈 목록 안내 칸         |
 | `FieldChip`     | 직무 분야 알약 (분야별 색·아이콘) |
+| `SignupProgress`  | 회원가입 진행 표시 (막대형)       |
+| `EmailVerifyStep` | 가입의 이메일 인증 단계           |
+| `PasswordFields`  | 새 비밀번호와 확인 입력칸         |
 
 앞으로 만들 것: `ui/`에 `Input`, `Field`, `layout/`에 `AuthSplitLayout`, `AppHeader`, `Footer`. **만들기 전에 팀에 알려** 같은 컴포넌트를 두 번 만들지 않는다.
 
