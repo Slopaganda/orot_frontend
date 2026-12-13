@@ -20,7 +20,17 @@ export function toDday(date) {
   return days > 0 ? `D-${days}` : days === 0 ? 'D-DAY' : '마감'
 }
 
+// '12.08 (화) 18:00'
+export function toShortDateText(date) {
+  return `${pad(date.getMonth() + 1)}.${pad(date.getDate())} (${DAYS[date.getDay()]}) ${pad(date.getHours())}:${pad(date.getMinutes())}`
+}
+
 // '12.10 (목) 18:00 마감'
 export function toDeadlineText(date) {
-  return `${pad(date.getMonth() + 1)}.${pad(date.getDate())} (${DAYS[date.getDay()]}) ${pad(date.getHours())}:${pad(date.getMinutes())} 마감`
+  return `${toShortDateText(date)} 마감`
+}
+
+// '2026.12.08 (화) 18:00'
+export function toFullDateText(date) {
+  return `${date.getFullYear()}.${toShortDateText(date)}`
 }

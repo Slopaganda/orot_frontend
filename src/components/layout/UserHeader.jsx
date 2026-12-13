@@ -10,9 +10,10 @@ const MENUS = [
 ]
 
 // 구직자 화면 위쪽의 로고, 메뉴, 로그아웃
+// 화면을 내려도 위에 붙어 있고, 글이 뒤로 비쳐 겹쳐 보이지 않게 배경을 흐리게 깐다
 export default function UserHeader() {
   return (
-    <header className="px-4.5 pt-4 md:px-6 md:pt-5.5 lg:px-8">
+    <header className="sticky top-0 z-30 bg-surface/50 px-4.5 pt-4 pb-3 backdrop-blur-md md:px-6 md:pt-5.5 lg:px-8">
       <div className="mx-auto grid max-w-340 grid-cols-[1fr_auto_1fr] items-center">
         <Link to="/main" className="flex items-center gap-2 text-lg font-extrabold">
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs font-black text-surface">O</span>

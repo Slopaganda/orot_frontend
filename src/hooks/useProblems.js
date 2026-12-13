@@ -1,5 +1,5 @@
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
-import { createProblem, getMyProblem, getProblems, publishProblem, updateProblem } from '../api/problemAPI.js'
+import { createProblem, getMyProblem, getProblem, getProblems, publishProblem, updateProblem } from '../api/problemAPI.js'
 
 // 문제 만들기. mutateAsync(body)로 부른다
 export function useCreateProblem() {
@@ -41,5 +41,15 @@ export function useProblemList(params) {
     retry: 1,
     // 조건이 바뀌어도 새 목록이 올 때까지 이전 목록을 보여 준다
     placeholderData: keepPreviousData,
+  })
+}
+
+// 문제 상세 불러오기. 참여자가 보는 문제 한 건이다. useProblem(problemId)로 부른다
+export function useProblem(problemId) {
+  return useQuery({
+    queryKey: ['problem-detail', problemId],
+    queryFn: () => getProblem(problemId),
+    // 없는 문제(404)는 다시 불러도 같아서 재시도하지 않는다
+    retry: (count, error) => error.response?.status !== 404 && count < 1,
   })
 }

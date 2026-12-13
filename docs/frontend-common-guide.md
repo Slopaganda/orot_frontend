@@ -309,6 +309,7 @@ export function useProblems(params) {
 | `TypingTitle`   | 타자 치듯 나타나는 제목           |
 | `Message`       | 로딩·에러·빈 목록 안내 칸         |
 | `FieldChip`     | 직무 분야 알약 (분야별 색·아이콘) |
+| `NoticeBox`     | 전구 아이콘이 붙은 노란 안내 상자 |
 
 앞으로 만들 것: `ui/`에 `Input`, `Field`, `layout/`에 `AuthSplitLayout`, `AppHeader`, `Footer`. **만들기 전에 팀에 알려** 같은 컴포넌트를 두 번 만들지 않는다.
 
