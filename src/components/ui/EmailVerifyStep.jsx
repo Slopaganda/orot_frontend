@@ -60,7 +60,7 @@ export default function EmailVerifyStep({ emailLabel, email, onEmailChange, emai
   }
 
   const handleSend = () => {
-    // 서버의 유효 시간은 응답 전에 시작하므로 요청한 시각부터 샌다
+    // 서버의 유효 시간은 응답 전에 시작하므로 요청한 시각부터 센다
     const requestedAt = Date.now()
 
     sendCode.mutate(
