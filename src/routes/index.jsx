@@ -7,6 +7,7 @@ import CorpDashboardPage from '../pages/corp/dashboard/CorpDashboardPage.jsx'
 import ProblemFormPage from '../pages/corp/problem/ProblemFormPage.jsx'
 import UserLoginPage from '../pages/user/login/UserLoginPage.jsx'
 import CorpLoginPage from '../pages/corp/login/CorpLoginPage.jsx'
+import UserSignupPage from '../pages/user/signup/UserSignupPage.jsx'
 
 // 전체 화면 주소 모음
 export default function AppRoutes() {
@@ -16,6 +17,7 @@ export default function AppRoutes() {
 
       {/* 구직자 화면 */}
       <Route path="/login" element={<UserLoginPage />} />
+      <Route path="/signup" element={<UserSignupPage />} />
       <Route element={<UserLayout />}>
         <Route path="/main" element={<UserMainPage />} />
         <Route path="/problems" element={<ProblemListPage />} />
