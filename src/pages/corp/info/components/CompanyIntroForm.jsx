@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Navigate } from 'react-router-dom'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
@@ -118,11 +119,14 @@ export default function CompanyIntroForm({ company }) {
       )}
 
       {/* 저장 완료 창. 닫으면 저장 요청의 성공 상태를 지운다 */}
-      {save.isSuccess && (
-        <ConfirmDialog id="saved-dialog" title="저장이 완료됐어요" onCancel={save.reset}>
-          <Button onClick={save.reset}>확인</Button>
-        </ConfirmDialog>
-      )}
+      {/* createPortal: 이 창만 폼 안이 아니라 화면 맨 바깥(document.body)에 그린다. */}
+      {save.isSuccess &&
+        createPortal(
+          <ConfirmDialog id="saved-dialog" title="저장이 완료됐어요" onCancel={save.reset}>
+            <Button onClick={save.reset}>확인</Button>
+          </ConfirmDialog>,
+          document.body,
+        )}
     </div>
   )
 }
