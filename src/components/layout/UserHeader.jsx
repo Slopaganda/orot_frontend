@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
+import LogoutButton from '../ui/LogoutButton.jsx'
 
 // 메뉴 목록. 화면이 아직 없는 메뉴는 메인으로 보낸다.
 const MENUS = [
@@ -8,7 +9,7 @@ const MENUS = [
   { label: '내 공간', to: '/main' },
 ]
 
-// 구직자 화면 위쪽의 로고와 메뉴
+// 구직자 화면 위쪽의 로고, 메뉴, 로그아웃
 export default function UserHeader() {
   return (
     <header className="px-4.5 pt-4 md:px-6 md:pt-5.5 lg:px-8">
@@ -34,6 +35,11 @@ export default function UserHeader() {
             </NavLink>
           ))}
         </nav>
+
+        {/* 오른쪽 끝: 임시 로그아웃. 알림·마이페이지 자리가 정해지면 함께 옮긴다 */}
+        <div className="col-start-3 justify-self-end">
+          <LogoutButton />
+        </div>
       </div>
     </header>
   )

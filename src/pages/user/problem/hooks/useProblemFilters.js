@@ -21,7 +21,9 @@ export default function useProblemFilters() {
   const sort = searchParams.get('sort') === 'LATEST' ? 'LATEST' : 'DEADLINE'
 
   // 주소의 page는 1부터, 서버와 페이지 번호 칸은 0부터다. 여기서는 0부터로 맞춘다
-  const page = Math.max(1, Number(searchParams.get('page')) || 1) - 1
+  // 1 이상의 정수만 받고, 그 밖의 값(1.5, 0, 글자, Infinity)은 첫 페이지로 본다
+  const pageParam = Number(searchParams.get('page'))
+  const page = Number.isSafeInteger(pageParam) && pageParam >= 1 ? pageParam - 1 : 0
 
   // ② 검색창 입력
   // 검색창에 친 글자. 요청은 입력을 멈춘 뒤에 보내서, 글자마다 바로 반영하지 않는다
