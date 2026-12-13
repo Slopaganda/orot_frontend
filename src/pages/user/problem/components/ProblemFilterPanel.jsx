@@ -1,4 +1,6 @@
 import { Check, LayoutGrid, RotateCcw, Search } from 'lucide-react'
+import { useRef } from 'react'
+import Button from '../../../../components/ui/Button.jsx'
 import { FIELDS } from '../../../../constants/fields.js'
 
 // 분야 버튼 목록. 맨 앞의 '전체'는 분야 조건이 없다는 뜻이라 name이 빈 글자다
@@ -6,25 +8,47 @@ const FIELD_OPTIONS = [{ name: '', label: '전체', icon: LayoutGrid }, ...FIELD
 
 // 문제 목록의 필터: 검색, 직무 분야, 공개 여부. PC는 왼쪽에 두고, 좁은 화면은 서랍 안에 넣는다
 // - filters: { keyword, field, includePublic, includePrivate }
-// - onChange: 바뀐 값만 담아 부른다. 예) onChange({ field: '백엔드' })
+// - onChange: 분야·공개 여부가 바뀌었을 때 바뀐 값만 담아 부른다. 예) onChange({ field: '백엔드' })
+// - onSearch: 검색 버튼을 누르거나 엔터를 쳤을 때 검색어를 넘겨 부른다
 // - onReset: 필터 초기화 버튼을 눌렀을 때
-export default function ProblemFilterPanel({ filters, onChange, onReset }) {
+export default function ProblemFilterPanel({ filters, onChange, onSearch, onReset }) {
   const { keyword, field, includePublic, includePrivate } = filters
+  const searchForm = useRef(null)
+
+  const handleSearch = (e) => {
+    e.preventDefault()
+    onSearch(new FormData(e.currentTarget).get('keyword'))
+  }
+
+  // 검색창에 치다 만 글자도 비우고 초기화한다
+  const handleReset = () => {
+    searchForm.current.reset()
+    onReset()
+  }
 
   return (
     <>
-      {/* 검색창: 글자를 칠 때마다 onChange로 알린다 */}
-      <label className="flex min-h-10.5 items-center gap-2 rounded-xl bg-canvas px-4">
+      {/* 검색창: 검색 버튼이나 엔터를 눌러야 검색한다. 주소의 검색어가 바뀌면 입력칸을 새로 만들어 맞춘다 */}
+      <form
+        ref={searchForm}
+        role="search"
+        onSubmit={handleSearch}
+        className="flex min-h-10.5 items-center gap-2 rounded-xl bg-canvas py-1 pr-1 pl-4"
+      >
         <Search size={17} aria-hidden="true" className="flex-none text-muted" />
         <input
+          key={keyword}
           type="search"
-          value={keyword}
-          onChange={(e) => onChange({ keyword: e.target.value })}
+          name="keyword"
+          defaultValue={keyword}
           placeholder="문제, 기업, 기술 검색"
-          aria-label="검색"
+          aria-label="검색어"
           className="min-w-0 flex-1 bg-transparent text-sm outline-none"
         />
-      </label>
+        <Button type="submit" size="sm">
+          검색
+        </Button>
+      </form>
 
       {/* 직무 분야: 하나만 고른다. 전체는 name이 빈 글자라서 분야 조건이 없어진다 */}
       <nav aria-label="직무 분야" className="mt-4 flex flex-col">
@@ -58,7 +82,7 @@ export default function ProblemFilterPanel({ filters, onChange, onReset }) {
       <div className="mt-auto flex justify-center border-t border-line pt-2.5">
         <button
           type="button"
-          onClick={onReset}
+          onClick={handleReset}
           className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[10px] px-3.5 text-[13.5px] font-bold text-muted hover:bg-canvas"
         >
           <RotateCcw size={14} aria-hidden="true" />

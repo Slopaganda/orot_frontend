@@ -13,7 +13,7 @@ import useProblemFilters from './hooks/useProblemFilters.js'
 // 실무 문제 목록 화면. 필터·정렬·페이지는 주소 쿼리에 담아서, 새로고침해도 그대로 남는다
 export default function ProblemListPage() {
   // 필터·정렬·페이지를 다루는 훅. 주소의 검색 조건을 읽고 바꾼다
-  const { filters, sort, page, params, changeFilter, changeSort, changePage, resetFilters } = useProblemFilters()
+  const { filters, sort, page, params, changeFilter, searchKeyword, changeSort, changePage, resetFilters } = useProblemFilters()
 
   // 좁은 화면에서 필터 서랍이 열려 있는지
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -35,7 +35,7 @@ export default function ProblemListPage() {
 
   // 필터 내용. PC는 왼쪽 칸에, 좁은 화면은 서랍 안에 똑같이 넣는다
   const panel = (
-    <ProblemFilterPanel filters={filters} onChange={changeFilter} onReset={resetFilters} />
+    <ProblemFilterPanel filters={filters} onChange={changeFilter} onSearch={searchKeyword} onReset={resetFilters} />
   )
 
   return (

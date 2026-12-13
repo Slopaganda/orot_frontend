@@ -1,13 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
 // 한 화면에 보여 줄 카드 수
 const PAGE_SIZE = 6
 
-// 검색어를 다 친 뒤 요청을 보내기까지 기다리는 시간(ms)
-const SEARCH_DELAY = 500
-
-// 목록 화면의 검색 조건을 맡는다: 주소 쿼리 읽기·바꾸기, 검색창 입력
+// 목록 화면의 검색 조건을 맡는다: 주소 쿼리 읽기·바꾸기
 export default function useProblemFilters() {
   // ① 주소 쿼리에서 읽기
   // 주소 뒤에 붙는 검색 조건(쿼리)을 읽고 바꾼다
@@ -21,25 +17,10 @@ export default function useProblemFilters() {
   const sort = searchParams.get('sort') === 'LATEST' ? 'LATEST' : 'DEADLINE'
 
   // 주소의 page는 1부터, 서버와 페이지 번호 칸은 0부터다. 여기서는 0부터로 맞춘다
-  // 1 이상의 정수만 받고, 그 밖의 값(1.5, 0, 글자, Infinity)은 첫 페이지로 본다
   const pageParam = Number(searchParams.get('page'))
   const page = Number.isSafeInteger(pageParam) && pageParam >= 1 ? pageParam - 1 : 0
 
-  // ② 검색창 입력
-  // 검색창에 친 글자. 요청은 입력을 멈춘 뒤에 보내서, 글자마다 바로 반영하지 않는다
-  const [keywordInput, setKeywordInput] = useState(keyword)
-
-  // 예약해 둔 요청(타이머). 화면이 바뀌어도 값이 남도록 ref에 둔다
-  const searchTimer = useRef()
-
-  // 화면을 떠날 때 예약된 요청을 취소한다
-  useEffect(() => {
-    return () => {
-      clearTimeout(searchTimer.current)
-    }
-  }, [])
-
-  // ③ 주소 쿼리 바꾸기
+  // ② 주소 쿼리 바꾸기
   // patch에 담은 검색 조건만 바꾸고, 나머지는 지금 주소 값을 유지한다.
   const updateSearchParams = (patch) => {
     setSearchParams((prev) => {
@@ -64,18 +45,18 @@ export default function useProblemFilters() {
     })
   }
 
-  // 필터 패널에서 값이 바뀌었을 때. 검색어만 입력을 멈춘 뒤에 쿼리에 반영한다
+  // 필터 패널에서 분야·공개 여부가 바뀌었을 때
   const changeFilter = (patch) => {
-    if (!('keyword' in patch)) return updateSearchParams(patch)
-    clearTimeout(searchTimer.current)
-    setKeywordInput(patch.keyword)
-    searchTimer.current = setTimeout(() => updateSearchParams({ keyword: patch.keyword }), SEARCH_DELAY)
+    updateSearchParams(patch)
+  }
+
+  // 검색 버튼을 눌렀거나 검색창에서 엔터를 쳤을 때
+  const searchKeyword = (value) => {
+    updateSearchParams({ keyword: value.trim() })
   }
 
   // 필터를 처음 상태로. 쿼리를 모두 지운다
   const resetFilters = () => {
-    clearTimeout(searchTimer.current)
-    setKeywordInput('')
     setSearchParams({})
   }
 
@@ -91,7 +72,7 @@ export default function useProblemFilters() {
 
   return {
     // 화면에 보여 줄 값
-    filters: { keyword: keywordInput, field, includePublic, includePrivate },
+    filters: { keyword, field, includePublic, includePrivate },
     sort,
     page,
     // 서버에 보낼 값
@@ -106,6 +87,7 @@ export default function useProblemFilters() {
     },
     // 화면에서 값이 바뀌었을 때 부르는 함수들
     changeFilter,
+    searchKeyword,
     changeSort,
     changePage,
     resetFilters,
