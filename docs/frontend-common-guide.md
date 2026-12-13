@@ -309,7 +309,7 @@ export function useProblems(params) {
 | `TypingTitle`   | 타자 치듯 나타나는 제목           |
 | `Message`       | 로딩·에러·빈 목록 안내 칸         |
 | `FieldChip`     | 직무 분야 알약 (분야별 색·아이콘) |
-| `NoticeBox`     | 전구 아이콘이 붙은 노란 안내 상자 |
+| `NoticeBox`     | 아이콘이 붙은 안내 상자 (`notice`, `success`, `error`) |
 | `SignupProgress`  | 회원가입 진행 표시 (막대형)       |
 | `EmailVerifyStep` | 가입의 이메일 인증 단계           |
 | `PasswordFields`  | 새 비밀번호와 확인 입력칸         |
