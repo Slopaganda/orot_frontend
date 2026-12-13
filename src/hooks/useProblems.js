@@ -1,5 +1,5 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { createProblem, getMyProblem, publishProblem, updateProblem } from '../api/problemAPI.js'
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
+import { createProblem, getMyProblem, getProblems, publishProblem, updateProblem } from '../api/problemAPI.js'
 
 // 문제 만들기. mutateAsync(body)로 부른다
 export function useCreateProblem() {
@@ -30,5 +30,16 @@ export function useMyProblem(problemId, { enabled }) {
     enabled,
     retry: false,
     gcTime: 0,
+  })
+}
+
+// 문제 목록 불러오기. useProblemList({ keyword, field, includePublic, includePrivate, sort, page, size })로 부른다
+export function useProblemList(params) {
+  return useQuery({
+    queryKey: ['problems', params],
+    queryFn: () => getProblems(params),
+    retry: 1,
+    // 조건이 바뀌어도 새 목록이 올 때까지 이전 목록을 보여 준다
+    placeholderData: keepPreviousData,
   })
 }

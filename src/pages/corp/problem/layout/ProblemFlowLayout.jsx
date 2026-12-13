@@ -1,16 +1,9 @@
 import { Monitor } from 'lucide-react'
 import StepBar from '../../../../components/ui/StepBar.jsx'
+import { BACKDROP } from '../../../../constants/backdrop.js'
 
 // 단계 표시줄에 보이는 단계 이름
 const STEPS = ['문제 작성', '요구 사항 · 평가 기준', '분야 · 태그 · 게시']
-
-// 배경: 네 모서리에서 번지는 푸른 회색 그라데이션
-const BACKDROP =
-  'radial-gradient(1300px 900px at 0% 0%, #C9D9EE 0%, rgba(201,217,238,0) 70%), ' +
-  'radial-gradient(1200px 850px at 100% 0%, #D6D8F0 0%, rgba(214,216,240,0) 68%), ' +
-  'radial-gradient(1300px 900px at 100% 100%, #CFDCE9 0%, rgba(207,220,233,0) 68%), ' +
-  'radial-gradient(1200px 850px at 0% 100%, #C8E2E6 0%, rgba(200,226,230,0) 68%), ' +
-  '#F3F5F8'
 
 // 문제 출제 단계들이 같이 쓰는 틀: 헤더 + 단계 표시 + 본문
 // PC 전용이라 좁은 화면에서는 본문 대신 PC에서 작성해 달라는 안내를 보여 준다
