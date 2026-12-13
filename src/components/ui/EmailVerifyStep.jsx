@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useSendEmailCode, useVerifyEmailCode } from '../../hooks/useSignup.js'
 import { getSignupErrorMessage } from '../../utils/signupError.js'
-import { INPUT_STYLE, PRIMARY_BUTTON_STYLE, SUB_BUTTON_STYLE } from './formStyles.js'
+import Button from './Button.jsx'
+import { INPUT_STYLE } from './formStyles.js'
 
 // 남은 초를 04:52 모양으로 바꾼다
 function formatTime(seconds) {
@@ -83,9 +84,14 @@ export default function EmailVerifyStep({ emailLabel, email, onEmailChange, emai
           className={INPUT_STYLE}
         />
         {!isVerified && (
-          <button type="button" onClick={handleSend} disabled={!email || isBusy} className={SUB_BUTTON_STYLE}>
+          <Button
+            onClick={handleSend}
+            disabled={!email || isBusy}
+            variant="outline"
+            className="min-w-[112px] whitespace-nowrap"
+          >
             {isWaiting ? '재발송' : '인증번호 받기'}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -114,14 +120,14 @@ export default function EmailVerifyStep({ emailLabel, email, onEmailChange, emai
               onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
               className={`${INPUT_STYLE} tracking-[0.2em]`}
             />
-            <button
-              type="button"
+            <Button
               onClick={handleVerify}
               disabled={code.length !== 6 || isExpired || isBusy}
-              className={SUB_BUTTON_STYLE}
+              variant="outline"
+              className="min-w-[112px] whitespace-nowrap"
             >
               확인
-            </button>
+            </Button>
           </div>
 
           {verifyCode.isError && (
@@ -149,9 +155,9 @@ export default function EmailVerifyStep({ emailLabel, email, onEmailChange, emai
         </p>
       )}
 
-      <button type="button" onClick={onNext} disabled={!isVerified} className={`mt-6 ${PRIMARY_BUTTON_STYLE}`}>
+      <Button onClick={onNext} disabled={!isVerified} className="mt-6 w-full py-3.5">
         다음
-      </button>
+      </Button>
       {!isVerified && (
         <p className="mt-2.5 text-center text-[12.5px] text-muted">
           {isWaiting ? '인증번호를 확인하면 다음 단계로 넘어갈 수 있어요.' : '인증번호를 받아 이메일을 확인해 주세요.'}

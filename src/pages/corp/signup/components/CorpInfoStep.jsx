@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { INPUT_STYLE, PRIMARY_BUTTON_STYLE, SUB_BUTTON_STYLE } from '../../../../components/ui/formStyles.js'
+import Button from '../../../../components/ui/Button.jsx'
+import { INPUT_STYLE } from '../../../../components/ui/formStyles.js'
 import PasswordFields from '../../../../components/ui/PasswordFields.jsx'
 import { useCheckDuplicate, useSignupCompany } from '../../../../hooks/useSignup.js'
 import { getPasswordError } from '../../../../utils/password.js'
@@ -103,14 +104,14 @@ export default function CorpInfoStep({ email, emailToken, onBack, onEmailExpired
             onChange={handleNumberChange}
             className={INPUT_STYLE}
           />
-          <button
-            type="button"
+          <Button
             onClick={() => checkNumber.mutate({ type: 'BUSINESS_NUMBER', value: businessNumber })}
             disabled={!isValidNumber || checkNumber.isPending}
-            className={SUB_BUTTON_STYLE}
+            variant="outline"
+            className="min-w-[112px] whitespace-nowrap"
           >
             중복 확인
-          </button>
+          </Button>
         </div>
 
         {isChecked && (
@@ -150,12 +151,17 @@ export default function CorpInfoStep({ email, emailToken, onBack, onEmailExpired
       )}
 
       <div className="mt-[22px] flex gap-2">
-        <button type="button" onClick={onBack} disabled={signup.isPending} className={SUB_BUTTON_STYLE}>
+        <Button
+          onClick={onBack}
+          disabled={signup.isPending}
+          variant="outline"
+          className="min-w-[112px] whitespace-nowrap"
+        >
           이전
-        </button>
-        <button type="submit" disabled={!canSubmit} className={PRIMARY_BUTTON_STYLE}>
+        </Button>
+        <Button type="submit" disabled={!canSubmit} className="flex-1 py-3.5">
           {signup.isPending ? '가입 중...' : '가입하기'}
-        </button>
+        </Button>
       </div>
     </form>
   )
