@@ -85,10 +85,7 @@ export default function ProblemListPage() {
         )}
 
         {data && data.items.length === 0 && (
-          <Message>
-            조건에 맞는 문제가 없어요.
-            <Button variant="outline" onClick={resetFilters}>필터 초기화</Button>
-          </Message>
+          <Message>조건에 맞는 문제가 없어요.</Message>
         )}
 
         {data && data.items.length > 0 && (
