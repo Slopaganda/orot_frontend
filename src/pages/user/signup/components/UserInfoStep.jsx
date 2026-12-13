@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import Button from '../../../../components/ui/Button.jsx'
 import { INPUT_STYLE } from '../../../../components/ui/formStyles.js'
 import PasswordFields from '../../../../components/ui/PasswordFields.jsx'
 import { useCheckDuplicate, useSignupUser } from '../../../../hooks/useSignup.js'
 import { getPasswordError } from '../../../../utils/password.js'
 import { getSignupErrorMessage } from '../../../../utils/signupError.js'
+import SignupDoneDialog from '../../../../components/ui/SignupDoneDialog.jsx'
 
 // 구직자 가입 2단계: 비밀번호, 닉네임, 동의
 // - email, emailToken: 1단계에서 인증한 값
@@ -51,18 +51,6 @@ export default function UserInfoStep({ email, emailToken, onBack, onEmailExpired
           if (error.response?.data?.code === 'DUPLICATE_NICKNAME') checkNickname.reset()
         },
       },
-    )
-  }
-
-  // 가입은 끝났는데 자동 로그인만 실패한 경우
-  if (signup.isSuccess && !signup.data) {
-    return (
-      <div role="status" className="text-center text-sm">
-        <p className="font-bold text-success">✓ 가입이 완료됐어요</p>
-        <Link to="/login" className="mt-3 inline-block font-extrabold">
-          로그인하러 가기
-        </Link>
-      </div>
     )
   }
 
@@ -164,6 +152,7 @@ export default function UserInfoStep({ email, emailToken, onBack, onEmailExpired
           {signup.isPending ? '가입 중...' : '가입하기'}
         </Button>
       </div>
+      {signup.isSuccess && <SignupDoneDialog auth={signup.data} loginPath="/login" />}
     </form>
   )
 }
