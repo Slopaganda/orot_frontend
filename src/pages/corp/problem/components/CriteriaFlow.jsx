@@ -1,5 +1,5 @@
 import { CircleCheckBig, CircleMinus } from 'lucide-react'
-import NoticeBox from './NoticeBox.jsx'
+import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 
 // 문장을 한 줄씩 보여 준다
 function Lines({ lines }) {

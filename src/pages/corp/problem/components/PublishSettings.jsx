@@ -1,7 +1,7 @@
 import Button from '../../../../components/ui/Button.jsx'
 import { isPastDeadline } from '../utils/problemForm.js'
 import DatePicker from './DatePicker.jsx'
-import NoticeBox from './NoticeBox.jsx'
+import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 import TimePicker from './TimePicker.jsx'
 
 // 제한 시간(분): 버튼이 한 번에 움직이는 크기, 최솟값, 최댓값

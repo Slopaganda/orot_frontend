@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import LandingPage from '../pages/landing/LandingPage.jsx'
 import UserLayout from '../components/layout/UserLayout.jsx'
 import UserMainPage from '../pages/user/main/UserMainPage.jsx'
+import ProblemDetailPage from '../pages/user/problem/ProblemDetailPage.jsx'
 import ProblemListPage from '../pages/user/problem/ProblemListPage.jsx'
 import CorpDashboardPage from '../pages/corp/dashboard/CorpDashboardPage.jsx'
 import ProblemFormPage from '../pages/corp/problem/ProblemFormPage.jsx'
@@ -22,6 +23,7 @@ export default function AppRoutes() {
       <Route element={<UserLayout />}>
         <Route path="/main" element={<UserMainPage />} />
         <Route path="/problems" element={<ProblemListPage />} />
+        <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
       </Route>
 
       {/* 기업 화면은 /corp 아래로 모음 */}
