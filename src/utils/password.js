@@ -1,4 +1,4 @@
-const PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/
+const PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/u
 const MAX_PASSWORD_BYTES = 72
 
 // 비밀번호가 올바르면 null, 아니면 이유를 돌려준다 (서버의 가입 규칙과 같음)

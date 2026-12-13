@@ -39,24 +39,37 @@ export default function EmailVerifyStep({ emailLabel, email, onEmailChange, emai
   const remaining = Math.max(0, Math.ceil((expiresAt - now) / 1000))
   const isExpired = isWaiting && remaining === 0
 
-  // 이메일을 고치면 보낸 인증번호는 쓸 수 없으므로 처음 상태로 돌린다
-  const handleEmailChange = (e) => {
-    onEmailChange(e.target.value.trim())
+  // 보낸 인증번호에 관한 상태를 처음으로 돌린다
+  const resetSend = () => {
     setSentTo(null)
     setCode('')
     sendCode.reset()
     verifyCode.reset()
   }
 
+  // 이메일을 고치면 보낸 인증번호는 쓸 수 없으므로 처음 상태로 돌린다
+  const handleEmailChange = (e) => {
+    onEmailChange(e.target.value.trim())
+    resetSend()
+  }
+
+  // 인증한 이메일을 바꾸려면 인증 토큰을 버리고 다시 인증한다
+  const handleReset = () => {
+    onVerified(null)
+    resetSend()
+  }
+
   const handleSend = () => {
+    // 서버의 유효 시간은 응답 전에 시작하므로 요청한 시각부터 샌다
+    const requestedAt = Date.now()
+
     sendCode.mutate(
       { email },
       {
         onSuccess: ({ expiresInSeconds }) => {
-          const current = Date.now()
           setSentTo(email)
-          setNow(current)
-          setExpiresAt(current + expiresInSeconds * 1000)
+          setNow(Date.now())
+          setExpiresAt(requestedAt + expiresInSeconds * 1000)
           setCode('')
           verifyCode.reset()
         },
@@ -83,7 +96,16 @@ export default function EmailVerifyStep({ emailLabel, email, onEmailChange, emai
           onChange={handleEmailChange}
           className={INPUT_STYLE}
         />
-        {!isVerified && (
+        {isVerified ? (
+          <Button
+            onClick={handleReset}
+            disabled={!email || isBusy}
+            variant="outline"
+            className="min-w-[112px] whitespace-nowrap"
+          >
+            이메일 변경
+          </Button>
+        ) : (
           <Button
             onClick={handleSend}
             disabled={!email || isBusy}
