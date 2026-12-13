@@ -1,14 +1,5 @@
 import { Clock, ImageIcon, Lock } from 'lucide-react'
-
-// 요일 이름. Date의 getDay()가 0(일요일)부터라 순서를 맞춘다
-const DAYS = ['일', '월', '화', '수', '목', '금', '토']
-
-// '12.20 (일) 18:00 마감'
-function toDeadlineText(deadlineDate, deadlineTime) {
-  const [, month, day] = deadlineDate.split('-')
-  const weekday = DAYS[new Date(`${deadlineDate}T00:00:00`).getDay()]
-  return `${month}.${day} (${weekday}) ${deadlineTime} 마감`
-}
+import { toDeadlineText } from '../../../../utils/date.js'
 
 // 3단계 ③: 참여자의 문제 목록에서 어떻게 보이는지 미리 보여 준다
 // - form: 모든 단계의 입력값. 여기서는 title, fieldNames, tags, settings만 보여 준다
@@ -22,7 +13,7 @@ export default function PublishPreview({ form }) {
 
       <article className="mt-4 overflow-hidden rounded-2xl border border-line">
         {/* 위: 임시 사진 자리, 공개 방식, 분야. 기업 사진을 올리는 기능이 생기면 바꾼다 */}
-        <div className="relative flex aspect-16/7.7 items-center justify-center bg-line text-muted">
+        <div className="relative flex aspect-[16/7.7] items-center justify-center bg-line text-muted">
           <ImageIcon size={40} strokeWidth={1.5} aria-hidden="true" />
           {visibility === 'private' && (
             <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-surface px-2.5 py-1 text-xs font-bold">
@@ -51,7 +42,7 @@ export default function PublishPreview({ form }) {
           <div className="mt-3 flex items-center justify-between border-t border-line pt-3 text-xs font-semibold text-muted">
             <span className="inline-flex items-center gap-1.5">
               <Clock size={14} aria-hidden="true" />
-              {deadlineDate ? toDeadlineText(deadlineDate, deadlineTime) : '마감일 미정'}
+              {deadlineDate ? toDeadlineText(new Date(`${deadlineDate}T${deadlineTime}:00`)) : '마감일 미정'}
             </span>
             <span>참여 0명</span>
           </div>

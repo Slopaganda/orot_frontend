@@ -34,6 +34,26 @@
   --color-label: #3A4450;
   --color-field: #D9DDE3;
   --color-error: #B42318;
+
+  /* 직무 분야 알약 (design/DESIGN.md 2장). bg 바탕, ink 글씨, line 테두리 */
+  --color-job-backend-bg: #EAEEF5;
+  --color-job-backend-ink: #223D6D;
+  --color-job-backend-line: #C5CFE2;
+  --color-job-frontend-bg: #E8F2EC;
+  --color-job-frontend-ink: #165832;
+  --color-job-frontend-line: #C0DACB;
+  --color-job-data-bg: #F0EDF9;
+  --color-job-data-ink: #4E358D;
+  --color-job-data-line: #D6CCEE;
+  --color-job-devops-bg: #E7F2F2;
+  --color-job-devops-ink: #0B5956;
+  --color-job-devops-line: #BCDAD9;
+  --color-job-ai-bg: #F9ECF2;
+  --color-job-ai-ink: #8C2F58;
+  --color-job-ai-line: #EECADA;
+  --color-job-security-bg: #EDEEF0;
+  --color-job-security-ink: #333D4C;
+  --color-job-security-line: #CBCFD5;
 }
 
 :root {

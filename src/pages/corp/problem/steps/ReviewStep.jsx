@@ -8,7 +8,8 @@ import NoticeBox from '../components/NoticeBox.jsx'
 import PublishPreview from '../components/PublishPreview.jsx'
 import ReviewCard from '../components/ReviewCard.jsx'
 import TagEditor from '../components/TagEditor.jsx'
-import { isPastDeadline, toDday } from '../utils/problemForm.js'
+import { parseDate, toDday } from '../../../../utils/date.js'
+import { isPastDeadline } from '../utils/problemForm.js'
 
 // 문제 출제 3단계: AI 분석 중 → 분야 → 기술 태그 → 게시 확인, 네 화면을 차례로 보여 준다
 // - form: 모든 단계의 입력값. 이 단계에서는 fieldNames, tags를 고치고,
@@ -123,7 +124,7 @@ export default function ReviewStep({ form, onChange, onSave, onMove, onPublish, 
           {...common}
           chip="게시 전 확인"
           title={'문제를 게시하기 전에\n마지막으로 확인해 주세요'}
-          bubble={deadlineDate && `마감 ${toDday(deadlineDate)}`}
+          bubble={deadlineDate && `마감 ${toDday(parseDate(deadlineDate))}`}
           onPrev={() => goView('tag')}
           nextLabel={publishing ? '게시 중...' : '게시하기'}
           onNext={publish}

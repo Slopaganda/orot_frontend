@@ -15,7 +15,12 @@ design/
    │  ├─ 01-main.html              ← 메인 (로그인 전)
    │  ├─ 02-login.html             ← 로그인
    │  ├─ 03-signup-1-email.html    ← 회원가입 1/2 · 이메일 인증
-   │  └─ 04-signup-2-info.html     ← 회원가입 2/2 · 비밀번호 · 닉네임 · 동의
+   │  ├─ 04-signup-2-info.html     ← 회원가입 2/2 · 비밀번호 · 닉네임 · 동의
+   │  ├─ 05-main.html              ← 메인 (로그인 후 · 헤더만 있는 빈 틀)
+   │  ├─ 06-problems.html          ← 실무 문제 목록 (검색 · 분야 · 공개 여부 필터, 정렬, 카드 목록)
+   │  ├─ 06-problems-tablet.html   ← 실무 문제 목록 · 태블릿 (카드 2열, 필터는 왼쪽 서랍)
+   │  ├─ 06-problems-mobile.html   ← 실무 문제 목록 · 모바일 (카드 1열, 필터는 왼쪽 서랍)
+   │  └─ 07-problem-detail.html    ← 실무 문제 상세 (문제 상황 · 요구사항, 마감 · 제한 시간, 출제 기업, 참여 확인 창)
    └─ corp/                        ← 기업
       ├─ 01-login.html             ← 로그인
       ├─ 02-signup-1-email.html    ← 회원가입 1/2 · 회사 이메일 인증
@@ -53,6 +58,21 @@ design/
 | `--color-point-line`  | `#C9D7EC` | 포인트 파랑 테두리                  |
 | `--color-point-light` | `#EEF3FA` | 포인트 파랑 배경                   |
 
+직무 분야 알약은 분야마다 색이 달라요. 분야마다 바탕(`bg`), 글씨(`ink`), 테두리(`line`) 세 가지를 `--color-job-분야-bg`, `-ink`, `-line` 이름으로 정했어요. 분야 이름은 `backend`, `frontend`, `data`, `devops`, `ai`, `security`예요.
+
+| 분야 | 바탕 | 글씨 | 테두리 |
+|----|----|----|----|
+| 백엔드 | `#EAEEF5` | `#223D6D` | `#C5CFE2` |
+| 프론트엔드 | `#E8F2EC` | `#165832` | `#C0DACB` |
+| 데이터 | `#F0EDF9` | `#4E358D` | `#D6CCEE` |
+| DevOps | `#E7F2F2` | `#0B5956` | `#BCDAD9` |
+| AI | `#F9ECF2` | `#8C2F58` | `#EECADA` |
+| 보안 | `#EDEEF0` | `#333D4C` | `#CBCFD5` |
+
+구직자 화면과 문제 출제 화면의 배경은 네 모서리에서 번지는 푸른 회색 그라데이션이에요. 색이 여러 개라 토큰으로 나누지 않고 `src/constants/backdrop.js`의 `BACKDROP` 한 곳에서 같이 써요.
+
+반응형 기준은 `md`(768px)와 `lg`(1024px)예요. 1024px 이상은 PC, 768~1023px은 태블릿, 그 아래는 모바일이에요. 구직자 화면은 세 가지를 모두 지원하고, 기업 출제 화면은 PC만 지원해요.
+
 ## 3. 공통 컴포넌트
 
 `src/components/`에 둬요. 이름과 쓰이는 곳만 정했고, 크기는 구현하면서 정해요.
@@ -66,7 +86,9 @@ design/
 - `EditorFrame`: 글 입력칸의 틀 (위쪽 도구 줄 + 입력칸). 도구 줄에 둘 내용은 쓰는 쪽이 정해요
 - `FieldLabel`: 입력칸 위의 이름 줄. 이름 옆에 작은 알약 표시(문구 + 색 `success`/`muted`)를 달 수 있어요
 - `Chip` / `Tag`: 분야 선택, 기술 태그
+- `FieldChip`: 직무 분야 알약 (분야별 색 + 작은 아이콘). 분야 이름·아이콘·색 연결은 `src/constants/fields.js`에 있어요
 - `TypingTitle`: 타자 치듯 한 글자씩 나타나는 제목. 글자 크기와 여백은 쓰는 쪽이 `className`으로 정해요
 - `ConfirmDialog`: 확인 창의 껍데기 (출제 나가기 확인, 게시 확인, 회원 탈퇴 확인). 문구와 버튼은 쓰는 쪽이 정해요
+- `Message`: 로딩·에러·빈 목록을 알리는 안내 칸 (실무 문제 목록, 상세). 글자와 버튼은 쓰는 쪽이 정해요
 
 아이콘은 `lucide-react`에서 필요한 것만 import해요. 디자인 HTML에 인라인 SVG로 들어 있는 아이콘도 같은 뜻의 lucide 아이콘으로 바꿔 써요(모양은 조금 달라질 수 있어요).
