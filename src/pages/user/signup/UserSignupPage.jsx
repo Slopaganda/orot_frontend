@@ -63,6 +63,10 @@ export default function UserSignupPage() {
           <Link to="/login" className="font-extrabold text-ink">
             로그인
           </Link>
+          {' · '}
+          <Link to="/corp/signup" className="font-extrabold text-ink">
+            기업 회원가입
+          </Link>
         </p>
       </div>
     </AuthSplitLayout>

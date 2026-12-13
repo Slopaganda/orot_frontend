@@ -24,9 +24,10 @@ const MEMBER_TABS = [
   { to: '/corp/login', label: '기업 회원' },
 ]
 
-// 회원 유형별 회원가입 링크. 기업 가입 화면을 만들면 COMPANY를 추가함
+// 회원 유형별 회원가입 링크
 const SIGNUP_LINKS = {
-  USER: { to: '/signup', label: '회원가입' },
+  USER: { to: '/signup', label: '일반 회원가입' },
+  COMPANY: { to: '/corp/signup', label: '기업 회원가입' },
 }
 
 // 구직자, 기업 로그인 폼
