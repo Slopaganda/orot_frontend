@@ -4,10 +4,11 @@ import { PenLine, Send } from 'lucide-react'
 import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx'
 import EditorFrame from '../../../components/ui/EditorFrame.jsx'
 import { usePracticeProblem, useSubmitPracticeAnswer } from '../../../hooks/usePractice.js'
-import { currentMemberId, readDraft, saveDraft } from '../../../utils/practiceDraft.js'
+import useAuthStore from '../../../stores/authStore.js'
+import { currentMemberId, memberIdFromToken, readDraft, saveDraft } from '../../../utils/practiceDraft.js'
 import PracticeLayout from './components/PracticeLayout.jsx'
 import ProblemView from './components/ProblemView.jsx'
-import { ErrorView, LoadingView } from './components/StatusView.jsx'
+import { EmptyView, ErrorView, LoadingView } from './components/StatusView.jsx'
 import { formatNumber, getErrorMessage, isLoginError } from './utils/practiceFormat.js'
 import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './utils/practiceStyle.js'
 
@@ -58,6 +59,11 @@ function SolveForm({ problem }) {
   const [content, setContent] = useState(() => readDraft(draftOwnerId, practiceProblemId))
   const [confirming, setConfirming] = useState(false)
 
+  // 지금 로그인한 회원. 다른 탭에서 다른 계정으로 로그인하면 이 탭의 토큰도 그 계정으로 바뀔 수 있다
+  const memberId = useAuthStore((state) => memberIdFromToken(state.accessToken))
+  // 화면을 열 때 회원을 몰랐다면(토큰 없음) 비교하지 않는다. 그때는 초안도 보관하지 않는다
+  const isOwnerChanged = draftOwnerId !== null && memberId !== draftOwnerId
+
   // 쓰는 대로 보관해 둔다 (새로고침해도 이 탭 안에서는 남는다)
   useEffect(() => {
     saveDraft(draftOwnerId, practiceProblemId, content)
@@ -73,6 +79,9 @@ function SolveForm({ problem }) {
   }
 
   const handleSubmit = () => {
+    // 확인 창을 누르는 순간 계정이 바뀌었을 수도 있어서, 보내기 직전에 한 번 더 확인한다
+    if (draftOwnerId !== null && currentMemberId() !== draftOwnerId) return
+
     submit.mutate(
       { practiceProblemId, content, draftOwnerId },
       {
@@ -82,6 +91,20 @@ function SolveForm({ problem }) {
         },
         onSettled: () => setConfirming(false),
       },
+    )
+  }
+
+  // 화면을 연 뒤 계정이 바뀌었으면, 앞 계정의 답안을 보여 주지도 내지도 않는다
+  if (isOwnerChanged) {
+    return (
+      <EmptyView
+        title="로그인한 계정이 바뀌었어요"
+        description="이 답안은 이전 계정에서 쓰던 것이라 보여 주지 않아요. 지금 계정으로 다시 시작해 주세요."
+      >
+        <Link to="/practice" className={PRIMARY_BUTTON}>
+          새 문제 받기
+        </Link>
+      </EmptyView>
     )
   }
 

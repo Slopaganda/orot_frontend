@@ -5,11 +5,11 @@ import useAuthStore from '../stores/authStore.js'
 
 const DRAFT_PREFIX = 'orot.practice.draft.'
 
-// 지금 로그인한 회원 번호. 액세스 토큰 가운데 조각(payload)의 sub 값이다
+// 액세스 토큰에서 회원 번호를 꺼낸다. 토큰 가운데 조각(payload)의 sub 값이다
 // 토큰이 없거나 읽지 못하면 null
-export function currentMemberId() {
+export function memberIdFromToken(token) {
   try {
-    const payload = useAuthStore.getState().accessToken?.split('.')[1]
+    const payload = token?.split('.')[1]
     if (!payload) return null
     // base64url → base64 로 바꿔서 읽는다
     const json = atob(payload.replace(/-/g, '+').replace(/_/g, '/'))
@@ -18,6 +18,11 @@ export function currentMemberId() {
   } catch {
     return null
   }
+}
+
+// 지금 로그인한 회원 번호. 없으면 null
+export function currentMemberId() {
+  return memberIdFromToken(useAuthStore.getState().accessToken)
 }
 
 // 보관 이름. 회원 번호를 넣어, 같은 탭에서 다른 사람이 로그인해도 앞사람 답안을 꺼내지 않게 한다
