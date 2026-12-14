@@ -6,11 +6,15 @@ import Markdown from './Markdown.jsx'
 const MAX_CONTENT_LENGTH = 20_000
 
 const prefixLines = (prefix) => (value, start, end) => {
-  const lineStart = value.lastIndexOf('\n', start - 1) + 1
-  const lines = value.slice(lineStart, end).split('\n')
-  const changed = lines.map((line) => prefix + line).join('\n')
+  const lineStart = start === 0 ? 0 : value.lastIndexOf('\n', start - 1) + 1
+  const lineEnd = end > start && value[end - 1] === '\n' ? end - 1 : end
+  const changed = value
+    .slice(lineStart, lineEnd)
+    .split('\n')
+    .map((line) => prefix + line)
+    .join('\n')
   return {
-    value: value.slice(0, lineStart) + changed + value.slice(end),
+    value: value.slice(0, lineStart) + changed + value.slice(lineEnd),
     start: start + prefix.length,
     end: lineStart + changed.length,
   }
@@ -25,8 +29,15 @@ const wrap = (before, after, placeholder) => (value, start, end) => {
   }
 }
 
+const fence = (value, start, end) => {
+  const last = value[end - 1] === '\n' ? end - 1 : end
+  const open = start === 0 || value[start - 1] === '\n' ? '```\n' : '\n```\n'
+  const close = last === value.length || value[last] === '\n' ? '\n```' : '\n```\n'
+  return wrap(open, close, '')(value, start, last)
+}
+
 const code = (value, start, end) =>
-  value.slice(start, end).includes('\n') ? wrap('```\n', '\n```', '')(value, start, end) : wrap('`', '`', '코드')(value, start, end)
+  value.slice(start, end).includes('\n') ? fence(value, start, end) : wrap('`', '`', '코드')(value, start, end)
 
 const TABLE_TEMPLATE = '| 항목 | 내용 |\n| --- | --- |\n|  |  |\n'
 const insertTable = (value, start, end) => {

@@ -22,7 +22,9 @@ export default function SubmissionEditPage() {
   const { submissionId } = useParams()
   const query = useSubmission(submissionId)
 
-  if (query.isPending) return <StatusScreen title="풀이를 불러오는 중이에요" />
+  if (query.data) {
+    return <SolveWorkspace key={submissionId} submission={query.data.submission} serverOffset={query.data.serverOffset} />
+  }
   if (query.isError) {
     return (
       <StatusScreen
@@ -31,6 +33,5 @@ export default function SubmissionEditPage() {
       />
     )
   }
-
-  return <SolveWorkspace key={submissionId} submission={query.data.submission} serverOffset={query.data.serverOffset} />
+  return <StatusScreen title="풀이를 불러오는 중이에요" />
 }

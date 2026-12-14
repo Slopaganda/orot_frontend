@@ -11,6 +11,7 @@ import {
 } from '../../../../hooks/useSubmission.js'
 import CancelDialog from '../dialogs/CancelDialog.jsx'
 import DoneDialog from '../dialogs/DoneDialog.jsx'
+import ExitFailedDialog from '../dialogs/ExitFailedDialog.jsx'
 import OneMinuteDialog from '../dialogs/OneMinuteDialog.jsx'
 import SubmitDialog from '../dialogs/SubmitDialog.jsx'
 import TimeoutDialog from '../dialogs/TimeoutDialog.jsx'
@@ -85,8 +86,19 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
     return () => window.removeEventListener('beforeunload', warn)
   }, [editable, autosave.dirty])
 
+  const [exiting, setExiting] = useState(false)
   const exit = async () => {
-    if (editable && autosave.dirty) await autosave.saveNow().catch(() => {})
+    if (editable && autosave.dirty) {
+      setExiting(true)
+      try {
+        await autosave.saveNow()
+      } catch {
+        setDialog('exitFailed')
+        return
+      } finally {
+        setExiting(false)
+      }
+    }
     navigate('/problems')
   }
 
@@ -107,6 +119,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   }
 
   const submit = async () => {
+    if (!editable) return
     try {
       const result = await submitMutation.mutateAsync({ submissionId, body })
       setSubmitted(result)
@@ -118,9 +131,10 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   const submitError = submitMutation.error ? errorMessage(submitMutation.error, '제출하지 못했어요. 잠시 후 다시 시도해 주세요.') : ''
 
   const cancelMutation = useCancelSubmission()
-  const cancel = () => cancelMutation.mutate(submissionId, { onSuccess: () => navigate('/problems', { replace: true }) })
+  const cancel = () => canCancel && cancelMutation.mutate(submissionId, { onSuccess: () => navigate('/problems', { replace: true }) })
 
   let activeDialog = dialog
+  if (ended && (dialog === 'submit' || dialog === 'cancel')) activeDialog = null
   if (isDraft && ended && !timeoutClosed && dialog !== 'done') activeDialog = 'timeout'
   else if (!dialog && editable && remaining <= ONE_MINUTE && !oneMinuteClosed) activeDialog = 'oneMinute'
 
@@ -279,6 +293,14 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           canceling={cancelMutation.isPending}
           error={cancelMutation.error ? errorMessage(cancelMutation.error, '취소하지 못했어요. 잠시 후 다시 시도해 주세요.') : ''}
           onConfirm={cancel}
+          onCancel={() => setDialog(null)}
+        />
+      )}
+      {activeDialog === 'exitFailed' && (
+        <ExitFailedDialog
+          retrying={exiting}
+          onRetry={exit}
+          onDiscard={() => navigate('/problems')}
           onCancel={() => setDialog(null)}
         />
       )}

@@ -20,6 +20,7 @@ export function useSubmission(submissionId) {
     enabled: Boolean(submissionId),
     retry: false,
     refetchOnWindowFocus: false,
+    gcTime: 0,
   })
 }
 

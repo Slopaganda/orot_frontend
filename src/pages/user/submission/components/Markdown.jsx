@@ -39,11 +39,11 @@ const COMPONENTS = {
   },
 }
 
-// 마크다운 글을 그린다 (remark-gfm으로 표 등 GitHub 문법 포함)
+// 마크다운 글을 그린다 (remark-gfm 포함). 외부로 요청이 나가지 않게 이미지는 그리지 않는다
 export default function Markdown({ children, className = '' }) {
   return (
     <div className={`break-keep ${className}`}>
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={COMPONENTS}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={COMPONENTS} disallowedElements={['img']}>
         {children}
       </ReactMarkdown>
     </div>
