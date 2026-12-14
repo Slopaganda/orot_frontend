@@ -56,9 +56,12 @@ function SolveForm({ problem }) {
 
   // 이 화면을 연 회원. 열어 둔 사이 다른 회원으로 바뀌어도 초안은 이 회원 것으로만 다룬다
   const [draftOwnerId] = useState(currentMemberId)
-  // 이 화면의 번호. 보관할 때마다 같이 적어, 늦게 끝난 제출이 다른 화면의 초안을 지우지 않게 한다
-  const [draftRev] = useState(newDraftRev)
-  const [content, setContent] = useState(() => readDraft(draftOwnerId, practiceProblemId))
+  // 열 때 꺼낸 초안 { rev, content }
+  const [restored] = useState(() => readDraft(draftOwnerId, practiceProblemId))
+  const [content, setContent] = useState(restored.content)
+  // 초안의 번호. 보관할 때마다 같이 적어, 늦게 끝난 제출이 다른 화면에서 새로 쓴 초안을 지우지 않게 한다
+  // 꺼낸 초안을 그대로 두면 그 번호를 이어 쓰고(제출이 끝나면 지워진다), 한 글자라도 고치면 새 번호로 바꾼다
+  const [draftRev, setDraftRev] = useState(() => restored.rev ?? newDraftRev())
   const [confirming, setConfirming] = useState(false)
 
   // 지금 로그인한 회원. 다른 탭에서 다른 계정으로 로그인하면 이 탭의 토큰도 그 계정으로 바뀔 수 있다
@@ -77,6 +80,8 @@ function SolveForm({ problem }) {
 
   const handleChange = (value) => {
     setContent(value)
+    // 꺼낸 초안을 처음 고치는 순간, 이제부터는 이 화면의 새 작업이다
+    if (draftRev === restored.rev) setDraftRev(newDraftRev())
     if (submit.isError) submit.reset()
   }
 

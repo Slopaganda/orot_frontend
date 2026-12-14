@@ -51,13 +51,14 @@ function parseDraft(raw) {
   return { rev: null, content: raw }
 }
 
-// 보관한 답안을 꺼낸다. 없거나 꺼내지 못하면 빈 글
+// 보관한 답안을 { rev, content }로 꺼낸다. 없거나 꺼내지 못하면 { rev: null, content: '' }
 export function readDraft(ownerId, practiceProblemId) {
+  const empty = { rev: null, content: '' }
   try {
     const key = draftKey(ownerId, practiceProblemId)
-    return (key && parseDraft(sessionStorage.getItem(key))?.content) ?? ''
+    return (key && parseDraft(sessionStorage.getItem(key))) ?? empty
   } catch {
-    return ''
+    return empty
   }
 }
 
