@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실무 문제 목록</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+</head>
+<body>
+<template id="tpl"><style>
+
+body{margin:0;background:#F6F7F9}
+a{color:inherit;text-decoration:none}
+.o{font-family:'Pretendard Variable',Pretendard,-apple-system,'Noto Sans KR',sans-serif;color:#121B23;background:#F6F7F9;word-break:keep-all;-webkit-font-smoothing:antialiased;font-size:14px}
+.o *{box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.hd{background:#fff;border-bottom:1px solid #E6E8EC;position:relative;z-index:10}
+.hd .bar{display:flex;align-items:center;gap:28px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo i{width:24px;height:24px;border-radius:50%;background:#121B23;color:#fff;font-style:normal;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.gnb{display:flex;gap:4px}
+.gnb a{position:relative;padding:0 12px;min-height:64px;display:flex;align-items:center;font-size:15px;font-weight:600;color:#5F6B78}
+.gnb a:hover{color:#121B23}
+.gnb a.on{color:#121B23;font-weight:800}
+.gnb a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:#121B23}
+.util{margin-left:auto;display:flex;align-items:center;gap:6px}
+.util .t{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#5F6B78;cursor:pointer}
+.util .t:hover,.util .t.on{background:#F1F3F5;color:#121B23}
+.cnt{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#D65A2B;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.card{background:#fff;border:1px solid #E6E8EC;border-radius:16px}
+.pad{padding:24px}
+.h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:0}
+.h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0}
+.h3{font-size:15px;font-weight:800;margin:0}
+.muted{color:#5F6B78}
+.small{font-size:12.5px;color:#5F6B78;line-height:1.6}
+.lab{display:block;font-size:13px;font-weight:700;color:#3A4450;margin:0 0 8px}
+.in{width:100%;min-height:46px;border-radius:10px;border:1px solid #D9DDE3;background:#fff;padding:0 14px;font:inherit;font-size:14.5px;color:#121B23;outline:none}
+.in:focus{border-color:#121B23;box-shadow:0 0 0 3px rgba(18,27,35,.08)}
+.in[readonly]{background:#F3F4F6;color:#5F6B78}
+.ta{width:100%;border-radius:10px;border:1px solid #D9DDE3;background:#fff;padding:14px;font:inherit;font-size:14px;line-height:1.7;color:#121B23;outline:none;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:10px;font:inherit;font-size:14.5px;font-weight:700;border:1px solid #D3D8DE;background:#fff;color:#121B23;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#F7F8FA}
+.btn.pr{background:#121B23;border-color:#121B23;color:#fff}
+.btn.pr:hover{background:#26313B}
+.btn.dg{color:#B42318;border-color:#F3C3BE}
+.btn.dg.pr{background:#B42318;border-color:#B42318;color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn.w{width:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;border:1px solid #E6E8EC;background:#fff;color:#3A4450;cursor:pointer}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#475260;background:#F1F3F6;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.tag.lock{color:#8A3A18;background:#FCEEE6}
+.pill{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.dd{font-weight:800;color:#D65A2B}
+.row{display:flex;align-items:center;gap:12px}
+.sec{margin-top:16px}
+.dash{border:1.5px dashed #CDD3DA;border-radius:12px;background:#FAFBFC}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-size:12.5px;font-weight:700;color:#5F6B78;padding:10px 12px;background:#F6F7F9;border-bottom:1px solid #E6E8EC}
+.tbl td{padding:12px;border-bottom:1px solid #EFF1F4;vertical-align:middle}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:#EFF1F4}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:transparent;color:#5F6B78}
+.foot{margin-top:56px;border-top:1px solid #E6E8EC;background:#fff}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:20px;padding-bottom:24px;font-size:12.5px;color:#5F6B78}
+.sr{position:absolute;left:-9999px}
+
+.o{background:transparent!important}
+body{background:radial-gradient(1200px 760px at 0% 0%,#E4EBFC 0%,rgba(228,235,252,0) 62%),radial-gradient(1100px 760px at 100% 100%,#EEE8FB 0%,rgba(238,232,251,0) 62%),#F5F6FA!important;min-height:100vh}
+.pg{min-height:100vh;background:radial-gradient(1200px 760px at 0% 0%,#E4EBFC 0%,rgba(228,235,252,0) 62%),radial-gradient(1100px 760px at 100% 100%,#EEE8FB 0%,rgba(238,232,251,0) 62%),#F5F6FA}
+.sh{background:#fff;border-radius:22px;box-shadow:0 20px 50px rgba(30,47,102,.08),0 0 0 1px rgba(18,27,35,.04)}
+.ttl{font-size:28px;font-weight:800;letter-spacing:-.035em;margin:0}
+.sub{margin:6px 0 0;font-size:14px;color:#5F6B78}
+.srch{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;background:#F5F6FA;border:1px solid transparent}
+.srch input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:14.5px}
+.tg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:8px;background:#F1F3F6;color:#5F6B78;font-size:12px;font-weight:700}
+.pvt{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:8px;background:#FCEEE6;color:#8A3A18;font-size:12px;font-weight:700}
+.dd{font-weight:800;color:#D65A2B}
+.bm{width:36px;height:36px;border-radius:10px;border:1px solid #E3E6EA;background:#fff;color:#5F6B78;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.bm.on{color:#D65A2B;border-color:#F3CDB8;background:#FCEEE6}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:#F1F3F6;gap:2px}
+.seg button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:#5F6B78;padding:7px 12px;border-radius:9px;cursor:pointer}
+.seg button.on{background:#fff;color:#121B23;box-shadow:0 1px 3px rgba(18,27,35,.10)}
+.pgn{display:flex;justify-content:center;gap:6px;margin-top:22px}
+.pgn a{min-width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700;color:#5F6B78;background:#fff;box-shadow:0 0 0 1px rgba(18,27,35,.06)}
+.pgn a.on{background:#121B23;color:#fff}
+.gh{position:relative;z-index:10;padding-top:22px}
+.ghb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.gp{display:flex;gap:2px;padding:5px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.34) 100%);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 32px rgba(30,47,102,.10),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+.gp a{display:inline-flex;align-items:center;justify-content:center;min-width:92px;height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;color:#5F6B78}
+.gp a:hover{color:#121B23;background:rgba(255,255,255,.45)}
+.gp a.on{background:#fff;color:#121B23;font-weight:800;box-shadow:0 2px 10px rgba(30,47,102,.12),0 0 0 1px rgba(18,27,35,.03)}
+.gr{display:flex;justify-content:flex-end;gap:8px}
+.gc{position:relative;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#3A4450;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.34) 100%);border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(30,47,102,.08),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.gd{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:#D65A2B;border:2px solid #fff}
+
+.lay{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,8fr);gap:32px;margin-top:24px;align-items:stretch}
+.sd{display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:14px 14px 12px;box-shadow:0 20px 50px rgba(30,47,102,.08),0 0 0 1px rgba(18,27,35,.04)}
+.sd .ttl{font-size:24px;padding:0 8px}
+.sd .sub{font-size:13px;line-height:1.55;padding:0 8px;margin-top:6px}
+.sd .srch{background:#F5F6FA;border:1px solid transparent;margin-top:16px;min-height:42px}
+.nv{display:flex;flex-direction:column;margin-top:16px}
+.nv a{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:600;color:#3A4450}
+.nv a:hover{background:#F5F6FA}
+.nv a.on{background:#F5F8FE;color:#121B23;font-weight:800;box-shadow:inset 0 0 0 1.5px #2F5597}
+.nv a span{font-size:13px;font-weight:700;color:#8A929B}
+.nv a.on span{color:#2F5597}
+.sdP{margin-top:14px;padding:14px 6px 0;border-top:1px solid #F1F3F6}
+.sdL{margin:0 0 6px 8px;font-size:12.5px;font-weight:800;color:#8A929B}
+.ck2{position:relative;display:flex;align-items:center;gap:10px;min-height:38px;padding:0 8px;border-radius:10px;font-size:14.5px;font-weight:700;color:#3A4450;cursor:pointer}
+.ck2:hover{background:#F5F6FA}
+.ck2 input{position:absolute;opacity:0;width:1px;height:1px}
+.ck2 i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid #C9CED6;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:900;color:transparent}
+.ck2 input:checked + i{background:#2F5597;border-color:#2F5597;color:#fff}
+.ck2 input:focus-visible + i{box-shadow:0 0 0 3px rgba(47,85,151,.25)}
+.ck2 span{margin-left:auto;font-size:11.5px;font-weight:700;color:#8A3A18;background:#FCEEE6;padding:2px 7px;border-radius:6px}
+.sdS{margin-top:auto;padding-top:12px;border-top:1px solid #F1F3F6}
+.sdS a{display:flex;align-items:center;justify-content:space-between;min-height:38px;padding:0 14px;border-radius:12px;font-size:14.5px;font-weight:600;color:#8A929B}
+.sdS a:hover{background:#F5F6FA;color:#3A4450}
+.sdS a span{font-size:12.5px;font-weight:700}
+.hdD{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.gridD{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-top:16px}
+.ec{display:flex;flex-direction:column}
+.ecT{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ecT .orb{position:absolute;border-radius:50%;background:rgba(255,255,255,.55)}
+.ecT .tile{position:relative;width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);box-shadow:0 14px 30px rgba(30,47,102,.14);display:flex;align-items:center;justify-content:center;color:#2F5597}
+.ecT .fl{position:absolute;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.85);box-shadow:0 6px 14px rgba(30,47,102,.10);font-size:11.5px;font-weight:800;color:#3A4450}
+.ecT .dd2{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:999px;background:#D65A2B;color:#fff;font-size:12px;font-weight:800}
+.ecT .dd2.lo{background:rgba(255,255,255,.9);color:#121B23}
+.ecT .bm{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.9)}
+.ecT .bm.on{background:#fff;color:#D65A2B;border-color:#fff}
+.ec h3{margin:8px 0 0;font-size:17.5px;font-weight:800;letter-spacing:-.025em;line-height:1.42;color:#121B23}
+.ec p.ds{margin:6px 0 0;font-size:13.5px;line-height:1.6;color:#5F6B78;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ecH{display:flex;align-items:center;gap:8px;margin-top:2px}
+.fc{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #D9E2F6;color:#2F5597;font-size:12px;font-weight:800}
+.ecH .co{font-size:14px;font-weight:700;color:#3A4450}
+.ecH .lg{flex:none;width:28px;height:28px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #E3E6EA;font-style:normal;font-size:10.5px;font-weight:900;color:#121B23;display:inline-flex;align-items:center;justify-content:center}
+.ecG{display:flex;flex-wrap:nowrap;overflow:hidden;gap:6px;margin-top:10px}
+.ecG > *{flex:none}
+.ecG .tg{background:#fff;box-shadow:inset 0 0 0 1px #E3E6EA}
+.ecF{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid rgba(18,27,35,.07);font-size:12.5px;font-weight:600;color:#8A929B}
+.ecM{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;font-weight:600;color:#8A929B}
+
+.nv a{justify-content:flex-start;gap:10px}
+.nv a svg{flex:none;color:#8A929B}
+.nv a.on svg{color:#2F5597}
+.sdP{margin-top:12px}
+.sdR{margin-top:auto;padding-top:10px;border-top:1px solid #F1F3F6;display:flex;justify-content:center}
+.sdR button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:13.5px;font-weight:700;color:#8A929B;cursor:pointer}
+.sdR button:hover{background:#F5F6FA;color:#3A4450}
+.ctl{display:flex;gap:8px;align-items:center}
+.dp{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 16px;border-radius:12px;border:0;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#121B23;box-shadow:0 4px 14px rgba(30,47,102,.06),0 0 0 1px rgba(18,27,35,.05);cursor:pointer}
+.dp svg{color:#8A929B}
+.vt{display:inline-flex;padding:4px;border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(30,47,102,.06),0 0 0 1px rgba(18,27,35,.05)}
+.vt button{width:34px;height:32px;border:0;border-radius:9px;background:transparent;color:#8A929B;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.vt button.on{background:#EEF3FA;color:#2F5597}
+.secE{display:flex;flex-direction:column}
+.gridE{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:18px;margin-top:18px}
+.pc2{position:relative;display:flex;flex-direction:column;padding:0 0 14px;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 14px 34px rgba(30,47,102,.07),0 0 0 1px rgba(18,27,35,.04);transition:box-shadow .15s ease,transform .15s ease}
+.pc2:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(30,47,102,.11),0 0 0 1px rgba(47,85,151,.18)}
+.pcTop{display:flex;align-items:center;justify-content:space-between}
+.fch{display:inline-flex;align-items:center;gap:5px;padding:4px 11px 4px 9px;border-radius:999px;font-size:12.5px;font-weight:800}
+.pc2 .bm{width:34px;height:34px;border-radius:10px}
+.pcCo{display:flex;align-items:center;gap:8px;margin-top:14px;padding:0 18px}
+.pc2 .ecT{border-radius:0;aspect-ratio:16/7.7}
+.ecT.ph{background:linear-gradient(180deg,#EDEFF4 0%,#E3E7EF 100%)}
+.ecT.ph .phI{color:#B4BCC9}
+.pc2 .dd2{background:#2F5597;color:#fff}
+.pc2 .bm{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95)}
+.pc2 .bm.on{background:#fff;color:#D65A2B}
+.pc2 h3,.pc2 .pcTg,.pc2 .pcF{margin-left:18px;margin-right:18px}
+.pcCo i{flex:none;width:26px;height:26px;border-radius:8px;background:#F5F6FA;box-shadow:inset 0 0 0 1px #E3E6EA;font-style:normal;font-size:10px;font-weight:900;color:#121B23;display:inline-flex;align-items:center;justify-content:center}
+.pcCo b{font-size:14px;font-weight:700;color:#3A4450}
+.pc2 h3{margin-top:6px;margin-bottom:0;font-size:18px;font-weight:800;letter-spacing:-.025em;line-height:1.42}
+.pcTg{display:flex;flex-wrap:nowrap;overflow:hidden;gap:6px;margin:14px 0 16px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.pc2 .pcTg{margin-top:12px;margin-bottom:14px}
+.pc2 .pcF{margin-top:auto}
+.pcTg > *{flex:none}
+.pcTg .tg{background:#F3F4FA;color:#3A4450;border-radius:999px;padding:4px 11px}
+.pcTg .pvt{border-radius:999px;padding:4px 11px}
+.pcF{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;border-top:1px solid #F1F3F6;font-size:12.5px;font-weight:600;color:#8A929B}
+.pcF span{display:inline-flex;align-items:center;gap:6px}
+.pgn a{border-radius:50%}
+
+
+.tR{display:flex;gap:10px;align-items:center}
+.tR .srch{flex:1;background:#fff;min-height:46px;box-shadow:0 4px 14px rgba(30,47,102,.06),0 0 0 1px rgba(18,27,35,.05)}
+.tR .srch svg{color:#8A929B}
+.flt{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 16px;border:0;border-radius:12px;background:#fff;font:inherit;font-size:14px;font-weight:700;color:#3A4450;box-shadow:0 4px 14px rgba(30,47,102,.06),0 0 0 1px rgba(18,27,35,.05);cursor:pointer}
+.fcs{display:flex;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.fcs::-webkit-scrollbar{display:none}
+.fcs a{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:#fff;font-size:14px;font-weight:600;color:#3A4450;box-shadow:0 0 0 1px rgba(18,27,35,.07)}
+.fcs a.on{background:#F5F8FE;color:#121B23;font-weight:800;box-shadow:inset 0 0 0 1.5px #2F5597}
+.hdD{margin-top:22px;align-items:center}
+.cntT{margin:0;font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1.2}
+.cntT span{color:#2F5597}
+.gridE{grid-template-rows:none!important;flex:none!important}
+.pgn{margin-top:24px}
+
+.hdD{margin-top:0}
+.tR{justify-content:space-between;margin-top:16px}
+.flt em{font-style:normal;margin-left:2px;padding:2px 9px;border-radius:999px;background:#F5F8FE;color:#2F5597;box-shadow:inset 0 0 0 1px #D9E2F6;font-size:12.5px;font-weight:800}
+.flt,.dp{min-height:42px}
+.dw{position:fixed;inset:0;z-index:50}
+.dwBg{position:absolute;inset:0;background:rgba(18,27,35,.32)}
+.dwP{position:absolute;left:0;top:0;bottom:0;width:300px;border-radius:0 22px 22px 0;padding:16px 14px 14px;overflow:auto}
+.dwH{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 14px 8px}
+.dwH b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.dwX{width:36px;height:36px;border:0;border-radius:10px;background:#F5F6FA;color:#3A4450;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+
+.t .wrap{padding:0 24px}
+.t .gp a{min-width:0;height:38px;padding:0 13px;font-size:13.5px}
+.t .gc{width:40px;height:40px}
+.t main.wrap{padding-top:26px;padding-bottom:36px}
+.t .dwP{bottom:auto;height:min(1024px,100%)}
+.t .gridE{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+
+.tR .seg{background:#fff;box-shadow:0 4px 14px rgba(30,47,102,.06),0 0 0 1px rgba(18,27,35,.05)}
+.tR .seg button.on{background:#F1F3F6;box-shadow:none}
+.m .tR .seg button{padding:7px 9px;font-size:12.5px}
+.m .flt{padding:0 12px}
+</style>
+
+<div class="o pg t">
+<header class="gh"><div class="wrap ghb" style="max-width:1360px"><a href="06-problems.html" class="logo"><i>O</i>Orot</a><nav class="gp" aria-label="주 메뉴"><a href="06-problems.html" class="on" aria-current="page">문제 목록</a><a href="OPractice.dc.html">연습 문제</a><a href="OHex.dc.html">육각형</a><a href="OSpace.dc.html">내 공간</a></nav><div class="gr"><button class="gc" aria-label="알림 3개"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 4.5 1.6 6.3 2.2 7H3.8c.6-.7 2.2-2.5 2.2-7z"></path><path d="M10 20.2a2.2 2.2 0 0 0 4 0"></path></svg><span class="gd"></span></button><a href="OMy.dc.html" class="gc" aria-label="마이페이지"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a></div></div></header>
+<main class="wrap"><div class="hdD"><h1 class="cntT">전체 문제 <span>56</span></h1></div><div class="tR"><button class="flt" data-on-click="{{opn}}" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg><b>필터</b></button><div class="seg" role="group" aria-label="정렬"><button class="on" aria-pressed="true">마감 임박순</button><button aria-pressed="false">최신순</button></div></div><div class="gridE"><article class="pc2"><a href="07-problem-detail.html" class="ecT ph" aria-label="CI/CD 배포 지연 병목 진단"><svg class="phI" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m4 18 5-5 4 4 3-3 4 4"></path></svg><span class="pvt" style="position:absolute;right:12px;top:12px;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.92);color:#3A4450"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>비공개</span><span class="fch" style="position:absolute;left:12px;bottom:12px;background:#E7F2F2;color:#0B5956;border:1px solid #BCDAD9;box-shadow:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1.4-9.8A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18z"></path></svg>DevOps</span></a>
+<div class="pcCo"><b>스택랩</b></div>
+<a href="07-problem-detail.html"><h3>CI/CD 배포 지연 병목 진단</h3></a>
+<div class="pcTg"><span class="tg">#Docker</span><span class="tg">#GitHub Actions</span></div>
+<div class="pcF"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>12.10 (목) 18:00 마감</span><span>참여 35명</span></div></article><article class="pc2"><a href="07-problem-detail.html" class="ecT ph" aria-label="결제 장애 원인 분석과 재발 방지 설계"><svg class="phI" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m4 18 5-5 4 4 3-3 4 4"></path></svg><span class="fch" style="position:absolute;left:12px;bottom:12px;background:#EAEEF5;color:#223D6D;border:1px solid #C5CFE2;box-shadow:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg>백엔드</span></a>
+<div class="pcCo"><b>(주)클라우드웍스</b></div>
+<a href="07-problem-detail.html"><h3>결제 장애 원인 분석과 재발 방지 설계</h3></a>
+<div class="pcTg"><span class="tg">#Spring</span><span class="tg">#Kafka</span></div>
+<div class="pcF"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>12.11 (금) 18:00 마감</span><span>참여 42명</span></div></article><article class="pc2"><a href="07-problem-detail.html" class="ecT ph" aria-label="인증 토큰 탈취 대응 시나리오"><svg class="phI" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m4 18 5-5 4 4 3-3 4 4"></path></svg><span class="pvt" style="position:absolute;right:12px;top:12px;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.92);color:#3A4450"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>비공개</span><span class="fch" style="position:absolute;left:12px;bottom:12px;background:#EDEEF0;color:#333D4C;border:1px solid #CBCFD5;box-shadow:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path></svg>보안</span></a>
+<div class="pcCo"><b>시큐원</b></div>
+<a href="07-problem-detail.html"><h3>인증 토큰 탈취 대응 시나리오</h3></a>
+<div class="pcTg"><span class="tg">#JWT</span><span class="tg">#OAuth</span></div>
+<div class="pcF"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>12.12 (토) 18:00 마감</span><span>참여 21명</span></div></article><article class="pc2"><a href="07-problem-detail.html" class="ecT ph" aria-label="상품 목록 렌더링 성능 개선안"><svg class="phI" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m4 18 5-5 4 4 3-3 4 4"></path></svg><span class="pvt" style="position:absolute;right:12px;top:12px;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.92);color:#3A4450"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>비공개</span><span class="fch" style="position:absolute;left:12px;bottom:12px;background:#E8F2EC;color:#165832;border:1px solid #C0DACB;box-shadow:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M7 6.5h.01M10 6.5h.01"></path></svg>프론트엔드</span></a>
+<div class="pcCo"><b>숍나우</b></div>
+<a href="07-problem-detail.html"><h3>상품 목록 렌더링 성능 개선안</h3></a>
+<div class="pcTg"><span class="tg">#React</span><span class="tg">#Next.js</span></div>
+<div class="pcF"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>12.13 (일) 18:00 마감</span><span>참여 27명</span></div></article><article class="pc2"><a href="07-problem-detail.html" class="ecT ph" aria-label="일 1억 건 주문 로그 조회 성능 개선"><svg class="phI" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m4 18 5-5 4 4 3-3 4 4"></path></svg><span class="fch" style="position:absolute;left:12px;bottom:12px;background:#F0EDF9;color:#4E358D;border:1px solid #D6CCEE;box-shadow:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"></path><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg>데이터</span></a>
+<div class="pcCo"><b>데이터브릿지</b></div>
+<a href="07-problem-detail.html"><h3>일 1억 건 주문 로그 조회 성능 개선</h3></a>
+<div class="pcTg"><span class="tg">#SQL</span><span class="tg">#BigQuery</span></div>
+<div class="pcF"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>12.15 (화) 18:00 마감</span><span>참여 18명</span></div></article><article class="pc2"><a href="07-problem-detail.html" class="ecT ph" aria-label="추천 모델 응답 지연 개선"><svg class="phI" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m4 18 5-5 4 4 3-3 4 4"></path></svg><span class="fch" style="position:absolute;left:12px;bottom:12px;background:#F9ECF2;color:#8C2F58;border:1px solid #EECADA;box-shadow:none;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect><rect x="9.5" y="9.5" width="5" height="5" rx="1"></rect><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"></path></svg>AI</span></a>
+<div class="pcCo"><b>컨텍스트AI</b></div>
+<a href="07-problem-detail.html"><h3>추천 모델 응답 지연 개선</h3></a>
+<div class="pcTg"><span class="tg">#LLM</span><span class="tg">#Python</span></div>
+<div class="pcF"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>12.18 (금) 18:00 마감</span><span>참여 12명</span></div></article></div><nav class="pgn"><a href="#">‹</a><a href="#" class="on">1</a><a href="#">2</a><a href="#">3</a><a href="#">›</a></nav></main>
+<div class="dw" style="display:{{dwD}}"><div class="dwBg" data-on-click="{{cls}}"></div><aside class="sd dwP" role="dialog" aria-label="필터"><div class="dwH"><b>필터</b><button class="dwX" data-on-click="{{cls}}" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div><div class="srch" style="margin-top:0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8A929B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 20 20"></path></svg><input placeholder="문제, 기업, 기술 검색" aria-label="검색"></div>
+<nav class="nv" aria-label="직무 분야"><a href="#" class="on"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>전체</a><a href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg>백엔드</a><a href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M7 6.5h.01M10 6.5h.01"></path></svg>프론트엔드</a><a href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"></path><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg>데이터</a><a href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1.4-9.8A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18z"></path></svg>DevOps</a><a href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect><rect x="9.5" y="9.5" width="5" height="5" rx="1"></rect><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"></path></svg>AI</a><a href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path></svg>보안</a></nav>
+<div class="sdP"><p class="sdL">풀이 방식</p><label class="ck2"><input type="checkbox" checked=""><i aria-hidden="true">✓</i>공개 문제</label><label class="ck2"><input type="checkbox" checked=""><i aria-hidden="true">✓</i>비공개 문제</label></div>
+<div class="sdR"><button><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg>필터 초기화</button></div></aside></div>
+</div></template>
+<div id="app"></div>
+<script>
+/* 작은 렌더러: 디자인 캔버스용 {{값}} 템플릿을 그대로 돌려요. 개발 때는 React 컴포넌트로 옮기면 돼요. */
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(o){Object.assign(this.state,o);__schedule()}}
+let __comp,__tpl,__root,__handlers={},__queued=false;
+function __esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function __schedule(){if(__queued)return;__queued=true;requestAnimationFrame(()=>{__queued=false;__render()})}
+function __morph(a,b){
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b.cloneNode(true));return}
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  if(a.nodeType!==1)return;
+  for(const at of [...a.attributes]) if(!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+  for(const at of [...b.attributes]) if(a.getAttribute(at.name)!==at.value) a.setAttribute(at.name,at.value);
+  const ac=[...a.childNodes],bc=[...b.childNodes];
+  for(let i=0;i<bc.length;i++){ if(i<ac.length) __morph(ac[i],bc[i]); else a.appendChild(bc[i].cloneNode(true)); }
+  for(let i=ac.length-1;i>=bc.length;i--) a.removeChild(ac[i]);
+}
+function __render(){
+  const v=__comp.renderVals(); __handlers={};
+  const html=__tpl.replace(/\{\{\s*(\w+)\s*\}\}/g,(m,k)=>{const x=v[k]; if(typeof x==='function'){__handlers[k]=x;return k} return __esc(x)});
+  const t=document.createElement('div'); t.innerHTML=html;
+  if(!__root.firstChild){__root.innerHTML=html}else{__morph(__root,t)}
+  __root.querySelectorAll('input[value]').forEach(el=>{const a=el.getAttribute('value'); if(el.value!==a) el.value=a});
+}
+function __on(type,attr){__root.addEventListener(type,e=>{const t=e.target.closest('['+attr+']'); if(!t)return; const f=__handlers[t.getAttribute(attr)]; if(f) f(e)})}
+window.addEventListener('DOMContentLoaded',()=>{
+  __root=document.getElementById('app'); __tpl=document.getElementById('tpl').innerHTML;
+  __on('click','data-on-click'); __on('input','data-on-change'); __on('keydown','data-on-keydown');
+  __comp=new Component({}); __render();
+});
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state={ o:false }; }
+  h(k,fn){ return this[k]||(this[k]=fn); }
+  renderVals(){ const v={}; v.dwD=this.state.o?'block':'none'; v.opn=this.h('_o',()=>this.setState({o:true})); v.cls=this.h('_c',()=>this.setState({o:false})); return v; }
+}
+</script>
+</body>
+</html>

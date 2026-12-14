@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 28 475 288" font-family="Pretendard, -apple-system, sans-serif">
+<style>
+.mas{animation:float 3.4s ease-in-out infinite}
+.board{animation:tilt 3.8s ease-in-out infinite;transform-origin:302px 215px}
+.eyes{animation:blink 4.6s infinite;transform-origin:70px 65px}
+.bar{animation:bar 1.6s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+.laser{animation:sweep 2.3s cubic-bezier(.45,.05,.55,.95) infinite}
+.fb1{animation:bob 3.1s ease-in-out infinite}
+.fb2{animation:bob 2.6s ease-in-out .6s infinite}
+.fb3{animation:bob 2.2s ease-in-out 1.1s infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes tilt{0%,100%{transform:translateY(2px) rotate(-3deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bar{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@keyframes sweep{0%{transform:translateY(0);opacity:0}15%,85%{opacity:1}100%{transform:translateY(112px);opacity:0}}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B82F6" stop-opacity="0"/><stop offset=".25" stop-color="#3B82F6"/><stop offset=".5" stop-color="#93C5FD"/><stop offset=".75" stop-color="#3B82F6"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></linearGradient>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1D4ED8" flood-opacity=".18"/></filter>
+</defs>
+<g class="mas"><g filter="url(#soft)"><svg x="80" y="94" width="150" height="171" viewBox="0 0 140 160" fill="none" overflow="visible"><defs><radialGradient id="mascotBodyGrad" cx="38%" cy="24%" r="72%"><stop offset="0%" stop-color="#FFFFFF"></stop><stop offset="68%" stop-color="#F4F7FF"></stop><stop offset="100%" stop-color="#D6E2FF"></stop></radialGradient><linearGradient id="bootGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3B82F6"></stop><stop offset="100%" stop-color="#1D4ED8"></stop></linearGradient><linearGradient id="armGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"></stop><stop offset="100%" stop-color="#DCE6FF"></stop></linearGradient></defs><ellipse cx="70" cy="150" rx="34" ry="6" fill="rgba(30, 64, 175, 0.16)"></ellipse><path d="M27 88C16 92 14 105 24 110C31 113 38 106 40 98" fill="url(#armGrad)" stroke="#C7D7FE" stroke-width="1.5"></path><path d="M113 88C124 92 126 105 116 110C109 113 102 106 100 98" fill="url(#armGrad)" stroke="#C7D7FE" stroke-width="1.5"></path><path d="M34 78C34 46 47 26 57 18C61 15 65 21 67 28C72 25 79 25 84 28C88 20 94 14 98 18C105 26 106 50 106 78C106 108 98 128 70 128C42 128 34 108 34 78Z" fill="url(#mascotBodyGrad)" stroke="#E0E7FF" stroke-width="1.5"></path><ellipse cx="48" cy="75" rx="5.5" ry="3" fill="#93C5FD" opacity="0.55"></ellipse><ellipse cx="92" cy="75" rx="5.5" ry="3" fill="#93C5FD" opacity="0.55"></ellipse><g><g class="eyes"><rect x="55" y="59" width="6.5" height="12" rx="3.25" fill="#0F172A"></rect><rect x="78.5" y="59" width="6.5" height="12" rx="3.25" fill="#0F172A"></rect></g></g><circle cx="57.3" cy="62.5" r="1.5" fill="#FFFFFF"></circle><circle cx="80.8" cy="62.5" r="1.5" fill="#FFFFFF"></circle><path d="M47 123H64V139C64 142.5 61 145 57.5 145H46C42.5 145 40 142.5 40 139.5C40 135.5 43 132 47 132V123Z" fill="url(#bootGrad)"></path><path d="M76 123H93V132C97 132 100 135.5 100 139.5C100 142.5 97.5 145 94 145H82.5C79 145 76 142.5 76 139V123Z" fill="url(#bootGrad)"></path><path d="M45 136.5H56" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" opacity="0.8"></path><path d="M81 136.5H92" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" opacity="0.8"></path></svg></g></g>
+<g class="board">
+<rect x="204" y="137" width="196" height="156" rx="20" fill="#FFFFFF" fill-opacity=".82" stroke="#DBEAFE" filter="url(#soft)"/>
+<circle cx="222" cy="159" r="4" fill="#3B82F6"/><circle cx="235" cy="159" r="4" fill="#A5B4FC"/><circle cx="248" cy="159" r="4" fill="#7DD3FC"/>
+<rect x="329" y="150" width="57" height="19" rx="6" fill="#DBEAFE"/><text x="357.5" y="163" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1D4ED8">AI SCAN</text>
+<rect x="218" y="184" width="168" height="56" rx="10" fill="#EFF6FF" stroke="#DBEAFE"/>
+<rect class="bar" style="animation-delay:0s" x="226" y="214" width="12" height="22" rx="4" fill="#93C5FD"/><rect class="bar" style="animation-delay:0.2s" x="244" y="198" width="12" height="38" rx="4" fill="#3B82F6"/><rect class="bar" style="animation-delay:0.4s" x="262" y="208" width="12" height="28" rx="4" fill="#818CF8"/><rect class="bar" style="animation-delay:0.6s" x="280" y="192" width="12" height="44" rx="4" fill="#2563EB"/><rect class="bar" style="animation-delay:0.8s" x="298" y="204" width="12" height="32" rx="4" fill="#38BDF8"/>
+<text x="376" y="216" text-anchor="end" font-size="10" font-weight="800" fill="#1E40AF">BATCH</text>
+<text x="218" y="272" font-size="11" font-weight="700" fill="#1E3A8A" fill-opacity=".75">분야 · 태그 찾는 중</text>
+<text x="386" y="272" text-anchor="end" font-size="11" font-weight="700" fill="#2563EB">···</text>
+<rect class="laser" x="204" y="158" width="196" height="3" fill="url(#beam)"/>
+</g>
+<g class="fb2"><rect x="436" y="282" width="68" height="28" rx="12" fill="#FFFFFF" stroke="#BFDBFE" filter="url(#soft)"/><text x="470.0" y="301" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1D4ED8">#React</text></g>
+<g class="fb3"><rect x="54" y="40" width="58" height="28" rx="12" fill="#FFFFFF" stroke="#BFDBFE" filter="url(#soft)"/><text x="83.0" y="59" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1D4ED8">#Java</text></g>
+<circle class="fb2" cx="65" cy="295" r="5" fill="#818CF8"/>
+<circle class="fb1" cx="396" cy="48" r="4" fill="#60A5FA"/>
+</svg>

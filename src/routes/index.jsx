@@ -1,11 +1,18 @@
 import { Route, Routes } from 'react-router-dom'
 import LandingPage from '../pages/landing/LandingPage.jsx'
+import UserLayout from '../components/layout/UserLayout.jsx'
+import CorpLayout from '../components/layout/CorpLayout.jsx'
+import UserMainPage from '../pages/user/main/UserMainPage.jsx'
+import ProblemDetailPage from '../pages/user/problem/ProblemDetailPage.jsx'
 import ProblemListPage from '../pages/user/problem/ProblemListPage.jsx'
 import SubmissionEditPage from '../pages/user/submission/SubmissionEditPage.jsx'
 import CorpDashboardPage from '../pages/corp/dashboard/CorpDashboardPage.jsx'
+import CompanyInfoPage from '../pages/corp/info/CompanyInfoPage.jsx'
 import ProblemFormPage from '../pages/corp/problem/ProblemFormPage.jsx'
 import UserLoginPage from '../pages/user/login/UserLoginPage.jsx'
 import CorpLoginPage from '../pages/corp/login/CorpLoginPage.jsx'
+import UserSignupPage from '../pages/user/signup/UserSignupPage.jsx'
+import CorpSignupPage from '../pages/corp/signup/CorpSignupPage.jsx'
 
 // 전체 화면 주소 모음
 export default function AppRoutes() {
@@ -15,13 +22,24 @@ export default function AppRoutes() {
 
       {/* 구직자 화면 */}
       <Route path="/login" element={<UserLoginPage />} />
-      <Route path="/problems" element={<ProblemListPage />} />
       <Route path="/submissions/:submissionId/edit" element={<SubmissionEditPage />} />
+      <Route path="/signup" element={<UserSignupPage />} />
+      {/* 헤더가 있는 유저 화면. */}
+      <Route element={<UserLayout />}>
+        <Route path="/main" element={<UserMainPage />} />
+        <Route path="/problems" element={<ProblemListPage />} />
+        <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
+      </Route>
 
-      {/* 기업 화면은 /corp 아래로 모음 */}
+      {/* 기업 화면 */}
       <Route path="/corp">
         <Route path="login" element={<CorpLoginPage />} />
-        <Route path="dashboard" element={<CorpDashboardPage />} />
+        <Route path="signup" element={<CorpSignupPage />} />
+        {/* 헤더가 있는 기업 화면. */}
+        <Route element={<CorpLayout />}>
+          <Route path="dashboard" element={<CorpDashboardPage />} />
+          <Route path="info" element={<CompanyInfoPage />} />
+        </Route>
         <Route path="problem/new" element={<ProblemFormPage />} />
         <Route path="problem/:problemId" element={<ProblemFormPage />} />
       </Route>
