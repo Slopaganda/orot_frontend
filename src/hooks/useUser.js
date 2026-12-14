@@ -21,8 +21,10 @@ export function useUpdateMyProfile() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: updateMyProfile,
-    // 저장에 성공하면 프로필을 다시 조회하게 한다. 끝날 때까지 기다리지 않는다
-    onSuccess: () => {
+    // 저장에 성공하면 받은 프로필로 캐시를 먼저 바꾸고, 다시 조회하게 한다. 끝날 때까지 기다리지 않는다
+    // 다시 조회가 실패해도 화면은 저장된 닉네임을 기준으로 남는다
+    onSuccess: (savedProfile) => {
+      queryClient.setQueryData(['my-profile'], savedProfile)
       queryClient.invalidateQueries({ queryKey: ['my-profile'] })
     },
   })
