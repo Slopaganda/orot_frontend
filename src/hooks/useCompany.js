@@ -16,11 +16,7 @@ export function useUpdateMyCompany() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: updateMyCompany,
-    // 저장 응답이 최신 정보라서, 다시 조회하지 않고 화면이 보는 값을 바꾼다
-    onSuccess: async (company) => {
-      // 조회 중이던 이전 응답이 늦게 와서 덮어쓰지 않게 먼저 멈춘다
-      await queryClient.cancelQueries({ queryKey: ['my-company'] })
-      queryClient.setQueryData(['my-company'], company)
-    },
+    // 기존 기업 정보를 무효화 시키고 다시 조회한다
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['my-company'] }),
   })
 }
