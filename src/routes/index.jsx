@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import LandingPage from '../pages/landing/LandingPage.jsx'
 import ProblemListPage from '../pages/user/problem/ProblemListPage.jsx'
+import SubmissionEditPage from '../pages/user/submission/SubmissionEditPage.jsx'
 import CorpDashboardPage from '../pages/corp/dashboard/CorpDashboardPage.jsx'
 import ProblemFormPage from '../pages/corp/problem/ProblemFormPage.jsx'
 import UserLoginPage from '../pages/user/login/UserLoginPage.jsx'
@@ -15,6 +16,7 @@ export default function AppRoutes() {
       {/* 구직자 화면 */}
       <Route path="/login" element={<UserLoginPage />} />
       <Route path="/problems" element={<ProblemListPage />} />
+      <Route path="/submissions/:submissionId/edit" element={<SubmissionEditPage />} />
 
       {/* 기업 화면은 /corp 아래로 모음 */}
       <Route path="/corp">
