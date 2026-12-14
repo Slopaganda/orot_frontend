@@ -110,16 +110,18 @@ export default function CompanyIntroForm({ company }) {
       </div>
 
       {/* 저장 확인 창: 저장 버튼을 누르면 상태에 맞는 문구로 먼저 묻는다 */}
-      {asking && (
-        <SaveConfirmDialog
-          status={company.verificationStatus}
-          onConfirm={handleConfirm}
-          onCancel={() => setAsking(false)}
-        />
-      )}
+      {asking &&
+        createPortal(
+          <SaveConfirmDialog
+            status={company.verificationStatus}
+            onConfirm={handleConfirm}
+            onCancel={() => setAsking(false)}
+          />,
+          document.body,
+        )}
 
       {/* 저장 완료 창. 닫으면 저장 요청의 성공 상태를 지운다 */}
-      {/* createPortal: 이 창만 폼 안이 아니라 화면 맨 바깥(document.body)에 그린다. */}
+      {/* createPortal: 두 창은 폼 안이 아니라 화면 맨 바깥(document.body)에 그린다. 폼이 숨겨져도 창은 보인다 */}
       {save.isSuccess &&
         createPortal(
           <ConfirmDialog id="saved-dialog" title="저장이 완료됐어요" onCancel={save.reset}>
