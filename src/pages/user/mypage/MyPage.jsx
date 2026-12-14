@@ -31,7 +31,8 @@ export default function MyPage() {
         </Message>
       )}
 
-      {data && <ProfileForm profile={data} />}
+      {/* 이메일이 바뀌면(다른 계정으로 바뀜) 입력칸과 중복 확인 결과를 새로 만든다. 앞 계정에서 고친 값이 새 계정에 저장되지 않게 */}
+      {data && <ProfileForm key={data.email} profile={data} />}
 
       {/* 풀이 내역은 프로필과 따로 불러온다. 프로필을 불러온 뒤에 보여 준다 */}
       {data && <SolutionHistory />}
