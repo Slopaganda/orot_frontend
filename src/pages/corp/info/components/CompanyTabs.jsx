@@ -14,6 +14,7 @@ const TABS = [
 // - company: 내 기업 정보 응답
 export default function CompanyTabs({ company }) {
   const { verificationStatus, updatedAt } = company
+
   // 마지막 저장 안내. 인증 전이면 저장한 적이 없다
   const savedText =
     verificationStatus === 'NOT_REQUESTED'
