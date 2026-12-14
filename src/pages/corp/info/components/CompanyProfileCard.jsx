@@ -1,5 +1,6 @@
 import { Building2, Upload } from 'lucide-react'
 import { toBusinessNumberText } from '../utils/businessNumber.js'
+import { toImageUrl } from '../../../../utils/imageUrl.js'
 
 // 왼쪽의 기업 카드. 대표 이미지, 기업명, 사업자등록번호를 보여 준다
 // PC는 위에서 아래로, 태블릿·모바일은 이미지를 작게 왼쪽에 두고 이름을 그 옆에 놓는다
@@ -11,7 +12,7 @@ export default function CompanyProfileCard({ company }) {
     <aside className="grid grid-cols-[92px_minmax(0,1fr)] gap-x-3.5 overflow-hidden rounded-[22px] bg-surface px-3.5 pt-3.5 shadow-sm ring-1 ring-ink/5 md:grid-cols-[132px_minmax(0,1fr)] md:gap-x-5 md:px-4.5 md:pt-4.5 lg:sticky lg:top-28 lg:block lg:px-0 lg:pt-0 lg:text-center">
       <div className="row-span-2 flex aspect-16/10 items-center justify-center self-center overflow-hidden rounded-xl bg-canvas text-muted lg:mx-5 lg:mt-5 lg:rounded-2xl">
         {imageUrl ? (
-          <img src={imageUrl} alt={`${companyName} 대표 이미지`} className="h-full w-full object-cover" />
+          <img src={toImageUrl(imageUrl)} alt={`${companyName} 대표 이미지`} className="h-full w-full object-cover" />
         ) : (
           <Building2 aria-hidden="true" size={40} strokeWidth={1.5} />
         )}
