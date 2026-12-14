@@ -3,8 +3,9 @@ import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
 import { useMyProfile } from '../../../hooks/useUser.js'
 import ProfileForm from './components/ProfileForm.jsx'
+import SolutionHistory from './components/SolutionHistory.jsx'
 
-// 마이페이지 (/mypage). 지금은 내 정보(이메일, 닉네임)만 있고, 풀이 내역은 이 아래에 붙일 예정이다
+// 마이페이지 (/mypage). 위에 내 정보(이메일, 닉네임), 아래에 내 풀이 내역을 둔다
 export default function MyPage() {
   const { data, isPending, isError, error, refetch } = useMyProfile()
   const status = error?.response?.status
@@ -31,6 +32,9 @@ export default function MyPage() {
       )}
 
       {data && <ProfileForm profile={data} />}
+
+      {/* 풀이 내역은 프로필과 따로 불러온다. 프로필을 불러온 뒤에 보여 준다 */}
+      {data && <SolutionHistory />}
     </div>
   )
 }
