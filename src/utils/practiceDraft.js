@@ -7,7 +7,7 @@ const DRAFT_PREFIX = 'orot.practice.draft.'
 
 // 지금 로그인한 회원 번호. 액세스 토큰 가운데 조각(payload)의 sub 값이다
 // 토큰이 없거나 읽지 못하면 null
-function currentMemberId() {
+export function currentMemberId() {
   try {
     const payload = useAuthStore.getState().accessToken?.split('.')[1]
     if (!payload) return null
@@ -20,17 +20,18 @@ function currentMemberId() {
   }
 }
 
-// 보관 이름에 회원 번호를 넣어, 같은 탭에서 다른 사람이 로그인해도 앞사람 답안을 꺼내지 않게 한다
-// 회원 번호를 모르면 null (보관도, 꺼내기도 하지 않는다)
-function draftKey(practiceProblemId) {
-  const memberId = currentMemberId()
-  return memberId ? `${DRAFT_PREFIX}${memberId}.${practiceProblemId}` : null
+// 보관 이름. 회원 번호를 넣어, 같은 탭에서 다른 사람이 로그인해도 앞사람 답안을 꺼내지 않게 한다
+// ownerId는 풀이 화면을 열 때의 회원 번호다. 그사이 다른 회원으로 바뀌었으면 null을 돌려줘서
+// 앞사람 답안을 새 회원 이름으로 보관하거나, 새 회원의 답안을 지우지 않게 한다
+function draftKey(ownerId, practiceProblemId) {
+  if (!ownerId || ownerId !== currentMemberId()) return null
+  return `${DRAFT_PREFIX}${ownerId}.${practiceProblemId}`
 }
 
 // 보관한 답안을 꺼낸다. 없거나 꺼내지 못하면 빈 글
-export function readDraft(practiceProblemId) {
+export function readDraft(ownerId, practiceProblemId) {
   try {
-    const key = draftKey(practiceProblemId)
+    const key = draftKey(ownerId, practiceProblemId)
     return (key && sessionStorage.getItem(key)) ?? ''
   } catch {
     return ''
@@ -38,9 +39,9 @@ export function readDraft(practiceProblemId) {
 }
 
 // 답안을 보관한다. 빈 글이면 지운다. 실패해도 화면의 답안은 그대로 남는다
-export function saveDraft(practiceProblemId, content) {
+export function saveDraft(ownerId, practiceProblemId, content) {
   try {
-    const key = draftKey(practiceProblemId)
+    const key = draftKey(ownerId, practiceProblemId)
     if (!key) return
     if (content) sessionStorage.setItem(key, content)
     else sessionStorage.removeItem(key)
@@ -51,9 +52,9 @@ export function saveDraft(practiceProblemId, content) {
 
 // 제출한 답안과 보관된 답안이 같을 때만 지운다
 // 제출이 끝나기 전에 다시 들어와 새 답안을 쓰고 있었다면, 그 새 답안은 남겨 둔다
-export function removeSubmittedDraft(practiceProblemId, submittedContent) {
+export function removeSubmittedDraft(ownerId, practiceProblemId, submittedContent) {
   try {
-    const key = draftKey(practiceProblemId)
+    const key = draftKey(ownerId, practiceProblemId)
     if (key && sessionStorage.getItem(key) === submittedContent) sessionStorage.removeItem(key)
   } catch {
     // 지우지 못해도 다음 동작(결과 화면 이동)은 이어진다

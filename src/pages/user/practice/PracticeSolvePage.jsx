@@ -4,7 +4,7 @@ import { PenLine, Send } from 'lucide-react'
 import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx'
 import EditorFrame from '../../../components/ui/EditorFrame.jsx'
 import { usePracticeProblem, useSubmitPracticeAnswer } from '../../../hooks/usePractice.js'
-import { readDraft, saveDraft } from '../../../utils/practiceDraft.js'
+import { currentMemberId, readDraft, saveDraft } from '../../../utils/practiceDraft.js'
 import PracticeLayout from './components/PracticeLayout.jsx'
 import ProblemView from './components/ProblemView.jsx'
 import { ErrorView, LoadingView } from './components/StatusView.jsx'
@@ -53,13 +53,15 @@ function SolveForm({ problem }) {
   const submit = useSubmitPracticeAnswer()
   const { practiceProblemId, maxAnswerLength } = problem
 
-  const [content, setContent] = useState(() => readDraft(practiceProblemId))
+  // 이 화면을 연 회원. 열어 둔 사이 다른 회원으로 바뀌어도 초안은 이 회원 것으로만 다룬다
+  const [draftOwnerId] = useState(currentMemberId)
+  const [content, setContent] = useState(() => readDraft(draftOwnerId, practiceProblemId))
   const [confirming, setConfirming] = useState(false)
 
   // 쓰는 대로 보관해 둔다 (새로고침해도 이 탭 안에서는 남는다)
   useEffect(() => {
-    saveDraft(practiceProblemId, content)
-  }, [content, practiceProblemId])
+    saveDraft(draftOwnerId, practiceProblemId, content)
+  }, [content, draftOwnerId, practiceProblemId])
 
   const isBlank = content.trim() === ''
   const isTooLong = maxAnswerLength != null && content.length > maxAnswerLength
@@ -72,7 +74,7 @@ function SolveForm({ problem }) {
 
   const handleSubmit = () => {
     submit.mutate(
-      { practiceProblemId, content },
+      { practiceProblemId, content, draftOwnerId },
       {
         // 보관한 답안 지우기는 useSubmitPracticeAnswer가 한다. 여기서는 결과 화면으로만 간다
         onSuccess: ({ practiceSubmissionId }) => {
