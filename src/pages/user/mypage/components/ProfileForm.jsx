@@ -17,7 +17,10 @@ function getErrorMessage(error) {
 // '내 정보' 칸. 이메일은 보기만 하고, 닉네임은 중복 확인을 통과해야 저장할 수 있다
 // - profile: 내 프로필 응답 { email, nickname }
 export default function ProfileForm({ profile }) {
-  const [nickname, setNickname] = useState(profile.nickname)
+  // 내가 고쳐 적은 닉네임. 아직 안 고쳤으면 null이고, 그동안은 서버의 최신 닉네임을 그대로 보여 준다
+  // (다른 탭에서 바꾼 닉네임이 다시 조회로 들어오면 입력칸에도 반영된다)
+  const [draft, setDraft] = useState(null)
+  const nickname = draft ?? profile.nickname
   const check = useCheckNickname()
   const update = useUpdateMyProfile()
 
@@ -36,7 +39,7 @@ export default function ProfileForm({ profile }) {
   }
 
   const handleChange = (e) => {
-    setNickname(e.target.value)
+    setDraft(e.target.value)
     check.reset()
     update.reset()
   }
@@ -48,6 +51,8 @@ export default function ProfileForm({ profile }) {
     update.mutate(
       { nickname: trimmed },
       {
+        // 저장했으면 고쳐 적은 값을 비워, 다시 서버의 닉네임을 따라가게 한다
+        onSuccess: () => setDraft(null),
         // 확인한 사이 다른 사람이 같은 닉네임을 가져갔으면 다시 확인하게 한다
         onError: (error) => {
           if (error.response?.data?.code === 'DUPLICATE_NICKNAME') check.reset()
