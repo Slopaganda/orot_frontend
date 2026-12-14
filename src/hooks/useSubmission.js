@@ -1,0 +1,85 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  cancelSubmission,
+  checkPrivacy,
+  deleteAttachment,
+  getSubmission,
+  saveSubmission,
+  startSubmission,
+  submitSubmission,
+  uploadAttachment,
+} from '../api/submissionAPI.js'
+
+// 풀이 API의 react-query 훅. 첨부를 올리거나 지우면 캐시의 첨부 목록을 바로 고친다
+const submissionKey = (submissionId) => ['submission', String(submissionId)]
+
+export function useSubmission(submissionId) {
+  return useQuery({
+    queryKey: submissionKey(submissionId),
+    queryFn: () => getSubmission(submissionId),
+    enabled: Boolean(submissionId),
+    retry: false,
+    refetchOnWindowFocus: false,
+  })
+}
+
+export function useStartSubmission() {
+  return useMutation({ mutationFn: startSubmission })
+}
+
+export function useSaveSubmission() {
+  return useMutation({
+    mutationFn: ({ submissionId, body }) => saveSubmission(submissionId, body),
+  })
+}
+
+export function useSubmitSubmission() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ submissionId, body }) => submitSubmission(submissionId, body),
+    onSuccess: (_, { submissionId }) => queryClient.invalidateQueries({ queryKey: submissionKey(submissionId) }),
+  })
+}
+
+export function useCancelSubmission() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: cancelSubmission,
+    onSuccess: (_, submissionId) => queryClient.removeQueries({ queryKey: submissionKey(submissionId) }),
+  })
+}
+
+export function usePrivacyCheck() {
+  return useMutation({ mutationFn: checkPrivacy })
+}
+
+export function useUploadAttachment() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ submissionId, file, onProgress, signal }) => uploadAttachment(submissionId, file, { onProgress, signal }),
+    onSuccess: (attachment, { submissionId }) =>
+      queryClient.setQueryData(submissionKey(submissionId), (old) =>
+        old && {
+          ...old,
+          submission: { ...old.submission, attachments: [...old.submission.attachments, attachment] },
+        },
+      ),
+  })
+}
+
+export function useDeleteAttachment() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ submissionId, attachmentId }) => deleteAttachment(submissionId, attachmentId),
+    onSuccess: (_, { submissionId, attachmentId }) =>
+      queryClient.setQueryData(submissionKey(submissionId), (old) =>
+        old && {
+          ...old,
+          submission: {
+            ...old.submission,
+            attachments: old.submission.attachments.filter((file) => file.attachmentId !== attachmentId),
+          },
+        },
+      ),
+  })
+}
