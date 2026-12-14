@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Navigate } from 'react-router-dom'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import FieldLabel from '../../../../components/ui/FieldLabel.jsx'
@@ -44,9 +43,6 @@ export default function CompanyIntroForm({ company }) {
       ? save.error.response.data.message
       : '저장하지 못했어요. 잠시 후 다시 시도해 주세요.'
     : ''
-
-  // 로그인이 만료되면 로그인 화면으로 보낸다
-  if (save.error?.response?.status === 401) return <Navigate to="/corp/login" replace />
 
   return (
     <div className="flex flex-col gap-3.5">
