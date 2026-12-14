@@ -93,20 +93,15 @@ design/
 
 - 헤더(`UserHeader`, `CorpHeader`)는 로고, 메뉴, 로그아웃이에요. 화면을 내려도 위에 붙어 있고, 모바일에서는 메뉴를 숨겨요.
 - `UserLayout`, `CorpLayout`은 `src/routes/index.jsx`에서 라우트를 감싸 써요. 새 화면에 헤더가 필요하면 그 안에 라우트를 더해요.
-- 기업 문제 출제는 헤더 대신 저장 상태와 나가기 버튼이 있는 `ProblemFlowLayout`을 써요. 출제 화면에서만 써서 `src/pages/corp/problem/layout/`에 있어요.
-- `Footer`는 아직 없어요.
 
 ## 4. UI 컴포넌트
 
 `src/components/ui/`에 둬요. 이름과 쓰이는 곳만 정했고, 크기는 구현하면서 정해요.
 
 - `Button`: 모든 화면의 버튼. `variant`는 `primary`(진한 바탕), `outline`(테두리), `text`(글자만). `size`는 `md`, `sm`
-- `Input`, `Field`: 모든 폼 화면
 - `StepBar`: 회원가입(2단계), 문제 출제(3단계)
-- `MarkdownEditor`: 문제 상황·요구사항·평가 기준 (편집/미리보기 전환). 정해지기 전에는 `EditorFrame`의 일반 입력칸을 써요
-- `EditorFrame`: 글 입력칸의 틀 (위쪽 도구 줄 + 입력칸). 도구 줄에 둘 내용은 쓰는 쪽이 정해요
+- `EditorFrame`: 글 입력칸의 틀 (위쪽 도구 줄 + 입력칸). 도구 줄에 둘 내용은 쓰는 쪽이 정해요. 마크다운 편집기는 아직 정하지 않아 일반 입력칸을 써요
 - `FieldLabel`: 입력칸 위의 이름 줄. 이름 옆에 작은 알약 표시(문구 + 색 `success`/`muted`)를 달 수 있어요
-- `Chip` / `Tag`: 분야 선택, 기술 태그
 - `FieldChip`: 직무 분야 알약 (분야별 색 + 작은 아이콘). 분야 이름·아이콘·색 연결은 `src/constants/fields.js`에 있어요
 - `NoticeBox`: 아이콘이 붙은 안내 상자 (출제 화면, 문제 상세 참여 칸, 기업 정보 상태 띠). `tone`은 `notice`(기본), `success`, `error`, `size`는 `md`, `lg`, `icon`은 기본이 전구예요. 여러 줄이면 `<p>`를 나란히 넣어요
 - `TypingTitle`: 타자 치듯 한 글자씩 나타나는 제목. 글자 크기와 여백은 쓰는 쪽이 `className`으로 정해요
