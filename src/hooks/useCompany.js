@@ -17,9 +17,6 @@ export function useUpdateMyCompany() {
   return useMutation({
     mutationFn: updateMyCompany,
     // 기존 기업 정보를 무효화 시키고 다시 조회한다
-    onSuccess: async (company) => {
-      await queryClient.cancelQueries({ queryKey: ['my-company'] })
-      queryClient.setQueryData(['my-company'], company)
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['my-company'] }),
   })
 }
