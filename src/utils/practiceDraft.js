@@ -33,34 +33,54 @@ function draftKey(ownerId, practiceProblemId) {
   return `${DRAFT_PREFIX}${ownerId}.${practiceProblemId}`
 }
 
+// 풀이 화면 하나를 구분하는 번호. 화면을 열 때마다 새로 만든다
+// 초안에 이 번호를 같이 적어 두어, 늦게 끝난 제출이 다른 화면에서 새로 쓴 초안을 지우지 않게 한다
+export function newDraftRev() {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
+}
+
+// 보관한 값을 { rev, content }로 읽는다. 예전 모양(글만 보관)이면 rev 없이 글만 돌려준다
+function parseDraft(raw) {
+  if (!raw) return null
+  try {
+    const value = JSON.parse(raw)
+    if (typeof value?.content === 'string') return value
+  } catch {
+    // 예전 모양이라 그대로 쓴다
+  }
+  return { rev: null, content: raw }
+}
+
 // 보관한 답안을 꺼낸다. 없거나 꺼내지 못하면 빈 글
 export function readDraft(ownerId, practiceProblemId) {
   try {
     const key = draftKey(ownerId, practiceProblemId)
-    return (key && sessionStorage.getItem(key)) ?? ''
+    return (key && parseDraft(sessionStorage.getItem(key))?.content) ?? ''
   } catch {
     return ''
   }
 }
 
-// 답안을 보관한다. 빈 글이면 지운다. 실패해도 화면의 답안은 그대로 남는다
-export function saveDraft(ownerId, practiceProblemId, content) {
+// 답안을 보관한다. rev는 이 풀이 화면의 번호. 빈 글이면 지운다. 실패해도 화면의 답안은 그대로 남는다
+export function saveDraft(ownerId, practiceProblemId, content, rev) {
   try {
     const key = draftKey(ownerId, practiceProblemId)
     if (!key) return
-    if (content) sessionStorage.setItem(key, content)
+    if (content) sessionStorage.setItem(key, JSON.stringify({ rev, content }))
     else sessionStorage.removeItem(key)
   } catch {
     // 보관만 못 할 뿐이라 넘어간다
   }
 }
 
-// 제출한 답안과 보관된 답안이 같을 때만 지운다
-// 제출이 끝나기 전에 다시 들어와 새 답안을 쓰고 있었다면, 그 새 답안은 남겨 둔다
-export function removeSubmittedDraft(ownerId, practiceProblemId, submittedContent) {
+// 제출한 화면(rev)이 마지막으로 보관한 답안이고, 글도 제출한 답안과 같을 때만 지운다
+// 제출이 끝나기 전에 같은 문제를 다시 열어 초안을 만들었다면, 글이 같아도 다른 화면 것이라 남겨 둔다
+export function removeSubmittedDraft(ownerId, practiceProblemId, submittedContent, rev) {
   try {
     const key = draftKey(ownerId, practiceProblemId)
-    if (key && sessionStorage.getItem(key) === submittedContent) sessionStorage.removeItem(key)
+    if (!key) return
+    const saved = parseDraft(sessionStorage.getItem(key))
+    if (saved && saved.rev === rev && saved.content === submittedContent) sessionStorage.removeItem(key)
   } catch {
     // 지우지 못해도 다음 동작(결과 화면 이동)은 이어진다
   }

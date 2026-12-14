@@ -5,7 +5,7 @@ import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx'
 import EditorFrame from '../../../components/ui/EditorFrame.jsx'
 import { usePracticeProblem, useSubmitPracticeAnswer } from '../../../hooks/usePractice.js'
 import useAuthStore from '../../../stores/authStore.js'
-import { currentMemberId, memberIdFromToken, readDraft, saveDraft } from '../../../utils/practiceDraft.js'
+import { currentMemberId, memberIdFromToken, newDraftRev, readDraft, saveDraft } from '../../../utils/practiceDraft.js'
 import PracticeLayout from './components/PracticeLayout.jsx'
 import ProblemView from './components/ProblemView.jsx'
 import { EmptyView, ErrorView, LoadingView } from './components/StatusView.jsx'
@@ -56,6 +56,8 @@ function SolveForm({ problem }) {
 
   // 이 화면을 연 회원. 열어 둔 사이 다른 회원으로 바뀌어도 초안은 이 회원 것으로만 다룬다
   const [draftOwnerId] = useState(currentMemberId)
+  // 이 화면의 번호. 보관할 때마다 같이 적어, 늦게 끝난 제출이 다른 화면의 초안을 지우지 않게 한다
+  const [draftRev] = useState(newDraftRev)
   const [content, setContent] = useState(() => readDraft(draftOwnerId, practiceProblemId))
   const [confirming, setConfirming] = useState(false)
 
@@ -66,8 +68,8 @@ function SolveForm({ problem }) {
 
   // 쓰는 대로 보관해 둔다 (새로고침해도 이 탭 안에서는 남는다)
   useEffect(() => {
-    saveDraft(draftOwnerId, practiceProblemId, content)
-  }, [content, draftOwnerId, practiceProblemId])
+    saveDraft(draftOwnerId, practiceProblemId, content, draftRev)
+  }, [content, draftOwnerId, draftRev, practiceProblemId])
 
   const isBlank = content.trim() === ''
   const isTooLong = maxAnswerLength != null && content.length > maxAnswerLength
@@ -83,7 +85,7 @@ function SolveForm({ problem }) {
     if (draftOwnerId !== null && currentMemberId() !== draftOwnerId) return
 
     submit.mutate(
-      { practiceProblemId, content, draftOwnerId },
+      { practiceProblemId, content, draftOwnerId, draftRev },
       {
         // 보관한 답안 지우기는 useSubmitPracticeAnswer가 한다. 여기서는 결과 화면으로만 간다
         onSuccess: ({ practiceSubmissionId }) => {
