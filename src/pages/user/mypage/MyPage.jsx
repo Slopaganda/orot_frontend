@@ -1,0 +1,36 @@
+import { Navigate } from 'react-router-dom'
+import Button from '../../../components/ui/Button.jsx'
+import Message from '../../../components/ui/Message.jsx'
+import { useMyProfile } from '../../../hooks/useUser.js'
+import ProfileForm from './components/ProfileForm.jsx'
+
+// 마이페이지 (/mypage). 지금은 내 정보(이메일, 닉네임)만 있고, 풀이 내역은 이 아래에 붙일 예정이다
+export default function MyPage() {
+  const { data, isPending, isError, error, refetch } = useMyProfile()
+  const status = error?.response?.status
+
+  // 로그인하지 않았으면 로그인 화면으로 보낸다. 401은 토큰 재발급까지 실패한 뒤에 온다
+  if (status === 401) return <Navigate to="/login" replace />
+
+  return (
+    <div className="mx-auto max-w-180">
+      <h1 className="text-2xl font-extrabold tracking-tight">마이페이지</h1>
+
+      {isPending && <Message>불러오는 중이에요.</Message>}
+
+      {isError && (
+        <Message>
+          {/* 참여자 계정이 아니면 404가 온다. 다시 해도 같아서 버튼을 두지 않는다 */}
+          {status === 404 ? '내 정보를 찾을 수 없어요.' : '내 정보를 불러오지 못했어요.'}
+          {status !== 404 && (
+            <Button variant="outline" onClick={() => refetch()}>
+              다시 시도
+            </Button>
+          )}
+        </Message>
+      )}
+
+      {data && <ProfileForm profile={data} />}
+    </div>
+  )
+}
