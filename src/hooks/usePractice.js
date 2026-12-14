@@ -9,7 +9,7 @@ import {
   submitPracticeAnswer,
 } from '../api/practiceAPI.js'
 import { SUBMISSION_STATUS } from '../constants/practice.js'
-import { removeDraft } from '../utils/practiceDraft.js'
+import { removeSubmittedDraft } from '../utils/practiceDraft.js'
 
 // 캐시 이름. 같은 데이터를 여러 화면이 같이 쓰도록 한곳에 모은다
 export const practiceKeys = {
@@ -51,13 +51,14 @@ export function usePracticeProblem(practiceProblemId) {
 
 // 답안 제출. 성공하면 보관해 둔 답안을 지우고 풀이 목록을 새로 받게 한다
 // 제출 직후 화면을 나가도 이 처리는 실행된다 (화면에서 넘긴 onSuccess는 화면이 살아 있을 때만 돈다)
+// 보관된 답안이 제출한 답안과 다르면(그사이 새로 쓴 답안) 지우지 않는다
 export function useSubmitPracticeAnswer() {
   const queryClient = useQueryClient()
 
   return useMutation({
     mutationFn: submitPracticeAnswer,
-    onSuccess: (_, { practiceProblemId }) => {
-      removeDraft(practiceProblemId)
+    onSuccess: (_, { practiceProblemId, content }) => {
+      removeSubmittedDraft(practiceProblemId, content)
       queryClient.invalidateQueries({ queryKey: practiceKeys.allSubmissions })
     },
   })
