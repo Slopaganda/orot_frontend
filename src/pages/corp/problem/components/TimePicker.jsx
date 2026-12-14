@@ -21,7 +21,7 @@ function Column({ label, items, selected, onPick }) {
   }, [selected])
 
   return (
-    <div ref={boxRef} role="group" aria-label={label} className="h-[126px] flex-1 overflow-y-auto py-[45px] [scrollbar-width:none]">
+    <div ref={boxRef} role="group" aria-label={label} className="h-31.5 flex-1 overflow-y-auto py-11.25 [scrollbar-width:none]">
       {items.map(({ value, text }) => (
         <button
           key={value}
@@ -81,7 +81,7 @@ export default function TimePicker({ value, onChange }) {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex h-[46px] w-full cursor-pointer items-center justify-between rounded-2xl border border-line bg-surface px-4 text-[15px] font-extrabold focus-visible:ring-1 focus-visible:ring-ink focus-visible:outline-none"
+        className="flex h-11.5 w-full cursor-pointer items-center justify-between rounded-2xl border border-line bg-surface px-4 text-[15px] font-extrabold focus-visible:ring-1 focus-visible:ring-ink focus-visible:outline-none"
       >
         {period === 'pm' ? '오후' : '오전'} {pad(hour12)}:{pad(minute)}
         <ChevronDown aria-hidden="true" size={18} className={`text-muted transition-transform ${open ? 'rotate-180' : ''}`} />

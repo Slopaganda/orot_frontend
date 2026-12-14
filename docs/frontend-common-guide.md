@@ -268,8 +268,8 @@ export function useProblems(params) {
 | `/corp/problem/:problemId?step=` | 문제 출제 (`write`, `rubric`, `review`)      | 기업   | 있음   |
 | `/login`                         | 참여자 로그인                                | 누구나 | (제안) |
 | `/corp/login`                    | 기업 로그인                                  | 누구나 | (제안) |
-| `/signup`                        | 참여자 회원가입                              | 누구나 | (제안) |
-| `/corp/signup`                   | 기업 회원가입                                | 누구나 | (제안) |
+| `/signup`                        | 참여자 회원가입                              | 누구나 | 있음 |
+| `/corp/signup`                   | 기업 회원가입                                | 누구나 | 있음 |
 | `/problems`                      | 실무 문제 목록. **참여자가 로그인하면 이동** | 참여자 | (제안) |
 | `/corp/dashboard`                | 기업 대시보드. **기업이 로그인하면 이동**    | 기업   | (제안) |
 
@@ -290,18 +290,31 @@ export function useProblems(params) {
 - 아이콘은 `lucide-react`에서 고른다. SVG를 직접 붙여 넣지 않는다.
 - 화면 문구는 `~해요`로 쓴다. (예: "아직 작성한 문제 상황이 없어요.") **(제안)**
 
+### 화면 크기 (제안)
+
+- 기업 문제 출제 화면은 PC(1024px 이상, Tailwind `lg`)만 지원한다.
+- 더 좁은 화면에는 "PC에서 해 주세요" 안내를 보여 준다.
+
 ### 이미 있는 공통 컴포넌트 (`src/components/ui/`)
 
 새로 만들기 전에 먼저 확인한다.
 
 | 이름            | 쓰임                              |
 | --------------- | --------------------------------- |
-| `StepBar`       | 단계 표시줄 (회원가입, 문제 출제) |
+| `StepBar`       | 단계 표시줄 (문제 출제) |
 | `FieldLabel`    | 입력칸 위의 이름 줄               |
 | `EditorFrame`   | 여러 줄 글 입력칸의 틀            |
 | `ConfirmDialog` | 확인 창                           |
+| `Button`        | 버튼 (`primary`, `outline`, `text`)|
+| `TypingTitle`   | 타자 치듯 나타나는 제목           |
+| `Message`       | 로딩·에러·빈 목록 안내 칸         |
+| `FieldChip`     | 직무 분야 알약 (분야별 색·아이콘) |
+| `NoticeBox`     | 아이콘이 붙은 안내 상자 (`notice`, `success`, `error`) |
+| `SignupProgress`  | 회원가입 진행 표시 (막대형)       |
+| `EmailVerifyStep` | 가입의 이메일 인증 단계           |
+| `PasswordFields`  | 새 비밀번호와 확인 입력칸         |
 
-앞으로 만들 것: `ui/`에 `Button`, `Input`, `Field`, `layout/`에 `AuthSplitLayout`, `AppHeader`, `Footer`. **만들기 전에 팀에 알려** 같은 컴포넌트를 두 번 만들지 않는다.
+앞으로 만들 것: `ui/`에 `Input`, `Field`, `layout/`에 `AuthSplitLayout`, `AppHeader`, `Footer`. **만들기 전에 팀에 알려** 같은 컴포넌트를 두 번 만들지 않는다.
 
 ### 접근성 기본
 
@@ -345,7 +358,7 @@ export function useProblems(params) {
 | `QueryClientProvider` 연결               | `useQuery`, `useMutation`을 쓰면 오류가 난다 | 인석 (`feat/login`) |
 | `src/routes/`로 라우트 옮기기            | `App.jsx`에 주소가 계속 쌓인다               | 미정 (팀 합의 후 별도 PR) |
 | `AuthSplitLayout`                        | 로그인·회원가입 화면이 각자 틀을 만든다      | 인석 (`feat/login`) |
-| `Button`, `Input`                        | 화면마다 버튼 크기와 색이 달라진다           | 미정                |
+| `Input`                                  | 화면마다 버튼 크기와 색이 달라진다           | 미정                |
 | `AppHeader`, `Footer`                    | 메뉴와 로그아웃 버튼 자리가 없다             | 미정                |
 | 배포 환경의 `VITE_API_BASE_URL`과 도메인 | 배포 후 API 호출이나 로그인 유지가 안 된다   | 미정                |
 

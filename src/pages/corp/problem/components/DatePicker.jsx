@@ -27,8 +27,8 @@ export default function DatePicker({ value, onChange }) {
         classNames={{
           root: 'relative',
           months: 'relative',
-          month_caption: 'mb-1 flex h-[22px] items-center text-[13px] font-extrabold',
-          nav: 'absolute right-0 top-0 flex h-[22px] items-center gap-2.5 text-base',
+          month_caption: 'mb-1 flex h-5.5 items-center text-[13px] font-extrabold',
+          nav: 'absolute right-0 top-0 flex h-5.5 items-center gap-2.5 text-base',
           button_previous: 'w-5 cursor-pointer text-center aria-disabled:cursor-default aria-disabled:text-muted/40',
           button_next: 'w-5 cursor-pointer text-center aria-disabled:cursor-default aria-disabled:text-muted/40',
           month_grid: '-mx-[3px] w-[calc(100%+6px)] table-fixed border-separate border-spacing-[3px]',
@@ -36,7 +36,7 @@ export default function DatePicker({ value, onChange }) {
           // group: 칸의 상태(선택·오늘·지난 날)에 따라 안쪽 버튼 모양이 바뀐다
           day: 'group p-0 text-center',
           day_button:
-            'h-[35px] w-full cursor-pointer rounded-[10px] text-[13px] font-semibold text-inherit hover:bg-canvas ' +
+            'h-8.75 w-full cursor-pointer rounded-[10px] text-[13px] font-semibold text-inherit hover:bg-canvas ' +
             'group-data-[today]:bg-canvas group-data-[today]:font-extrabold ' +
             'group-data-[disabled]:cursor-default group-data-[disabled]:opacity-35 group-data-[disabled]:hover:bg-transparent ' +
             'group-data-[selected]:bg-ink group-data-[selected]:font-extrabold group-data-[selected]:text-surface group-data-[selected]:hover:bg-ink',

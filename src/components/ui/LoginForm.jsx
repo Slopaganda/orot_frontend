@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, NavLink } from 'react-router-dom'
+import { Link, Navigate, NavLink } from 'react-router-dom'
 import { HOME_PATH } from '../../constants/role.js'
 import { useLogin } from '../../hooks/useAuth.js'
 import useAuthStore from '../../stores/authStore.js'
@@ -24,6 +24,12 @@ const MEMBER_TABS = [
   { to: '/corp/login', label: '기업 회원' },
 ]
 
+// 회원 유형별 회원가입 링크
+const SIGNUP_LINKS = {
+  USER: { to: '/signup', label: '일반 회원가입' },
+  COMPANY: { to: '/corp/signup', label: '기업 회원가입' },
+}
+
 // 구직자, 기업 로그인 폼
 // - descripton: 제목 아래 설명, emailLabel: 이메일 입력 칸 이름
 export default function LoginForm({ description, emailLabel, memberRole }) {
@@ -31,6 +37,7 @@ export default function LoginForm({ description, emailLabel, memberRole }) {
   const [password, setPassword] = useState('')
   const role = useAuthStore((state) => state.role)
   const login = useLogin()
+  const signupLink = SIGNUP_LINKS[memberRole]
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -102,6 +109,14 @@ export default function LoginForm({ description, emailLabel, memberRole }) {
       >
         {login.isPending ? '로그인 중...' : '로그인'}
       </button>
+
+      {signupLink && (
+        <p className="mt-3.5 text-right text-[13px]">
+          <Link to={signupLink.to} className="font-extrabold">
+            {signupLink.label}
+          </Link>
+        </p>
+      )}
     </form>
   )
 }
