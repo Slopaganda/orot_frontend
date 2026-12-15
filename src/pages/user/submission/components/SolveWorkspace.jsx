@@ -88,7 +88,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
 
   const [exiting, setExiting] = useState(false)
   const exit = async () => {
-    if (editable && autosave.dirty) {
+    if (editable && (autosave.dirty || autosave.saving)) {
       setExiting(true)
       try {
         await autosave.saveNow()
@@ -206,7 +206,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
             <SolutionEditor
               value={content}
               onChange={setContent}
-              readOnly={!editable}
+              readOnly={!editable || exiting}
               tall={folded}
               canCancel={canCancel}
               onCancel={() => {
@@ -230,7 +230,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
                 id="ai-usage"
                 value={aiUsage}
                 onChange={(e) => setAiUsage(e.target.value)}
-                readOnly={!editable}
+                readOnly={!editable || exiting}
                 maxLength={20_000}
                 className={`mt-3 block min-h-[120px] w-full resize-y rounded-[14px] bg-canvas px-3.5 py-3 text-[13.5px] leading-[1.6] outline-none focus:ring-1 focus:ring-ink ${
                   editable ? 'text-ink' : 'text-muted'
