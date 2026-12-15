@@ -54,6 +54,11 @@ export default function useAutosave({ value, enabled, save }) {
     saveNow().catch(() => {})
   })
 
+  const onLeave = useEffectEvent(() => {
+    if (enabledRef.current && JSON.stringify(valueRef.current) !== savedKeyRef.current) saveNow().catch(() => {})
+  })
+  useEffect(() => () => onLeave(), [])
+
   useEffect(() => {
     if (!enabled || !dirty) return
 

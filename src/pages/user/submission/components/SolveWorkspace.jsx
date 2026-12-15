@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { Check, LogOut, Timer } from 'lucide-react'
@@ -27,6 +27,7 @@ import SolveTimer from './SolveTimer.jsx'
 
 const FIVE_MINUTES = 5 * 60_000
 const ONE_MINUTE = 60_000
+const EXIT_SAVE_TIMEOUT = 15_000
 
 const LOCKED_TEXT = {
   SUBMITTED: '제출한 풀이예요. 고칠 수 없고, 마감 전까지 취소만 할 수 있어요.',
@@ -87,19 +88,31 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   }, [editable, autosave.dirty])
 
   const [exiting, setExiting] = useState(false)
+  const exitIdRef = useRef(0)
   const exit = async () => {
+    const exitId = ++exitIdRef.current
     if (editable && (autosave.dirty || autosave.saving)) {
       setExiting(true)
+      let timer
+      const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('timeout')), EXIT_SAVE_TIMEOUT)
+      })
       try {
-        await autosave.saveNow()
+        await Promise.race([autosave.saveNow(), timeout])
       } catch {
-        setDialog('exitFailed')
+        if (exitId === exitIdRef.current) setDialog('exitFailed')
         return
       } finally {
-        setExiting(false)
+        clearTimeout(timer)
+        if (exitId === exitIdRef.current) setExiting(false)
       }
     }
-    navigate('/problems')
+    if (exitId === exitIdRef.current) navigate('/problems')
+  }
+  const stayHere = () => {
+    exitIdRef.current += 1
+    setExiting(false)
+    setDialog(null)
   }
 
   const submitMutation = useSubmitSubmission()
@@ -119,7 +132,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   }
 
   const submit = async () => {
-    if (!editable) return
+    if (!editable || exiting) return
     try {
       const result = await submitMutation.mutateAsync({ submissionId, body })
       setSubmitted(result)
@@ -252,7 +265,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
             >
               임시 저장
             </Button>
-            <Button onClick={openSubmit} disabled={!editable} className="min-h-12 flex-[1.4] rounded-[14px]">
+            <Button onClick={openSubmit} disabled={!editable || exiting} className="min-h-12 flex-[1.4] rounded-[14px]">
               제출하기
             </Button>
           </div>
@@ -301,7 +314,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           retrying={exiting}
           onRetry={exit}
           onDiscard={() => navigate('/problems')}
-          onCancel={() => setDialog(null)}
+          onCancel={stayHere}
         />
       )}
       {activeDialog === 'timeout' && <TimeoutDialog timeLimitMinutes={problem.timeLimitMinutes} onClose={() => setTimeoutClosed(true)} />}

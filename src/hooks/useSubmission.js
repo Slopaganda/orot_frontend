@@ -62,7 +62,13 @@ export function useUploadAttachment() {
       queryClient.setQueryData(submissionKey(submissionId), (old) =>
         old && {
           ...old,
-          submission: { ...old.submission, attachments: [...old.submission.attachments, attachment] },
+          submission: {
+            ...old.submission,
+            attachments: [
+              ...old.submission.attachments.filter((file) => file.attachmentId !== attachment.attachmentId),
+              attachment,
+            ],
+          },
         },
       ),
   })
