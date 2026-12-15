@@ -1,0 +1,121 @@
+import { Check, X } from 'lucide-react'
+import { CRITERIA_TYPE_LABEL, VERDICT_LABEL } from '../../../../constants/practice.js'
+import { formatDateTime, sumMaxScore } from '../utils/practiceFormat.js'
+import StatusPill from './StatusPill.jsx'
+
+// 판정 알약 색
+const VERDICT_TONES = {
+  MET: 'bg-success/10 text-success',
+  PARTIAL: 'bg-notice text-notice-ink',
+  NONE: 'bg-line/70 text-muted',
+}
+
+// 채점이 끝난(DONE) 평가 결과. 총점과 통과 여부, 한 줄 평, 항목별 점수와 이유를 보여 준다
+// - evaluation: 백엔드 PracticeEvaluationResponse
+export default function EvaluationView({ evaluation }) {
+  const items = evaluation.items ?? []
+  const maxScore = sumMaxScore(items)
+
+  return (
+    <section aria-labelledby="evaluation-title">
+      <div className="rounded-2xl border border-line bg-surface p-6">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="evaluation-title" className="text-lg font-extrabold tracking-tight">
+            채점 결과
+          </h2>
+          <StatusPill status={evaluation.status} passed={evaluation.passed} />
+          {evaluation.evaluatedAt && (
+            <span className="ml-auto text-[12.5px] text-muted">{formatDateTime(evaluation.evaluatedAt)} 채점</span>
+          )}
+        </div>
+
+        <p className="mt-4 flex items-baseline gap-1.5">
+          <span className="text-[40px] font-extrabold leading-none tracking-tight">{evaluation.totalScore ?? 0}</span>
+          <span className="text-[15px] font-bold text-muted">/ {maxScore}점</span>
+        </p>
+        <p className="mt-2 text-[13.5px] text-muted">
+          {evaluation.passed
+            ? `통과 점수 ${evaluation.passScore}점을 넘었어요.`
+            : `통과 점수 ${evaluation.passScore}점에 ${Math.max(0, (evaluation.passScore ?? 0) - (evaluation.totalScore ?? 0))}점 모자라요.`}
+        </p>
+
+        {evaluation.summary && (
+          <p className="mt-4 whitespace-pre-wrap rounded-xl bg-canvas px-4 py-3 text-[14px] leading-7">{evaluation.summary}</p>
+        )}
+      </div>
+
+      {items.length > 0 && (
+        <ol className="mt-4 flex flex-col gap-3">
+          {items.map((item, index) => (
+            <ScoreItem key={item.practiceCriteriaId} item={item} index={index} />
+          ))}
+        </ol>
+      )}
+    </section>
+  )
+}
+
+// 평가 기준 항목 하나의 결과
+function ScoreItem({ item, index }) {
+  return (
+    <li className="rounded-2xl border border-line bg-surface p-5">
+      <div className="flex items-start gap-3">
+        <span className="mt-0.5 text-[13px] font-extrabold text-muted">{index + 1}</span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[14.5px] font-bold leading-6">{item.item}</p>
+          <p className="mt-0.5 text-xs text-muted">{CRITERIA_TYPE_LABEL[item.itemType] ?? item.itemType}</p>
+        </div>
+        <div className="flex flex-none items-center gap-2">
+          {item.verdict && (
+            <span className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${VERDICT_TONES[item.verdict] ?? VERDICT_TONES.NONE}`}>
+              {VERDICT_LABEL[item.verdict] ?? item.verdict}
+            </span>
+          )}
+          <span className="text-[14px] font-extrabold">
+            {item.score ?? 0}
+            <span className="font-bold text-muted"> / {item.maxScore}점</span>
+          </span>
+        </div>
+      </div>
+
+      {item.reason && <p className="mt-3 whitespace-pre-wrap pl-6 text-[13.5px] leading-6 text-label">{item.reason}</p>}
+
+      {/* 조건 판단(JUDGE) 항목만 조건별 결과가 있다 */}
+      {item.checks?.length > 0 && (
+        <ul className="mt-3 flex flex-col gap-2 pl-6">
+          {item.checks.map((check) => (
+            <ConditionCheck key={check.no} check={check} />
+          ))}
+        </ul>
+      )}
+    </li>
+  )
+}
+
+// 조건 하나의 충족 여부와, 답안에서 근거로 옮긴 문장
+function ConditionCheck({ check }) {
+  const Icon = check.met ? Check : X
+
+  return (
+    <li className="rounded-xl bg-canvas px-3.5 py-2.5">
+      <p className="flex items-start gap-2 text-[13.5px] leading-6">
+        <Icon
+          aria-label={check.met ? '충족' : '미충족'}
+          size={16}
+          strokeWidth={2.5}
+          className={`mt-1 flex-none ${check.met ? 'text-success' : 'text-muted'}`}
+        />
+        <span>{check.condition}</span>
+      </p>
+      {check.evidence?.length > 0 && (
+        <div className="mt-1.5 flex flex-col gap-1 pl-6">
+          {check.evidence.map((quote, i) => (
+            <blockquote key={i} className="border-l-2 border-line pl-2.5 text-[12.5px] leading-5 text-muted">
+              {quote}
+            </blockquote>
+          ))}
+        </div>
+      )}
+    </li>
+  )
+}

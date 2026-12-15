@@ -13,6 +13,10 @@ import CorpLoginPage from '../pages/corp/login/CorpLoginPage.jsx'
 import UserSignupPage from '../pages/user/signup/UserSignupPage.jsx'
 import CorpSignupPage from '../pages/corp/signup/CorpSignupPage.jsx'
 import MyPage from '../pages/user/mypage/MyPage.jsx'
+import PracticeStartPage from '../pages/user/practice/PracticeStartPage.jsx'
+import PracticeSolvePage from '../pages/user/practice/PracticeSolvePage.jsx'
+import PracticeHistoryPage from '../pages/user/practice/PracticeHistoryPage.jsx'
+import PracticeResultPage from '../pages/user/practice/PracticeResultPage.jsx'
 
 // 전체 화면 주소 모음
 export default function AppRoutes() {
@@ -30,6 +34,12 @@ export default function AppRoutes() {
         <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
         <Route path="/mypage" element={<MyPage />} />
       </Route>
+
+      {/* AI 연습 문제. 아직 자체 머리 줄(PracticeLayout)을 쓰므로 UserLayout 밖에 둔다 */}
+      <Route path="/practice" element={<PracticeStartPage />} />
+      <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
+      <Route path="/practice/submissions" element={<PracticeHistoryPage />} />
+      <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
 
       {/* 기업 화면 */}
       <Route path="/corp">
