@@ -24,20 +24,22 @@ const SUBMIT_ERROR_MESSAGES = {
 }
 
 // 연습 문제 풀이 화면 (/practice/problems/:practiceProblemId)
-// 왼쪽에 문제, 오른쪽에 답안 입력칸을 두고 [제출하기]를 누르면 확인 창을 띄운 뒤 제출한다
+// 넓은 화면에서는 페이지를 화면 높이에 맞추고 왼쪽에 문제, 오른쪽에 답안 입력칸을 둔다. 문제가 길면 왼쪽 칸 안에서만 스크롤한다
+// 좁은 화면에서는 [문제]와 [답안] 탭으로 번갈아 본다
+// [제출하기]를 누르면 확인 창을 띄운 뒤 제출한다
 // 같은 주소로 다시 풀기도 한다
 export default function PracticeSolvePage() {
   const { practiceProblemId } = useParams()
   const problem = usePracticeProblem(practiceProblemId)
 
   return (
-    <PracticeLayout>
+    <PracticeLayout fit>
       {problem.isPending ? (
         <LoadingView text="문제를 불러오는 중이에요" />
       ) : problem.isError ? (
         <ErrorView error={problem.error} messages={PROBLEM_ERROR_MESSAGES} onRetry={() => problem.refetch()}>
           <Link to="/practice" className={SECONDARY_BUTTON}>
-            새 문제 받기
+            새 문제 풀기
           </Link>
         </ErrorView>
       ) : (
@@ -47,6 +49,12 @@ export default function PracticeSolvePage() {
     </PracticeLayout>
   )
 }
+
+// 좁은 화면의 탭
+const SOLVE_TABS = [
+  { value: 'problem', label: '문제' },
+  { value: 'answer', label: '답안' },
+]
 
 // 문제 + 답안 입력 + 제출
 function SolveForm({ problem }) {
@@ -63,6 +71,8 @@ function SolveForm({ problem }) {
   // 꺼낸 초안을 그대로 두면 그 번호를 이어 쓰고(제출이 끝나면 지워진다), 한 글자라도 고치면 새 번호로 바꾼다
   const [draftRev, setDraftRev] = useState(() => restored.rev ?? newDraftRev())
   const [confirming, setConfirming] = useState(false)
+  // 좁은 화면에서 보고 있는 탭. 넓은 화면에서는 문제와 답안을 함께 보여서 쓰지 않는다
+  const [tab, setTab] = useState('problem')
 
   // 지금 로그인한 회원. 다른 탭에서 다른 계정으로 로그인하면 이 탭의 토큰도 그 계정으로 바뀔 수 있다
   const memberId = useAuthStore((state) => memberIdFromToken(state.accessToken))
@@ -113,25 +123,47 @@ function SolveForm({ problem }) {
         description="이 답안은 이전 계정에서 쓰던 것이라 보여 주지 않아요. 지금 계정으로 다시 시작해 주세요."
       >
         <Link to="/practice" className={PRIMARY_BUTTON}>
-          새 문제 받기
+          새 문제 풀기
         </Link>
       </EmptyView>
     )
   }
 
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-2">
-      <div className="min-w-0">
+    <div className="flex flex-col gap-4 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-2 lg:gap-8">
+      {/* 좁은 화면에서만 보이는 탭. 숨긴 쪽도 화면에서 빼지 않아서 쓰던 답안이 그대로 남는다 */}
+      <div role="tablist" aria-label="문제와 답안" className="flex rounded-xl bg-line/60 p-1 lg:hidden">
+        {SOLVE_TABS.map(({ value, label }) => (
+          <button
+            key={value}
+            type="button"
+            role="tab"
+            aria-selected={tab === value}
+            onClick={() => setTab(value)}
+            className={`min-h-9 flex-1 rounded-lg text-[14px] font-bold ${
+              tab === value ? 'bg-surface text-ink shadow-sm' : 'text-muted'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {/* 넓은 화면에서는 문제 칸만 안에서 스크롤한다 */}
+      <div className={`min-w-0 lg:block lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:pr-3 ${tab === 'problem' ? '' : 'hidden'}`}>
         <ProblemView problem={problem} />
       </div>
 
-      <section aria-label="답안 작성" className="min-w-0 lg:sticky lg:top-6">
+      <section
+        aria-label="답안 작성"
+        className={`min-w-0 flex-col lg:flex lg:min-h-0 ${tab === 'answer' ? 'flex' : 'hidden'}`}
+      >
         <EditorFrame
           id="practice-answer"
           value={content}
           onChange={handleChange}
           placeholder="문제 상황과 요구사항에 맞춰 풀이를 적어 주세요."
-          className="h-[min(560px,70vh)] bg-surface"
+          className="h-[70vh] bg-surface lg:h-auto lg:min-h-0 lg:flex-1"
           empty={{ icon: PenLine, text: '평가 기준을 보고\n풀이를 적어 보세요.' }}
           toolbar={
             <>
@@ -160,7 +192,7 @@ function SolveForm({ problem }) {
           </p>
         )}
 
-        <div className="mt-4 flex items-center justify-between gap-3">
+        <div className="mt-4 flex flex-none items-center justify-between gap-3">
           <p className="text-[12.5px] text-muted">쓰던 답안은 이 탭을 닫기 전까지 남아 있어요.</p>
           <button type="button" disabled={!canSubmit} onClick={() => setConfirming(true)} className={PRIMARY_BUTTON}>
             <Send aria-hidden="true" size={16} />

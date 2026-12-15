@@ -76,7 +76,7 @@ export default function PracticeResultPage() {
               같은 문제 다시 풀기
             </Link>
             <Link to="/practice" className={PRIMARY_BUTTON}>
-              <Sparkles aria-hidden="true" size={16} />새 문제 받기
+              <Sparkles aria-hidden="true" size={16} />새 문제 풀기
             </Link>
           </div>
         </div>
