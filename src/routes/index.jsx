@@ -33,13 +33,12 @@ export default function AppRoutes() {
         <Route path="/problems" element={<ProblemListPage />} />
         <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
         <Route path="/mypage" element={<MyPage />} />
+        {/* AI 연습 문제 */}
+        <Route path="/practice" element={<PracticeStartPage />} />
+        <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
+        <Route path="/practice/submissions" element={<PracticeHistoryPage />} />
+        <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
       </Route>
-
-      {/* AI 연습 문제. 아직 자체 머리 줄(PracticeLayout)을 쓰므로 UserLayout 밖에 둔다 */}
-      <Route path="/practice" element={<PracticeStartPage />} />
-      <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
-      <Route path="/practice/submissions" element={<PracticeHistoryPage />} />
-      <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
 
       {/* 기업 화면 */}
       <Route path="/corp">

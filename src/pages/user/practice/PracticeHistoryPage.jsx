@@ -68,7 +68,7 @@ export default function PracticeHistoryPage() {
           <p className="mt-1.5 text-[14px] text-muted">내가 푼 연습 문제와 채점 결과를 최신순으로 보여 드려요.</p>
         </div>
         <Link to="/practice" className={PRIMARY_BUTTON}>
-          <Sparkles aria-hidden="true" size={16} />새 문제 받기
+          <Sparkles aria-hidden="true" size={16} />새 문제 풀기
         </Link>
       </div>
 
@@ -103,7 +103,7 @@ export default function PracticeHistoryPage() {
 
         {isFiltered && (
           <button type="button" onClick={() => setSearchParams({})} className="ml-1 cursor-pointer text-[13px] font-bold text-muted underline">
-            거르기 지우기
+            필터 초기화
           </button>
         )}
       </div>
@@ -117,7 +117,7 @@ export default function PracticeHistoryPage() {
           isFiltered ? (
             <EmptyView title="조건에 맞는 기록이 없어요" description="거르는 조건을 바꿔 보세요.">
               <button type="button" onClick={() => setSearchParams({})} className={SECONDARY_BUTTON}>
-                거르기 지우기
+                필터 초기화
               </button>
             </EmptyView>
           ) : page > 0 ? (
