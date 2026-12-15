@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { PenLine, Send } from 'lucide-react'
+import { ChevronLeft, PenLine, Send } from 'lucide-react'
 import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx'
 import EditorFrame from '../../../components/ui/EditorFrame.jsx'
 import { usePracticeProblem, useSubmitPracticeAnswer } from '../../../hooks/usePractice.js'
@@ -131,6 +131,12 @@ function SolveForm({ problem }) {
 
   return (
     <div className="flex flex-col gap-4 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-2 lg:gap-8">
+      {/* 좁은 화면에서는 공통 헤더 메뉴가 숨겨져서, 다른 문제를 고르러 돌아갈 길을 따로 둔다 */}
+      <Link to="/practice" className="inline-flex items-center gap-0.5 self-start text-[13px] font-semibold text-muted hover:text-ink lg:hidden">
+        <ChevronLeft aria-hidden="true" size={16} />
+        연습 문제로 돌아가기
+      </Link>
+
       {/* 좁은 화면에서만 보이는 탭. 숨긴 쪽도 화면에서 빼지 않아서 쓰던 답안이 그대로 남는다 */}
       <div role="tablist" aria-label="문제와 답안" className="flex rounded-xl bg-line/60 p-1 lg:hidden">
         {SOLVE_TABS.map(({ value, label }) => (
