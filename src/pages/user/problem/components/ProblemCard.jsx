@@ -2,6 +2,7 @@ import { Clock, ImageIcon, Lock } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
 import { toDeadlineText } from '../../../../utils/date.js'
+import { toImageUrl } from '../../../../utils/imageUrl.js'
 
 // 문제 목록의 카드 한 장. 누르면 문제 상세로 간다
 export default function ProblemCard({ problem }) {
@@ -18,7 +19,7 @@ export default function ProblemCard({ problem }) {
       {/* 위: 기업 사진, 비공개 표시, 분야 */}
       <div className="relative flex aspect-[16/7.7] items-center justify-center bg-line text-muted">
         {companyImageUrl ? (
-          <img src={companyImageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={toImageUrl(companyImageUrl)} alt="" className="absolute inset-0 h-full w-full object-cover" />
         ) : (
           <ImageIcon size={44} strokeWidth={1.5} aria-hidden="true" />
         )}
@@ -40,7 +41,7 @@ export default function ProblemCard({ problem }) {
       {/* 아래: 기업명, 제목, 태그, 마감일 */}
       <div className="flex flex-1 flex-col px-4.5 pt-3.5 pb-3.5">
         <p className="text-sm font-bold text-label">{companyName}</p>
-        <h3 className="mt-1.5 line-clamp-2 text-lg leading-[1.42] font-extrabold tracking-[-0.025em]">{title}</h3>
+        <h3 className="mt-1.5 line-clamp-1 text-lg leading-[1.42] font-extrabold tracking-[-0.025em]">{title}</h3>
         <ul className="mt-3 mb-3.5 flex gap-1.5 overflow-hidden py-px">
           {tags.slice(0, 3).map((tag) => (
             <li key={tag} className="shrink-0 rounded-full bg-canvas px-2.75 py-1 text-xs font-bold text-label ring-1 ring-line">

@@ -1,5 +1,6 @@
 import { ImageIcon, Lock } from 'lucide-react'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
+import { toImageUrl } from '../../../../utils/imageUrl.js'
 
 // 문제 상세의 본문 카드
 export default function ProblemDetailBody({ problem }) {
@@ -17,7 +18,7 @@ export default function ProblemDetailBody({ problem }) {
         className="relative flex h-35 items-center justify-center overflow-hidden bg-line text-muted md:h-42.5 lg:h-45"
       >
         {company.imageUrl ? (
-          <img src={company.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={toImageUrl(company.imageUrl)} alt="" className="absolute inset-0 h-full w-full object-cover" />
         ) : (
           <ImageIcon size={28} strokeWidth={1.5} aria-hidden="true" />
         )}
