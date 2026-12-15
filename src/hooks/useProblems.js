@@ -1,5 +1,5 @@
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
-import { createProblem, getMyProblem, getProblem, getProblems, publishProblem, updateProblem } from '../api/problemAPI.js'
+import { analyzeProblem, createProblem, getMyProblem, getProblem, getProblems, publishProblem, updateProblem } from '../api/problemAPI.js'
 
 // 문제 만들기. mutateAsync(body)로 부른다
 export function useCreateProblem() {
@@ -30,6 +30,13 @@ export function useMyProblem(problemId, { enabled }) {
     enabled,
     retry: false,
     gcTime: 0,
+  })
+}
+
+// 분야·태그 추천받기. mutate(body, { onSuccess })로 부른다
+export function useAnalyzeProblem() {
+  return useMutation({
+    mutationFn: analyzeProblem
   })
 }
 

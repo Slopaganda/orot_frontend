@@ -25,7 +25,7 @@ export default function ProblemFormPage() {
   const [searchParams, setSearchParams] = useSearchParams()
 
   // 입력값, 불러오기, 저장은 useProblemForm에 있다
-  const { form, change, changeSettings, clearError, save, publish, publishing, publishError, loadStatus, loadError, reload, saving, saveError, saveText, isDirty, canSave } =
+  const { form, change, changeSettings, clearError, save, publish, publishing, publishError, loadStatus, loadError, reload, saving, saveError, saveText, isDirty, canSave, recommend, canAnalyze, analyzing, analyzeError } =
     useProblemForm(problemId)
 
   // 2·3단계는 저장한 문제(번호)이고 제목이 있을 때만 본다. 아니면 1단계
@@ -71,6 +71,14 @@ export default function ProblemFormPage() {
     }
   }
 
+  // 2단계 [다음 →]: 저장에 성공했을 때만 AI 추천을 시작하고 3단계로 간다
+  const handleRubricNext = async () => {
+    if (!(await saveIfChanged())) return
+
+    recommend()
+    goStep('review')
+  }
+
   // 헤더의 × 버튼. 저장하지 않은 내용이 있으면 확인 창을 먼저 띄우고, 없으면 바로 나간다
   const handleClose = () => (isDirty ? setExitOpen(true) : exit())
 
@@ -114,7 +122,7 @@ export default function ProblemFormPage() {
             form={form}
             onChange={change}
             onPrev={() => saveAndGo('write')}
-            onNext={() => saveAndGo('review')}
+            onNext={handleRubricNext}
             saving={saving}
             errorMessage={saveError}
           />
@@ -127,6 +135,9 @@ export default function ProblemFormPage() {
             onMove={saveAndGo}
             onPublish={publish}
             onDone={exit}
+            canAnalyze={canAnalyze}
+            analyzing={analyzing}
+            analyzeError={analyzeError}
             saving={saving}
             publishing={publishing}
             errorMessage={publishError || saveError}
