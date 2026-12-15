@@ -3,7 +3,7 @@ import LogoutButton from '../ui/LogoutButton.jsx'
 
 // 메뉴 목록. 화면이 아직 없는 메뉴는 메인으로 보낸다.
 const MENUS = [
-  { label: '실무 문제', to: '/problems' },
+  { label: '실무 문제', to: '/' },
   { label: '연습 문제', to: '/practice' },
   { label: '육각형', to: '/main' },
   { label: '내 공간', to: '/main' },

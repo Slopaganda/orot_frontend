@@ -22,7 +22,7 @@ export default function DoneDialog({ anonymousNo, problemDeadline, onClose }) {
         <Button variant="outline" onClick={onClose} className="flex-1">
           닫기
         </Button>
-        <Button onClick={() => navigate('/problems')} className="flex-1">
+        <Button onClick={() => navigate('/')} className="flex-1">
           문제 목록
         </Button>
       </div>

@@ -23,16 +23,16 @@ import PracticeResultPage from '../pages/user/practice/PracticeResultPage.jsx'
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<LandingPage />} />
+      <Route path="/landing" element={<LandingPage />} />
 
       {/* 구직자 화면 */}
       <Route path="/login" element={<UserLoginPage />} />
-      <Route path="/submissions/:submissionId/edit" element={<SubmissionEditPage />} />
       <Route path="/signup" element={<UserSignupPage />} />
+      <Route path="/submissions/:submissionId/edit" element={<SubmissionEditPage />} />
       {/* 헤더가 있는 유저 화면. */}
       <Route element={<UserLayout />}>
         <Route path="/main" element={<UserMainPage />} />
-        <Route path="/problems" element={<ProblemListPage />} />
+        <Route index element={<ProblemListPage />} />
         <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
         <Route path="/mypage" element={<MyPage />} />
         {/* AI 연습 문제 */}

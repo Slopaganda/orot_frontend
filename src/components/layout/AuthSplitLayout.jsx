@@ -11,7 +11,7 @@ export default function AuthSplitLayout({ title, description, children }) {
       <section className="relative flex min-h-[280px] flex-[1_1_560px] flex-col overflow-hidden bg-ink px-12 py-10">
         <img src={heroImage} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_40%]" />
 
-        <Link to="/" className="relative flex items-center gap-2 text-lg font-extrabold text-surface">
+        <Link to="/landing" className="relative flex items-center gap-2 text-lg font-extrabold text-surface">
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface text-xs text-ink">O</span>
           Orot
         </Link>

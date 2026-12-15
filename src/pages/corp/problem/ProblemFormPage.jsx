@@ -12,7 +12,7 @@ import useProblemForm from './hooks/useProblemForm.js'
 const STEPS = ['write', 'rubric', 'review']
 
 // 출제 화면을 나가면 이동하는 곳
-const EXIT_PATH = '/'
+const EXIT_PATH = '/corp/dashboard'
 
 // 문제 출제 화면 전체. 주소에 맞는 단계를 보여 주고 이동을 맡는다.
 export default function ProblemFormPage() {

@@ -108,7 +108,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
         if (exitId === exitIdRef.current) setExiting(false)
       }
     }
-    if (exitId === exitIdRef.current) navigate('/problems')
+    if (exitId === exitIdRef.current) navigate('/')
   }
   const stayHere = () => {
     exitIdRef.current += 1
@@ -176,12 +176,12 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   const cancel = () =>
     canCancel &&
     cancelMutation.mutate(submissionId, {
-      onSuccess: () => navigate('/problems', { replace: true }),
+      onSuccess: () => navigate('/', { replace: true }),
       onError: async () => {
         await refresh()
         if (queryClient.getQueryData(submissionKey)?.submission.status === 'CANCELED') {
           queryClient.removeQueries({ queryKey: submissionKey })
-          navigate('/problems', { replace: true })
+          navigate('/', { replace: true })
         }
       },
     })
@@ -364,7 +364,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           onRetry={exit}
           onDiscard={() => {
             autosave.discard()
-            navigate('/problems')
+            navigate('/')
           }}
           onCancel={stayHere}
         />
