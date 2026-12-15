@@ -1,3 +1,5 @@
+import { DAYS } from '../../../../utils/date.js'
+
 // 입력값의 처음 모양. 모든 단계의 값을 한 객체에 담는다
 export const EMPTY_FORM = {
   title: '',
@@ -57,7 +59,7 @@ export function toForm({ title, situation, requirement, criteria, deadlineAt, ti
 // 서버의 수정 시각(updatedAt)을 "2026.12.11 (금) 14:32:05" 모양으로 바꾼다
 export function formatSavedAt(updatedAt) {
   const [date, time] = updatedAt.slice(0, 19).split('T')
-  const day = '일월화수목금토'[new Date(`${date}T${time}`).getDay()]
+  const day = DAYS[new Date(`${date}T${time}`).getDay()]
   const seconds = time.length === 5 ? ':00' : ''
   return `${date.replaceAll('-', '.')} (${day}) ${time}${seconds}`
 }

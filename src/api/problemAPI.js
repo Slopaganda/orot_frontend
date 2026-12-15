@@ -23,3 +23,15 @@ export async function getMyProblem(problemId) {
   const { data } = await axiosInstance.get(`/api/problems/me/${problemId}`)
   return data
 }
+
+// GET: 문제 목록 불러오기. { items, page, size, totalElements, totalPages }를 돌려준다
+export async function getProblems(params) {
+  const { data } = await axiosInstance.get('/api/problems', { params })
+  return data
+}
+
+// GET: 문제 상세 불러오기. 참여자가 보는 문제 한 건(평가 기준 제외)을 돌려준다
+export async function getProblem(problemId) {
+  const { data } = await axiosInstance.get(`/api/problems/${problemId}`)
+  return data
+}

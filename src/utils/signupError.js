@@ -1,0 +1,20 @@
+// 가입 과정의 서버 오류 코드별 안내 문구
+const SIGNUP_ERROR_MESSAGES = {
+  DUPLICATE_EMAIL: '이미 가입한 이메일이에요.',
+  DUPLICATE_NICKNAME: '이미 사용 중인 닉네임이에요.',
+  DUPLICATE_BUSINESS_NUMBER: '이미 등록된 사업자등록번호예요.',
+  EMAIL_SEND_LIMITED: '인증번호를 너무 자주 요청했어요. 잠시 후 다시 시도해 주세요.',
+  EMAIL_SEND_FAILED: '인증 메일을 보내지 못했어요. 잠시 후 다시 시도해 주세요.',
+  EMAIL_CODE_EXPIRED: '인증번호가 만료됐어요. 인증번호를 다시 받아 주세요.',
+  EMAIL_CODE_MISMATCH: '인증번호가 맞지 않아요. 다시 확인해 주세요.',
+  EMAIL_CODE_ATTEMPTS_EXCEEDED: '인증번호를 여러 번 잘못 입력했어요. 인증번호를 다시 받아 주세요.',
+  EMAIL_NOT_VERIFIED: '이메일 인증이 만료됐어요. 다시 인증해 주세요.',
+}
+
+export function getSignupErrorMessage(error) {
+  const data = error.response?.data
+
+  if (data?.code === 'INVALID_INPUT' && data.message) return data.message
+
+  return SIGNUP_ERROR_MESSAGES[data?.code] ?? '잠시 후 다시 시도해 주세요.'
+}
