@@ -12,6 +12,7 @@ import UserLoginPage from '../pages/user/login/UserLoginPage.jsx'
 import CorpLoginPage from '../pages/corp/login/CorpLoginPage.jsx'
 import UserSignupPage from '../pages/user/signup/UserSignupPage.jsx'
 import CorpSignupPage from '../pages/corp/signup/CorpSignupPage.jsx'
+import MyPage from '../pages/user/mypage/MyPage.jsx'
 import PracticeStartPage from '../pages/user/practice/PracticeStartPage.jsx'
 import PracticeSolvePage from '../pages/user/practice/PracticeSolvePage.jsx'
 import PracticeHistoryPage from '../pages/user/practice/PracticeHistoryPage.jsx'
@@ -31,6 +32,7 @@ export default function AppRoutes() {
         <Route path="/main" element={<UserMainPage />} />
         <Route path="/problems" element={<ProblemListPage />} />
         <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
+        <Route path="/mypage" element={<MyPage />} />
       </Route>
 
       {/* AI 연습 문제. 아직 자체 머리 줄(PracticeLayout)을 쓰므로 UserLayout 밖에 둔다 */}

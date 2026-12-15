@@ -1,0 +1,40 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { checkNickname, getMyProfile, updateMyProfile } from '../api/userAPI.js'
+
+// 내 프로필(이메일, 닉네임) 불러오기. useMyProfile()로 부른다
+export function useMyProfile() {
+  return useQuery({
+    queryKey: ['my-profile'],
+    queryFn: getMyProfile,
+    // 참여자 정보가 없는 계정(404)은 다시 불러도 같아서 재시도하지 않는다
+    retry: (count, error) => error.response?.status !== 404 && count < 1,
+  })
+}
+
+// 닉네임 중복 검사. 버튼을 눌렀을 때만 보내므로 useMutation으로 둔다. mutate({ nickname })로 부른다
+export function useCheckNickname() {
+  return useMutation({ mutationFn: checkNickname })
+}
+
+// 내 프로필 저장하기. mutate({ nickname })로 부른다
+export function useUpdateMyProfile() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: updateMyProfile,
+    // 저장에 성공하면 받은 프로필로 캐시를 먼저 바꾸고, 다시 조회하게 한다. 끝날 때까지 기다리지 않는다
+    // 다시 조회가 실패해도 화면은 저장된 닉네임을 기준으로 남는다
+    // 단, 늦게 도착한 응답이 지금 화면을 뒤집지 않게 아래 경우에는 캐시를 바꾸지 않고 다시 조회만 한다
+    // - 그사이 조회가 404로 끝났을 때: 확인한 '프로필 없음'을 지우지 않는다
+    // - 캐시의 이메일이 응답과 다를 때: 그사이 다른 계정의 프로필이 들어와 있다
+    // 그 밖의 조회 실패(500 등)는 받아 둔 프로필이 그대로 쓰이므로 저장 응답으로 바꾼다
+    onSuccess: (savedProfile) => {
+      const current = queryClient.getQueryState(['my-profile'])
+      const isSameAccount = current?.data?.email === savedProfile.email
+      const isNotFound = current?.error?.response?.status === 404
+      if (isSameAccount && !isNotFound) {
+        queryClient.setQueryData(['my-profile'], savedProfile)
+      }
+      queryClient.invalidateQueries({ queryKey: ['my-profile'] })
+    },
+  })
+}
