@@ -5,6 +5,7 @@ import CorpLayout from '../components/layout/CorpLayout.jsx'
 import UserMainPage from '../pages/user/main/UserMainPage.jsx'
 import ProblemDetailPage from '../pages/user/problem/ProblemDetailPage.jsx'
 import ProblemListPage from '../pages/user/problem/ProblemListPage.jsx'
+import SubmissionEditPage from '../pages/user/submission/SubmissionEditPage.jsx'
 import CorpDashboardPage from '../pages/corp/dashboard/CorpDashboardPage.jsx'
 import CompanyInfoPage from '../pages/corp/info/CompanyInfoPage.jsx'
 import ProblemFormPage from '../pages/corp/problem/ProblemFormPage.jsx'
@@ -26,6 +27,7 @@ export default function AppRoutes() {
 
       {/* 구직자 화면 */}
       <Route path="/login" element={<UserLoginPage />} />
+      <Route path="/submissions/:submissionId/edit" element={<SubmissionEditPage />} />
       <Route path="/signup" element={<UserSignupPage />} />
       {/* 헤더가 있는 유저 화면. */}
       <Route element={<UserLayout />}>

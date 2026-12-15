@@ -15,11 +15,12 @@
 | 전역 상태 | zustand               | 인증처럼 여러 화면이 같이 쓰는 값만 담아요. 서버에서 받은 데이터는 넣지 않아요                            |
 | 애니메이션 | motion                | 랜딩에서만 써요                                                                 |
 | 달력    | react-day-picker      | 마감일 선택에 써요. 모양은 클래스로 직접 입혀 디자인에 맞춰요                                      |
+| 마크다운  | react-markdown + remark-gfm | 미리보기·본문 표시에 써요. 편집은 일반 textarea에 도구 버튼으로 문법을 넣어요 |
 | 아이콘   | lucide-react          | 필요한 아이콘만 import해요. 색은 글씨 색을 따르게(`currentColor`) 두고, 아이콘 SVG를 직접 붙여넣지 않아요 |
 
 **아직 정하지 않은 것** (정해지기 전에는 설치하거나 직접 고르지 않고 사람에게 물어요)
 
-- 마크다운 편집·미리보기, 폼 검증 라이브러리
+- 폼 검증 라이브러리
 
 팀이 승인한 프론트 스킬은 Vercel의 `react-best-practices`, `composition-patterns`와 Anthropic의 `frontend-design`이에요. 갈릭 목록(
 `list_settings`)을 기준으로 해요.
