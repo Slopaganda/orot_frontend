@@ -87,7 +87,12 @@ export default function SolutionHistory() {
               </li>
             ))}
           </ul>
-          <ProblemPagination page={page} totalPages={data.totalPages} onChange={setPage} />
+          {/* 새 목록을 불러오는 동안은 이전 탭의 페이지 수가 남아 있어서, 그때 누른 페이지는 무시한다 */}
+          <ProblemPagination
+            page={page}
+            totalPages={data.totalPages}
+            onChange={(next) => !isPlaceholderData && setPage(next)}
+          />
         </>
       )}
     </section>
