@@ -79,6 +79,8 @@ function SolveForm({ problem }) {
   const canSubmit = !isBlank && !isTooLong && !submit.isPending
 
   const handleChange = (value) => {
+    // 제출을 보내는 중에는 답안을 고치지 못하게 한다 (확인 창을 Esc로 닫아도 입력칸이 바뀌지 않게)
+    if (submit.isPending) return
     setContent(value)
     // 꺼낸 초안을 처음 고치는 순간, 이제부터는 이 화면의 새 작업이다
     if (draftRev === restored.rev) setDraftRev(newDraftRev())
@@ -94,6 +96,8 @@ function SolveForm({ problem }) {
       {
         // 보관한 답안 지우기는 useSubmitPracticeAnswer가 한다. 여기서는 결과 화면으로만 간다
         onSuccess: ({ practiceSubmissionId }) => {
+          // 응답을 기다리는 사이 다른 계정으로 바뀌었으면, 그 계정을 앞 계정의 결과 화면으로 보내지 않는다
+          if (draftOwnerId !== null && currentMemberId() !== draftOwnerId) return
           navigate(`/practice/submissions/${practiceSubmissionId}`, { replace: true })
         },
         onSettled: () => setConfirming(false),
