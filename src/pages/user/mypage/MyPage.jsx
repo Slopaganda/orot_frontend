@@ -13,6 +13,9 @@ export default function MyPage() {
   // 로그인하지 않았으면 로그인 화면으로 보낸다. 401은 토큰 재발급까지 실패한 뒤에 온다
   if (status === 401) return <Navigate to="/login" replace />
 
+  // 다시 조회가 404면(참여자 정보가 없어짐) 받아 두었던 프로필도 쓰지 않는다. 그 밖의 다시 조회 실패는 받아 둔 프로필을 계속 보여 준다
+  const profile = status === 404 ? null : data
+
   return (
     <div className="mx-auto max-w-180">
       <h1 className="text-2xl font-extrabold tracking-tight">마이페이지</h1>
@@ -32,10 +35,10 @@ export default function MyPage() {
       )}
 
       {/* 이메일이 바뀌면(다른 계정으로 바뀜) 입력칸과 중복 확인 결과를 새로 만든다. 앞 계정에서 고친 값이 새 계정에 저장되지 않게 */}
-      {data && <ProfileForm key={data.email} profile={data} />}
+      {profile && <ProfileForm key={profile.email} profile={profile} />}
 
-      {/* 풀이 내역은 프로필과 따로 불러온다. 프로필을 불러온 뒤에 보여 준다 */}
-      {data && <SolutionHistory />}
+      {/* 풀이 내역은 프로필과 따로 불러온다. 프로필이 있을 때만 보여 준다 */}
+      {profile && <SolutionHistory />}
     </div>
   )
 }
