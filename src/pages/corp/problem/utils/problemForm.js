@@ -27,6 +27,18 @@ export function toCreateRequest({ title, situation, settings }) {
   }
 }
 
+// 추천 요청에 보낼 수 있는 상황·요구사항의 최대 글자 수(서버 제한)
+const ANALYZE_TEXT_MAX = 5000
+
+// POST: 화면 값 → 분야·태그 추천 요청. 제한을 넘는 글은 앞부분만 보낸다(저장하는 글은 그대로다)
+export function toAnalyzeRequest({ title, situation, requirement }) {
+  return {
+    title,
+    situation: situation.slice(0, ANALYZE_TEXT_MAX),
+    requirement: requirement.slice(0, ANALYZE_TEXT_MAX),
+  }
+}
+
 // PUT: 화면 값 → 서버 요청. 모두 덮어쓰므로 전부 담는다
 export function toUpdateRequest(form) {
   return {

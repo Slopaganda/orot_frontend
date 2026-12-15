@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { useCreateProblem, useMyProblem, usePublishProblem, useUpdateProblem } from '../../../../hooks/useProblems.js'
-import { EMPTY_FORM, formatSavedAt, toCreateRequest, toForm, toUpdateRequest } from '../utils/problemForm.js'
+import { useAnalyzeProblem, useCreateProblem, useMyProblem, usePublishProblem, useUpdateProblem } from '../../../../hooks/useProblems.js'
+import { EMPTY_FORM, formatSavedAt, toAnalyzeRequest, toCreateRequest, toForm, toUpdateRequest } from '../utils/problemForm.js'
 
-// 출제 화면의 입력값을 맡는다: 보관, 불러오기, 저장
+// 출제 화면의 입력값을 맡는다: 보관, 불러오기, 저장, AI 추천
 export default function useProblemForm(problemId) {
   // ① 상태
   // 모든 단계의 입력값
@@ -38,10 +38,11 @@ export default function useProblemForm(problemId) {
   if (needsLoad && problem.data && problem.data.status !== 'DRAFT') loadStatus = 'locked'
 
   // ③ 입력값 바꾸기
-  // 만들기, 수정, 게시 요청. 보내는 중인지, 실패했는지도 여기서 알 수 있다
+  // 만들기, 수정, 게시, 추천 요청. 보내는 중인지, 실패했는지도 여기서 알 수 있다
   const create = useCreateProblem()
   const update = useUpdateProblem()
   const publishing = usePublishProblem()
+  const analyze = useAnalyzeProblem()
 
   // 입력을 고치면 지난 실패 문구를 지운다. 보내는 중인 요청은 건드리지 않는다
   const clearError = () => {
@@ -115,7 +116,27 @@ export default function useProblemForm(problemId) {
     }
   }
 
-  // ⑤ 화면에서 쓸 것
+  // ⑤ AI 추천
+  // 제목, 상황, 요구사항이 모두 있어야 받을 수 있다(서버 규칙)
+  const canAnalyze = [form.title, form.situation, form.requirement].every((text) => text.trim())
+
+  // 추천에 실패했을 때 보여 줄 문구. code가 있는 응답만 서버 문구를 쓴다
+  const analyzeError = analyze.error
+    ? analyze.error.response?.data?.code
+      ? analyze.error.response.data.message
+      : '추천을 받지 못했어요. 직접 골라 주세요.'
+    : ''
+
+  // 지금 입력값으로 분야·태그를 추천받아 채운다. 실패하면 기존 값은 그대로 두고 analyzeError로 알린다
+  const recommend = () => {
+    if (!canAnalyze) return analyze.reset()
+
+    analyze.mutate(toAnalyzeRequest(form), {
+      onSuccess: ({ fieldNames, tags }) => setForm((prev) => ({ ...prev, fieldNames, tags })),
+    })
+  }
+
+  // ⑥ 화면에서 쓸 것
   return {
     form,
     change,
@@ -134,5 +155,9 @@ export default function useProblemForm(problemId) {
     saveText,
     isDirty,
     canSave: form.title.trim().length > 0,
+    recommend,
+    canAnalyze,
+    analyzing: analyze.isPending,
+    analyzeError,
   }
 }

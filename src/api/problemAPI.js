@@ -18,6 +18,12 @@ export async function publishProblem(problemId, body) {
   return data
 }
 
+// POST: 분야·태그 추천받기. { fieldNames, tags }를 돌려준다.
+export async function analyzeProblem(body) {
+  const { data } = await axiosInstance.post('/api/problems/analyze', body)
+  return data
+}
+
 // GET: 문제 불러오기. 내 기업의 문제 한 건을 돌려준다
 export async function getMyProblem(problemId) {
   const { data } = await axiosInstance.get(`/api/problems/me/${problemId}`)

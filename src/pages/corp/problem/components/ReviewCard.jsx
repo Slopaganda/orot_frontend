@@ -1,4 +1,4 @@
-import { ArrowRight, Check, LoaderCircle } from 'lucide-react'
+import { ArrowRight, Check, CircleAlert, LoaderCircle } from 'lucide-react'
 import mascot from '../../../../assets/mascot.svg'
 import Button from '../../../../components/ui/Button.jsx'
 import TypingTitle from '../../../../components/ui/TypingTitle.jsx'
@@ -7,11 +7,13 @@ import TypingTitle from '../../../../components/ui/TypingTitle.jsx'
 // - chip, title, bubble: 안내 패널의 작은 표시, 큰 문구, 마스코트 말풍선
 // - visual: 넣으면 말풍선과 마스코트 대신 이 그림을 보여 준다
 // - loading: true면 작은 표시의 체크 대신 도는 아이콘을 보여 준다
+// - failed: true면 작은 표시의 체크 대신 경고 아이콘을 보여 준다(색은 그대로)
+// - hint: 넣으면 오른쪽 버튼 바로 왼쪽에 주황색 한 줄로 보여 준다
 // - children: 오른쪽에 보여 줄 내용
 // - onPrev, onNext: 아래 버튼. nextLabel은 오른쪽 버튼 글, nextDisabled면 막는다
 // - busy: 저장·게시 중이면 버튼을 막는다
 // - errorMessage: 저장이나 게시에 실패했을 때 보여 줄 문구
-export default function ReviewCard({ chip, title, bubble, visual, loading, children, onPrev, nextLabel, onNext, nextDisabled, busy, errorMessage }) {
+export default function ReviewCard({ chip, title, bubble, visual, loading, failed, hint, children, onPrev, nextLabel, onNext, nextDisabled, busy, errorMessage }) {
   return (
     // col-span-2: 본문의 두 칸을 모두 쓰고, 카드를 가운데에 둔다
     <div className="col-span-2 flex min-h-0 overflow-auto">
@@ -22,12 +24,14 @@ export default function ReviewCard({ chip, title, bubble, visual, loading, child
             <span className="flex items-center gap-1.5 self-start rounded-full border border-line bg-surface px-3 py-1 text-xs font-bold text-point">
               {loading ? (
                 <LoaderCircle aria-hidden="true" size={13} strokeWidth={3} className="motion-safe:animate-spin" />
+              ) : failed ? (
+                <CircleAlert aria-hidden="true" size={13} strokeWidth={3} />
               ) : (
                 <Check aria-hidden="true" size={13} strokeWidth={3} />
               )}
               {chip}
             </span>
-            <TypingTitle text={title} className="mt-5 text-2xl font-extrabold leading-9 tracking-tight" />
+            <TypingTitle key={title} text={title} className="mt-5 text-2xl font-extrabold leading-9 tracking-tight" />
 
             {visual || (
               <div className="mt-auto flex items-center justify-end gap-1 pt-6">
@@ -51,14 +55,17 @@ export default function ReviewCard({ chip, title, bubble, visual, loading, child
           </p>
         )}
         {/* 아래: 이전 / 다음 */}
-        <div className="flex justify-between border-t border-line px-5 py-4">
+        <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-4">
           <Button onClick={onPrev} disabled={busy} variant="outline">
             이전
           </Button>
-          <Button onClick={onNext} disabled={busy || nextDisabled} className="flex items-center gap-2">
-            {nextLabel}
-            <ArrowRight aria-hidden="true" size={16} />
-          </Button>
+          <div className="flex min-w-0 items-center gap-3">
+            {hint && <p className="break-keep text-right text-[13px] font-semibold text-rust">{hint}</p>}
+            <Button onClick={onNext} disabled={busy || nextDisabled} className="flex shrink-0 items-center gap-2">
+              {nextLabel}
+              <ArrowRight aria-hidden="true" size={16} />
+            </Button>
+          </div>
         </div>
       </div>
     </div>
