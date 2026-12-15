@@ -19,9 +19,10 @@ const CRITERIA_GUIDE = `통과하려면 꼭 포함돼야 해요
 // - onChange: 바뀐 항목만 넘겨 부른다. 예) onChange({ criteria: '...' })
 // - onPrev: [← 이전]을 눌렀을 때 실행할 동작
 // - onNext: [다음 →]을 눌렀을 때 실행할 동작
-// - saving: 저장 중이면 버튼을 막는다
+// - canNext: false면 [다음 →]을 막는다(3단계의 AI 추천에 필요한 상황·요구사항이 비었을 때)
+// - saving: 저장 중이면 버튼을 막고, 글도 고칠 수 없게 한다
 // - errorMessage: 저장에 실패했을 때 버튼 위에 보여 줄 문구
-export default function RubricStep({ form, onChange, onPrev, onNext, saving, errorMessage }) {
+export default function RubricStep({ form, onChange, onPrev, onNext, canNext, saving, errorMessage }) {
   const { requirement, criteria } = form
 
   return (
@@ -36,6 +37,7 @@ export default function RubricStep({ form, onChange, onPrev, onNext, saving, err
               id="problem-requirement"
               value={requirement}
               onChange={(text) => onChange({ requirement: text })}
+              readOnly={saving}
               placeholder="참여자가 풀이에 꼭 담아야 할 내용을 적어 주세요. 아래 평가 기준과 이어지게 쓰면 평가가 더 정확해져요."
               empty={{
                 icon: CircleCheck,
@@ -52,6 +54,7 @@ export default function RubricStep({ form, onChange, onPrev, onNext, saving, err
                 id="problem-criteria"
                 value={criteria}
                 onChange={(text) => onChange({ criteria: text })}
+                readOnly={saving}
                 placeholder="어떤 풀이를 받아 보고 싶은지 적어 주세요."
                 empty={{
                   icon: ListChecks,
@@ -63,7 +66,7 @@ export default function RubricStep({ form, onChange, onPrev, onNext, saving, err
                     <span className="text-[12.5px] text-muted">무엇부터 써야 할지 모르겠다면</span>
                     <Button
                       onClick={() => onChange({ criteria: CRITERIA_GUIDE })}
-                      disabled={criteria.length > 0}
+                      disabled={saving || criteria.length > 0}
                       variant="outline"
                       size="sm"
                     >
@@ -91,7 +94,7 @@ export default function RubricStep({ form, onChange, onPrev, onNext, saving, err
           <Button onClick={onPrev} disabled={saving} variant="outline" className="flex-[0.8]">
             ← 이전
           </Button>
-          <Button onClick={onNext} disabled={saving} className="flex-[1.2]">
+          <Button onClick={onNext} disabled={saving || !canNext} className="flex-[1.2]">
             {saving ? '저장 중...' : '다음 →'}
           </Button>
         </div>

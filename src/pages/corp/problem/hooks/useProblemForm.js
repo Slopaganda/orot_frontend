@@ -46,7 +46,7 @@ export default function useProblemForm(problemId) {
 
   // 입력을 고치면 지난 실패 문구를 지운다. 보내는 중인 요청은 건드리지 않는다
   const clearError = () => {
-    for (const mutation of [create, update, publishing, analyze]) {
+    for (const mutation of [create, update, publishing]) {
       if (mutation.isError) mutation.reset()
     }
   }

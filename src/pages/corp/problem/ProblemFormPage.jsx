@@ -123,6 +123,7 @@ export default function ProblemFormPage() {
             onChange={change}
             onPrev={() => saveAndGo('write')}
             onNext={handleRubricNext}
+            canNext={canAnalyze}
             saving={saving}
             errorMessage={saveError}
           />
