@@ -28,7 +28,7 @@ export default function useAutosave({ value, enabled, save }) {
   const saveOnce = async () => {
     const snapshot = valueRef.current
     const snapshotKey = JSON.stringify(snapshot)
-    if (snapshotKey === savedKeyRef.current || !enabledRef.current) return
+    if (snapshotKey === savedKeyRef.current || !enabledRef.current || discardedRef.current) return
 
     setSaving(true)
     try {

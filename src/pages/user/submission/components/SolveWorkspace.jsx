@@ -133,15 +133,19 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
       setDialog('done')
     } catch (error) {
       if (errorCode(error) === 'SUBMISSION_DEADLINE_PASSED') setDeadlinePassed(true)
+      refresh()
     }
   }
   const submitError = submitMutation.error ? errorMessage(submitMutation.error, '제출하지 못했어요. 잠시 후 다시 시도해 주세요.') : ''
 
   const cancelMutation = useCancelSubmission()
-  const cancel = () => canCancel && cancelMutation.mutate(submissionId, { onSuccess: () => navigate('/problems', { replace: true }) })
+  const cancel = () =>
+    canCancel &&
+    cancelMutation.mutate(submissionId, { onSuccess: () => navigate('/problems', { replace: true }), onError: refresh })
 
   let activeDialog = dialog
   if (ended && (dialog === 'submit' || dialog === 'cancel')) activeDialog = null
+  if (!isDraft && dialog === 'submit') activeDialog = null
   if (isDraft && ended && !timeoutClosed && dialog !== 'done') activeDialog = 'timeout'
   else if (!dialog && editable && remaining <= ONE_MINUTE && !oneMinuteClosed) activeDialog = 'oneMinute'
 
