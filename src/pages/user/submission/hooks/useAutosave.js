@@ -23,6 +23,7 @@ export default function useAutosave({ value, enabled, save }) {
 
   const queueRef = useRef(Promise.resolve())
   const dirtySinceRef = useRef(null)
+  const discardedRef = useRef(false)
 
   const saveOnce = async () => {
     const snapshot = valueRef.current
@@ -55,7 +56,7 @@ export default function useAutosave({ value, enabled, save }) {
   })
 
   const onLeave = useEffectEvent(() => {
-    if (enabledRef.current && JSON.stringify(valueRef.current) !== savedKeyRef.current) saveNow().catch(() => {})
+    if (!discardedRef.current && enabledRef.current && JSON.stringify(valueRef.current) !== savedKeyRef.current) saveNow().catch(() => {})
   })
   useEffect(() => () => onLeave(), [])
 
@@ -69,5 +70,9 @@ export default function useAutosave({ value, enabled, save }) {
     return () => clearTimeout(timer)
   }, [key, enabled, dirty])
 
-  return { dirty, saving, failed, saveNow }
+  const discard = () => {
+    discardedRef.current = true
+  }
+
+  return { dirty, saving, failed: failed && dirty, saveNow, discard }
 }

@@ -16,8 +16,12 @@ export async function getSubmission(submissionId) {
   return { submission: response.data, serverOffset: toServerOffset(response) }
 }
 
+const SAVE_TIMEOUT = 15_000
+
 export async function saveSubmission(submissionId, body) {
-  const response = await axiosInstance.patch(`/api/submissions/${submissionId}`, body)
+  const response = await axiosInstance.patch(`/api/submissions/${submissionId}`, body, {
+    signal: AbortSignal.timeout(SAVE_TIMEOUT),
+  })
   return { saved: response.data, serverOffset: toServerOffset(response) }
 }
 

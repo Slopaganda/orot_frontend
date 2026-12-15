@@ -29,22 +29,34 @@ const wrap = (before, after, placeholder) => (value, start, end) => {
   }
 }
 
+const longestBackticks = (text) => Math.max(0, ...(text.match(/`+/g) ?? []).map((run) => run.length))
+
 const fence = (value, start, end) => {
   const last = value[end - 1] === '\n' ? end - 1 : end
-  const open = start === 0 || value[start - 1] === '\n' ? '```\n' : '\n```\n'
-  const close = last === value.length || value[last] === '\n' ? '\n```' : '\n```\n'
+  const ticks = '`'.repeat(Math.max(3, longestBackticks(value.slice(start, last)) + 1))
+  const open = start === 0 || value[start - 1] === '\n' ? `${ticks}\n` : `\n${ticks}\n`
+  const close = last === value.length || value[last] === '\n' ? `\n${ticks}` : `\n${ticks}\n`
   return wrap(open, close, '')(value, start, last)
 }
 
+const inlineCode = (value, start, end) => {
+  const selected = value.slice(start, end)
+  const ticks = '`'.repeat(longestBackticks(selected) + 1)
+  const pad = selected.startsWith('`') || selected.endsWith('`') ? ' ' : ''
+  return wrap(ticks + pad, pad + ticks, '코드')(value, start, end)
+}
+
 const code = (value, start, end) =>
-  value.slice(start, end).includes('\n') ? fence(value, start, end) : wrap('`', '`', '코드')(value, start, end)
+  value.slice(start, end).includes('\n') ? fence(value, start, end) : inlineCode(value, start, end)
 
 const TABLE_TEMPLATE = '| 항목 | 내용 |\n| --- | --- |\n|  |  |\n'
 const insertTable = (value, start, end) => {
   const before = start === 0 || value[start - 1] === '\n' ? '' : '\n'
+  const rest = value.slice(end)
+  const after = rest && !rest.startsWith('\n') ? '\n' : ''
   const at = start + before.length + 2
   return {
-    value: value.slice(0, start) + before + TABLE_TEMPLATE + value.slice(end),
+    value: value.slice(0, start) + before + TABLE_TEMPLATE + after + rest,
     start: at,
     end: at + '항목'.length,
   }

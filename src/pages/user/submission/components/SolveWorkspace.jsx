@@ -27,7 +27,6 @@ import SolveTimer from './SolveTimer.jsx'
 
 const FIVE_MINUTES = 5 * 60_000
 const ONE_MINUTE = 60_000
-const EXIT_SAVE_TIMEOUT = 15_000
 
 const LOCKED_TEXT = {
   SUBMITTED: '제출한 풀이예요. 고칠 수 없고, 마감 전까지 취소만 할 수 있어요.',
@@ -93,17 +92,12 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
     const exitId = ++exitIdRef.current
     if (editable && (autosave.dirty || autosave.saving)) {
       setExiting(true)
-      let timer
-      const timeout = new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new Error('timeout')), EXIT_SAVE_TIMEOUT)
-      })
       try {
-        await Promise.race([autosave.saveNow(), timeout])
+        await autosave.saveNow()
       } catch {
         if (exitId === exitIdRef.current) setDialog('exitFailed')
         return
       } finally {
-        clearTimeout(timer)
         if (exitId === exitIdRef.current) setExiting(false)
       }
     }
@@ -313,7 +307,10 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
         <ExitFailedDialog
           retrying={exiting}
           onRetry={exit}
-          onDiscard={() => navigate('/problems')}
+          onDiscard={() => {
+            autosave.discard()
+            navigate('/problems')
+          }}
           onCancel={stayHere}
         />
       )}
