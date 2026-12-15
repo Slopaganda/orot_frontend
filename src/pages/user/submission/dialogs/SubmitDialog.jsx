@@ -6,13 +6,14 @@ import SubmitSummary from './SubmitSummary.jsx'
 const PRIVACY_LABEL = { EMAIL: '이메일', PHONE: '전화번호' }
 const FIELD_LABEL = { content: '풀이', aiUsage: 'AI 활용 프롬프트' }
 
-// 제출 확인 창. 개인정보 검토 중이거나 검출되면 제출을 막는다
-export default function SubmitDialog({ summary, isPrivate, privacy, submitting, error, onSubmit, onCancel }) {
+// 제출 확인 창. 개인정보 검사를 통과했을 때만 제출할 수 있고, 제출 중에는 닫히지 않는다
+export default function SubmitDialog({ summary, isPrivate, privacy, submitting, error, onRecheck, onSubmit, onCancel }) {
   const detected = privacy.data?.safe === false ? privacy.data.detected : []
   const empty = summary.blank
+  const checked = !privacy.isPending && privacy.data?.safe === true
 
   return (
-    <ConfirmDialog id="submit-dialog" title="이대로 제출할까요?" onCancel={onCancel}>
+    <ConfirmDialog id="submit-dialog" title="이대로 제출할까요?" onCancel={onCancel} dismissible={!submitting}>
       <SubmitSummary {...summary} />
 
       {detected.length > 0 && (
@@ -40,6 +41,14 @@ export default function SubmitDialog({ summary, isPrivate, privacy, submitting, 
 
       {empty && <p className="text-[13px] font-semibold text-error">풀이를 써야 제출할 수 있어요.</p>}
       {privacy.isPending && <p className="text-[13px] text-muted">개인정보가 들어 있는지 확인하고 있어요…</p>}
+      {privacy.isError && (
+        <div role="alert" className="flex items-center gap-3 rounded-xl border border-error/25 bg-error/5 px-3.5 py-2.5">
+          <p className="flex-1 break-keep text-[12.5px] font-semibold text-error">개인정보 검사를 하지 못했어요. 검사를 통과해야 제출할 수 있어요.</p>
+          <Button variant="outline" onClick={onRecheck} className="flex-none">
+            다시 검사
+          </Button>
+        </div>
+      )}
       {error && (
         <p role="alert" className="break-keep text-[13px] font-semibold text-error">
           {error}
@@ -47,12 +56,12 @@ export default function SubmitDialog({ summary, isPrivate, privacy, submitting, 
       )}
 
       <div className="mt-2 flex gap-2">
-        <Button variant="outline" onClick={onCancel} className="flex-1">
+        <Button variant="outline" onClick={onCancel} disabled={submitting} className="flex-1">
           계속 쓰기
         </Button>
         <Button
           onClick={onSubmit}
-          disabled={empty || privacy.isPending || detected.length > 0 || submitting}
+          disabled={empty || !checked || submitting}
           className="flex-1"
         >
           {submitting ? '제출하는 중…' : '제출하기'}

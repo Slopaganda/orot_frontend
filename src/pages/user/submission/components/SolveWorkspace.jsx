@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { Check, LogOut, Timer } from 'lucide-react'
 import Button from '../../../../components/ui/Button.jsx'
+import { queueSave } from '../../../../api/submissionAPI.js'
 import {
   useCancelSubmission,
   usePrivacyCheck,
@@ -52,24 +53,27 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   const [submitted, setSubmitted] = useState(null)
 
   const deadlineMs = parseServerTime(submission.deadlineAt)
-  const { now, remaining } = useCountdown(deadlineMs, serverOffset)
+  const { now, remaining } = useCountdown(deadlineMs, serverOffset ?? 0)
+  const clockKnown = serverOffset != null
 
   const isDraft = submission.status === 'DRAFT' && !submitted
-  const ended = submission.expired || deadlinePassed || remaining <= 0
+  const ended = submission.expired || deadlinePassed || (clockKnown && remaining <= 0)
   const editable = isDraft && !ended
   const hot = isDraft && remaining <= FIVE_MINUTES
   const canCancel = ['DRAFT', 'SUBMITTED'].includes(submission.status) && !ended
 
   const saveMutation = useSaveSubmission()
-  const refresh = () => queryClient.invalidateQueries({ queryKey: ['submission', String(submissionId)] })
+  const submissionKey = ['submission', String(submissionId)]
+  const refresh = () => queryClient.invalidateQueries({ queryKey: submissionKey })
 
   const autosave = useAutosave({
     value: { content, aiUsage },
     enabled: editable,
+    enqueue: (task) => queueSave(submissionId, task),
     save: async (body) => {
       try {
         const { saved, serverOffset: offset } = await saveMutation.mutateAsync({ submissionId, body })
-        setServerOffset(offset)
+        if (offset != null) setServerOffset(offset)
         setSavedAt(parseServerTime(saved.savedAt))
       } catch (error) {
         if (errorCode(error) === 'SUBMISSION_DEADLINE_PASSED') setDeadlinePassed(true)
@@ -93,7 +97,10 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
     if (editable && (autosave.dirty || autosave.saving)) {
       setExiting(true)
       try {
-        await autosave.saveNow()
+        if ((await autosave.saveNow()) === 'skipped') {
+          if (exitId === exitIdRef.current) setTimeoutClosed(false)
+          return
+        }
       } catch {
         if (exitId === exitIdRef.current) setDialog('exitFailed')
         return
@@ -108,6 +115,12 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
     setExiting(false)
     setDialog(null)
   }
+  useEffect(
+    () => () => {
+      exitIdRef.current += 1
+    },
+    [],
+  )
 
   const submitMutation = useSubmitSubmission()
   const privacy = usePrivacyCheck()
@@ -125,8 +138,26 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
     setDialog('submit')
   }
 
-  const submit = async () => {
+  const recheckPrivacy = () => privacy.mutate(body)
+
+  const submitChecked = async () => {
     if (!editable || exiting) return
+    submitMutation.reset()
+    let result
+    try {
+      result = await privacy.mutateAsync(body)
+    } catch {
+      result = null
+    }
+    if (result?.safe === true) return sendSubmit(result)
+    setOneMinuteClosed(true)
+    setDialog('submit')
+  }
+
+  const submit = () => sendSubmit(privacy.data)
+
+  const sendSubmit = async (check) => {
+    if (!editable || exiting || check?.safe !== true) return
     try {
       const result = await submitMutation.mutateAsync({ submissionId, body })
       setSubmitted(result)
@@ -141,7 +172,16 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   const cancelMutation = useCancelSubmission()
   const cancel = () =>
     canCancel &&
-    cancelMutation.mutate(submissionId, { onSuccess: () => navigate('/problems', { replace: true }), onError: refresh })
+    cancelMutation.mutate(submissionId, {
+      onSuccess: () => navigate('/problems', { replace: true }),
+      onError: async () => {
+        await refresh()
+        if (queryClient.getQueryData(submissionKey)?.submission.status === 'CANCELED') {
+          queryClient.removeQueries({ queryKey: submissionKey })
+          navigate('/problems', { replace: true })
+        }
+      },
+    })
 
   let activeDialog = dialog
   if (ended && (dialog === 'submit' || dialog === 'cancel')) activeDialog = null
@@ -211,6 +251,9 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
             )}
 
             {lockedText && <Notice lines={[lockedText]} />}
+            {isDraft && !clockKnown && (
+              <Notice lines={['서버 시각을 확인하지 못해 남은 시간은 이 기기 시각으로 보여요. 마감은 서버가 판단해요.']} />
+            )}
 
             <ProblemCard problem={problem} isPrivate={isPrivate} folded={folded} onToggle={() => setFolded((v) => !v)} />
 
@@ -277,6 +320,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           privacy={privacy}
           submitting={submitMutation.isPending}
           error={submitError}
+          onRecheck={recheckPrivacy}
           onSubmit={submit}
           onCancel={() => setDialog(null)}
         />
@@ -285,9 +329,10 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
         <OneMinuteDialog
           remaining={remaining}
           summary={summary}
+          checking={privacy.isPending}
           submitting={submitMutation.isPending}
           error={submitError}
-          onSubmit={submit}
+          onSubmit={submitChecked}
           onCancel={() => setOneMinuteClosed(true)}
         />
       )}

@@ -38,7 +38,9 @@ export function useSubmitSubmission() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({ submissionId, body }) => submitSubmission(submissionId, body),
-    onSuccess: (_, { submissionId }) => queryClient.invalidateQueries({ queryKey: submissionKey(submissionId) }),
+    onSuccess: (_, { submissionId }) => {
+      queryClient.invalidateQueries({ queryKey: submissionKey(submissionId) })
+    },
   })
 }
 

@@ -1,9 +1,28 @@
 import axiosInstance from './axiosInstance.js'
 
-// 풀이 API. 조회·저장은 Date 헤더로 잰 서버 시각 차이(serverOffset)도 함께 돌려준다
+// 풀이 API. 조회·저장은 Date 헤더로 잰 서버 시각 차이(serverOffset, 헤더가 없으면 null)도 함께 돌려준다
 function toServerOffset(response) {
   const serverTime = Date.parse(response.headers?.date ?? '')
-  return Number.isNaN(serverTime) ? 0 : serverTime - Date.now()
+  return Number.isNaN(serverTime) ? null : serverTime - Date.now()
+}
+
+const saveQueues = new Map()
+
+export function queueSave(submissionId, task) {
+  const key = String(submissionId)
+  const run = (saveQueues.get(key) ?? Promise.resolve()).catch(() => {}).then(task)
+  saveQueues.set(key, run)
+  run
+    .finally(() => {
+      if (saveQueues.get(key) === run) saveQueues.delete(key)
+    })
+    .catch(() => {})
+  return run
+}
+
+async function waitForSaves(submissionId) {
+  const key = String(submissionId)
+  while (saveQueues.has(key)) await saveQueues.get(key).catch(() => {})
 }
 
 export async function startSubmission(problemId) {
@@ -12,6 +31,7 @@ export async function startSubmission(problemId) {
 }
 
 export async function getSubmission(submissionId) {
+  await waitForSaves(submissionId)
   const response = await axiosInstance.get(`/api/submissions/${submissionId}`)
   return { submission: response.data, serverOffset: toServerOffset(response) }
 }
