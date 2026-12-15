@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import UserLayout from '../components/layout/UserLayout.jsx'
 import CorpLayout from '../components/layout/CorpLayout.jsx'
 import LandingPage from '../pages/landing/LandingPage.jsx'
@@ -52,6 +52,8 @@ export default function AppRoutes() {
 
       {/* 기업 */}
       <Route path="/corp">
+        {/* 기본 화면(index) */}
+        <Route index element={<Navigate to="dashboard" replace />} />
         {/* 로그인·회원가입 */}
         <Route path="login" element={<CorpLoginPage />} />
         <Route path="signup" element={<CorpSignupPage />} />
