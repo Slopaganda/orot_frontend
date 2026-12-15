@@ -1,5 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { checkNickname, getMyProfile, updateMyProfile } from '../api/userAPI.js'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { checkNickname, getMyProfile, getMySolutions, updateMyProfile } from '../api/userAPI.js'
 
 // 내 프로필(이메일, 닉네임) 불러오기. useMyProfile()로 부른다
 export function useMyProfile() {
@@ -36,5 +36,16 @@ export function useUpdateMyProfile() {
       }
       queryClient.invalidateQueries({ queryKey: ['my-profile'] })
     },
+  })
+}
+
+// 내 문제 풀이 내역. useMySolutions({ type, page, size })로 부른다
+export function useMySolutions(params) {
+  return useQuery({
+    queryKey: ['my-solutions', params],
+    queryFn: () => getMySolutions(params),
+    // 페이지나 종류를 바꾸는 동안 이전 목록을 그대로 보여 준다
+    placeholderData: keepPreviousData,
+    retry: 1,
   })
 }

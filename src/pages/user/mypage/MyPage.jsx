@@ -3,8 +3,9 @@ import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
 import { useMyProfile } from '../../../hooks/useUser.js'
 import ProfileForm from './components/ProfileForm.jsx'
+import SolutionHistory from './components/SolutionHistory.jsx'
 
-// 마이페이지 (/mypage). 지금은 내 정보(이메일, 닉네임)만 있고, 풀이 내역은 이 아래에 붙일 예정이다
+// 마이페이지 (/mypage). 위에 내 정보(이메일, 닉네임), 아래에 내 풀이 내역을 둔다
 export default function MyPage() {
   const { data, isPending, isError, error, refetch } = useMyProfile()
   const status = error?.response?.status
@@ -35,6 +36,10 @@ export default function MyPage() {
 
       {/* 이메일이 바뀌면(다른 계정으로 바뀜) 입력칸과 중복 확인 결과를 새로 만든다. 앞 계정에서 고친 값이 새 계정에 저장되지 않게 */}
       {profile && <ProfileForm key={profile.email} profile={profile} />}
+
+      {/* 풀이 내역은 프로필과 따로 불러온다. 프로필 조회가 일시적으로 실패해도 내역은 보여 준다
+          참여자 정보가 없는 계정(404)이면 내역도 없으니 감춘다. 프로필을 기다리는 동안은 아직 모르니 보여 주지 않는다 */}
+      {!isPending && status !== 404 && <SolutionHistory />}
     </div>
   )
 }
