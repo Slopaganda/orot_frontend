@@ -24,12 +24,14 @@ export function useUpdateMyProfile() {
     // 저장에 성공하면 받은 프로필로 캐시를 먼저 바꾸고, 다시 조회하게 한다. 끝날 때까지 기다리지 않는다
     // 다시 조회가 실패해도 화면은 저장된 닉네임을 기준으로 남는다
     // 단, 늦게 도착한 응답이 지금 화면을 뒤집지 않게 아래 경우에는 캐시를 바꾸지 않고 다시 조회만 한다
-    // - 그사이 조회가 오류(404 등)로 끝났을 때: 확인한 '프로필 없음'을 지우지 않는다
+    // - 그사이 조회가 404로 끝났을 때: 확인한 '프로필 없음'을 지우지 않는다
     // - 캐시의 이메일이 응답과 다를 때: 그사이 다른 계정의 프로필이 들어와 있다
+    // 그 밖의 조회 실패(500 등)는 받아 둔 프로필이 그대로 쓰이므로 저장 응답으로 바꾼다
     onSuccess: (savedProfile) => {
       const current = queryClient.getQueryState(['my-profile'])
       const isSameAccount = current?.data?.email === savedProfile.email
-      if (current?.status === 'success' && isSameAccount) {
+      const isNotFound = current?.error?.response?.status === 404
+      if (isSameAccount && !isNotFound) {
         queryClient.setQueryData(['my-profile'], savedProfile)
       }
       queryClient.invalidateQueries({ queryKey: ['my-profile'] })
