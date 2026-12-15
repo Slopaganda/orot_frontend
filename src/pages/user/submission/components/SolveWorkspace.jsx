@@ -140,8 +140,10 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
 
   const recheckPrivacy = () => privacy.mutate(body)
 
+  const submitIdRef = useRef(0)
   const submitChecked = async () => {
     if (!editable || exiting) return
+    const submitId = ++submitIdRef.current
     submitMutation.reset()
     let result
     try {
@@ -149,6 +151,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
     } catch {
       result = null
     }
+    if (submitId !== submitIdRef.current) return
     if (result?.safe === true) return sendSubmit(result)
     setOneMinuteClosed(true)
     setDialog('submit')
@@ -333,7 +336,10 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           submitting={submitMutation.isPending}
           error={submitError}
           onSubmit={submitChecked}
-          onCancel={() => setOneMinuteClosed(true)}
+          onCancel={() => {
+            submitIdRef.current += 1
+            setOneMinuteClosed(true)
+          }}
         />
       )}
       {activeDialog === 'done' && (
