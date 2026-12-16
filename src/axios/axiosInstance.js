@@ -25,6 +25,9 @@ export function setAuthHandlers(handlers) {
 // 401이 와도 재발급하지 않는 주소. 로그인의 401은 비밀번호가 틀렸다는 뜻이다
 const NO_REISSUE_URLS = ['/api/auth/login', '/api/auth/reissue']
 
+// 재발급 요청과 잠금 대기를 기다려 주는 최대 시간(밀리초). 넘기면 실패로 처리한다
+const REISSUE_TIMEOUT_MS = 10000
+
 // 진행 중인 재발급. Refresh Token은 한 번만 쓸 수 있어서 동시에 여러 번 보내면 안 된다
 let reissuePromise = null
 
@@ -36,11 +39,14 @@ export function reissue() {
   const startToken = getAccessToken()
   const isSameLogin = () => getAccessToken() === startToken
 
-  const sendReissue = () => axiosInstance.post('/api/auth/reissue')
+  const sendReissue = () => axiosInstance.post('/api/auth/reissue', null, { timeout: REISSUE_TIMEOUT_MS })
 
   // navigator.locks: 다른 탭이 재발급 중이면 끝날 때까지 기다린다
   // 이 기능이 없는 환경(https가 아닌 주소 등)에서는 기다리지 않고 바로 보낸다
-  const request = navigator.locks ? navigator.locks.request('reissue', sendReissue) : sendReissue()
+  // 잠금을 오래 기다리면 REISSUE_TIMEOUT_MS 뒤에 포기한다
+  const request = navigator.locks
+    ? navigator.locks.request('reissue', { signal: AbortSignal.timeout(REISSUE_TIMEOUT_MS) }, sendReissue)
+    : sendReissue()
 
   reissuePromise = request
     .then(({ data }) => {

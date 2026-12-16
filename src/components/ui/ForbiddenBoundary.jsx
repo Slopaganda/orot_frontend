@@ -1,3 +1,4 @@
+import { useQueryErrorResetBoundary } from '@tanstack/react-query'
 import { Component } from 'react'
 import { useLocation } from 'react-router-dom'
 import { isForbidden } from '../../utils/apiError.js'
@@ -14,8 +15,10 @@ class Boundary extends Component {
   }
 
   // 다른 주소로 이동하면 받아 둔 오류를 풀어서, 이동한 화면을 다시 그린다
+  // react-query에도 풀었다고 알려야, 실패한 조회를 다시 불러온다
   componentDidUpdate(prevProps) {
     if (this.state.error && prevProps.resetKey !== this.props.resetKey) {
+      this.props.onReset()
       this.setState({ error: null })
     }
   }
@@ -37,8 +40,11 @@ export default function ForbiddenBoundary({ children, fullScreen = false }) {
   // 지금 주소. 바뀌면 받아 둔 오류를 푼다
   const { pathname } = useLocation()
 
+  // react-query가 실패한 조회를 다시 불러오게 풀어 주는 함수
+  const { reset } = useQueryErrorResetBoundary()
+
   return (
-    <Boundary resetKey={pathname} fullScreen={fullScreen}>
+    <Boundary resetKey={pathname} onReset={reset} fullScreen={fullScreen}>
       {children}
     </Boundary>
   )
