@@ -105,57 +105,67 @@ npm run build
 ```
 src/
 ├── main.jsx                   # 앱 진입점, 루트 렌더링
-├── App.jsx                    # 라우터 연결
+├── App.jsx                    # 라우터 연결, 앱을 켤 때 로그인 재발급
+├── queryClient.js             # 공유 QueryClient. 조회 403은 위로 던진다
 ├── index.css                  # 전역 스타일, 글꼴, 색 토큰
 │
-├── axios/                     # 공유 axios
-│   └── axiosInstance.js       # 공유 axios, 토큰 붙이기 (있음)
+├── axios/
+│   └── axiosInstance.js       # 공유 axios, 토큰 붙이기, 401 재발급
 │
 ├── api/                       # 서버 호출. 백엔드 domain 이름과 맞춘다
 │   ├── authAPI.js             # 로그인, 토큰 재발급, 로그아웃
 │   ├── memberAPI.js           # 회원가입, 중복 확인, 이메일 인증
+│   ├── userAPI.js             # 내 프로필, 닉네임 확인·수정
+│   ├── companyAPI.js          # 기업 정보, 대표 이미지
 │   ├── problemAPI.js          # 문제 출제·목록·상세, 분야/태그
-│   ├── solutionAPI.js         # 풀이 임시저장·제출
-│   ├── evaluationAPI.js       # AI 평가 결과
+│   ├── submissionAPI.js       # 풀이 시작·임시저장·제출, 첨부
 │   ├── practiceAPI.js         # AI 연습 문제
-│   ├── contactAPI.js          # 기업 연락 요청, 수락/보류
-│   ├── bookmarkAPI.js         # 북마크 추가·삭제·목록
-│   └── notificationAPI.js     # 알림 목록, 읽음 처리
+│   ├── evaluationAPI.js       # AI 평가 결과 (예정)
+│   ├── contactAPI.js          # 기업 연락 요청, 수락/보류 (예정)
+│   ├── bookmarkAPI.js         # 북마크 추가·삭제·목록 (예정)
+│   └── notificationAPI.js     # 알림 목록, 읽음 처리 (예정)
 │
-├── landing/                   # 랜딩 (있음, 다른 담당). reactbits/(외부 복사 컴포넌트)도 이 안에 있다
+├── landing/                   # 랜딩 (다른 담당). reactbits/(외부 복사 컴포넌트)도 이 안에 있다
 │
 ├── pages/                     # 화면. 구직자(user)와 기업(corp)을 나눈다
 │   ├── user/                  # 구직자(USER)
-│   │   ├── main/              # 메인 (로그인 전·후)
+│   │   ├── main/              # 메인. 로그인 없이 열린다
 │   │   ├── login/             # 로그인
 │   │   ├── signup/            # 1단계 이메일 인증, 2단계 정보 입력
-│   │   ├── problem/           # 문제 목록·상세
-│   │   ├── solution/          # 풀이 작성·제출·결과
-│   │   ├── practice/          # AI 연습 문제 풀이·이력
-│   │   ├── bookmark/          # 북마크한 문제, 마감 임박 표시
-│   │   ├── contact/           # 받은 연락 요청 수락·보류
-│   │   └── notification/      # 알림 목록, 읽음 처리
+│   │   ├── problem/           # 문제 목록(로그인 없이 열림)·상세
+│   │   ├── submission/        # 실무 풀이 작성·제출
+│   │   ├── practice/          # AI 연습 문제 풀이·결과·이력
+│   │   ├── mypage/            # 내 정보
+│   │   ├── bookmark/          # 북마크한 문제 (예정)
+│   │   ├── contact/           # 받은 연락 요청 수락·보류 (예정)
+│   │   └── notification/      # 알림 목록, 읽음 처리 (예정)
 │   └── corp/                  # 기업(COMPANY)
+│       ├── main/              # 기업 메인
 │       ├── login/             # 기업 로그인
 │       ├── signup/            # 1단계 회사 이메일 인증, 2단계 정보 입력
-│       ├── problem/           # 문제 출제·관리 (출제 화면 있음)
-│       ├── solution/          # 제출된 풀이·평가 확인
-│       └── contact/           # 연락 요청 보내기
+│       ├── info/              # 기업 정보, 대표 이미지
+│       ├── problem/           # 문제 출제
+│       ├── solution/          # 제출된 풀이·평가 확인 (예정)
+│       └── contact/           # 연락 요청 보내기 (예정)
 │
 ├── components/                # 여러 페이지가 같이 쓰는 것만
-│   ├── ui/                    # Button, Input, Field, StepBar
-│   └── layout/                # AuthSplitLayout, AppHeader, Footer
+│   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, StepBar,
+│   │   │                      # LoginButton, LogoutButton, ForbiddenView, ForbiddenBoundary 등
+│   │   └── auth/              # 로그인·회원가입 화면에서만 쓰는 것 (LoginForm, PasswordFields 등)
+│   └── layout/                # UserLayout, CorpLayout, UserHeader, CorpHeader, AuthSplitLayout
 │
 ├── routes/                    # 라우트 정의
 │   ├── index.jsx              # 전체 라우트 모음
-│   └── ProtectedRoute.jsx     # 로그인·역할(USER/COMPANY)로 접근 제한
+│   └── RequireRole.jsx        # 로그인·역할(USER/COMPANY)로 접근 제한
 │
 ├── stores/                    # zustand 전역 상태
-│   └── authStore.js           # 토큰, 로그인한 회원 정보
+│   └── authStore.js           # 토큰, 역할, 로그인 확인이 끝났는지(initialized)
 │
-├── hooks/                     # react-query 훅 등. 도메인별로 묶는다 (useAuth.js)
-├── constants/                 # 역할(Role), 서버 에러 코드 같은 고정값
-└── utils/                     # 날짜, 문자열 등 작은 함수
+├── hooks/                     # react-query 훅. 도메인별로 묶는다
+│                              # (useAuth, useSignup, useUser, useCompany, useProblems, useSubmission, usePractice)
+├── constants/                 # 주소(paths), 역할(role), 분야, 연습 문제 같은 고정값
+├── assets/                    # 이미지
+└── utils/                     # 날짜, 문자열, 오류 판별 등 작은 함수
 ```
 
 - 이 트리는 **앞으로 완성할 모습**이다. 아직 없는 폴더와 파일은 필요해질 때 만든다.
