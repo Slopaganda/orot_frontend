@@ -84,10 +84,14 @@ export default function LandingPage() {
     const vid = vidRef.current;
     let ready = false;
     let url = '';
+    // 동영상을 받는 도중 화면을 떠나면 받기를 멈춘다. 멈추지 않으면 다 받은 뒤 만든 주소(url)가 해제되지 않고 남는다
+    const controller = new AbortController();
     // blob source keeps seeking smooth in Safari
-    fetch('/landing/blinds.mp4')
+    fetch('/landing/blinds.mp4', { signal: controller.signal })
       .then(r => r.blob())
       .then(b => {
+        // 받기는 끝났지만 그사이 화면을 떠났으면 주소를 만들지 않는다
+        if (controller.signal.aborted) return;
         url = URL.createObjectURL(b);
         vid.src = url;
         vid.addEventListener('loadedmetadata', () => (ready = true), { once: true });
@@ -140,6 +144,7 @@ export default function LandingPage() {
     };
     raf = requestAnimationFrame(tick);
     return () => {
+      controller.abort();
       cancelAnimationFrame(raf);
       if (url) URL.revokeObjectURL(url);
     };
