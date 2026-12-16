@@ -18,6 +18,7 @@ import PracticeStartPage from '../pages/user/practice/PracticeStartPage.jsx'
 import PracticeSolvePage from '../pages/user/practice/PracticeSolvePage.jsx'
 import PracticeHistoryPage from '../pages/user/practice/PracticeHistoryPage.jsx'
 import PracticeResultPage from '../pages/user/practice/PracticeResultPage.jsx'
+import ForbiddenBoundary from '../components/ui/ForbiddenBoundary.jsx'
 import RequireRole from './RequireRole.jsx'
 
 // 전체 화면 주소 모음
@@ -48,7 +49,14 @@ export default function AppRoutes() {
 
       {/* 헤더가 없는 구직자 화면. 로그인한 구직자만 들어올 수 있다 */}
       <Route element={<RequireRole role="USER" />}>
-        <Route path="/submissions/:submissionId/edit" element={<SubmissionEditPage />} />
+        <Route
+          path="/submissions/:submissionId/edit"
+          element={
+            <ForbiddenBoundary fullScreen>
+              <SubmissionEditPage />
+            </ForbiddenBoundary>
+          }
+        />
       </Route>
 
       {/* 기업 화면 */}
@@ -65,8 +73,22 @@ export default function AppRoutes() {
           </Route>
 
           {/* 헤더가 없는 기업 화면 */}
-          <Route path="problem/new" element={<ProblemFormPage />} />
-          <Route path="problem/:problemId" element={<ProblemFormPage />} />
+          <Route
+            path="problem/new"
+            element={
+              <ForbiddenBoundary fullScreen>
+                <ProblemFormPage />
+              </ForbiddenBoundary>
+            }
+          />
+          <Route
+            path="problem/:problemId"
+            element={
+              <ForbiddenBoundary fullScreen>
+                <ProblemFormPage />
+              </ForbiddenBoundary>
+            }
+          />
         </Route>
       </Route>
     </Routes>

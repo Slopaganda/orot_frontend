@@ -8,7 +8,6 @@ export function getErrorMessage(error, messages = {}) {
   const code = error?.response?.data?.code
 
   if (code && messages[code]) return messages[code]
-  if (code === 'ACCESS_DENIED') return '연습 문제는 개인 회원만 이용할 수 있어요.'
   if (code === 'INVALID_INPUT') return error.response.data.message
   return '잠시 후 다시 시도해 주세요.'
 }

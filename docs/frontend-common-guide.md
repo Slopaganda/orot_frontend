@@ -207,7 +207,7 @@ export function useProblems(params) {
 ```
 
 - 주소는 `/api`부터 적는다. 앞부분(`http://localhost:8080`)은 `.env.local`에서 붙는다.
-- **토큰 붙이기와 401 처리는 `axiosInstance.js`에서만 한다.** 화면에서 `Authorization` 헤더를 직접 넣지 않는다.
+- **토큰 붙이기와 401 처리는 `axiosInstance.js`에서만 한다.** 화면에서 `Authorization` 헤더를 직접 넣지 않고, 401을 직접 처리하지 않는다. 로그인 화면으로 보내는 일은 `RequireRole`이 한다.
 - 저장·수정·삭제에 성공하면 `invalidateQueries`로 관련 목록을 다시 불러온다.
 - 서버에서 받은 데이터는 zustand에 복사해 두지 않는다. 같은 데이터가 두 곳에 있으면 서로 어긋난다.
 - **파일을 올릴 때는** 그 요청에 `headers: { 'Content-Type': 'multipart/form-data' }`를 적는다. 기본값이 JSON이라 빠뜨리면 파일이 제대로 가지 않는다.
@@ -230,8 +230,8 @@ export function useProblems(params) {
 | ------------------------- | ---------------------------------------------------------------------------------- |
 | 400 `INVALID_INPUT`       | 서버의 `message`를 보여 준다                                                       |
 | 401 `INVALID_CREDENTIALS` | 로그인 화면에 "이메일 또는 비밀번호를 확인해 주세요."                              |
-| 그 밖의 401               | `axiosInstance`가 재발급하고 다시 요청한다. 실패하면 로그인 화면으로 보낸다 (예정) |
-| 403 `ACCESS_DENIED`       | 권한이 없다고 안내한다                                                             |
+| 그 밖의 401               | `axiosInstance`가 재발급하고 다시 요청한다. 실패하면 로그인 정보를 비우고, `RequireRole`이 로그인 화면으로 보낸다 |
+| 403 `ACCESS_DENIED`       | 조회는 `ForbiddenBoundary`가 "접근할 수 없는 페이지예요"를 보여 준다. 저장·제출은 그 창 안에 서버의 `message`를 보여 준다 |
 | 403 `INACTIVE_MEMBER`     | 탈퇴했거나 비활성화된 계정이라고 안내한다                                          |
 | 409 `DUPLICATE_...`       | 해당 입력칸 아래에 서버의 `message`를 보여 준다                                    |
 | 500, 또는 응답 없음       | "잠시 후 다시 시도해 주세요."                                                      |
@@ -248,8 +248,8 @@ export function useProblems(params) {
 | Access Token  | 15분. **메모리(zustand)에만** 보관한다. `localStorage`에 저장하지 않는다        |
 | Refresh Token | `HttpOnly` 쿠키라 프론트 코드로 읽을 수 없다. 브라우저가 알아서 보낸다          |
 | 쿠키 전송     | `axiosInstance`에 `withCredentials: true` (예정)                                |
-| 새로고침      | Access Token이 사라지므로 앱을 켤 때 `POST /api/auth/reissue`로 되찾는다 (예정) |
-| 로그아웃      | `POST /api/auth/logout` 응답을 받은 뒤 로그인 화면으로 이동한다 (예정)          |
+| 새로고침      | Access Token이 사라지므로 앱을 켤 때 `POST /api/auth/reissue`로 되찾는다. 끝날 때까지 `RequireRole`이 기다린다(`initialized`) |
+| 로그아웃      | `POST /api/auth/logout` 응답을 받은 뒤 랜딩(`/landing`)으로 이동한다            |
 
 **재발급에서 꼭 지킬 것 (예정)**
 
@@ -273,7 +273,7 @@ export function useProblems(params) {
 | `/signup`                        | 참여자 회원가입                              | 누구나 | 있음 |
 | `/corp/signup`                   | 기업 회원가입                                | 누구나 | 있음 |
 | `/problems`                      | 실무 문제 목록. **참여자가 로그인하면 이동** | 참여자 | (제안) |
-| `/corp/dashboard`                | 기업 대시보드. **기업이 로그인하면 이동**    | 기업   | (제안) |
+| `/corp`                          | 기업 메인. **기업이 로그인하면 이동**        | 기업   | 있음 |
 
 - 기업 화면은 `/corp` 아래에 모은다.
 - 단어는 소문자로 쓰고 `-`로 잇는다. **(제안)**
