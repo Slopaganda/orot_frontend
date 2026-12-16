@@ -1,6 +1,6 @@
 import { chain, multiply, scale, translate } from './matrix.js'
 
-// 블렌더에서 만든 오리 모델(public/main/duck.json)을 WebGL로 그린다
+// 블렌더에서 만든 오리 모델(src/assets/duck/duck.json)을 WebGL로 그린다
 // 빛과 그림자는 블렌더에서 미리 계산해 모델에 담아 왔고, 여기서는 반사광과 물에 비친 모습만 더한다
 
 // 물 표면의 높이 (모델 좌표)
@@ -42,9 +42,9 @@ float panel(vec3 o, vec3 r, vec3 c, float h, float b) {
   if (t < 0.) return 0.;
   vec3 q = o + r * t - c;
   vec3 u = normalize(cross(vec3(0., 0., 1.), n)), v = cross(n, u);
-  float s = b * t;
+  float s = max(b * t, 1e-4);
   vec2 k = vec2(abs(dot(q, u)), abs(dot(q, v)));
-  vec2 e = smoothstep(vec2(h + s), vec2(h - s), k);
+  vec2 e = 1. - smoothstep(vec2(h - s), vec2(h + s), k);
   return e.x * e.y * min(1., h / (h * .5 + s));
 }
 vec3 tone(vec3 c) {

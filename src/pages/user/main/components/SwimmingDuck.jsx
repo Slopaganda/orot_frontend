@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+// ?url: 모델이 커서(1.7MB) 앱 코드에 넣지 않고 주소만 가져와, 화면이 뜬 뒤 따로 받는다
+import duckModelUrl from '../../../../assets/duck/duck.json?url'
+import duckPoster from '../../../../assets/duck/duck-poster.webp'
+import duckShadow from '../../../../assets/duck/duck-shadow.webp'
 import { startDuckScene } from '../utils/duckScene.js'
 
 // 오리를 누르면 차례로 나오는 말. code는 코드 글씨로 보여 줄 부분
@@ -31,7 +35,7 @@ export default function SwimmingDuck() {
   useEffect(() => {
     const controller = new AbortController()
 
-    fetch('/main/duck.json', { signal: controller.signal })
+    fetch(duckModelUrl, { signal: controller.signal })
       .then((response) => response.json())
       .then((parts) => {
         if (controller.signal.aborted) return
@@ -82,12 +86,12 @@ export default function SwimmingDuck() {
 
       {/* 움직이는 오리가 준비될 때까지 보이는 그림 */}
       {!ready && (
-        <img src="/main/duck-poster.webp" alt="" className="absolute -bottom-6 left-1/2 size-130 max-w-none -translate-x-1/2" />
+        <img src={duckPoster} alt="" className="absolute -bottom-6 left-1/2 size-130 max-w-none -translate-x-1/2" />
       )}
 
       <img
         ref={shadowRef}
-        src="/main/duck-shadow.webp"
+        src={duckShadow}
         alt=""
         className={`pointer-events-none absolute top-0 left-0 size-130 max-w-none origin-top-left ${hidden}`}
       />

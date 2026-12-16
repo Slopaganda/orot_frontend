@@ -20,9 +20,19 @@ function toLeftText(ms) {
   return `${Math.floor(minutes / (60 * 24))}일`
 }
 
-// 로그인했을 때. drafts는 마감이 가까운 순서로 줄 세운 쓰다 멈춘 풀이, now는 지금 시각(ms)
+// 로그인했을 때. drafts는 마감이 가까운 순서로 줄 세운 쓰다 멈춘 풀이(불러오지 못했으면 undefined), now는 지금 시각(ms)
 export function getUserHero(drafts, now) {
   const title = ['막히면, 오리에게', '먼저 설명해 보세요.']
+
+  // 풀이가 있는데 없다고 말하지 않도록, 불러오지 못한 것과 정말 없는 것을 나눈다
+  if (!drafts) {
+    return {
+      title,
+      description: '쓰다 멈춘 풀이를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.',
+      primary: { label: '기업 문제 보기', to: '/problems' },
+      secondary: DRAW_PRACTICE,
+    }
+  }
 
   if (drafts.length === 0) {
     return {

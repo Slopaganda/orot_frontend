@@ -16,8 +16,8 @@ export default function UserMainPage() {
   const loggedIn = useAuthStore((state) => state.role === 'USER')
 
   // 쓰다 멈춘 기업 문제 풀이. 로그인한 구직자만 불러온다
-  // - isPending: 처음 불러오는 중, dataUpdatedAt: 받은 시각(ms). 실패하면 풀이가 없을 때의 문구를 보여 준다
-  const { data: drafts = [], isPending, dataUpdatedAt } = useDraftSubmissions({ enabled: loggedIn })
+  // - isPending: 처음 불러오는 중, dataUpdatedAt: 받은 시각(ms). 실패하면 drafts가 undefined라 불러오지 못했다고 알린다
+  const { data: drafts, isPending, dataUpdatedAt } = useDraftSubmissions({ enabled: loggedIn })
 
   const { title, description, primary, secondary } = loggedIn ? getUserHero(drafts, dataUpdatedAt) : GUEST_HERO
 
