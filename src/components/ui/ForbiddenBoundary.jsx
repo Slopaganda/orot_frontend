@@ -37,14 +37,14 @@ class Boundary extends Component {
 // 감싼 화면에서 던져진 403을 안내 화면으로 바꿔 그린다
 // - fullScreen: 헤더가 없는 화면을 감쌀 때 true
 export default function ForbiddenBoundary({ children, fullScreen = false }) {
-  // 지금 주소. 바뀌면 받아 둔 오류를 푼다
-  const { pathname } = useLocation()
+  // 지금 주소의 경로와 검색 조건(?뒤). 바뀌면 받아 둔 오류를 푼다
+  const { pathname, search } = useLocation()
 
   // react-query가 실패한 조회를 다시 불러오게 풀어 주는 함수
   const { reset } = useQueryErrorResetBoundary()
 
   return (
-    <Boundary resetKey={pathname} onReset={reset} fullScreen={fullScreen}>
+    <Boundary resetKey={pathname + search} onReset={reset} fullScreen={fullScreen}>
       {children}
     </Boundary>
   )
