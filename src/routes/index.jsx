@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import LandingPage from '../pages/landing/LandingPage.jsx'
 import UserLayout from '../components/layout/UserLayout.jsx'
+import UserLayoutV2 from '../components/layout/UserLayoutV2.jsx'
 import CorpLayout from '../components/layout/CorpLayout.jsx'
 import UserMainPage from '../pages/user/main/UserMainPage.jsx'
 import ProblemDetailPage from '../pages/user/problem/ProblemDetailPage.jsx'
@@ -29,8 +30,10 @@ export default function AppRoutes() {
       <Route path="/login" element={<UserLoginPage />} />
       <Route path="/submissions/:submissionId/edit" element={<SubmissionEditPage />} />
       <Route path="/signup" element={<UserSignupPage />} />
-      {/* 새 헤더(UserHeaderV2)를 화면 안에 직접 두는 메인 */}
-      <Route path="/main" element={<UserMainPage />} />
+      {/* 새 헤더가 있는 유저 화면. */}
+      <Route element={<UserLayoutV2 />}>
+        <Route path="/main" element={<UserMainPage />} />
+      </Route>
       {/* 헤더가 있는 유저 화면. */}
       <Route element={<UserLayout />}>
         <Route path="/problems" element={<ProblemListPage />} />
