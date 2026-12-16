@@ -60,6 +60,9 @@ export function startDuckScene({ stage, duck, canvas, shadow, water, bubble, par
   // 오리가 다닐 수 있는 위아래 범위
   const swimRange = () => [stage.clientHeight * 0.72, stage.clientHeight * 0.87]
 
+  // 화면 양옆에서 이만큼은 떨어져서 헤엄친다
+  const sideMargin = () => Math.min(190, stage.clientWidth / 2)
+
   let x = stage.clientWidth / 2
   let y = swimRange()[1] - 20
   let speedX = 0
@@ -79,7 +82,7 @@ export function startDuckScene({ stage, duck, canvas, shadow, water, bubble, par
     const idle = ms - cursor.movedAt > IDLE_AFTER
     const width = stage.clientWidth
     const [top, bottom] = swimRange()
-    const margin = Math.min(190, width / 2)
+    const margin = sideMargin()
 
     if (hopAt && ms > hopAt) {
       hopAt = 0
@@ -262,7 +265,16 @@ export function startDuckScene({ stage, duck, canvas, shadow, water, bubble, par
     },
     { signal },
   )
-  window.addEventListener('resize', () => waves?.resize(), { signal })
+  window.addEventListener(
+    'resize',
+    () => {
+      // 창이 좁아지거나 휴대폰을 돌렸을 때 오리가 화면 밖에 남지 않게 안으로 옮긴다
+      x = clamp(x, sideMargin(), stage.clientWidth - sideMargin())
+      y = clamp(y, ...swimRange())
+      waves?.resize()
+    },
+    { signal },
+  )
 
   // 화면에서 안 보일 때는 그리지 않는다
   let visible = true

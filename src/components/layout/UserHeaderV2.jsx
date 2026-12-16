@@ -27,9 +27,9 @@ export default function UserHeaderV2() {
 
   return (
     <header className="sticky top-0 z-30 h-0">
-      <div className="absolute inset-x-4 top-4 flex items-center gap-0.5 rounded-[20px] bg-ink p-1.75 whitespace-nowrap text-cream shadow-xl shadow-ink/25 md:inset-x-auto md:top-5.5 md:left-1/2 md:-translate-x-1/2">
+      <div className="absolute inset-x-4 top-4 flex items-center gap-0.5 rounded-[20px] bg-ink p-1.75 whitespace-nowrap text-cream shadow-xl shadow-ink/25 md:inset-x-auto md:top-5.5 md:left-1/2 md:w-max md:-translate-x-1/2">
         <Link to="/main" aria-label="Orot 메인으로" className={`${ITEM} pr-5 pl-3.5`}>
-          <img src={logo} alt="" className="h-10 w-auto" />
+          <img src={logo} alt="" className="h-10 w-auto max-w-none" />
         </Link>
 
         {/* 태블릿·PC: 막대 안에 메뉴를 늘어놓는다 */}
