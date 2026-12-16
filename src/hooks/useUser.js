@@ -68,9 +68,12 @@ export function useUpdateMyEmailConsent(email) {
     mutationFn: updateMyEmailConsent,
     // 인터넷이 끊겨도 요청을 대기시키지 않고 바로 실패로 끝낸다. 대기 중이면 철회 확인 창을 닫을 수 없다
     networkMode: 'always',
-    // 받은 상태로 화면을 바로 바꾸고, 서버 값과 맞추려고 다시 조회한다
+    // 받은 상태로 화면을 바로 바꾼다
     onSuccess: (consent) => {
       queryClient.setQueryData(emailConsentKey(email), consent)
+    },
+    // 성공이든 실패든 끝나면 서버의 실제 상태를 다시 불러온다. 저장은 됐는데 응답만 사라진 경우에도 화면이 실제와 맞아진다
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: emailConsentKey(email) })
     },
   })
