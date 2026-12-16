@@ -34,7 +34,10 @@ export function getUserHero(drafts, now) {
     }
   }
 
-  if (drafts.length === 0) {
+  // 화면을 켜 둔 사이에 마감이 지난 풀이는 뺀다
+  const openDrafts = drafts.filter((draft) => parseServerTime(draft.deadlineAt) > now)
+
+  if (openDrafts.length === 0) {
     return {
       title,
       description: '쓰다 멈춘 풀이가 없어요. 오늘 풀 문제를 골라 볼까요?',
@@ -43,11 +46,11 @@ export function getUserHero(drafts, now) {
     }
   }
 
-  const [next] = drafts
+  const [next] = openDrafts
   const left = toLeftText(parseServerTime(next.deadlineAt) - now)
   return {
     title,
-    description: `쓰다 멈춘 기업 문제 풀이가 ${drafts.length}개 있어요. ${drafts.length > 1 ? '가장 빠른 마감' : '마감'}까지 ${left} 남았어요.`,
+    description: `쓰다 멈춘 기업 문제 풀이가 ${openDrafts.length}개 있어요. ${openDrafts.length > 1 ? '가장 빠른 마감' : '마감'}까지 ${left} 남았어요.`,
     primary: { label: '이어서 쓰기', to: `/submissions/${next.submissionId}/edit` },
     secondary: DRAW_PRACTICE,
   }

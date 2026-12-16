@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useDraftSubmissions } from '../../../hooks/useSubmission.js'
 import useAuthStore from '../../../stores/authStore.js'
 import SwimmingDuck from './components/SwimmingDuck.jsx'
+import useNow from './hooks/useNow.js'
 import { GUEST_HERO, getUserHero } from './utils/hero.js'
 
 // 두 버튼의 공통 모양
@@ -15,10 +16,12 @@ export default function UserMainPage() {
   const loggedIn = useAuthStore((state) => state.role === 'USER')
 
   // 쓰다 멈춘 기업 문제 풀이. 로그인한 구직자만 불러온다
-  // - isPending: 처음 불러오는 중, dataUpdatedAt: 받은 시각(ms). 실패하면 drafts가 undefined라 불러오지 못했다고 알린다
-  const { data: drafts, isPending, dataUpdatedAt } = useDraftSubmissions({ enabled: loggedIn })
+  // - isPending: 처음 불러오는 중, isError: 실패. 다시 불러오기만 실패하면 drafts에 예전 목록이 남으므로 isError로 가른다
+  const { data: drafts, isPending, isError } = useDraftSubmissions({ enabled: loggedIn })
 
-  const { title, description, primary, secondary } = loggedIn ? getUserHero(drafts, dataUpdatedAt) : GUEST_HERO
+  const now = useNow()
+
+  const { title, description, primary, secondary } = loggedIn ? getUserHero(isError ? undefined : drafts, now) : GUEST_HERO
 
   return (
     // 오리가 글과 겹치지 않도록 화면이 낮아도 높이를 남겨 둔다
