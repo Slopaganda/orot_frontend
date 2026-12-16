@@ -66,6 +66,8 @@ export function useUpdateMyEmailConsent(email) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: updateMyEmailConsent,
+    // 인터넷이 끊겨도 요청을 대기시키지 않고 바로 실패로 끝낸다. 대기 중이면 철회 확인 창을 닫을 수 없다
+    networkMode: 'always',
     // 받은 상태로 화면을 바로 바꾸고, 서버 값과 맞추려고 다시 조회한다
     onSuccess: (consent) => {
       queryClient.setQueryData(emailConsentKey(email), consent)
