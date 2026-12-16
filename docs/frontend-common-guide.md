@@ -45,7 +45,7 @@ Orot은 이력서 대신 실무 문제 풀이로 구직자와 기업을 연결�
 | 화면        | **React 19 + Vite 8** | 함수형 컴포넌트, `.jsx`                           |
 | 스타일      | **Tailwind CSS 4**    | 색은 `src/index.css`의 토큰만 쓴다                |
 | 화면 이동   | react-router-dom 7    | 라우트는 `src/routes/`에 모은다 (예정)            |
-| 서버 호출   | axios                 | `src/api/axiosInstance.js`만 거친다               |
+| 서버 호출   | axios                 | `src/axios/axiosInstance.js`만 거친다               |
 | 서버 데이터 | TanStack Query 5      | 조회는 `useQuery`, 저장·수정·삭제는 `useMutation` |
 | 전역 상태   | zustand 5             | 로그인 정보처럼 여러 화면이 같이 쓰는 값만        |
 | 아이콘      | lucide-react          | 필요한 것만 import                                |
@@ -105,55 +105,67 @@ npm run build
 ```
 src/
 ├── main.jsx                   # 앱 진입점, 루트 렌더링
-├── App.jsx                    # 라우터 연결
+├── App.jsx                    # 라우터 연결, 앱을 켤 때 로그인 재발급
+├── queryClient.js             # 공유 QueryClient. 조회 403은 위로 던진다
 ├── index.css                  # 전역 스타일, 글꼴, 색 토큰
 │
+├── axios/
+│   └── axiosInstance.js       # 공유 axios, 토큰 붙이기, 401 재발급
+│
 ├── api/                       # 서버 호출. 백엔드 domain 이름과 맞춘다
-│   ├── axiosInstance.js       # 공유 axios, 토큰 붙이기 (있음)
 │   ├── authAPI.js             # 로그인, 토큰 재발급, 로그아웃
 │   ├── memberAPI.js           # 회원가입, 중복 확인, 이메일 인증
+│   ├── userAPI.js             # 내 프로필, 닉네임 확인·수정
+│   ├── companyAPI.js          # 기업 정보, 대표 이미지
 │   ├── problemAPI.js          # 문제 출제·목록·상세, 분야/태그
-│   ├── solutionAPI.js         # 풀이 임시저장·제출
-│   ├── evaluationAPI.js       # AI 평가 결과
+│   ├── submissionAPI.js       # 풀이 시작·임시저장·제출, 첨부
 │   ├── practiceAPI.js         # AI 연습 문제
-│   ├── contactAPI.js          # 기업 연락 요청, 수락/보류
-│   ├── bookmarkAPI.js         # 북마크 추가·삭제·목록
-│   └── notificationAPI.js     # 알림 목록, 읽음 처리
+│   ├── evaluationAPI.js       # AI 평가 결과 (예정)
+│   ├── contactAPI.js          # 기업 연락 요청, 수락/보류 (예정)
+│   ├── bookmarkAPI.js         # 북마크 추가·삭제·목록 (예정)
+│   └── notificationAPI.js     # 알림 목록, 읽음 처리 (예정)
+│
+├── landing/                   # 랜딩 (다른 담당). reactbits/(외부 복사 컴포넌트)도 이 안에 있다
 │
 ├── pages/                     # 화면. 구직자(user)와 기업(corp)을 나눈다
-│   ├── landing/               # 랜딩 (있음, 다른 담당)
 │   ├── user/                  # 구직자(USER)
-│   │   ├── main/              # 메인 (로그인 전·후)
+│   │   ├── main/              # 메인. 로그인 없이 열린다
 │   │   ├── login/             # 로그인
 │   │   ├── signup/            # 1단계 이메일 인증, 2단계 정보 입력
-│   │   ├── problem/           # 문제 목록·상세
-│   │   ├── solution/          # 풀이 작성·제출·결과
-│   │   ├── practice/          # AI 연습 문제 풀이·이력
-│   │   ├── bookmark/          # 북마크한 문제, 마감 임박 표시
-│   │   ├── contact/           # 받은 연락 요청 수락·보류
-│   │   └── notification/      # 알림 목록, 읽음 처리
+│   │   ├── problem/           # 문제 목록(로그인 없이 열림)·상세
+│   │   ├── submission/        # 실무 풀이 작성·제출
+│   │   ├── practice/          # AI 연습 문제 풀이·결과·이력
+│   │   ├── mypage/            # 내 정보
+│   │   ├── bookmark/          # 북마크한 문제 (예정)
+│   │   ├── contact/           # 받은 연락 요청 수락·보류 (예정)
+│   │   └── notification/      # 알림 목록, 읽음 처리 (예정)
 │   └── corp/                  # 기업(COMPANY)
+│       ├── main/              # 기업 메인
 │       ├── login/             # 기업 로그인
 │       ├── signup/            # 1단계 회사 이메일 인증, 2단계 정보 입력
-│       ├── problem/           # 문제 출제·관리 (출제 화면 있음)
-│       ├── solution/          # 제출된 풀이·평가 확인
-│       └── contact/           # 연락 요청 보내기
+│       ├── info/              # 기업 정보, 대표 이미지
+│       ├── problem/           # 문제 출제
+│       ├── solution/          # 제출된 풀이·평가 확인 (예정)
+│       └── contact/           # 연락 요청 보내기 (예정)
 │
 ├── components/                # 여러 페이지가 같이 쓰는 것만
-│   ├── reactbits/             # 외부 복사 컴포넌트 (있음)
-│   ├── ui/                    # Button, Input, Field, StepBar
-│   └── layout/                # AuthSplitLayout, AppHeader, Footer
+│   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, StepBar,
+│   │   │                      # LoginButton, LogoutButton, ForbiddenView, ForbiddenBoundary 등
+│   │   └── auth/              # 로그인·회원가입 화면에서만 쓰는 것 (LoginForm, PasswordFields 등)
+│   └── layout/                # UserLayout, CorpLayout, UserHeader, CorpHeader, AuthSplitLayout
 │
 ├── routes/                    # 라우트 정의
 │   ├── index.jsx              # 전체 라우트 모음
-│   └── ProtectedRoute.jsx     # 로그인·역할(USER/COMPANY)로 접근 제한
+│   └── RequireRole.jsx        # 로그인·역할(USER/COMPANY)로 접근 제한
 │
 ├── stores/                    # zustand 전역 상태
-│   └── authStore.js           # 토큰, 로그인한 회원 정보
+│   └── authStore.js           # 토큰, 역할, 로그인 확인이 끝났는지(initialized)
 │
-├── hooks/                     # react-query 훅 등. 도메인별로 묶는다 (useAuth.js)
-├── constants/                 # 역할(Role), 서버 에러 코드 같은 고정값
-└── utils/                     # 날짜, 문자열 등 작은 함수
+├── hooks/                     # react-query 훅. 도메인별로 묶는다
+│                              # (useAuth, useSignup, useUser, useCompany, useProblems, useSubmission, usePractice)
+├── constants/                 # 주소(paths), 역할(role), 분야, 연습 문제 같은 고정값
+├── assets/                    # 이미지
+└── utils/                     # 날짜, 문자열, 오류 판별 등 작은 함수
 ```
 
 - 이 트리는 **앞으로 완성할 모습**이다. 아직 없는 폴더와 파일은 필요해질 때 만든다.
@@ -180,7 +192,7 @@ src/
 
 ### 고치지 않는 곳
 
-`src/components/reactbits/`, `design/screens/`, `.claude/`, `.mcp.json`
+`src/landing/reactbits/`, `design/screens/`, `.claude/`, `.mcp.json`
 
 ---
 
@@ -205,7 +217,7 @@ export function useProblems(params) {
 ```
 
 - 주소는 `/api`부터 적는다. 앞부분(`http://localhost:8080`)은 `.env.local`에서 붙는다.
-- **토큰 붙이기와 401 처리는 `axiosInstance.js`에서만 한다.** 화면에서 `Authorization` 헤더를 직접 넣지 않는다.
+- **토큰 붙이기와 401 처리는 `axiosInstance.js`에서만 한다.** 화면에서 `Authorization` 헤더를 직접 넣지 않고, 401을 직접 처리하지 않는다. 로그인 화면으로 보내는 일은 `RequireRole`이 한다.
 - 저장·수정·삭제에 성공하면 `invalidateQueries`로 관련 목록을 다시 불러온다.
 - 서버에서 받은 데이터는 zustand에 복사해 두지 않는다. 같은 데이터가 두 곳에 있으면 서로 어긋난다.
 - **파일을 올릴 때는** 그 요청에 `headers: { 'Content-Type': 'multipart/form-data' }`를 적는다. 기본값이 JSON이라 빠뜨리면 파일이 제대로 가지 않는다.
@@ -228,8 +240,8 @@ export function useProblems(params) {
 | ------------------------- | ---------------------------------------------------------------------------------- |
 | 400 `INVALID_INPUT`       | 서버의 `message`를 보여 준다                                                       |
 | 401 `INVALID_CREDENTIALS` | 로그인 화면에 "이메일 또는 비밀번호를 확인해 주세요."                              |
-| 그 밖의 401               | `axiosInstance`가 재발급하고 다시 요청한다. 실패하면 로그인 화면으로 보낸다 (예정) |
-| 403 `ACCESS_DENIED`       | 권한이 없다고 안내한다                                                             |
+| 그 밖의 401               | `axiosInstance`가 재발급하고 다시 요청한다. 서버가 재발급을 401·403으로 거절하면 로그인 정보를 비우고 `RequireRole`이 로그인 화면으로 보낸다. 네트워크 오류 등으로 실패하면 로그인 정보는 유지한다 |
+| 403 `ACCESS_DENIED`       | 조회는 `ForbiddenBoundary`가 "접근할 수 없는 페이지예요"를 보여 준다. 저장·제출은 그 창 안에 서버의 `message`를 보여 준다 |
 | 403 `INACTIVE_MEMBER`     | 탈퇴했거나 비활성화된 계정이라고 안내한다                                          |
 | 409 `DUPLICATE_...`       | 해당 입력칸 아래에 서버의 `message`를 보여 준다                                    |
 | 500, 또는 응답 없음       | "잠시 후 다시 시도해 주세요."                                                      |
@@ -246,8 +258,8 @@ export function useProblems(params) {
 | Access Token  | 15분. **메모리(zustand)에만** 보관한다. `localStorage`에 저장하지 않는다        |
 | Refresh Token | `HttpOnly` 쿠키라 프론트 코드로 읽을 수 없다. 브라우저가 알아서 보낸다          |
 | 쿠키 전송     | `axiosInstance`에 `withCredentials: true` (예정)                                |
-| 새로고침      | Access Token이 사라지므로 앱을 켤 때 `POST /api/auth/reissue`로 되찾는다 (예정) |
-| 로그아웃      | `POST /api/auth/logout` 응답을 받은 뒤 로그인 화면으로 이동한다 (예정)          |
+| 새로고침      | Access Token이 사라지므로 앱을 켤 때 `POST /api/auth/reissue`로 되찾는다. 끝날 때까지 `RequireRole`이 기다린다(`initialized`) |
+| 로그아웃      | `POST /api/auth/logout` 응답을 받은 뒤 랜딩(`/landing`)으로 이동한다            |
 
 **재발급에서 꼭 지킬 것 (예정)**
 
@@ -271,7 +283,7 @@ export function useProblems(params) {
 | `/signup`                        | 참여자 회원가입                              | 누구나 | 있음 |
 | `/corp/signup`                   | 기업 회원가입                                | 누구나 | 있음 |
 | `/problems`                      | 실무 문제 목록. **참여자가 로그인하면 이동** | 참여자 | (제안) |
-| `/corp/dashboard`                | 기업 대시보드. **기업이 로그인하면 이동**    | 기업   | (제안) |
+| `/corp`                          | 기업 메인. **기업이 로그인하면 이동**        | 기업   | 있음 |
 
 - 기업 화면은 `/corp` 아래에 모은다.
 - 단어는 소문자로 쓰고 `-`로 잇는다. **(제안)**

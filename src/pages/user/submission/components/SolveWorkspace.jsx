@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Check, LogOut, Timer } from 'lucide-react'
 import Button from '../../../../components/ui/Button.jsx'
 import { queueSave } from '../../../../api/submissionAPI.js'
+import { PATH } from '../../../../constants/paths.js'
 import {
   useCancelSubmission,
   usePrivacyCheck,
@@ -108,7 +109,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
         if (exitId === exitIdRef.current) setExiting(false)
       }
     }
-    if (exitId === exitIdRef.current) navigate('/problems')
+    if (exitId === exitIdRef.current) navigate(PATH.PROBLEMS)
   }
   const stayHere = () => {
     exitIdRef.current += 1
@@ -176,12 +177,12 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   const cancel = () =>
     canCancel &&
     cancelMutation.mutate(submissionId, {
-      onSuccess: () => navigate('/problems', { replace: true }),
+      onSuccess: () => navigate(PATH.PROBLEMS, { replace: true }),
       onError: async () => {
         await refresh()
         if (queryClient.getQueryData(submissionKey)?.submission.status === 'CANCELED') {
           queryClient.removeQueries({ queryKey: submissionKey })
-          navigate('/problems', { replace: true })
+          navigate(PATH.PROBLEMS, { replace: true })
         }
       },
     })
@@ -364,7 +365,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           onRetry={exit}
           onDiscard={() => {
             autosave.discard()
-            navigate('/problems')
+            navigate(PATH.PROBLEMS)
           }}
           onCancel={stayHere}
         />

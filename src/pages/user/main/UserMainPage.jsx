@@ -10,7 +10,7 @@ const BUTTON =
   'flex min-h-11.5 items-center rounded-full border px-5.5 text-[14.5px] font-bold transition-transform active:scale-97 ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
 
-// 구직자 메인 (/main). 로그인하지 않아도 볼 수 있다
+// 구직자 메인 (/). 로그인하지 않아도 볼 수 있다
 // 위쪽에 안내 문구와 버튼 두 개, 아래쪽에 커서를 따라 헤엄치는 고무 오리가 있다
 export default function UserMainPage() {
   const loggedIn = useAuthStore((state) => state.role === 'USER')

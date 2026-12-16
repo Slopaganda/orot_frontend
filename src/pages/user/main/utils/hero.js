@@ -1,15 +1,16 @@
+import { PATH } from '../../../../constants/paths.js'
 import { parseServerTime } from '../../submission/utils/time.js'
 
 // 메인 위쪽의 제목(두 줄), 설명, 버튼 두 개에 들어갈 내용을 정한다
 
-const DRAW_PRACTICE = { label: '연습 문제 뽑기', to: '/practice' }
+const DRAW_PRACTICE = { label: '연습 문제 뽑기', to: PATH.PRACTICE }
 
 // 로그인하지 않았을 때
 export const GUEST_HERO = {
   title: ['이름 대신,', '풀이로 보여 주세요.'],
   description: '학교·나이·사진 없이, 기업은 익명 번호와 풀이만 봐요.',
-  primary: { label: '문제 둘러보기', to: '/problems' },
-  secondary: { label: '어떻게 평가하나요?', to: '/' },
+  primary: { label: '문제 둘러보기', to: PATH.PROBLEMS },
+  secondary: { label: '어떻게 평가하나요?', to: PATH.LANDING },
 }
 
 // 남은 시간을 가장 큰 단위 하나로 바꾼다. 예) '3일', '5시간', '20분'
@@ -29,7 +30,7 @@ export function getUserHero(drafts, now) {
     return {
       title,
       description: '쓰다 멈춘 풀이를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.',
-      primary: { label: '기업 문제 보기', to: '/problems' },
+      primary: { label: '기업 문제 보기', to: PATH.PROBLEMS },
       secondary: DRAW_PRACTICE,
     }
   }
@@ -41,7 +42,7 @@ export function getUserHero(drafts, now) {
     return {
       title,
       description: '쓰다 멈춘 풀이가 없어요. 오늘 풀 문제를 골라 볼까요?',
-      primary: { label: '기업 문제 보기', to: '/problems' },
+      primary: { label: '기업 문제 보기', to: PATH.PROBLEMS },
       secondary: DRAW_PRACTICE,
     }
   }

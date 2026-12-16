@@ -1,0 +1,45 @@
+// 경로 상수 모음
+export const PATH = {
+  // 랜딩
+  LANDING: '/landing',
+
+  // 구직자 메인
+  HOME: '/',
+  // 구직자 로그인
+  LOGIN: '/login',
+  // 구직자 회원가입
+  SIGNUP: '/signup',
+  // 마이페이지
+  MYPAGE: '/mypage',
+  // 실무 문제 목록
+  PROBLEMS: '/problems',
+  // 연습 문제 시작
+  PRACTICE: '/practice',
+  // 연습 문제 제출 기록
+  PRACTICE_HISTORY: '/practice/submissions',
+
+  // 기업 메인
+  CORP_HOME: '/corp',
+  // 기업 로그인
+  CORP_LOGIN: '/corp/login',
+  // 기업 회원가입
+  CORP_SIGNUP: '/corp/signup',
+  // 기업 정보
+  CORP_INFO: '/corp/info',
+  // 새 문제 출제
+  CORP_PROBLEM_NEW: '/corp/problem/new',
+}
+
+// 값이 들어가는 주소는 함수로 만든다
+
+// 실무 문제 상세
+export const problemDetailPath = (problemId) => `/problems/${problemId}`
+
+// 연습 문제 풀이
+export const practiceProblemPath = (practiceProblemId) => `/practice/problems/${practiceProblemId}`
+
+// 연습 문제 풀이 결과
+export const practiceResultPath = (practiceSubmissionId) => `/practice/submissions/${practiceSubmissionId}`
+
+// 문제 출제 화면의 채점 기준 단계
+export const corpProblemRubricPath = (problemId) => `/corp/problem/${problemId}?step=rubric`

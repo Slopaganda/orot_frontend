@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
+import { PATH } from '../../../../constants/paths.js'
 
 // 제출 완료 창. 익명 번호를 보여 준다
 export default function DoneDialog({ anonymousNo, problemDeadline, onClose }) {
@@ -22,7 +23,7 @@ export default function DoneDialog({ anonymousNo, problemDeadline, onClose }) {
         <Button variant="outline" onClick={onClose} className="flex-1">
           닫기
         </Button>
-        <Button onClick={() => navigate('/problems')} className="flex-1">
+        <Button onClick={() => navigate(PATH.PROBLEMS)} className="flex-1">
           문제 목록
         </Button>
       </div>

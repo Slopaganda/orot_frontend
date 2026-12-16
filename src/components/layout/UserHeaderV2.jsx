@@ -2,14 +2,15 @@ import { useState } from 'react'
 import { Equal, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import logo from '../../assets/orot-logo.svg'
+import { PATH } from '../../constants/paths.js'
 import useAuthStore from '../../stores/authStore.js'
 
 // 메뉴 목록. 화면이 아직 없는 메뉴는 메인으로 보낸다 (UserHeader와 같은 규칙)
 const MENUS = [
-  { label: '기업 문제', to: '/problems' },
-  { label: '연습 문제', to: '/practice' },
-  { label: '육각형', to: '/main' },
-  { label: '내 공간', to: '/main' },
+  { label: '기업 문제', to: PATH.PROBLEMS },
+  { label: '연습 문제', to: PATH.PRACTICE },
+  { label: '육각형', to: PATH.HOME },
+  { label: '내 공간', to: PATH.HOME },
 ]
 
 // 막대 안에서 누를 수 있는 것들의 공통 모양. 누르면 살짝 작아지고, 키보드로 고르면 노란 테두리가 보인다
@@ -28,7 +29,7 @@ export default function UserHeaderV2() {
   return (
     <header className="sticky top-0 z-30 h-0">
       <div className="absolute inset-x-4 top-4 flex items-center gap-0.5 rounded-[20px] bg-ink p-1.75 whitespace-nowrap text-cream shadow-xl shadow-ink/25 md:inset-x-auto md:top-5.5 md:left-1/2 md:w-max md:-translate-x-1/2">
-        <Link to="/main" aria-label="Orot 메인으로" className={`${ITEM} pr-5 pl-3.5`}>
+        <Link to={PATH.HOME} aria-label="Orot 메인으로" className={`${ITEM} pr-5 pl-3.5`}>
           <img src={logo} alt="" className="h-10 w-auto max-w-none" />
         </Link>
 
@@ -54,7 +55,7 @@ export default function UserHeaderV2() {
         </button>
 
         <Link
-          to={loggedIn ? '/mypage' : '/login'}
+          to={loggedIn ? PATH.MYPAGE : PATH.LOGIN}
           className={`${ITEM} bg-duck px-4.75 font-bold text-ink outline-cream hover:brightness-105 md:ml-2.5`}
         >
           {loggedIn ? '마이페이지' : '로그인'}

@@ -1,11 +1,13 @@
+import { PATH } from './paths.js'
+
 // 로그인 뒤 역할에 따라 이동할 주소
 export const HOME_PATH = {
-  USER: '/problems',
-  COMPANY: '/corp/dashboard',
+  USER: PATH.HOME,
+  COMPANY: PATH.CORP_HOME,
 }
 
-// 로그인이 만료되거나 로그아웃했을 때 역할에 따라 이동할 주소
+// 로그인하지 않았을 때 역할에 따라 이동할 로그인 화면 주소
 export const LOGIN_PATH = {
-  USER: '/login',
-  COMPANY: '/corp/login',
+  USER: PATH.LOGIN,
+  COMPANY: PATH.CORP_LOGIN,
 }

@@ -1,6 +1,7 @@
 import { Clock, ImageIcon, Lock } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
+import { problemDetailPath } from '../../../../constants/paths.js'
 import { toDeadlineText } from '../../../../utils/date.js'
 import { toImageUrl } from '../../../../utils/imageUrl.js'
 
@@ -13,7 +14,7 @@ export default function ProblemCard({ problem }) {
 
   return (
     <Link
-      to={`/problems/${problemId}`}
+      to={problemDetailPath(problemId)}
       className="flex flex-col overflow-hidden rounded-[20px] bg-surface shadow-sm ring-1 ring-line transition hover:-translate-y-0.5 hover:shadow-md"
     >
       {/* 위: 기업 사진, 비공개 표시, 분야 */}
