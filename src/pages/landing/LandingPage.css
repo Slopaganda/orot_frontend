@@ -10,14 +10,14 @@
 .scrim{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(60% 55% at 50% 52%,rgba(8,16,20,.62),rgba(8,16,20,.28) 60%,transparent 85%)}
 
 /* header */
-.top{position:absolute;inset:18px max(3vw,14px) auto;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.3);text-decoration:none}
+.top{position:absolute;inset:18px max(3vw,14px) auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;z-index:5}
+.logo{justify-self:start;display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.3);text-decoration:none}
 .logo b{font-size:15px;color:#fff}
 .menu .glass-surface__content{gap:2px;padding:0 6px}
-.menu a{padding:9px 18px;border-radius:999px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap}
+.menu a{padding:12px 28px;border-radius:999px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);text-decoration:none;font-size:16.5px;font-weight:600;white-space:nowrap}
 .menu a:hover,.menu a:focus-visible{background:rgba(255,255,255,.35);outline:none}
 .stage.dark .menu a{color:#fff}
-@media (max-width:820px){.menu{display:none!important}}
+@media (max-width:820px){.menu a{padding:9px 16px;font-size:15px}}
 
 /* copy */
 .copy{position:absolute;inset:0;display:grid;place-items:center;padding:96px max(5vw,18px) 64px;text-align:center;pointer-events:none}
@@ -69,4 +69,3 @@
 .bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(240px,50vw);height:4px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden;z-index:5}
 .bar i{display:block;height:100%;width:0;background:#fff}
 .hint{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);font-size:13px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);transition:opacity .4s}
-.credit{position:absolute;right:14px;bottom:10px;font-size:11px;color:rgba(255,255,255,.6);z-index:5}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
+import { Link, useNavigate } from 'react-router-dom';
 import GlassSurface from '../../components/reactbits/GlassSurface.jsx';
 import SpecularButton from '../../components/reactbits/SpecularButton.jsx';
 import DecryptedText from '../../components/reactbits/DecryptedText.jsx';
@@ -15,10 +16,10 @@ const SCENES = [
   // 마지막 장면은 스크롤 끝(p=1)에서도 다 보이도록 퇴장 구간을 1 밖으로 둔다
   { id: 'start', from: 0.89, to: 1.2, white: true }
 ];
+// 헤더 메뉴: 누르면 각자의 메인 화면으로 간다
 const MENU = [
-  ['how', '이용 방법'],
-  ['start', '구직자'],
-  ['company', '기업']
+  ['/main', '구직자'],
+  ['/corp/dashboard', '기업']
 ];
 const HIDDEN = ['이름', '출신 학교', '나이', '성별', '사진', '경력 공백'];
 const HANGUL = '가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허';
@@ -66,6 +67,7 @@ function Heading({ lines, level = 2 }) {
 }
 
 export default function LandingPage() {
+  const navigate = useNavigate();
   const heroRef = useRef(null);
   const stageRef = useRef(null);
   const vidRef = useRef(null);
@@ -142,17 +144,6 @@ export default function LandingPage() {
     };
   }, []);
 
-  // 장면은 해시가 아니라 스크롤 진행도로 바뀌므로, 메뉴는 그 장면의 진행도 위치로 스크롤한다
-  const goTo = id => e => {
-    e.preventDefault();
-    const scene = SCENES.find(s => s.id === id);
-    const hero = heroRef.current;
-    const p = clamp((scene.from + Math.min(scene.to, 1)) / 2, 0, 1);
-    const top = hero.getBoundingClientRect().top + window.scrollY + p * (hero.offsetHeight - innerHeight);
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
-  };
-
   const submit = e => {
     e.preventDefault();
     const input = e.currentTarget.elements.mail;
@@ -172,16 +163,13 @@ export default function LandingPage() {
             <Glass width={34} height={34} backdrop={vidRef}><b>O</b></Glass>
             Orot
           </a>
-          <Glass className="menu" height={52} backdrop={vidRef} frost={0.22} distortion={-12}>
+          <Glass className="menu" height={60} backdrop={vidRef} frost={0.22} distortion={-12}>
             <nav aria-label="주요 메뉴" style={{ display: 'flex', gap: 2 }}>
-              {MENU.map(([id, label]) => (
-                <a key={id} href={`#${id}`} onClick={goTo(id)}>{label}</a>
+              {MENU.map(([to, label]) => (
+                <Link key={to} to={to}>{label}</Link>
               ))}
             </nav>
           </Glass>
-          <SpecularButton size="sm" radius={999} tint="#ffffff" tintOpacity={0.96} textColor="#111111" baseColor="#d9d9d9" lineColor="#ffffff" idleIntensity={0.5} autoAnimate>
-            시작하기
-          </SpecularButton>
         </header>
 
         <div className="copy" ref={copyRef}>
@@ -262,10 +250,10 @@ export default function LandingPage() {
                 <Heading lines={['첫 문제를', '풀어 보세요']} />
                 <p className="lead">가입하면 바로 AI 연습 문제 하나가 기다리고 있어요.</p>
                 <div className="two">
-                  <SpecularButton size="md" radius={999} tint="#ffffff" tintOpacity={0.96} textColor="#111111" baseColor="#d9d9d9" lineColor="#ffffff" idleIntensity={0.5} autoAnimate>
+                  <SpecularButton size="md" radius={999} tint="#ffffff" tintOpacity={0.96} textColor="#111111" baseColor="#d9d9d9" lineColor="#ffffff" idleIntensity={0.5} autoAnimate onClick={() => navigate('/main')}>
                     구직자로 시작하기
                   </SpecularButton>
-                  <SpecularButton size="md" radius={999} tint="#13211f" tintOpacity={0.55} blur={10} textColor="#ffffff" baseColor="#8fa3a6" lineColor="#ffffff" idleIntensity={0.5} autoAnimate>
+                  <SpecularButton size="md" radius={999} tint="#13211f" tintOpacity={0.55} blur={10} textColor="#ffffff" baseColor="#8fa3a6" lineColor="#ffffff" idleIntensity={0.5} autoAnimate onClick={() => navigate('/corp/dashboard')}>
                     기업으로 문제 내기
                   </SpecularButton>
                 </div>
@@ -277,7 +265,6 @@ export default function LandingPage() {
 
         <div className="hint" ref={hintRef}>스크롤해 보세요</div>
         <div className="bar" aria-hidden="true"><i ref={barRef} /></div>
-        <div className="credit">UI components: React Bits (MIT + Commons Clause)</div>
       </div>
     </section>
   );
