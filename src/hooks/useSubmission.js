@@ -53,6 +53,8 @@ export function useDraftSubmissions({ enabled }) {
     },
     enabled,
     retry: false,
+    // 403이어도 위로 던지지 않고 메인 안에서 '불러오지 못했어요'로 보여 준다. 메인 틀에는 403 안내 그물이 없어 던지면 화면 전체가 사라진다
+    throwOnError: false,
     gcTime: 0, // 메인을 떠나면 목록을 버린다. 풀이를 끝내고 돌아왔을 때 예전 목록이 보이지 않게 한다
     select: ({ items, serverOffset }) => ({
       drafts: items.filter((item) => !item.expired).sort((a, b) => a.deadlineAt.localeCompare(b.deadlineAt)),
