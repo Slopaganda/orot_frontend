@@ -1,5 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { checkNickname, getMyProfile, updateMyProfile } from '../api/userAPI.js'
+import {
+  checkNickname,
+  getMyEmailConsent,
+  getMyProfile,
+  updateMyEmailConsent,
+  updateMyProfile,
+} from '../api/userAPI.js'
 
 // 내 프로필(이메일, 닉네임) 불러오기. useMyProfile()로 부른다
 export function useMyProfile() {
@@ -35,6 +41,35 @@ export function useUpdateMyProfile() {
         queryClient.setQueryData(['my-profile'], savedProfile)
       }
       queryClient.invalidateQueries({ queryKey: ['my-profile'] })
+    },
+  })
+}
+
+// 이메일 제공 동의 상태의 캐시 이름. 계정(이메일)마다 따로 둬서, 다른 계정으로 바뀌어도 앞 계정의 동의 상태가 보이지 않게 한다
+const emailConsentKey = (email) => ['my-email-consent', email]
+
+// 내 이메일 제공 동의 상태 불러오기. useMyEmailConsent(email)로 부른다
+// - email: 지금 계정의 이메일(내 프로필에서 받은 값). 없으면 부르지 않는다
+export function useMyEmailConsent(email) {
+  return useQuery({
+    queryKey: emailConsentKey(email),
+    queryFn: getMyEmailConsent,
+    enabled: Boolean(email),
+    // 참여자 정보가 없는 계정(404)은 다시 불러도 같아서 재시도하지 않는다
+    retry: (count, error) => error.response?.status !== 404 && count < 1,
+  })
+}
+
+// 이메일 제공 동의 철회·다시 동의하기. mutate({ agreed })로 부른다
+// - email: 지금 계정의 이메일. 응답을 이 계정의 캐시에만 넣는다
+export function useUpdateMyEmailConsent(email) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: updateMyEmailConsent,
+    // 받은 상태로 화면을 바로 바꾸고, 서버 값과 맞추려고 다시 조회한다
+    onSuccess: (consent) => {
+      queryClient.setQueryData(emailConsentKey(email), consent)
+      queryClient.invalidateQueries({ queryKey: emailConsentKey(email) })
     },
   })
 }
