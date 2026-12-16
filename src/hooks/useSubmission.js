@@ -10,12 +10,11 @@ import {
   submitSubmission,
   uploadAttachment,
 } from '../api/submissionAPI.js'
+import useAuthStore from '../stores/authStore.js'
+import { currentMemberId, memberIdFromToken } from '../utils/practiceDraft.js'
 
 // 풀이 API의 react-query 훅. 첨부를 올리거나 지우면 캐시의 첨부 목록을 바로 고친다
 const submissionKey = (submissionId) => ['submission', String(submissionId)]
-
-// 쓰다 멈춘 풀이 목록의 캐시 이름. 제출하거나 취소하면 지워서, 끝낸 풀이가 메인에 남지 않게 한다
-const DRAFTS_KEY = ['submissions', 'draft']
 
 export function useSubmission(submissionId) {
   return useQuery({
@@ -28,14 +27,37 @@ export function useSubmission(submissionId) {
   })
 }
 
-// 쓰다 멈춘 내 풀이. 마감이 지난 것은 빼고, 마감이 가까운 순서로 돌려준다
+// 쓰다 멈춘 풀이를 모두 불러온다. 서버가 한 번에 100개까지만 주므로 마지막 쪽까지 이어서 받는다
+async function getAllDrafts() {
+  const first = await getMySubmissions({ status: 'DRAFT', size: 100 })
+  const items = [...first.items]
+  for (let page = 1; page < first.totalPages; page++) {
+    const next = await getMySubmissions({ status: 'DRAFT', page, size: 100 })
+    items.push(...next.items)
+  }
+  return { items, serverOffset: first.serverOffset }
+}
+
+// 쓰다 멈춘 내 풀이. 마감이 지난 것은 빼고, 마감이 가까운 순서로 { drafts, serverOffset }을 돌려준다
 export function useDraftSubmissions({ enabled }) {
+  // 캐시 이름에 회원 번호를 넣어, 다른 탭에서 계정을 바꿔도 앞사람 풀이가 보이지 않게 한다
+  const memberId = useAuthStore((state) => memberIdFromToken(state.accessToken))
+
   return useQuery({
-    queryKey: DRAFTS_KEY,
-    queryFn: () => getMySubmissions({ status: 'DRAFT', size: 100 }),
+    queryKey: ['submissions', 'draft', memberId],
+    queryFn: async () => {
+      const result = await getAllDrafts()
+      // 받는 사이 토큰이 다른 회원 것으로 바뀌었으면, 그 회원의 풀이를 앞사람 이름으로 보관하지 않는다
+      if (currentMemberId() !== memberId) throw new Error('불러오는 사이 로그인한 회원이 바뀌었어요.')
+      return result
+    },
     enabled,
     retry: false,
-    select: ({ items }) => items.filter((item) => !item.expired).sort((a, b) => a.deadlineAt.localeCompare(b.deadlineAt)),
+    gcTime: 0, // 메인을 떠나면 목록을 버린다. 풀이를 끝내고 돌아왔을 때 예전 목록이 보이지 않게 한다
+    select: ({ items, serverOffset }) => ({
+      drafts: items.filter((item) => !item.expired).sort((a, b) => a.deadlineAt.localeCompare(b.deadlineAt)),
+      serverOffset,
+    }),
   })
 }
 
@@ -55,7 +77,6 @@ export function useSubmitSubmission() {
     mutationFn: ({ submissionId, body }) => submitSubmission(submissionId, body),
     onSuccess: (_, { submissionId }) => {
       queryClient.invalidateQueries({ queryKey: submissionKey(submissionId) })
-      queryClient.removeQueries({ queryKey: DRAFTS_KEY })
     },
   })
 }
@@ -64,10 +85,7 @@ export function useCancelSubmission() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: cancelSubmission,
-    onSuccess: (_, submissionId) => {
-      queryClient.removeQueries({ queryKey: submissionKey(submissionId) })
-      queryClient.removeQueries({ queryKey: DRAFTS_KEY })
-    },
+    onSuccess: (_, submissionId) => queryClient.removeQueries({ queryKey: submissionKey(submissionId) }),
   })
 }
 

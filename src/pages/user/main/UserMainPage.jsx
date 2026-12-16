@@ -16,12 +16,13 @@ export default function UserMainPage() {
   const loggedIn = useAuthStore((state) => state.role === 'USER')
 
   // 쓰다 멈춘 기업 문제 풀이. 로그인한 구직자만 불러온다
-  // - isPending: 처음 불러오는 중, isError: 실패. 다시 불러오기만 실패하면 drafts에 예전 목록이 남으므로 isError로 가른다
-  const { data: drafts, isPending, isError } = useDraftSubmissions({ enabled: loggedIn })
+  // - isPending: 처음 불러오는 중, isError: 실패. 다시 불러오기만 실패하면 data에 예전 목록이 남으므로 isError로 가른다
+  const { data, isPending, isError } = useDraftSubmissions({ enabled: loggedIn })
 
-  const now = useNow()
+  // 컴퓨터 시계가 틀려도 남은 시간이 맞도록 서버 시각으로 맞춘다
+  const now = useNow() + (data?.serverOffset ?? 0)
 
-  const { title, description, primary, secondary } = loggedIn ? getUserHero(isError ? undefined : drafts, now) : GUEST_HERO
+  const { title, description, primary, secondary } = loggedIn ? getUserHero(isError ? undefined : data?.drafts, now) : GUEST_HERO
 
   return (
     // 오리가 글과 겹치지 않도록 화면이 낮아도 높이를 남겨 둔다

@@ -34,28 +34,52 @@ export default function SwimmingDuck() {
   // 모델을 받아 장면을 시작하고, 화면을 떠나면 멈춘다
   useEffect(() => {
     const controller = new AbortController()
+    const { signal } = controller
+    const canvas = canvasRef.current
+    let parts = null // 받은 모델(duck.json 내용)
 
-    fetch(duckModelUrl, { signal: controller.signal })
+    const start = () => {
+      sceneRef.current = startDuckScene({
+        stage: stageRef.current,
+        duck: duckRef.current,
+        canvas,
+        shadow: shadowRef.current,
+        water: waterRef.current,
+        bubble: bubbleRef.current,
+        parts,
+      })
+      setReady(sceneRef.current !== null)
+    }
+
+    const stop = () => {
+      sceneRef.current?.stop()
+      sceneRef.current = null
+    }
+
+    // 브라우저가 그래픽 기능(WebGL)을 도중에 끄면 오리 그림으로 바꾸고, 다시 켜지면 장면을 새로 시작한다
+    canvas.addEventListener(
+      'webglcontextlost',
+      (e) => {
+        e.preventDefault() // 막지 않으면 브라우저가 다시 켜 주지 않는다
+        stop()
+        setReady(false)
+      },
+      { signal },
+    )
+    canvas.addEventListener('webglcontextrestored', () => parts && start(), { signal })
+
+    fetch(duckModelUrl, { signal })
       .then((response) => response.json())
-      .then((parts) => {
-        if (controller.signal.aborted) return
-        sceneRef.current = startDuckScene({
-          stage: stageRef.current,
-          duck: duckRef.current,
-          canvas: canvasRef.current,
-          shadow: shadowRef.current,
-          water: waterRef.current,
-          bubble: bubbleRef.current,
-          parts,
-        })
-        setReady(sceneRef.current !== null)
+      .then((model) => {
+        if (signal.aborted) return
+        parts = model
+        start()
       })
       .catch(() => {}) // 못 받으면 오리 그림이 그대로 남는다
 
     return () => {
       controller.abort()
-      sceneRef.current?.stop()
-      sceneRef.current = null
+      stop()
     }
   }, [])
 
@@ -82,7 +106,7 @@ export default function SwimmingDuck() {
         aria-hidden="true"
         className="absolute -bottom-65 left-1/2 h-180 w-500 -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--color-pond),transparent)]"
       />
-      <canvas ref={waterRef} aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-115 w-full" />
+      <canvas ref={waterRef} aria-hidden="true" className={`pointer-events-none absolute bottom-0 left-0 h-115 w-full ${hidden}`} />
 
       {/* 움직이는 오리가 준비될 때까지 보이는 그림 */}
       {!ready && (
