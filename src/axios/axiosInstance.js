@@ -36,6 +36,8 @@ export function reissue() {
   const startToken = getAccessToken()
   const isSameLogin = () => getAccessToken() === startToken
 
+  // 요청에 시간 제한을 두지 않는다. 중간에 끊으면 서버는 처리를 마쳤는데 새 쿠키를 못 받아,
+  // Refresh Token이 무효가 되어 로그인이 풀릴 수 있다
   const sendReissue = () => axiosInstance.post('/api/auth/reissue')
 
   // navigator.locks: 다른 탭이 재발급 중이면 끝날 때까지 기다린다

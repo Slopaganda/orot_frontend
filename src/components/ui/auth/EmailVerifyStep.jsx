@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useSendEmailCode, useVerifyEmailCode } from '../../hooks/useSignup.js'
-import { getSignupErrorMessage } from '../../utils/signupError.js'
-import Button from './Button.jsx'
-import { INPUT_STYLE } from './formStyles.js'
+import { useSendEmailCode, useVerifyEmailCode } from '../../../hooks/useSignup.js'
+import { getSignupErrorMessage } from '../../../utils/signupError.js'
+import Button from '../Button.jsx'
+import Input from '../Input.jsx'
 
 // 남은 초를 04:52 모양으로 바꾼다
 function formatTime(seconds) {
@@ -87,14 +87,13 @@ export default function EmailVerifyStep({ emailLabel, email, onEmailChange, emai
         {emailLabel}
       </label>
       <div className="flex gap-2">
-        <input
+        <Input
           id="signup-email"
           type="email"
           autoComplete="email"
           value={email}
           readOnly={isVerified || isBusy}
           onChange={handleEmailChange}
-          className={INPUT_STYLE}
         />
         {isVerified ? (
           <Button
@@ -132,7 +131,7 @@ export default function EmailVerifyStep({ emailLabel, email, onEmailChange, emai
             인증번호
           </label>
           <div className="flex gap-2">
-            <input
+            <Input
               id="signup-code"
               inputMode="numeric"
               autoComplete="one-time-code"
@@ -140,7 +139,7 @@ export default function EmailVerifyStep({ emailLabel, email, onEmailChange, emai
               placeholder="6자리 숫자"
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-              className={`${INPUT_STYLE} tracking-[0.2em]`}
+              className="tracking-[0.2em]"
             />
             <Button
               onClick={handleVerify}

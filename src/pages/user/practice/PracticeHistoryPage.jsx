@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react'
+import { PATH, practiceProblemPath, practiceResultPath } from '../../../constants/paths.js'
 import { DIFFICULTIES, DIFFICULTY_LABEL, PRACTICE_FIELDS, SUBMISSION_STATUS } from '../../../constants/practice.js'
 import { usePracticeSubmissions } from '../../../hooks/usePractice.js'
 import PracticeLayout from './components/PracticeLayout.jsx'
@@ -67,7 +68,7 @@ export default function PracticeHistoryPage() {
           <h1 className="text-[26px] font-extrabold tracking-tight">내 연습 기록</h1>
           <p className="mt-1.5 text-[14px] text-muted">내가 푼 연습 문제와 채점 결과를 최신순으로 보여 드려요.</p>
         </div>
-        <Link to="/practice" className={PRIMARY_BUTTON}>
+        <Link to={PATH.PRACTICE} className={PRIMARY_BUTTON}>
           <Sparkles aria-hidden="true" size={16} />새 문제 풀기
         </Link>
       </div>
@@ -128,7 +129,7 @@ export default function PracticeHistoryPage() {
             </EmptyView>
           ) : (
             <EmptyView title="아직 푼 연습 문제가 없어요" description="문제를 하나 받아 풀어 보면 여기에 기록이 쌓여요.">
-              <Link to="/practice" className={PRIMARY_BUTTON}>
+              <Link to={PATH.PRACTICE} className={PRIMARY_BUTTON}>
                 첫 문제 받기
               </Link>
             </EmptyView>
@@ -170,7 +171,7 @@ function SubmissionTable({ items, dimmed }) {
           {items.map((item) => (
             <tr key={item.practiceSubmissionId} className="border-b border-line/70 last:border-b-0">
               <td className="max-w-[320px] px-4 py-3">
-                <Link to={`/practice/submissions/${item.practiceSubmissionId}`} className="font-bold hover:underline">
+                <Link to={practiceResultPath(item.practiceSubmissionId)} className="font-bold hover:underline">
                   {item.title}
                 </Link>
               </td>
@@ -185,7 +186,7 @@ function SubmissionTable({ items, dimmed }) {
               <td className="whitespace-nowrap px-4 py-3 text-muted">{formatDateTime(item.submittedAt)}</td>
               <td className="whitespace-nowrap px-4 py-3 text-right">
                 <Link
-                  to={`/practice/problems/${item.practiceProblemId}`}
+                  to={practiceProblemPath(item.practiceProblemId)}
                   className="text-[13px] font-bold text-muted hover:text-ink hover:underline"
                 >
                   다시 풀기

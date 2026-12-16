@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
+import { PATH } from '../../../constants/paths.js'
 import { useProblem } from '../../../hooks/useProblems.js'
 import ProblemDetailBody from './components/ProblemDetailBody.jsx'
 import ProblemJoinBar from './components/ProblemJoinBar.jsx'
@@ -23,7 +24,7 @@ export default function ProblemDetailPage() {
     <section className="flex flex-col">
       {/* 목록으로 돌아가는 버튼 */}
       <Link
-        to="/problems"
+        to={PATH.PROBLEMS}
         className="inline-flex min-h-9.5 items-center gap-1.5 self-start rounded-full bg-surface pr-3.5 pl-2.5 text-[13.5px] font-bold text-label shadow-sm ring-1 ring-ink/10"
       >
         <ArrowLeft size={16} aria-hidden="true" />

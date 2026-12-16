@@ -1,21 +1,23 @@
 import { Link, NavLink } from 'react-router-dom'
+import LoginButton from '../ui/LoginButton.jsx'
 import LogoutButton from '../ui/LogoutButton.jsx'
+import { PATH } from '../../constants/paths.js'
 
-// 메뉴 목록. 화면이 아직 없는 메뉴는 메인으로 보낸다.
+// 구직자 메뉴 목록
 const MENUS = [
-  { label: '실무 문제', to: '/problems' },
-  { label: '연습 문제', to: '/practice' },
-  { label: '육각형', to: '/main' },
-  { label: '내 공간', to: '/main' },
+  { label: '실무 문제', to: PATH.PROBLEMS },
+  { label: '연습 문제', to: PATH.PRACTICE },
+  { label: '육각형', to: PATH.HOME },
+  { label: '내 공간', to: PATH.HOME },
 ]
 
+
 // 구직자 화면 위쪽의 로고, 메뉴, 로그아웃
-// 화면을 내려도 위에 붙어 있고, 글이 뒤로 비쳐 겹쳐 보이지 않게 배경을 흐리게 깐다
 export default function UserHeader() {
   return (
     <header className="sticky top-0 z-30 bg-surface/50 px-4.5 pt-4 pb-3 backdrop-blur-md md:px-6 md:pt-5.5 lg:px-8">
       <div className="mx-auto grid max-w-340 grid-cols-[1fr_auto_1fr] items-center">
-        <Link to="/main" className="flex items-center gap-2 text-lg font-extrabold">
+        <Link to={PATH.HOME} className="flex items-center gap-2 text-lg font-extrabold">
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs font-black text-surface">O</span>
           Orot
         </Link>
@@ -37,8 +39,9 @@ export default function UserHeader() {
           ))}
         </nav>
 
-        {/* 오른쪽 끝: 임시 로그아웃. 알림·마이페이지 자리가 정해지면 함께 옮긴다 */}
+        {/* 오른쪽 끝: 임시 로그인·로그아웃. 알림·마이페이지 자리가 정해지면 함께 옮긴다 */}
         <div className="col-start-3 justify-self-end">
+          <LoginButton loginPath={PATH.LOGIN} />
           <LogoutButton />
         </div>
       </div>

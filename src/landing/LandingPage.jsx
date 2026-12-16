@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { Link, useNavigate } from 'react-router-dom';
-import GlassSurface from '../../components/reactbits/GlassSurface.jsx';
-import SpecularButton from '../../components/reactbits/SpecularButton.jsx';
-import DecryptedText from '../../components/reactbits/DecryptedText.jsx';
-import BlurText from '../../components/reactbits/BlurText.jsx';
+import { PATH } from '../constants/paths.js';
+import GlassSurface from './reactbits/GlassSurface.jsx';
+import SpecularButton from './reactbits/SpecularButton.jsx';
+import DecryptedText from './reactbits/DecryptedText.jsx';
+import BlurText from './reactbits/BlurText.jsx';
 import './LandingPage.css';
 
 const VIDEO_LEN = 16.16;
@@ -18,8 +19,8 @@ const SCENES = [
 ];
 // 헤더 메뉴: 누르면 각자의 메인 화면으로 간다
 const MENU = [
-  ['/main', '구직자'],
-  ['/corp/dashboard', '기업']
+  [PATH.HOME, '구직자'],
+  [PATH.CORP_HOME, '기업']
 ];
 const HIDDEN = ['이름', '출신 학교', '나이', '성별', '사진', '경력 공백'];
 const HANGUL = '가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허';
@@ -250,10 +251,10 @@ export default function LandingPage() {
                 <Heading lines={['첫 문제를', '풀어 보세요']} />
                 <p className="lead">가입하면 바로 AI 연습 문제 하나가 기다리고 있어요.</p>
                 <div className="two">
-                  <SpecularButton size="md" radius={999} tint="#ffffff" tintOpacity={0.96} textColor="#111111" baseColor="#d9d9d9" lineColor="#ffffff" idleIntensity={0.5} autoAnimate onClick={() => navigate('/main')}>
+                  <SpecularButton size="md" radius={999} tint="#ffffff" tintOpacity={0.96} textColor="#111111" baseColor="#d9d9d9" lineColor="#ffffff" idleIntensity={0.5} autoAnimate onClick={() => navigate(PATH.HOME)}>
                     구직자로 시작하기
                   </SpecularButton>
-                  <SpecularButton size="md" radius={999} tint="#13211f" tintOpacity={0.55} blur={10} textColor="#ffffff" baseColor="#8fa3a6" lineColor="#ffffff" idleIntensity={0.5} autoAnimate onClick={() => navigate('/corp/dashboard')}>
+                  <SpecularButton size="md" radius={999} tint="#13211f" tintOpacity={0.55} blur={10} textColor="#ffffff" baseColor="#8fa3a6" lineColor="#ffffff" idleIntensity={0.5} autoAnimate onClick={() => navigate(PATH.CORP_HOME)}>
                     기업으로 문제 내기
                   </SpecularButton>
                 </div>
