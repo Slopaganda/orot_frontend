@@ -3,6 +3,7 @@ import {
   cancelSubmission,
   checkPrivacy,
   deleteAttachment,
+  getMySubmissions,
   getSubmission,
   saveSubmission,
   startSubmission,
@@ -21,6 +22,17 @@ export function useSubmission(submissionId) {
     retry: false,
     refetchOnWindowFocus: false,
     gcTime: 0,
+  })
+}
+
+// 쓰다 멈춘 내 풀이. 마감이 지난 것은 빼고, 마감이 가까운 순서로 돌려준다
+export function useDraftSubmissions({ enabled }) {
+  return useQuery({
+    queryKey: ['submissions', 'draft'],
+    queryFn: () => getMySubmissions({ status: 'DRAFT', size: 100 }),
+    enabled,
+    retry: false,
+    select: ({ items }) => items.filter((item) => !item.expired).sort((a, b) => a.deadlineAt.localeCompare(b.deadlineAt)),
   })
 }
 

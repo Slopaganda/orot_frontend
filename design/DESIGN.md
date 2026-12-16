@@ -65,6 +65,9 @@ design/
 | `--color-point`       | `#2F5597` | 포인트 파랑 글씨 (평가 기준 3단계)       |
 | `--color-point-line`  | `#C9D7EC` | 포인트 파랑 테두리                  |
 | `--color-point-light` | `#EEF3FA` | 포인트 파랑 배경                   |
+| `--color-cream`       | `#F2EFE8` | 구직자 메인 배경, 새 헤더의 글씨         |
+| `--color-duck`        | `#FFC928` | 새 헤더의 마이페이지·로그인 버튼          |
+| `--color-pond`        | `#DCE7EE` | 구직자 메인의 물                   |
 
 직무 분야 알약은 분야마다 색이 달라요. 분야마다 바탕(`bg`), 글씨(`ink`), 테두리(`line`) 세 가지를 `--color-job-분야-bg`, `-ink`, `-line` 이름으로 정했어요. 분야 이름은 `backend`, `frontend`, `data`, `devops`, `ai`, `security`예요.
 
@@ -88,10 +91,11 @@ design/
 | 틀                 | 구성                             | 쓰는 화면               |
 |-------------------|--------------------------------|---------------------|
 | `AuthSplitLayout` | 왼쪽 사진·문구 + 오른쪽 폼. 좁으면 위아래로 쌓여요 | 구직자·기업 로그인과 회원가입    |
-| `UserLayout`      | `UserHeader` + 본문              | 구직자 메인, 실무 문제 목록·상세 |
+| `UserLayout`      | `UserHeader` + 본문              | 실무 문제 목록·상세, 연습 문제, 마이페이지 |
 | `CorpLayout`      | `CorpHeader` + 본문              | 기업 대시보드, 기업 정보      |
 
 - 헤더(`UserHeader`, `CorpHeader`)는 로고, 메뉴, 로그아웃이에요. 화면을 내려도 위에 붙어 있고, 모바일에서는 메뉴를 숨겨요.
+- 구직자 메인(`/main`)만 `UserLayout` 대신 새 헤더 `UserHeaderV2`를 화면 안에 직접 둬요. 위쪽 가운데의 검은 막대이고, 모바일에서는 버튼을 눌러 메뉴를 펼쳐요.
 - `UserLayout`, `CorpLayout`은 `src/routes/index.jsx`에서 라우트를 감싸 써요. 새 화면에 헤더가 필요하면 그 안에 라우트를 더해요.
 
 ## 4. UI 컴포넌트

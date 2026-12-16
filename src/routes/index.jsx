@@ -29,9 +29,10 @@ export default function AppRoutes() {
       <Route path="/login" element={<UserLoginPage />} />
       <Route path="/submissions/:submissionId/edit" element={<SubmissionEditPage />} />
       <Route path="/signup" element={<UserSignupPage />} />
+      {/* 새 헤더(UserHeaderV2)를 화면 안에 직접 두는 메인 */}
+      <Route path="/main" element={<UserMainPage />} />
       {/* 헤더가 있는 유저 화면. */}
       <Route element={<UserLayout />}>
-        <Route path="/main" element={<UserMainPage />} />
         <Route path="/problems" element={<ProblemListPage />} />
         <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
         <Route path="/mypage" element={<MyPage />} />
