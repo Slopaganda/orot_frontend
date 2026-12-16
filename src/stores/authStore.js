@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { setAccessTokenGetter, setAuthHandlers } from '../api/axiosInstance.js'
+import { PATH } from '../constants/paths.js'
 import { LOGIN_PATH } from '../constants/role.js'
 
 // 로그인 정보가 새로고침하면 사라지므로 localStorage보다 안전함
@@ -25,7 +26,7 @@ setAuthHandlers({
     clearAuth()
 
     // 로그인했던 사람만 로그인 화면으로 보낸다
-    if (role) window.location.replace(LOGIN_PATH[role] ?? '/login')
+    if (role) window.location.replace(LOGIN_PATH[role] ?? PATH.LOGIN)
   },
 })
 

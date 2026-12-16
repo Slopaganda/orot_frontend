@@ -4,6 +4,7 @@ import { CircleAlert, Lock } from 'lucide-react'
 import Button from '../../../../components/ui/Button.jsx'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 import { INPUT_STYLE } from '../../../../components/ui/formStyles.js'
+import { PATH } from '../../../../constants/paths.js'
 import { useCheckNickname, useUpdateMyProfile } from '../../../../hooks/useUser.js'
 
 // 서버 오류를 화면 문구로 바꾼다. 400은 서버 문구, 그 밖에는 기본 문구
@@ -35,7 +36,7 @@ export default function ProfileForm({ profile }) {
 
   // 저장하다 로그인이 만료되면 로그인 화면으로 보낸다
   if (update.error?.response?.status === 401 || check.error?.response?.status === 401) {
-    return <Navigate to="/login" replace />
+    return <Navigate to={PATH.LOGIN} replace />
   }
 
   const handleChange = (e) => {

@@ -1,6 +1,7 @@
 import { Navigate } from 'react-router-dom'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
+import { PATH } from '../../../constants/paths.js'
 import { useMyProfile } from '../../../hooks/useUser.js'
 import ProfileForm from './components/ProfileForm.jsx'
 
@@ -10,7 +11,7 @@ export default function MyPage() {
   const status = error?.response?.status
 
   // 로그인하지 않았으면 로그인 화면으로 보낸다. 401은 토큰 재발급까지 실패한 뒤에 온다
-  if (status === 401) return <Navigate to="/login" replace />
+  if (status === 401) return <Navigate to={PATH.LOGIN} replace />
 
   // 다시 조회가 404면(참여자 정보가 없어짐) 받아 두었던 프로필도 쓰지 않는다. 그 밖의 다시 조회 실패는 받아 둔 프로필을 계속 보여 준다
   const profile = status === 404 ? null : data

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
+import { PATH } from '../../../../constants/paths.js'
 
 // 시간 초과 창. 자동 제출은 하지 않는다
 export default function TimeoutDialog({ timeLimitMinutes, onClose }) {
@@ -18,7 +19,7 @@ export default function TimeoutDialog({ timeLimitMinutes, onClose }) {
         <Button variant="outline" onClick={onClose} className="flex-1">
           쓴 내용 보기
         </Button>
-        <Button onClick={() => navigate('/')} className="flex-1">
+        <Button onClick={() => navigate(PATH.PROBLEMS)} className="flex-1">
           문제 목록
         </Button>
       </div>

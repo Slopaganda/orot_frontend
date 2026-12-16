@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Button from '../../../../components/ui/Button.jsx'
 import { INPUT_STYLE } from '../../../../components/ui/formStyles.js'
 import PasswordFields from '../../../../components/ui/PasswordFields.jsx'
+import { PATH } from '../../../../constants/paths.js'
 import { useCheckDuplicate, useSignupCompany } from '../../../../hooks/useSignup.js'
 import { getPasswordError } from '../../../../utils/password.js'
 import { getSignupErrorMessage } from '../../../../utils/signupError.js'
@@ -151,7 +152,7 @@ export default function CorpInfoStep({ email, emailToken, onBack, onEmailExpired
           {signup.isPending ? '가입 중...' : '가입하기'}
         </Button>
       </div>
-      {signup.isSuccess && <SignupDoneDialog auth={signup.data} loginPath="/corp/login" />}
+      {signup.isSuccess && <SignupDoneDialog auth={signup.data} loginPath={PATH.CORP_LOGIN} />}
     </form>
   )
 }

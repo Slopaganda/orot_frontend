@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, NavLink } from 'react-router-dom'
+import { PATH } from '../../constants/paths.js'
 import { HOME_PATH } from '../../constants/role.js'
 import { useLogin } from '../../hooks/useAuth.js'
 import useAuthStore from '../../stores/authStore.js'
@@ -20,14 +21,14 @@ const INPUT_STYLE =
 
 // 회원 유형 토글, 누르면 해당 로그인 화면으로 이동
 const MEMBER_TABS = [
-  { to: '/login', label: '개인 회원' },
-  { to: '/corp/login', label: '기업 회원' },
+  { to: PATH.LOGIN, label: '개인 회원' },
+  { to: PATH.CORP_LOGIN, label: '기업 회원' },
 ]
 
 // 회원 유형별 회원가입 링크
 const SIGNUP_LINKS = {
-  USER: { to: '/signup', label: '일반 회원가입' },
-  COMPANY: { to: '/corp/signup', label: '기업 회원가입' },
+  USER: { to: PATH.SIGNUP, label: '일반 회원가입' },
+  COMPANY: { to: PATH.CORP_SIGNUP, label: '기업 회원가입' },
 }
 
 // 구직자, 기업 로그인 폼
@@ -45,7 +46,7 @@ export default function LoginForm({ description, emailLabel, memberRole }) {
   }
 
   // 로그인에 성공했거나 이미 로그인한 사람은 역할에 맞는 화면으로 보냄
-  if (role) return <Navigate to={HOME_PATH[role] ?? '/'} replace />
+  if (role) return <Navigate to={HOME_PATH[role] ?? PATH.HOME} replace />
 
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-[400px]">

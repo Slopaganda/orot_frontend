@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import { PATH } from '../../../constants/paths.js'
 import { useSubmission } from '../../../hooks/useSubmission.js'
 import SolveWorkspace from './components/SolveWorkspace.jsx'
 import { errorMessage } from './utils/errors.js'
@@ -9,7 +10,7 @@ function StatusScreen({ title, message }) {
       <h1 className="text-lg font-extrabold tracking-tight">{title}</h1>
       {message && <p className="mt-2 break-keep text-sm leading-6 text-muted">{message}</p>}
       {message && (
-        <Link to="/" className="mt-5 rounded-[10px] border border-line bg-surface px-4 py-2.5 text-sm font-bold">
+        <Link to={PATH.PROBLEMS} className="mt-5 rounded-[10px] border border-line bg-surface px-4 py-2.5 text-sm font-bold">
           문제 목록으로
         </Link>
       )}

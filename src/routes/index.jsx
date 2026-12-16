@@ -6,7 +6,7 @@ import UserMainPage from '../pages/user/main/UserMainPage.jsx'
 import ProblemDetailPage from '../pages/user/problem/ProblemDetailPage.jsx'
 import ProblemListPage from '../pages/user/problem/ProblemListPage.jsx'
 import SubmissionEditPage from '../pages/user/submission/SubmissionEditPage.jsx'
-import CorpDashboardPage from '../pages/corp/dashboard/CorpDashboardPage.jsx'
+import CorpMainPage from '../pages/corp/main/CorpMainPage.jsx'
 import CompanyInfoPage from '../pages/corp/info/CompanyInfoPage.jsx'
 import ProblemFormPage from '../pages/corp/problem/ProblemFormPage.jsx'
 import UserLoginPage from '../pages/user/login/UserLoginPage.jsx'
@@ -28,11 +28,12 @@ export default function AppRoutes() {
       {/* 구직자 화면 */}
       <Route path="/login" element={<UserLoginPage />} />
       <Route path="/signup" element={<UserSignupPage />} />
+      {/* 헤더가 없는 유저 화면. */}
       <Route path="/submissions/:submissionId/edit" element={<SubmissionEditPage />} />
       {/* 헤더가 있는 유저 화면. */}
       <Route element={<UserLayout />}>
-        <Route path="/main" element={<UserMainPage />} />
-        <Route index element={<ProblemListPage />} />
+        <Route index element={<UserMainPage />} />
+        <Route path="/problems" element={<ProblemListPage />} />
         <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
         <Route path="/mypage" element={<MyPage />} />
         {/* AI 연습 문제 */}
@@ -46,13 +47,14 @@ export default function AppRoutes() {
       <Route path="/corp">
         <Route path="login" element={<CorpLoginPage />} />
         <Route path="signup" element={<CorpSignupPage />} />
-        {/* 헤더가 있는 기업 화면. */}
-        <Route element={<CorpLayout />}>
-          <Route path="dashboard" element={<CorpDashboardPage />} />
-          <Route path="info" element={<CompanyInfoPage />} />
-        </Route>
+        {/* 헤더가 없는 기업 화면. */}
         <Route path="problem/new" element={<ProblemFormPage />} />
         <Route path="problem/:problemId" element={<ProblemFormPage />} />
+        {/* 헤더가 있는 기업 화면. */}
+        <Route element={<CorpLayout />}>
+          <Route index element={<CorpMainPage />} />
+          <Route path="info" element={<CompanyInfoPage />} />
+        </Route>
       </Route>
     </Routes>
   )

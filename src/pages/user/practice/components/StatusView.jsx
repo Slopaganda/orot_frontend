@@ -1,5 +1,6 @@
 import { AlertCircle, Inbox, LoaderCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { PATH } from '../../../../constants/paths.js'
 import { getErrorMessage, isLoginError } from '../utils/practiceFormat.js'
 import { PRIMARY_BUTTON, SECONDARY_BUTTON } from '../utils/practiceStyle.js'
 
@@ -35,7 +36,7 @@ export function ErrorView({ error, messages, onRetry, children }) {
   return (
     <StatusBox role="alert" icon={AlertCircle} iconClassName="text-error" title={getErrorMessage(error, messages)}>
       {isLoginError(error) ? (
-        <Link to="/login" className={PRIMARY_BUTTON}>
+        <Link to={PATH.LOGIN} className={PRIMARY_BUTTON}>
           로그인하러 가기
         </Link>
       ) : (

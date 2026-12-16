@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import AuthSplitLayout from '../../../components/layout/AuthSplitLayout.jsx'
 import EmailVerifyStep from '../../../components/ui/EmailVerifyStep.jsx'
 import SignupProgress from '../../../components/ui/SignupProgress.jsx'
+import { PATH } from '../../../constants/paths.js'
 import { HOME_PATH } from '../../../constants/role.js'
 import useAuthStore from '../../../stores/authStore.js'
 import UserInfoStep from './components/UserInfoStep.jsx'
@@ -17,7 +18,7 @@ export default function UserSignupPage() {
   const [emailToken, setEmailToken] = useState(null)
 
   // 가입 후 자동 로그인했거나 이미 로그인한 사람은 역할에 맞는 화면으로 보낸다
-  if (role) return <Navigate to={HOME_PATH[role] ?? '/'} replace />
+  if (role) return <Navigate to={HOME_PATH[role] ?? PATH.HOME} replace />
 
   const handleEmailExpired = () => {
     setEmailToken(null)
@@ -60,11 +61,11 @@ export default function UserSignupPage() {
 
         <p className="mt-4 text-center text-[12.5px] text-muted">
           이미 계정이 있나요?{' '}
-          <Link to="/login" className="font-extrabold text-ink">
+          <Link to={PATH.LOGIN} className="font-extrabold text-ink">
             로그인
           </Link>
           {' · '}
-          <Link to="/corp/signup" className="font-extrabold text-ink">
+          <Link to={PATH.CORP_SIGNUP} className="font-extrabold text-ink">
             기업 회원가입
           </Link>
         </p>

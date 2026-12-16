@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ChevronLeft, PenLine, Send } from 'lucide-react'
 import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx'
 import EditorFrame from '../../../components/ui/EditorFrame.jsx'
+import { PATH, practiceResultPath } from '../../../constants/paths.js'
 import { usePracticeProblem, useSubmitPracticeAnswer } from '../../../hooks/usePractice.js'
 import useAuthStore from '../../../stores/authStore.js'
 import { currentMemberId, memberIdFromToken, newDraftRev, readDraft, saveDraft } from '../../../utils/practiceDraft.js'
@@ -38,7 +39,7 @@ export default function PracticeSolvePage() {
         <LoadingView text="문제를 불러오는 중이에요" />
       ) : problem.isError ? (
         <ErrorView error={problem.error} messages={PROBLEM_ERROR_MESSAGES} onRetry={() => problem.refetch()}>
-          <Link to="/practice" className={SECONDARY_BUTTON}>
+          <Link to={PATH.PRACTICE} className={SECONDARY_BUTTON}>
             새 문제 풀기
           </Link>
         </ErrorView>
@@ -108,7 +109,7 @@ function SolveForm({ problem }) {
         onSuccess: ({ practiceSubmissionId }) => {
           // 응답을 기다리는 사이 다른 계정으로 바뀌었으면, 그 계정을 앞 계정의 결과 화면으로 보내지 않는다
           if (draftOwnerId !== null && currentMemberId() !== draftOwnerId) return
-          navigate(`/practice/submissions/${practiceSubmissionId}`, { replace: true })
+          navigate(practiceResultPath(practiceSubmissionId), { replace: true })
         },
         onSettled: () => setConfirming(false),
       },
@@ -122,7 +123,7 @@ function SolveForm({ problem }) {
         title="로그인한 계정이 바뀌었어요"
         description="이 답안은 이전 계정에서 쓰던 것이라 보여 주지 않아요. 지금 계정으로 다시 시작해 주세요."
       >
-        <Link to="/practice" className={PRIMARY_BUTTON}>
+        <Link to={PATH.PRACTICE} className={PRIMARY_BUTTON}>
           새 문제 풀기
         </Link>
       </EmptyView>
@@ -132,7 +133,7 @@ function SolveForm({ problem }) {
   return (
     <div className="flex flex-col gap-4 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-2 lg:gap-8">
       {/* 좁은 화면에서는 공통 헤더 메뉴가 숨겨져서, 다른 문제를 고르러 돌아갈 길을 따로 둔다 */}
-      <Link to="/practice" className="inline-flex items-center gap-0.5 self-start text-[13px] font-semibold text-muted hover:text-ink lg:hidden">
+      <Link to={PATH.PRACTICE} className="inline-flex items-center gap-0.5 self-start text-[13px] font-semibold text-muted hover:text-ink lg:hidden">
         <ChevronLeft aria-hidden="true" size={16} />
         연습 문제로 돌아가기
       </Link>

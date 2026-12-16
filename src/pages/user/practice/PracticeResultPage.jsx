@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AlertTriangle, LoaderCircle, RotateCcw, Sparkles } from 'lucide-react'
+import { PATH, practiceProblemPath } from '../../../constants/paths.js'
 import { SUBMISSION_STATUS } from '../../../constants/practice.js'
 import {
   usePracticeEvaluation,
@@ -47,7 +48,7 @@ export default function PracticeResultPage() {
     return (
       <PracticeLayout>
         <ErrorView error={submission.error} messages={SUBMISSION_ERROR_MESSAGES} onRetry={() => submission.refetch()}>
-          <Link to="/practice/submissions" className={SECONDARY_BUTTON}>
+          <Link to={PATH.PRACTICE_HISTORY} className={SECONDARY_BUTTON}>
             내 연습 기록 보기
           </Link>
         </ErrorView>
@@ -71,11 +72,11 @@ export default function PracticeResultPage() {
             <h1 className="mt-1 text-[24px] font-extrabold leading-snug tracking-tight">{problem.title}</h1>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link to={`/practice/problems/${problem.practiceProblemId}`} className={SECONDARY_BUTTON}>
+            <Link to={practiceProblemPath(problem.practiceProblemId)} className={SECONDARY_BUTTON}>
               <RotateCcw aria-hidden="true" size={16} />
               같은 문제 다시 풀기
             </Link>
-            <Link to="/practice" className={PRIMARY_BUTTON}>
+            <Link to={PATH.PRACTICE} className={PRIMARY_BUTTON}>
               <Sparkles aria-hidden="true" size={16} />새 문제 풀기
             </Link>
           </div>

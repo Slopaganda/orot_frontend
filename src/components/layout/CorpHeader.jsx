@@ -1,20 +1,20 @@
 import { Link, NavLink } from 'react-router-dom'
 import LogoutButton from '../ui/LogoutButton.jsx'
+import { PATH } from '../../constants/paths.js'
 
 // 기업 메뉴 목록
 const MENUS = [
-  { label: '대시보드', to: '/corp/dashboard' },
-  { label: '문제 출제', to: '/corp/problem/new' },
-  { label: '기업 정보', to: '/corp/info' },
+  { label: '대시보드', to: PATH.CORP_HOME },
+  { label: '문제 출제', to: PATH.CORP_PROBLEM_NEW },
+  { label: '기업 정보', to: PATH.CORP_INFO },
 ]
 
 // 기업 화면 위쪽의 로고, 메뉴, 로그아웃
-// 화면을 내려도 위에 붙어 있고, 글이 뒤로 비쳐 겹쳐 보이지 않게 배경을 흐리게 깐다
 export default function CorpHeader() {
   return (
     <header className="sticky top-0 z-30 bg-surface/50 px-4.5 pt-4 pb-3 backdrop-blur-md md:px-6 md:pt-5.5 lg:px-8">
       <div className="mx-auto grid max-w-340 grid-cols-[1fr_auto_1fr] items-center">
-        <Link to="/corp/dashboard" className="flex items-center gap-2 text-lg font-extrabold">
+        <Link to={PATH.CORP_HOME} className="flex items-center gap-2 text-lg font-extrabold">
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs font-black text-surface">O</span>
           Orot
         </Link>
@@ -25,6 +25,7 @@ export default function CorpHeader() {
             <NavLink
               key={label}
               to={to}
+              end
               className={({ isActive }) =>
                 `flex h-9.5 items-center justify-center rounded-full px-3.25 text-[13.5px] lg:h-10 lg:min-w-23 lg:px-4 lg:text-sm ${
                   isActive ? 'bg-surface font-extrabold text-ink shadow-sm' : 'font-semibold text-muted hover:text-ink'
