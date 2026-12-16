@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { PATH, corpProblemRubricPath } from '../../../constants/paths.js'
 import ExitDialog from './components/ExitDialog.jsx'
 import LoadStatus from './components/LoadStatus.jsx'
 import ProblemFlowLayout from './layout/ProblemFlowLayout.jsx'
@@ -10,9 +11,6 @@ import useProblemForm from './hooks/useProblemForm.js'
 
 // 출제 단계 순서. 주소의 ?step= 값으로 쓰인다
 const STEPS = ['write', 'rubric', 'review']
-
-// 출제 화면을 나가면 이동하는 곳
-const EXIT_PATH = '/'
 
 // 문제 출제 화면 전체. 주소에 맞는 단계를 보여 주고 이동을 맡는다.
 export default function ProblemFormPage() {
@@ -52,8 +50,8 @@ export default function ProblemFormPage() {
     if (await saveIfChanged()) goStep(name)
   }
 
-  // 정해진 곳(EXIT_PATH)으로 이동한다
-  const exit = () => navigate(EXIT_PATH)
+  // 출제 화면을 나가면 기업 메인으로 이동한다
+  const exit = () => navigate(PATH.CORP_HOME)
 
   // 1단계 [다음 →]: 저장하고 2단계로 간다
   const handleWriteNext = async () => {
@@ -67,7 +65,7 @@ export default function ProblemFormPage() {
       goStep('rubric')
     } else {
       // 처음 저장: 번호 주소로 바꿔치기한다. 뒤로가기로 /new에 가서 또 만들지 않게
-      navigate(`/corp/problem/${id}?step=rubric`, { replace: true })
+      navigate(corpProblemRubricPath(id), { replace: true })
     }
   }
 

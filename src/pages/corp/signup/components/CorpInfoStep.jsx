@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import Button from '../../../../components/ui/Button.jsx'
-import { INPUT_STYLE } from '../../../../components/ui/formStyles.js'
-import PasswordFields from '../../../../components/ui/PasswordFields.jsx'
+import Input from '../../../../components/ui/Input.jsx'
+import PasswordFields from '../../../../components/ui/auth/PasswordFields.jsx'
+import { PATH } from '../../../../constants/paths.js'
 import { useCheckDuplicate, useSignupCompany } from '../../../../hooks/useSignup.js'
 import { getPasswordError } from '../../../../utils/password.js'
 import { getSignupErrorMessage } from '../../../../utils/signupError.js'
-import SignupDoneDialog from '../../../../components/ui/SignupDoneDialog.jsx'
+import SignupDoneDialog from '../../../../components/ui/auth/SignupDoneDialog.jsx'
 
 // 기업 가입 2단계: 비밀번호, 기업 정보, 동의
 // - email, emailToken: 1단계에서 인증한 값
@@ -69,28 +70,26 @@ export default function CorpInfoStep({ email, emailToken, onBack, onEmailExpired
         <label htmlFor="signup-company-name" className="mb-2 block text-[13px] font-bold text-label">
           기업명
         </label>
-        <input
+        <Input
           id="signup-company-name"
           autoComplete="organization"
           maxLength={50}
           value={companyName}
           readOnly={signup.isPending}
           onChange={(e) => setCompanyName(e.target.value)}
-          className={INPUT_STYLE}
         />
 
         <label htmlFor="signup-business-number" className="mb-2 mt-3 block text-[13px] font-bold text-label">
           사업자등록번호
         </label>
         <div className="flex gap-2">
-          <input
+          <Input
             id="signup-business-number"
             inputMode="numeric"
             placeholder="하이픈 없이 숫자 10자리"
             value={businessNumber}
             readOnly={signup.isPending}
             onChange={handleNumberChange}
-            className={INPUT_STYLE}
           />
           <Button
             onClick={() => checkNumber.mutate({ type: 'BUSINESS_NUMBER', value: businessNumber })}
@@ -151,7 +150,7 @@ export default function CorpInfoStep({ email, emailToken, onBack, onEmailExpired
           {signup.isPending ? '가입 중...' : '가입하기'}
         </Button>
       </div>
-      {signup.isSuccess && <SignupDoneDialog auth={signup.data} loginPath="/corp/login" />}
+      {signup.isSuccess && <SignupDoneDialog auth={signup.data} loginPath={PATH.CORP_LOGIN} />}
     </form>
   )
 }

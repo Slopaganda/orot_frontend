@@ -1,4 +1,4 @@
-import axiosInstance from './axiosInstance.js'
+import axiosInstance from '../axios/axiosInstance.js'
 
 // 인증번호를 메일로 보낸다. 성공하면 { expiresInSeconds }를 돌려준다.
 export async function sendEmailCode({ email }) {

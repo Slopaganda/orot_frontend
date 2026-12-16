@@ -1,4 +1,4 @@
-import axiosInstance from './axiosInstance.js'
+import axiosInstance from '../axios/axiosInstance.js'
 
 // 로그인 성공하면 { accessToken, role }을 돌려준다
 // Refresh Token은 응답이 아니라 쿠키로 온다

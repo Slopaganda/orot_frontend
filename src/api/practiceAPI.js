@@ -1,4 +1,4 @@
-import axiosInstance from './axiosInstance.js'
+import axiosInstance from '../axios/axiosInstance.js'
 
 // AI 연습 문제 API. 주소와 요청·응답 모양은 백엔드 practice 도메인 컨트롤러를 따른다
 

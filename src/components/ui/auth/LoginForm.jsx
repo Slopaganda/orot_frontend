@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Link, Navigate, NavLink } from 'react-router-dom'
-import { HOME_PATH } from '../../constants/role.js'
-import { useLogin } from '../../hooks/useAuth.js'
-import useAuthStore from '../../stores/authStore.js'
+import Input from '../Input.jsx'
+import { PATH } from '../../../constants/paths.js'
+import { HOME_PATH } from '../../../constants/role.js'
+import { useLogin } from '../../../hooks/useAuth.js'
+import useAuthStore from '../../../stores/authStore.js'
 
 // 서버가 보낸 오류 코드에 맞는 안내 문구를 고른다
 function getErrorMessage(error) {
@@ -15,19 +17,16 @@ function getErrorMessage(error) {
   return '잠시 후 다시 시도해주세요.'
 }
 
-const INPUT_STYLE =
-  'min-h-[46px] w-full rounded-[10px] border border-field bg-surface px-3.5 text-[14.5px] outline-none focus:border-ink focus:ring-3 focus:ring-ink/8'
-
 // 회원 유형 토글, 누르면 해당 로그인 화면으로 이동
 const MEMBER_TABS = [
-  { to: '/login', label: '개인 회원' },
-  { to: '/corp/login', label: '기업 회원' },
+  { to: PATH.LOGIN, label: '개인 회원' },
+  { to: PATH.CORP_LOGIN, label: '기업 회원' },
 ]
 
 // 회원 유형별 회원가입 링크
 const SIGNUP_LINKS = {
-  USER: { to: '/signup', label: '일반 회원가입' },
-  COMPANY: { to: '/corp/signup', label: '기업 회원가입' },
+  USER: { to: PATH.SIGNUP, label: '일반 회원가입' },
+  COMPANY: { to: PATH.CORP_SIGNUP, label: '기업 회원가입' },
 }
 
 // 구직자, 기업 로그인 폼
@@ -45,7 +44,7 @@ export default function LoginForm({ description, emailLabel, memberRole }) {
   }
 
   // 로그인에 성공했거나 이미 로그인한 사람은 역할에 맞는 화면으로 보냄
-  if (role) return <Navigate to={HOME_PATH[role] ?? '/'} replace />
+  if (role) return <Navigate to={HOME_PATH[role] ?? PATH.HOME} replace />
 
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-[400px]">
@@ -71,27 +70,25 @@ export default function LoginForm({ description, emailLabel, memberRole }) {
         {emailLabel}
       </label>
 
-      <input
+      <Input
         id="email"
         type="email"
         autoComplete="email"
         required
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className={INPUT_STYLE}
       />
 
       <label htmlFor="password" className="mb-2 mt-3.5 block text-[13px] font-bold text-label">
         비밀번호
       </label>
-      <input
+      <Input
         id="password"
         type="password"
         autoComplete="current-password"
         required
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        className={INPUT_STYLE}
       />
 
       {/* 로그인에 실패했을 때만 보인다 */}

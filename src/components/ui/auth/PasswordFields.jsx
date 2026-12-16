@@ -1,5 +1,5 @@
-import { getPasswordError } from '../../utils/password.js'
-import { INPUT_STYLE } from './formStyles.js'
+import { getPasswordError } from '../../../utils/password.js'
+import Input from '../Input.jsx'
 
 // 비밀번호와 비밀번호 확인 입력칸, 규칙과 일치 여부 안내까지 보여 준다
 // - password, passwordConfirm: 입력값 (부모가 들고 있다)
@@ -15,28 +15,26 @@ export default function PasswordFields({ password, passwordConfirm, onPasswordCh
           <label htmlFor="signup-password" className="mb-2 block text-[13px] font-bold text-label">
             비밀번호
           </label>
-          <input
+          <Input
             id="signup-password"
             type="password"
             autoComplete="new-password"
             aria-describedby="signup-password-help"
             value={password}
             onChange={(e) => onPasswordChange(e.target.value)}
-            className={INPUT_STYLE}
           />
         </div>
         <div>
           <label htmlFor="signup-password-confirm" className="mb-2 block text-[13px] font-bold text-label">
             비밀번호 확인
           </label>
-          <input
+          <Input
             id="signup-password-confirm"
             type="password"
             autoComplete="new-password"
             aria-describedby="signup-password-help"
             value={passwordConfirm}
             onChange={(e) => onPasswordConfirmChange(e.target.value)}
-            className={INPUT_STYLE}
           />
         </div>
       </div>

@@ -1,5 +1,5 @@
 import AuthSplitLayout from '../../../components/layout/AuthSplitLayout.jsx'
-import LoginForm from '../../../components/ui/LoginForm.jsx'
+import LoginForm from '../../../components/ui/auth/LoginForm.jsx'
 
 // 구직자 로그인
 export default function UserLoginPage() {
