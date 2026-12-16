@@ -8,6 +8,13 @@ export default function RequireRole({ role }) {
   // 로그인한 사람의 역할. ('USER' 또는 'COMPANY')
   const myRole = useAuthStore((state) => state.role)
 
+  // 재발급 확인이 끝났는지
+  const initialized = useAuthStore((state) => state.initialized)
+
+  // 확인 중인 경우: 새로고침 직후에는 role이 비어 있어도 로그인한 사람일 수 있다
+  // 틀리게 판단해 이동시키지 않도록, 확인이 끝날 때까지 아무것도 그리지 않고 기다린다
+  if (!initialized) return null
+
   // 로그인하지 않은 경우
   if (!myRole) return <Navigate to={LOGIN_PATH[role]} replace />
 
