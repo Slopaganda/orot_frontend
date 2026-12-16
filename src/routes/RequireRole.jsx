@@ -1,0 +1,19 @@
+import { Navigate, Outlet } from 'react-router-dom'
+import { HOME_PATH, LOGIN_PATH } from '../constants/role.js'
+import useAuthStore from '../stores/authStore.js'
+
+// 로그인하지 않았으면 role에 해당하는 로그인 화면으로 이동한다
+// 로그인은 했지만 역할이 다르면 자기 역할의 홈 화면으로 이동한다
+export default function RequireRole({ role }) {
+  // 로그인한 사람의 역할. ('USER' 또는 'COMPANY')
+  const myRole = useAuthStore((state) => state.role)
+
+  // 로그인하지 않은 경우
+  if (!myRole) return <Navigate to={LOGIN_PATH[role]} replace />
+
+  // 로그인은 했지만 역할이 다른 경우
+  if (myRole !== role) return <Navigate to={HOME_PATH[myRole]} replace />
+
+  // 로그인했고 역할도 맞는 경우
+  return <Outlet />
+}

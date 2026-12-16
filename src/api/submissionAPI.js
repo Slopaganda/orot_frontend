@@ -1,4 +1,4 @@
-import axiosInstance from './axiosInstance.js'
+import axiosInstance from '../axios/axiosInstance.js'
 
 // 풀이 API. 조회·저장은 Date 헤더로 잰 서버 시각 차이(serverOffset, 헤더가 없으면 null)도 함께 돌려준다
 function toServerOffset(response) {

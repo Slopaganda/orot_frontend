@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { setAccessTokenGetter, setAuthHandlers } from '../api/axiosInstance.js'
+import { setAccessTokenGetter, setAuthHandlers } from '../axios/axiosInstance.js'
 import { PATH } from '../constants/paths.js'
 import { LOGIN_PATH } from '../constants/role.js'
 

@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
-import useAuthStore from '../../stores/authStore.js'
-import Button from './Button.jsx'
-import ConfirmDialog from './ConfirmDialog.jsx'
+import useAuthStore from '../../../stores/authStore.js'
+import Button from '../Button.jsx'
+import ConfirmDialog from '../ConfirmDialog.jsx'
 
 // 가입 완료 알림창. auth가 없으면(자동 로그인 실패) 로그인 화면으로 보낸다
 export default function SignupDoneDialog({ auth, loginPath }) {

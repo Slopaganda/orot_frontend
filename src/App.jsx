@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter } from 'react-router-dom'
-import { reissue } from './api/axiosInstance.js'
+import { reissue } from './axios/axiosInstance.js'
 import AppRoutes from './routes/index.jsx'
 
 function App() {

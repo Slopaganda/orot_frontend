@@ -45,7 +45,7 @@ Orot은 이력서 대신 실무 문제 풀이로 구직자와 기업을 연결�
 | 화면        | **React 19 + Vite 8** | 함수형 컴포넌트, `.jsx`                           |
 | 스타일      | **Tailwind CSS 4**    | 색은 `src/index.css`의 토큰만 쓴다                |
 | 화면 이동   | react-router-dom 7    | 라우트는 `src/routes/`에 모은다 (예정)            |
-| 서버 호출   | axios                 | `src/api/axiosInstance.js`만 거친다               |
+| 서버 호출   | axios                 | `src/axios/axiosInstance.js`만 거친다               |
 | 서버 데이터 | TanStack Query 5      | 조회는 `useQuery`, 저장·수정·삭제는 `useMutation` |
 | 전역 상태   | zustand 5             | 로그인 정보처럼 여러 화면이 같이 쓰는 값만        |
 | 아이콘      | lucide-react          | 필요한 것만 import                                |
@@ -108,8 +108,10 @@ src/
 ├── App.jsx                    # 라우터 연결
 ├── index.css                  # 전역 스타일, 글꼴, 색 토큰
 │
+├── axios/                     # 공유 axios
+│   └── axiosInstance.js       # 공유 axios, 토큰 붙이기 (있음)
+│
 ├── api/                       # 서버 호출. 백엔드 domain 이름과 맞춘다
-│   ├── axiosInstance.js       # 공유 axios, 토큰 붙이기 (있음)
 │   ├── authAPI.js             # 로그인, 토큰 재발급, 로그아웃
 │   ├── memberAPI.js           # 회원가입, 중복 확인, 이메일 인증
 │   ├── problemAPI.js          # 문제 출제·목록·상세, 분야/태그
@@ -120,8 +122,9 @@ src/
 │   ├── bookmarkAPI.js         # 북마크 추가·삭제·목록
 │   └── notificationAPI.js     # 알림 목록, 읽음 처리
 │
+├── landing/                   # 랜딩 (있음, 다른 담당). reactbits/(외부 복사 컴포넌트)도 이 안에 있다
+│
 ├── pages/                     # 화면. 구직자(user)와 기업(corp)을 나눈다
-│   ├── landing/               # 랜딩 (있음, 다른 담당)
 │   ├── user/                  # 구직자(USER)
 │   │   ├── main/              # 메인 (로그인 전·후)
 │   │   ├── login/             # 로그인
@@ -140,7 +143,6 @@ src/
 │       └── contact/           # 연락 요청 보내기
 │
 ├── components/                # 여러 페이지가 같이 쓰는 것만
-│   ├── reactbits/             # 외부 복사 컴포넌트 (있음)
 │   ├── ui/                    # Button, Input, Field, StepBar
 │   └── layout/                # AuthSplitLayout, AppHeader, Footer
 │
@@ -180,7 +182,7 @@ src/
 
 ### 고치지 않는 곳
 
-`src/components/reactbits/`, `design/screens/`, `.claude/`, `.mcp.json`
+`src/landing/reactbits/`, `design/screens/`, `.claude/`, `.mcp.json`
 
 ---
 

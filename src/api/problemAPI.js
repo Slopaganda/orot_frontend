@@ -1,4 +1,4 @@
-import axiosInstance from './axiosInstance.js'
+import axiosInstance from '../axios/axiosInstance.js'
 
 // POST: 문제 만들기. { problemId, updatedAt }을 돌려준다
 export async function createProblem(body) {

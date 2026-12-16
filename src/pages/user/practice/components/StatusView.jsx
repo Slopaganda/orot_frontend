@@ -1,8 +1,6 @@
 import { AlertCircle, Inbox, LoaderCircle } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { PATH } from '../../../../constants/paths.js'
-import { getErrorMessage, isLoginError } from '../utils/practiceFormat.js'
-import { PRIMARY_BUTTON, SECONDARY_BUTTON } from '../utils/practiceStyle.js'
+import { getErrorMessage } from '../utils/practiceFormat.js'
+import { SECONDARY_BUTTON } from '../utils/practiceStyle.js'
 
 // 조회 화면의 '불러오는 중', '오류', '비어 있음' 상태를 같은 모양으로 보여 주는 상자들
 
@@ -31,20 +29,13 @@ export function LoadingView({ text = '불러오는 중이에요' }) {
 }
 
 // 오류. error는 react-query가 준 오류, messages는 이 화면에서만 쓸 문구(code별), onRetry는 다시 시도 동작
-// 로그인이 필요한 오류면 로그인 버튼을 함께 보여 준다
 export function ErrorView({ error, messages, onRetry, children }) {
   return (
     <StatusBox role="alert" icon={AlertCircle} iconClassName="text-error" title={getErrorMessage(error, messages)}>
-      {isLoginError(error) ? (
-        <Link to={PATH.LOGIN} className={PRIMARY_BUTTON}>
-          로그인하러 가기
-        </Link>
-      ) : (
-        onRetry && (
-          <button type="button" onClick={onRetry} className={SECONDARY_BUTTON}>
-            다시 시도
-          </button>
-        )
+      {onRetry && (
+        <button type="button" onClick={onRetry} className={SECONDARY_BUTTON}>
+          다시 시도
+        </button>
       )}
       {children}
     </StatusBox>

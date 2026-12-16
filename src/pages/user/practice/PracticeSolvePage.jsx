@@ -10,7 +10,7 @@ import { currentMemberId, memberIdFromToken, newDraftRev, readDraft, saveDraft }
 import PracticeLayout from './components/PracticeLayout.jsx'
 import ProblemView from './components/ProblemView.jsx'
 import { EmptyView, ErrorView, LoadingView } from './components/StatusView.jsx'
-import { formatNumber, getErrorMessage, isLoginError } from './utils/practiceFormat.js'
+import { formatNumber, getErrorMessage } from './utils/practiceFormat.js'
 import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './utils/practiceStyle.js'
 
 // 문제를 열지 못했을 때 이 화면에서만 쓰는 문구
@@ -195,7 +195,6 @@ function SolveForm({ problem }) {
         {submit.isError && !confirming && (
           <p role="alert" className="mt-2 text-[13px] text-error">
             {getErrorMessage(submit.error, SUBMIT_ERROR_MESSAGES)}
-            {isLoginError(submit.error) && ' 쓰던 답안은 이 탭에 남아 있어요.'}
           </p>
         )}
 

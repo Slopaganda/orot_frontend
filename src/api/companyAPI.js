@@ -1,4 +1,4 @@
-import axiosInstance from './axiosInstance.js'
+import axiosInstance from '../axios/axiosInstance.js'
 
 // GET: 내 기업 정보 불러오기. { companyName, businessNumber, joinedAt, updatedAt, industry, introduction, imageUrl, verificationStatus }를 돌려준다
 export async function getMyCompany() {

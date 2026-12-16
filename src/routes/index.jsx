@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
-import LandingPage from '../pages/landing/LandingPage.jsx'
+import LandingPage from '../landing/LandingPage.jsx'
 import UserLayout from '../components/layout/UserLayout.jsx'
 import CorpLayout from '../components/layout/CorpLayout.jsx'
 import UserMainPage from '../pages/user/main/UserMainPage.jsx'
@@ -18,6 +18,7 @@ import PracticeStartPage from '../pages/user/practice/PracticeStartPage.jsx'
 import PracticeSolvePage from '../pages/user/practice/PracticeSolvePage.jsx'
 import PracticeHistoryPage from '../pages/user/practice/PracticeHistoryPage.jsx'
 import PracticeResultPage from '../pages/user/practice/PracticeResultPage.jsx'
+import RequireRole from './RequireRole.jsx'
 
 // 전체 화면 주소 모음
 export default function AppRoutes() {
@@ -28,32 +29,44 @@ export default function AppRoutes() {
       {/* 구직자 화면 */}
       <Route path="/login" element={<UserLoginPage />} />
       <Route path="/signup" element={<UserSignupPage />} />
-      {/* 헤더가 없는 유저 화면. */}
-      <Route path="/submissions/:submissionId/edit" element={<SubmissionEditPage />} />
-      {/* 헤더가 있는 유저 화면. */}
+
+      {/* 헤더가 있는 구직자 화면 */}
       <Route element={<UserLayout />}>
+        {/* 로그인하지 않아도 들어올 수 있는 화면 */}
         <Route index element={<UserMainPage />} />
         <Route path="/problems" element={<ProblemListPage />} />
-        <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
-        <Route path="/mypage" element={<MyPage />} />
-        {/* AI 연습 문제 */}
-        <Route path="/practice" element={<PracticeStartPage />} />
-        <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
-        <Route path="/practice/submissions" element={<PracticeHistoryPage />} />
-        <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
+        {/* 로그인한 구직자만 들어올 수 있는 화면 */}
+        <Route element={<RequireRole role="USER" />}>
+          <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
+          <Route path="/mypage" element={<MyPage />} />
+          <Route path="/practice" element={<PracticeStartPage />} />
+          <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
+          <Route path="/practice/submissions" element={<PracticeHistoryPage />} />
+          <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
+        </Route>
+      </Route>
+
+      {/* 헤더가 없는 구직자 화면. 로그인한 구직자만 들어올 수 있다 */}
+      <Route element={<RequireRole role="USER" />}>
+        <Route path="/submissions/:submissionId/edit" element={<SubmissionEditPage />} />
       </Route>
 
       {/* 기업 화면 */}
       <Route path="/corp">
         <Route path="login" element={<CorpLoginPage />} />
         <Route path="signup" element={<CorpSignupPage />} />
-        {/* 헤더가 없는 기업 화면. */}
-        <Route path="problem/new" element={<ProblemFormPage />} />
-        <Route path="problem/:problemId" element={<ProblemFormPage />} />
-        {/* 헤더가 있는 기업 화면. */}
-        <Route element={<CorpLayout />}>
-          <Route index element={<CorpMainPage />} />
-          <Route path="info" element={<CompanyInfoPage />} />
+
+        {/* 로그인한 기업만 들어올 수 있는 화면 */}
+        <Route element={<RequireRole role="COMPANY" />}>
+          {/* 헤더가 있는 기업 화면 */}
+          <Route element={<CorpLayout />}>
+            <Route index element={<CorpMainPage />} />
+            <Route path="info" element={<CompanyInfoPage />} />
+          </Route>
+
+          {/* 헤더가 없는 기업 화면 */}
+          <Route path="problem/new" element={<ProblemFormPage />} />
+          <Route path="problem/:problemId" element={<ProblemFormPage />} />
         </Route>
       </Route>
     </Routes>

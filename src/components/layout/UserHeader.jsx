@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
+import LoginButton from '../ui/LoginButton.jsx'
 import LogoutButton from '../ui/LogoutButton.jsx'
 import { PATH } from '../../constants/paths.js'
 
@@ -38,8 +39,9 @@ export default function UserHeader() {
           ))}
         </nav>
 
-        {/* 오른쪽 끝: 임시 로그아웃. 알림·마이페이지 자리가 정해지면 함께 옮긴다 */}
+        {/* 오른쪽 끝: 임시 로그인·로그아웃. 알림·마이페이지 자리가 정해지면 함께 옮긴다 */}
         <div className="col-start-3 justify-self-end">
+          <LoginButton loginPath={PATH.LOGIN} />
           <LogoutButton />
         </div>
       </div>

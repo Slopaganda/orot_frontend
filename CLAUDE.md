@@ -10,7 +10,7 @@
 | 프레임워크 | React 19 + Vite       | 함수형 컴포넌트만 쓰고, 파일은 `.jsx`                                                 |
 | 스타일   | Tailwind CSS v4       | 색은 `design/DESIGN.md`의 토큰만 써요. 색 값을 직접 적지 않아요                            |
 | 라우팅   | react-router-dom 7    | 라우트는 `src/routes/`에 모아요                                                  |
-| 서버 통신 | axios                 | 직접 부르지 않고 `src/api/axiosInstance.js`만 거쳐요                                |
+| 서버 통신 | axios                 | 직접 부르지 않고 `src/axios/axiosInstance.js`만 거쳐요                                |
 | 서버 상태 | @tanstack/react-query | 조회는 `useQuery`, 저장·게시는 `useMutation`. 훅은 `src/hooks/`에 도메인별로 둬요          |
 | 전역 상태 | zustand               | 인증처럼 여러 화면이 같이 쓰는 값만 담아요. 서버에서 받은 데이터는 넣지 않아요                            |
 | 애니메이션 | motion                | 랜딩에서만 써요                                                                 |
@@ -30,11 +30,12 @@
 ```
 src/
 ├── api/          # 서버 호출. 백엔드 도메인 이름과 맞춰요 (authAPI.js, problemAPI.js ...)
+├── axios/        # 공유 axios 인스턴스(axiosInstance.js). 서버 호출은 여기만 거쳐요
+├── landing/      # 랜딩 (다른 담당). 외부 복사 컴포넌트 reactbits/도 이 안에 있어요
 ├── pages/
-│   ├── landing/  # 랜딩 (다른 담당)
 │   ├── user/     # 구직자 화면
 │   └── corp/     # 기업 화면
-├── components/   # 두 군데 이상에서 쓰는 것만. reactbits/는 외부 코드라 고치지 않아요
+├── components/   # 두 군데 이상에서 쓰는 것만
 ├── routes/       # 라우트 정의, 접근 제한
 ├── stores/       # zustand
 ├── hooks/        # react-query 훅
@@ -50,7 +51,7 @@ src/
 - 새 화면을 만들기 전에 `design/DESIGN.md`와 해당 `design/screens/` HTML을 먼저 봐요. HTML의 색과 크기는 목업 값이에요.
 - 한국어 문장은 `word-break: keep-all`로 줄바꿈해요.
 - 백엔드 API의 요청·응답 형식을 모르면 추측하지 말고 사람에게 물어요.
-- 고치지 않는 곳: `src/components/reactbits/`, `design/screens/`, `.claude/`, `.mcp.json`
+- 고치지 않는 곳: `src/landing/reactbits/`, `design/screens/`, `.claude/`, `.mcp.json`
 
 ## 지금 만드는 범위 (1·2차)
 

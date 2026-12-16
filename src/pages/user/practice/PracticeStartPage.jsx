@@ -5,7 +5,7 @@ import { PATH, practiceProblemPath } from '../../../constants/paths.js'
 import { DIFFICULTIES, PRACTICE_FIELDS } from '../../../constants/practice.js'
 import { useDrawPracticeProblem } from '../../../hooks/usePractice.js'
 import PracticeLayout from './components/PracticeLayout.jsx'
-import { getErrorMessage, isLoginError } from './utils/practiceFormat.js'
+import { getErrorMessage } from './utils/practiceFormat.js'
 import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './utils/practiceStyle.js'
 
 // 문제를 받지 못했을 때 이 화면에서만 쓰는 문구
@@ -93,11 +93,6 @@ export default function PracticeStartPage() {
           {draw.isError && (
             <div role="alert" className="mt-5 rounded-xl border border-notice-line bg-notice px-4 py-3 text-[13.5px] leading-6 text-notice-ink">
               {getErrorMessage(draw.error, DRAW_ERROR_MESSAGES)}
-              {isLoginError(draw.error) && (
-                <Link to={PATH.LOGIN} className="ml-2 font-bold underline">
-                  로그인하러 가기
-                </Link>
-              )}
             </div>
           )}
 

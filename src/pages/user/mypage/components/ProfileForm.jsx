@@ -1,10 +1,8 @@
 import { useState } from 'react'
-import { Navigate } from 'react-router-dom'
 import { CircleAlert, Lock } from 'lucide-react'
 import Button from '../../../../components/ui/Button.jsx'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
-import { INPUT_STYLE } from '../../../../components/ui/formStyles.js'
-import { PATH } from '../../../../constants/paths.js'
+import Input from '../../../../components/ui/Input.jsx'
 import { useCheckNickname, useUpdateMyProfile } from '../../../../hooks/useUser.js'
 
 // 서버 오류를 화면 문구로 바꾼다. 400은 서버 문구, 그 밖에는 기본 문구
@@ -33,11 +31,6 @@ export default function ProfileForm({ profile }) {
   const isChecked = isChanged && check.isSuccess && check.variables.nickname === trimmed
   const isAvailable = isChecked && check.data.available
   const canSave = isChanged && isValidLength && isAvailable && !update.isPending
-
-  // 저장하다 로그인이 만료되면 로그인 화면으로 보낸다
-  if (update.error?.response?.status === 401 || check.error?.response?.status === 401) {
-    return <Navigate to={PATH.LOGIN} replace />
-  }
 
   const handleChange = (e) => {
     setDraft(e.target.value)
@@ -79,7 +72,7 @@ export default function ProfileForm({ profile }) {
           닉네임
         </label>
         <div className="flex gap-2">
-          <input
+          <Input
             id="profile-nickname"
             autoComplete="nickname"
             maxLength={20}
@@ -88,7 +81,6 @@ export default function ProfileForm({ profile }) {
             readOnly={update.isPending}
             onChange={handleChange}
             aria-describedby="profile-nickname-help"
-            className={INPUT_STYLE}
           />
           <Button
             onClick={() => check.mutate({ nickname: trimmed })}

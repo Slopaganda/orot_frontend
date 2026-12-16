@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import Button from '../../../../components/ui/Button.jsx'
-import { INPUT_STYLE } from '../../../../components/ui/formStyles.js'
-import PasswordFields from '../../../../components/ui/PasswordFields.jsx'
+import Input from '../../../../components/ui/Input.jsx'
+import PasswordFields from '../../../../components/ui/auth/PasswordFields.jsx'
 import { PATH } from '../../../../constants/paths.js'
 import { useCheckDuplicate, useSignupUser } from '../../../../hooks/useSignup.js'
 import { getPasswordError } from '../../../../utils/password.js'
 import { getSignupErrorMessage } from '../../../../utils/signupError.js'
-import SignupDoneDialog from '../../../../components/ui/SignupDoneDialog.jsx'
+import SignupDoneDialog from '../../../../components/ui/auth/SignupDoneDialog.jsx'
 
 // 구직자 가입 2단계: 비밀번호, 닉네임, 동의
 // - email, emailToken: 1단계에서 인증한 값
@@ -68,7 +68,7 @@ export default function UserInfoStep({ email, emailToken, onBack, onEmailExpired
         닉네임
       </label>
       <div className="flex gap-2">
-        <input
+        <Input
           id="signup-nickname"
           autoComplete="nickname"
           maxLength={20}
@@ -76,7 +76,6 @@ export default function UserInfoStep({ email, emailToken, onBack, onEmailExpired
           value={nickname}
           readOnly={signup.isPending}
           onChange={handleNicknameChange}
-          className={INPUT_STYLE}
         />
         <Button
           onClick={() => checkNickname.mutate({ type: 'NICKNAME', value: trimmedNickname })}

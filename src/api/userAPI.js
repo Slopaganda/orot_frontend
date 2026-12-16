@@ -1,4 +1,4 @@
-import axiosInstance from './axiosInstance.js'
+import axiosInstance from '../axios/axiosInstance.js'
 
 // GET: 내 프로필 불러오기. 성공하면 { email, nickname }을 돌려준다
 export async function getMyProfile() {
