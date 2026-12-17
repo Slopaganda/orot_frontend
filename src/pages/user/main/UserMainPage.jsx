@@ -49,12 +49,6 @@ export default function UserMainPage() {
       </section>
 
       <SwimmingDuck />
-
-      <p className="absolute right-10 bottom-10 hidden text-right text-xs leading-[1.7] text-muted sm:block">
-        러버덕 디버깅
-        <br />
-        막히면 오리에게 설명해 보세요
-      </p>
     </div>
   )
 }
