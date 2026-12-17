@@ -39,6 +39,13 @@ export default function AppRoutes() {
       {/* 새 헤더가 있는 구직자 화면. 로그인하지 않아도 들어올 수 있다 */}
       <Route element={<UserLayoutV2 />}>
         <Route index element={<UserMainPage />} />
+        {/* 로그인한 구직자만 들어올 수 있는 화면 */}
+        <Route element={<RequireRole role="USER" />}>
+          <Route path="/practice" element={<PracticeStartPage />} />
+          <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
+          <Route path="/practice/submissions" element={<PracticeHistoryPage />} />
+          <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
+        </Route>
       </Route>
 
       {/* 헤더가 있는 구직자 화면 */}
@@ -49,10 +56,6 @@ export default function AppRoutes() {
         <Route element={<RequireRole role="USER" />}>
           <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
           <Route path="/mypage" element={<MyPage />} />
-          <Route path="/practice" element={<PracticeStartPage />} />
-          <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
-          <Route path="/practice/submissions" element={<PracticeHistoryPage />} />
-          <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
         </Route>
       </Route>
 
