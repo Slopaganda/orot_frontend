@@ -113,6 +113,7 @@ src/
 │   └── axiosInstance.js       # 공유 axios, 토큰 붙이기, 401 재발급
 │
 ├── api/                       # 서버 호출. 백엔드 domain 이름과 맞춘다
+│   ├── adminAPI.js            # 관리자 기능 (지금은 임시 데이터)
 │   ├── authAPI.js             # 로그인, 토큰 재발급, 로그아웃
 │   ├── memberAPI.js           # 회원가입, 중복 확인, 이메일 인증
 │   ├── userAPI.js             # 내 프로필, 닉네임 확인·수정
@@ -127,7 +128,11 @@ src/
 │
 ├── landing/                   # 랜딩 (다른 담당). reactbits/(외부 복사 컴포넌트)도 이 안에 있다
 │
-├── pages/                     # 화면. 구직자(user)와 기업(corp)을 나눈다
+├── pages/                     # 화면. 구직자(user), 기업(corp), 관리자(admin)를 나눈다
+│   ├── admin/                 # 관리자(ADMIN)
+│   │   ├── login/             # 관리자 로그인
+│   │   ├── companies/         # 기업 승인
+│   │   └── empty/             # 아직 만들지 않은 화면
 │   ├── user/                  # 구직자(USER)
 │   │   ├── main/              # 메인. 로그인 없이 열린다
 │   │   ├── login/             # 로그인
@@ -162,7 +167,7 @@ src/
 │   └── authStore.js           # 토큰, 역할, 로그인 확인이 끝났는지(initialized)
 │
 ├── hooks/                     # react-query 훅. 도메인별로 묶는다
-│                              # (useAuth, useSignup, useUser, useCompany, useProblems, useSubmission, usePractice)
+│                              # (useAdmin, useAuth, useSignup, useUser, useCompany, useProblems, useSubmission, usePractice)
 ├── constants/                 # 주소(paths), 역할(role), 분야, 연습 문제 같은 고정값
 ├── assets/                    # 이미지
 └── utils/                     # 날짜, 문자열, 오류 판별 등 작은 함수
@@ -284,9 +289,9 @@ export function useProblems(params) {
 | `/corp/signup`                   | 기업 회원가입                                | 누구나 | 있음 |
 | `/problems`                      | 실무 문제 목록. **참여자가 로그인하면 이동** | 참여자 | (제안) |
 | `/corp`                          | 기업 메인. **기업이 로그인하면 이동**        | 기업   | 있음 |
-| `/admin/login`                   | 관리자 로그인                                | 누구나 | 임시 화면 |
+| `/admin/login`                   | 관리자 로그인                                | 누구나 | 있음 |
 | `/admin`                         | 기업 승인 화면으로 이동                      | 관리자 | 있음 |
-| `/admin/companies`               | 기업 승인                                    | 관리자 | 임시 화면 |
+| `/admin/companies`               | 기업 승인                                    | 관리자 | 있음 |
 | `/admin/evaluations`             | 실패한 AI 평가                               | 관리자 | 임시 화면 |
 | `/admin/practice-problems`       | 연습 문제 관리                               | 관리자 | 임시 화면 |
 | `/admin/members`                 | 회원 관리                                    | 관리자 | 임시 화면 |
