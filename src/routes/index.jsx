@@ -27,6 +27,8 @@ import AdminLoginPage from '../pages/admin/login/AdminLoginPage.jsx'
 import { PATH } from '../constants/paths.js'
 import CompanyApprovalPage from '../pages/admin/companies/CompanyApprovalPage.jsx'
 import EvaluationPage from '../pages/admin/evaluations/EvaluationPage.jsx'
+import PracticeListPage from '../pages/admin/practice/PracticeListPage.jsx'
+import PracticeReviewPage from '../pages/admin/practice/PracticeReviewPage.jsx'
 
 // 전체 화면 주소 모음
 export default function AppRoutes() {
@@ -116,8 +118,8 @@ export default function AppRoutes() {
             <Route index element={<Navigate to={PATH.ADMIN_COMPANIES} replace />} />
             <Route path="companies" element={<CompanyApprovalPage />} />
             <Route path="evaluations" element={<EvaluationPage />} />
-            <Route path="practice-problems" element={<AdminEmptyPage title="연습문제" />} />
-
+            <Route path="practice-problems" element={<PracticeListPage />} />
+            <Route path="practice-problems/:practiceProblemId" element={<PracticeReviewPage />} />
             <Route path="members" element={<AdminEmptyPage title="회원·문제" />} />
             <Route path="reports" element={<AdminEmptyPage title="신고" />} />
             <Route path="stats" element={<AdminEmptyPage title="통계" />} />
