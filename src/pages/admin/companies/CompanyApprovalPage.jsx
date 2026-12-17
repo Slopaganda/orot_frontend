@@ -8,7 +8,7 @@ import HistoryTable from './components/HistoryTable.jsx'
 import PendingList from './components/PendingList.jsx'
 import ProcessDialog from './components/ProcessDialog.jsx'
 
-// 인승 상태 탭
+// 인증 상태 탭
 const TABS = [
   { status: 'PENDING', label: '심사 중' },
   { status: 'APPROVED', label: '승인' },

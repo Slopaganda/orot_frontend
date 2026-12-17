@@ -1,4 +1,4 @@
-// 인증 상태바다 보여 줄 글과 색
+// 인증 상태마다 보여 줄 글과 색
 const STATUS = {
   PENDING: { label: '심사 중', style: 'bg-notice text-notice-ink' },
   APPROVED: { label: '승인', style: 'bg-success/10 text-success' },
