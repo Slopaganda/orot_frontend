@@ -17,3 +17,17 @@ export async function updateMyProfile({ nickname }) {
   const { data } = await axiosInstance.patch('/api/users/me', { nickname })
   return data
 }
+
+// GET: 내 이메일 제공 동의 상태 불러오기. 성공하면 { agreed, agreedAt }을 돌려준다
+// agreedAt은 '2026-12-15T10:10:00' 모양이고, 동의하지 않았으면 null
+export async function getMyEmailConsent() {
+  const { data } = await axiosInstance.get('/api/users/me/email-consent')
+  return data
+}
+
+// PATCH: 이메일 제공 동의 바꾸기. agreed가 false면 철회, true면 다시 동의. 성공하면 바뀐 { agreed, agreedAt }을 돌려준다
+export async function updateMyEmailConsent({ agreed }) {
+  // 15초 안에 응답이 없으면 실패로 끝낸다. 응답을 끝없이 기다리면 철회 확인 창을 닫을 수 없다
+  const { data } = await axiosInstance.patch('/api/users/me/email-consent', { agreed }, { timeout: 15000 })
+  return data
+}
