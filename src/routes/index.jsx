@@ -23,6 +23,7 @@ import ForbiddenBoundary from '../components/ui/ForbiddenBoundary.jsx'
 import RequireRole from './RequireRole.jsx'
 import AdminLayout from '../components/layout/AdminLayout.jsx'
 import AdminEmptyPage from '../pages/admin/empty/AdminEmptyPage.jsx'
+import AdminLoginPage from '../pages/admin/login/AdminLoginPage.jsx'
 import { PATH } from '../constants/paths.js'
 
 // 전체 화면 주소 모음
@@ -102,7 +103,7 @@ export default function AppRoutes() {
 
       {/* 관리자 화면 */}
       <Route path="/admin">
-        <Route path="login" element={<AdminEmptyPage title="관리자 로그인" />} />
+        <Route path="login" element={<AdminLoginPage />} />
 
         {/* 로그인한 관리자만 들어올 수 있는 화면 */}
         <Route element={<RequireRole role="ADMIN" />}>
