@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import LandingPage from '../landing/LandingPage.jsx'
 import UserLayout from '../components/layout/UserLayout.jsx'
 import UserLayoutV2 from '../components/layout/UserLayoutV2.jsx'
@@ -21,6 +21,10 @@ import PracticeHistoryPage from '../pages/user/practice/PracticeHistoryPage.jsx'
 import PracticeResultPage from '../pages/user/practice/PracticeResultPage.jsx'
 import ForbiddenBoundary from '../components/ui/ForbiddenBoundary.jsx'
 import RequireRole from './RequireRole.jsx'
+import AdminLayout from '../components/layout/AdminLayout.jsx'
+import AdminEmptyPage from '../pages/admin/empty/AdminEmptyPage.jsx'
+import AdminLoginPage from '../pages/admin/login/AdminLoginPage.jsx'
+import { PATH } from '../constants/paths.js'
 
 // 전체 화면 주소 모음
 export default function AppRoutes() {
@@ -94,6 +98,25 @@ export default function AppRoutes() {
               </ForbiddenBoundary>
             }
           />
+        </Route>
+      </Route>
+
+      {/* 관리자 화면 */}
+      <Route path="/admin">
+        <Route path="login" element={<AdminLoginPage />} />
+
+        {/* 로그인한 관리자만 들어올 수 있는 화면 */}
+        <Route element={<RequireRole role="ADMIN" />}>
+          <Route element={<AdminLayout />}>
+            <Route index element={<Navigate to={PATH.ADMIN_COMPANIES} replace />} />
+            <Route path="companies" element={<AdminEmptyPage title="기업 승인" />} />
+            <Route path="evaluations" element={<AdminEmptyPage title="AI 평가" />} />
+            <Route path="practice-problems" element={<AdminEmptyPage title="연습문제" />} />
+
+            <Route path="members" element={<AdminEmptyPage title="회원·문제" />} />
+            <Route path="reports" element={<AdminEmptyPage title="신고" />} />
+            <Route path="stats" element={<AdminEmptyPage title="통계" />} />
+          </Route>
         </Route>
       </Route>
     </Routes>

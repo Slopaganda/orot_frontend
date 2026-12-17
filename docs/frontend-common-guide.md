@@ -152,11 +152,11 @@ src/
 │   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, StepBar,
 │   │   │                      # LoginButton, LogoutButton, ForbiddenView, ForbiddenBoundary 등
 │   │   └── auth/              # 로그인·회원가입 화면에서만 쓰는 것 (LoginForm, PasswordFields 등)
-│   └── layout/                # UserLayout, CorpLayout, UserHeader, CorpHeader, AuthSplitLayout
+│   └── layout/                # UserLayout, CorpLayout, AdminLayout, UserHeader, CorpHeader, AdminHeader, AuthSplitLayout
 │
 ├── routes/                    # 라우트 정의
 │   ├── index.jsx              # 전체 라우트 모음
-│   └── RequireRole.jsx        # 로그인·역할(USER/COMPANY)로 접근 제한
+│   └── RequireRole.jsx        # 로그인·역할(USER/COMPANY/ADMIN)로 접근 제한
 │
 ├── stores/                    # zustand 전역 상태
 │   └── authStore.js           # 토큰, 역할, 로그인 확인이 끝났는지(initialized)
@@ -284,6 +284,14 @@ export function useProblems(params) {
 | `/corp/signup`                   | 기업 회원가입                                | 누구나 | 있음 |
 | `/problems`                      | 실무 문제 목록. **참여자가 로그인하면 이동** | 참여자 | (제안) |
 | `/corp`                          | 기업 메인. **기업이 로그인하면 이동**        | 기업   | 있음 |
+| `/admin/login`                   | 관리자 로그인                                | 누구나 | 임시 화면 |
+| `/admin`                         | 기업 승인 화면으로 이동                      | 관리자 | 있음 |
+| `/admin/companies`               | 기업 승인                                    | 관리자 | 임시 화면 |
+| `/admin/evaluations`             | 실패한 AI 평가                               | 관리자 | 임시 화면 |
+| `/admin/practice-problems`       | 연습 문제 관리                               | 관리자 | 임시 화면 |
+| `/admin/members`                 | 회원 관리                                    | 관리자 | 임시 화면 |
+| `/admin/reports`                 | 신고 관리                                    | 관리자 | 임시 화면 |
+| `/admin/stats`                   | 서비스 통계                                  | 관리자 | 임시 화면 |
 
 - 기업 화면은 `/corp` 아래에 모은다.
 - 단어는 소문자로 쓰고 `-`로 잇는다. **(제안)**
