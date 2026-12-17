@@ -9,7 +9,7 @@
 
 | 영역    | 도구                          | 쓰는 방식                                                                                         |
 |-------|-----------------------------|-----------------------------------------------------------------------------------------------|
-| 프레임워크 | React 19 + Vite             | 함수형 컴포넌트만 쓰고, 파일은 `.jsx`. 예외는 오류 경계인 `ForbiddenBoundary` 하나(클래스)예요                            |
+| 프레임워크 | React 19 + Vite             | 함수형 컴포넌트만 쓰고, 파일은 `.jsx`. 단 `ForbiddenBoundary.jsx` 안의 `Boundary`만 클래스예요(403 오류를 잡으려면 React가 클래스를 요구해요)                            |
 | 스타일   | Tailwind CSS v4             | 색은 `design/DESIGN.md`의 토큰만 써요. 색 값을 직접 추가하지 않아요                                               |
 | 라우팅   | react-router-dom 7          | 라우트는 `src/routes/`에 모아요                                                                       |
 | 서버 통신 | axios                       | 직접 부르지 않고 `src/axios/axiosInstance.js`만 거쳐요                                                   |
@@ -40,14 +40,14 @@ src/
 │
 ├── api/                # 서버 호출 함수. 백엔드 도메인 이름과 맞춰요
 │                       # (authAPI, memberAPI, userAPI, companyAPI, problemAPI, submissionAPI, practiceAPI)
-├── hooks/              # react-query 훅. 도메인별 한 파일 (useAuth, useUser, useProblems, useSubmission ...)
+├── hooks/              # react-query 훅(서버를 부르는 훅). 한 화면에서만 써도 여기에 둬요. 도메인별 한 파일 (useAuth, useUser, useProblems ...)
 │
 ├── pages/
 │   ├── user/           # 구직자 화면: main, login, signup, problem, submission, practice, mypage
 │   │   └── 화면이름/    # 화면 하나당 폴더 하나
 │   │       ├── XxxPage.jsx     # 라우트에 연결되는 화면
 │   │       ├── components/     # 이 화면에서만 쓰는 컴포넌트
-│   │       ├── hooks/          # 이 화면에서만 쓰는 훅
+│   │       ├── hooks/          # 이 화면에서만 쓰는 훅. 서버를 부르지 않는 것만 (타이머, 화면 상태 등)
 │   │       └── utils/          # 이 화면에서만 쓰는 작은 함수
 │   └── corp/           # 기업 화면: main, login, signup, info, problem
 │
@@ -71,11 +71,11 @@ src/
 
 | 만들 것                           | 위치                                         |
 |--------------------------------|--------------------------------------------|
-| 한 화면에서만 쓰는 컴포넌트·훅·함수           | 그 화면 폴더의 `components/`, `hooks/`, `utils/` |
+| 한 화면에서만 쓰는 컴포넌트·함수, 서버를 부르지 않는 훅 | 그 화면 폴더의 `components/`, `utils/`, `hooks/` |
 | 두 화면 이상이 쓰는 작은 컴포넌트            | `components/ui/`                           |
 | 두 화면 이상이 쓰는 화면 틀               | `components/layout/`                       |
 | 서버를 부르는 함수                     | `api/`                                     |
-| 그 함수를 화면에서 쓰게 하는 react-query 훅 | `hooks/`                                   |
+| 그 함수를 화면에서 쓰게 하는 react-query 훅 (한 화면에서만 써도) | `src/hooks/`                          |
 | 여러 곳에서 쓰는 주소·역할 같은 값           | `constants/`                               |
 
 - 폴더는 필요해질 때 만들어요. 빈 폴더를 미리 만들지 않아요.
@@ -101,7 +101,7 @@ src/
 - 방어 코드가 한곳에서 처리해요. 화면에서는 401·403을 잡아 이동하거나 안내 문구를 만들지 않아요.
   - 401: `axiosInstance`가 재발급해요. 서버가 재발급을 401·403으로 거절한 경우에만 로그인 정보를 비우고, `RequireRole`이 로그인 화면으로 보내요. 네트워크 오류나 5xx로 실패하면 로그인 정보는 그대로예요.
   - 조회의 403(`ACCESS_DENIED`): `queryClient.js`의 `throwOnError`와 `ForbiddenBoundary`가 안내 화면을 보여 줘요. `useQuery`에 `throwOnError`를 직접 주지 않아요.
-  - 예외: 공개 메인의 `UserLayoutV2`에는 `ForbiddenBoundary`가 없어서, `useDraftSubmissions`가 `throwOnError: false`로 403도 메인 안에서 "불러오지 못했어요"로 보여 줘요. 다른 화면은 이 예외를 따라 쓰지 않아요.
+  - 예외: `UserLayoutV2`(공개 메인)에는 `ForbiddenBoundary`가 없어서 이 틀 안의 조회는 403이 렌더링 중에 던져지면 화면이 사라져요. 그래서 이 틀 안에서 새 조회를 만들면 `throwOnError: false`를 주고, 오류를 화면 안에서 "불러오지 못했어요"로 보여 줘요. (이미 `useDraftSubmissions`가 이렇게 해요.) 사람과 상의해 `UserLayoutV2`에 `ForbiddenBoundary`를 두면 이 예외는 없어져요. 다른 틀의 화면은 이 예외를 따라 쓰지 않아요.
 - 로그인이 필요한 화면은 `RequireRole`로 감싸요. `UserLayout`·`CorpLayout` 밖의 보호 화면은 `<ForbiddenBoundary fullScreen>`도 같이 써요.
 - 저장·제출(`useMutation`)의 오류만 화면이 `code`로 나눠 그 창 안에 안내해요.
 
