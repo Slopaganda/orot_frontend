@@ -29,6 +29,11 @@
   --color-point: #2F5597;
   --color-point-line: #C9D7EC;
   --color-point-light: #EEF3FA;
+
+  /* 구직자 메인 (오리 화면과 새 헤더) */
+  --color-cream: #F2EFE8;
+  --color-duck: #FFC928;
+  --color-pond: #DCE7EE;
   
   /* 입력칸 (로그인·회원가입) */
   --color-label: #3A4450;

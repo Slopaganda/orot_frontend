@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import LandingPage from '../landing/LandingPage.jsx'
 import UserLayout from '../components/layout/UserLayout.jsx'
+import UserLayoutV2 from '../components/layout/UserLayoutV2.jsx'
 import CorpLayout from '../components/layout/CorpLayout.jsx'
 import UserMainPage from '../pages/user/main/UserMainPage.jsx'
 import ProblemDetailPage from '../pages/user/problem/ProblemDetailPage.jsx'
@@ -31,10 +32,14 @@ export default function AppRoutes() {
       <Route path="/login" element={<UserLoginPage />} />
       <Route path="/signup" element={<UserSignupPage />} />
 
+      {/* 새 헤더가 있는 구직자 화면. 로그인하지 않아도 들어올 수 있다 */}
+      <Route element={<UserLayoutV2 />}>
+        <Route index element={<UserMainPage />} />
+      </Route>
+
       {/* 헤더가 있는 구직자 화면 */}
       <Route element={<UserLayout />}>
         {/* 로그인하지 않아도 들어올 수 있는 화면 */}
-        <Route index element={<UserMainPage />} />
         <Route path="/problems" element={<ProblemListPage />} />
         {/* 로그인한 구직자만 들어올 수 있는 화면 */}
         <Route element={<RequireRole role="USER" />}>

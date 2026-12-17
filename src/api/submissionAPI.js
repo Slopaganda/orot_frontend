@@ -36,6 +36,12 @@ export async function getSubmission(submissionId) {
   return { submission: response.data, serverOffset: toServerOffset(response) }
 }
 
+// GET: 내 풀이 목록 불러오기. status를 주면 그 상태만, 없으면 전부. 최근에 만든 순서로 { items, page, size, totalElements, totalPages, serverOffset }을 돌려준다
+export async function getMySubmissions({ status, page = 0, size = 20 } = {}) {
+  const response = await axiosInstance.get('/api/submissions', { params: { status, page, size } })
+  return { ...response.data, serverOffset: toServerOffset(response) }
+}
+
 const SAVE_TIMEOUT = 15_000
 
 export async function saveSubmission(submissionId, body) {

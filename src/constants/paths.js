@@ -9,6 +9,8 @@ export const PATH = {
   LOGIN: '/login',
   // 구직자 회원가입
   SIGNUP: '/signup',
+  // 마이페이지
+  MYPAGE: '/mypage',
   // 실무 문제 목록
   PROBLEMS: '/problems',
   // 연습 문제 시작
