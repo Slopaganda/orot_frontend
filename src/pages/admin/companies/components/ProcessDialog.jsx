@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import { useProcessCompany } from '../../../../hooks/useAdmin.js'
+import { errorMessage } from '../../../../utils/apiError.js'
 
 // 승인, 반려마다 다른 글
 const TEXTS = {
@@ -53,7 +54,7 @@ export default function ProcessDialog({ company, status, onClose }) {
 
       {processCompany.isError && (
         <p role="alert" className="text-[13px] text-error">
-          {processCompany.error.response?.data?.message ?? '처리하지 못했어요. 잠시 후 다시 시도해 주세요.'}
+          {errorMessage(processCompany.error, '처리하지 못했어요. 잠시 후 다시 시도해 주세요.')}
         </p>
       )}
 
