@@ -31,10 +31,10 @@ export default function MyPage() {
       )}
 
       {/* 이메일이 바뀌면(다른 계정으로 바뀜) 입력칸과 중복 확인 결과를 새로 만든다. 앞 계정에서 고친 값이 새 계정에 저장되지 않게 */}
-      {profile && <ProfileForm key={profile.email} profile={profile} />}
+      {profile && <ProfileForm key={`profile-${profile.email}`} profile={profile} />}
 
       {/* 동의 상태는 계정(이메일)마다 따로 불러온다. 계정이 바뀌면 확인 창·결과 안내도 새로 만든다 */}
-      {profile && <EmailConsentSection key={profile.email} email={profile.email} />}
+      {profile && <EmailConsentSection key={`consent-${profile.email}`} email={profile.email} />}
     </div>
   )
 }
