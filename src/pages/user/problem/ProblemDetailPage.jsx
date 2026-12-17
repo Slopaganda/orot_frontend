@@ -7,6 +7,7 @@ import { useProblem } from '../../../hooks/useProblems.js'
 import ProblemDetailBody from './components/ProblemDetailBody.jsx'
 import ProblemJoinBar from './components/ProblemJoinBar.jsx'
 import ProblemJoinPanel from './components/ProblemJoinPanel.jsx'
+import useCountdown from './hooks/useCountdown.js'
 
 // 실무 문제 상세 화면. 주소의 문제 번호로 문제를 불러온다
 export default function ProblemDetailPage() {
@@ -19,6 +20,9 @@ export default function ProblemDetailPage() {
 
   // 없는 문제(404)는 다시 불러도 같아서 다시 시도 버튼 없이 알린다
   const notFound = error?.response?.status === 404
+
+  // 마감까지 남은 시간. 참여 칸(PC)과 참여 바(태블릿·모바일)가 같이 쓰므로 여기서 한 번만 센다
+  const countdown = useCountdown(data?.deadlineAt, { paused: !data })
 
   return (
     <section className="flex flex-col">
@@ -49,9 +53,9 @@ export default function ProblemDetailPage() {
         <>
           <div className="mt-4 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_320px]">
             <ProblemDetailBody problem={data} />
-            <ProblemJoinPanel problem={data} />
+            <ProblemJoinPanel problem={data} countdown={countdown} />
           </div>
-          <ProblemJoinBar problem={data} />
+          <ProblemJoinBar problem={data} countdown={countdown} />
         </>
       )}
     </section>
