@@ -60,3 +60,6 @@ export const practiceResultPath = (practiceSubmissionId) => `/practice/submissio
 
 // 문제 출제 화면의 채점 기준 단계
 export const corpProblemRubricPath = (problemId) => `/corp/problem/${problemId}?step=rubric`
+
+// 실무 풀이 작성
+export const submissionSolvePath = (submissionId) => `/submissions/${submissionId}/solve`
