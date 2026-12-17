@@ -1,22 +1,22 @@
 # Orot 프론트엔드
 
-블라인드 실무 채용 플랫폼 **Orot**의 프론트엔드예요. 구직자(유저)와 기업이 쓰는 화면을 만들어요.
+블라인드 실무 채용 플랫폼 **Orot**의 프론트엔드예요. 구직자와 기업이 쓰는 화면을 만들어요.
 기능의 기준은 Notion의 「기능 요구사항 정의서」이고, 화면의 기준은 `design/`이에요.
 
 ## 기술 스택
 
-| 영역    | 도구                    | 쓰는 방식                                                                    |
-|-------|-----------------------|--------------------------------------------------------------------------|
-| 프레임워크 | React 19 + Vite       | 함수형 컴포넌트만 쓰고, 파일은 `.jsx`                                                 |
-| 스타일   | Tailwind CSS v4       | 색은 `design/DESIGN.md`의 토큰만 써요. 색 값을 직접 적지 않아요                            |
-| 라우팅   | react-router-dom 7    | 라우트는 `src/routes/`에 모아요                                                  |
-| 서버 통신 | axios                 | 직접 부르지 않고 `src/axios/axiosInstance.js`만 거쳐요                                |
-| 서버 상태 | @tanstack/react-query | 조회는 `useQuery`, 저장·게시는 `useMutation`. 훅은 `src/hooks/`에 도메인별로 둬요          |
-| 전역 상태 | zustand               | 인증처럼 여러 화면이 같이 쓰는 값만 담아요. 서버에서 받은 데이터는 넣지 않아요                            |
-| 애니메이션 | motion                | 랜딩에서만 써요                                                                 |
-| 달력    | react-day-picker      | 마감일 선택에 써요. 모양은 클래스로 직접 입혀 디자인에 맞춰요                                      |
-| 마크다운  | react-markdown + remark-gfm | 미리보기·본문 표시에 써요. 편집은 일반 textarea에 도구 버튼으로 문법을 넣어요 |
-| 아이콘   | lucide-react          | 필요한 아이콘만 import해요. 색은 글씨 색을 따르게(`currentColor`) 두고, 아이콘 SVG를 직접 붙여넣지 않아요 |
+| 영역    | 도구                          | 쓰는 방식                                                                                         |
+|-------|-----------------------------|-----------------------------------------------------------------------------------------------|
+| 프레임워크 | React 19 + Vite             | 함수형 컴포넌트만 쓰고, 파일은 `.jsx`. 예외는 오류 경계인 `ForbiddenBoundary` 하나(클래스)예요                            |
+| 스타일   | Tailwind CSS v4             | 색은 `design/DESIGN.md`의 토큰만 써요. 색 값을 직접 추가하지 않아요                                               |
+| 라우팅   | react-router-dom 7          | 라우트는 `src/routes/`에 모아요                                                                       |
+| 서버 통신 | axios                       | 직접 부르지 않고 `src/axios/axiosInstance.js`만 거쳐요                                                   |
+| 서버 상태 | @tanstack/react-query       | 조회는 `useQuery`, 저장·게시는 `useMutation`. 훅은 `src/hooks/`에 도메인별로 둬요                               |
+| 전역 상태 | zustand                     | 로그인 정보(`accessToken`, `role`, `initialized`)만 `stores/authStore.js`에 담아요. 서버에서 받은 데이터는 넣지 않아요 |
+| 애니메이션 | motion                      | 랜딩에서만 써요                                                                                      |
+| 달력    | react-day-picker            | 마감일 선택에 써요. 모양은 클래스로 직접 입혀 디자인에 맞춰요                                                           |
+| 마크다운  | react-markdown + remark-gfm | 미리보기·본문 표시에 써요. 편집은 일반 textarea에 도구 버튼으로 문법을 넣어요                                              |
+| 아이콘   | lucide-react                | 필요한 아이콘만 import해요. 색은 글씨 색을 따르게(`currentColor`) 두고, 아이콘 SVG를 직접 붙여넣지 않아요                      |
 
 **아직 정하지 않은 것** (정해지기 전에는 설치하거나 직접 고르지 않고 사람에게 물어요)
 
@@ -29,28 +29,84 @@
 
 ```
 src/
-├── api/          # 서버 호출. 백엔드 도메인 이름과 맞춰요 (authAPI.js, problemAPI.js ...)
-├── axios/        # 공유 axios 인스턴스(axiosInstance.js). 서버 호출은 여기만 거쳐요
-├── landing/      # 랜딩 (다른 담당). 외부 복사 컴포넌트 reactbits/도 이 안에 있어요
+├── main.jsx            # 앱 진입점
+├── App.jsx             # 라우터 연결, 앱을 켤 때 로그인 재발급
+├── queryClient.js      # 공유 QueryClient 하나. 조회 403을 던지는 기본 설정이 여기 있어요
+├── index.css           # 전역 스타일, 색 토큰
+│
+├── axios/
+│   └── axiosInstance.js    # 공유 axios. 토큰 붙이기, 401 재발급. 서버 호출은 여기만 거쳐요
+│
+├── api/                # 서버 호출 함수. 백엔드 도메인 이름과 맞춰요
+│                       # (authAPI, memberAPI, userAPI, companyAPI, problemAPI, submissionAPI, practiceAPI)
+├── hooks/              # react-query 훅. 도메인별 한 파일 (useAuth, useUser, useProblems, useSubmission ...)
+│
 ├── pages/
-│   ├── user/     # 구직자 화면
-│   └── corp/     # 기업 화면
-├── components/   # 두 군데 이상에서 쓰는 것만
-├── routes/       # 라우트 정의, 접근 제한
-├── stores/       # zustand
-├── hooks/        # react-query 훅
-├── constants/    # 역할, 에러 코드 같은 고정값
-└── utils/
+│   ├── user/           # 구직자 화면: main, login, signup, problem, submission, practice, mypage
+│   │   └── 화면이름/    # 화면 하나당 폴더 하나
+│   │       ├── XxxPage.jsx     # 라우트에 연결되는 화면
+│   │       ├── components/     # 이 화면에서만 쓰는 컴포넌트
+│   │       ├── hooks/          # 이 화면에서만 쓰는 훅
+│   │       └── utils/          # 이 화면에서만 쓰는 작은 함수
+│   └── corp/           # 기업 화면: main, login, signup, info, problem
+│
+├── components/         # 두 군데 이상에서 쓰는 것만
+│   ├── ui/             # 버튼, 입력칸, 안내 상자 같은 작은 조각
+│   │   └── auth/       # 로그인·회원가입 화면이 같이 쓰는 것
+│   └── layout/         # UserLayout, CorpLayout, 헤더, AuthSplitLayout
+│
+├── routes/
+│   ├── index.jsx       # 전체 라우트
+│   └── RequireRole.jsx # 로그인·역할로 접근 제한
+├── stores/
+│   └── authStore.js    # zustand. 로그인 정보(accessToken, role, initialized)만
+├── constants/          # 주소(paths.js), 역할(role.js), 분야 같은 고정값
+├── utils/              # 여러 화면이 쓰는 작은 함수 (날짜, 오류 판별 등)
+├── assets/             # 이미지
+└── landing/            # 랜딩 (다른 담당). 외부 복사 컴포넌트 reactbits/도 이 안에 있어요
 ```
 
-- 페이지에서만 쓰는 컴포넌트는 그 페이지 폴더 안에 둬요.
+**새 파일 위치**
+
+| 만들 것 | 위치 |
+|---|---|
+| 한 화면에서만 쓰는 컴포넌트·훅·함수 | 그 화면 폴더의 `components/`, `hooks/`, `utils/` |
+| 두 화면 이상이 쓰는 작은 컴포넌트 | `components/ui/` |
+| 두 화면 이상이 쓰는 화면 틀 | `components/layout/` |
+| 서버를 부르는 함수 | `api/` |
+| 그 함수를 화면에서 쓰게 하는 react-query 훅 | `hooks/` |
+| 여러 곳에서 쓰는 주소·역할 같은 값 | `constants/` |
+
 - 폴더는 필요해질 때 만들어요. 빈 폴더를 미리 만들지 않아요.
+- 컴포넌트 파일은 PascalCase(`FieldLabel.jsx`), 훅은 `use`로 시작하는 camelCase(`useProblems.js`)예요.
 
 ## 구현 규칙
 
-- 새 화면을 만들기 전에 `design/DESIGN.md`와 해당 `design/screens/` HTML을 먼저 봐요. HTML의 색과 크기는 목업 값이에요.
-- 한국어 문장은 `word-break: keep-all`로 줄바꿈해요.
+### 화면을 만들기 전에
+- `design/DESIGN.md`와 해당 `design/screens/` HTML을 먼저 봐요. HTML의 색과 크기는 목업 값이에요.
 - 백엔드 API의 요청·응답 형식을 모르면 추측하지 말고 사람에게 물어요.
+
+### 공통 컴포넌트를 먼저 써요
+- 새 UI를 만들기 전에 `components/ui/`와 `components/layout/`을 먼저 봐요. 있으면 그걸 써서 다른 화면과 비슷하게 만들어요.
+- 모양이 조금 다르면 새로 만들지 말고 `props`나 `className`으로 맞춰요. (버튼 `Button`, 입력칸 `Input`, 입력칸 이름 `FieldLabel`, 확인 창 `ConfirmDialog`, 안내 상자 `NoticeBox`, 로딩·오류·빈 목록 `Message`)
+- 없을 때만 새로 만들어요. 한 화면에서만 쓰면 그 화면 폴더에, 두 곳 이상에서 쓰게 되면 `components/`로 옮기고 사람에게 알려요.
+- 조회 화면은 불러오는 중·오류·비어 있음·정상 네 가지 상태를 모두 만들어요.
+
+### 서버 통신
+- 화면 → 훅(`hooks/`) → API 함수(`api/`) → `axiosInstance` 순서로만 불러요. 화면에서 axios를 직접 부르지 않아요.
+- `QueryClient`는 `src/queryClient.js` 하나만 써요. 새로 만들지 않아요.
+
+### 401·403은 각 화면에서 다루지 않아요
+- 방어 코드가 한곳에서 처리해요. 화면에서는 401·403을 잡아 이동하거나 안내 문구를 만들지 않아요.
+  - 401: `axiosInstance`가 재발급하고, 실패하면 `RequireRole`이 로그인 화면으로 보내요.
+  - 조회의 403(`ACCESS_DENIED`): `queryClient.js`의 `throwOnError`와 `ForbiddenBoundary`가 안내 화면을 보여 줘요. `useQuery`에 `throwOnError`를 직접 주지 않아요.
+- 로그인이 필요한 화면은 `RequireRole`로 감싸요. `UserLayout`·`CorpLayout` 밖의 보호 화면은 `<ForbiddenBoundary fullScreen>`도 같이 써요.
+- 저장·제출(`useMutation`)의 오류만 화면이 `code`로 나눠 그 창 안에 안내해요.
+
+### 그 밖에 통일할 것
+- 화면 주소는 `src/constants/paths.js`의 `PATH`를 써요. 문자열로 직접 적지 않아요.
+- 코드 모양은 `.prettierrc`를 따르고, 올리기 전에 `npm run lint`와 `npm run build`를 통과시켜요.
+- 한국어 문장은 `word-break: keep-all`로 줄바꿈해요.
 - 고치지 않는 곳: `src/landing/reactbits/`, `design/screens/`, `.claude/`, `.mcp.json`
 
 ## 지금 만드는 범위 (1·2차)
@@ -64,6 +120,21 @@ src/
 
 ## 협업
 
-- 브랜치는 `dev`에서 `feat/...`, `chore/...`, `docs/...`로 따고, PR의 대상은 `dev`예요.
+### 브랜치와 커밋
+- 브랜치는 최신 `dev`에서 `feat/...`, `chore/...`, `docs/...`로 따고, PR의 대상은 `dev`예요. PR을 올리기 전에 `dev`를 받아서 합쳐요. (`git pull origin dev`)
 - 커밋 메시지는 `feat`, `fix`, `docs`, `refactor`, `test`, `chore` 중 하나를 앞에 붙이고, 한글 제목을 50자 이내로 써요. (예: `feat: 기업 문제 작성 1단계 화면 추가`) 본문에 바꾼 이유를 한두 줄 적어요.
-- 갈릭 사용법은 `.claude/rules/garlic.md`를 따라요.
+- `git add .` 대신 파일을 지정해서 add해요. `package.json`이 바뀌면 `package-lock.json`도 같이 커밋해요.
+- `main`, `dev`에는 직접 push하지 않고 PR로만 들어가요. merge는 `Create a merge commit`만 써요. 리뷰 스레드는 모두 resolve해야 merge할 수 있어요.
+
+### 내 작업 범위만 고쳐요
+- 맡은 작업 이외의 코드는 건드리지 않아요. 다른 사람이 만든 파일은 수정·삭제·이동·이름 변경을 하지 않고, 자동 정렬로 모양만 바뀐 것도 커밋하지 않아요.
+- 다른 사람의 코드에서 버그나 고칠 점을 찾으면 직접 고치지 말고 담당자에게 알려요.
+- 함께 쓰는 파일(`App.jsx`, `main.jsx`, `index.css`, `package.json` 등)은 꼭 필요할 때만 필요한 줄만 고치고 PR 설명에 적어요.
+- 폴더 구조를 바꾸거나 코드를 정리하는 일은 팀과 합의한 뒤 별도 PR로 올려요.
+- 새 라이브러리는 설치하기 전에 먼저 물어요.
+
+### PR을 올리기 전에
+- `npm run lint`와 `npm run build`가 통과해요.
+- `Files changed`에 내 작업이 아닌 파일이 없어요. `console.log`와 `.env.local`이 들어가지 않았어요.
+- 불러오는 중·오류·비어 있음 상태가 있고, 색 값을 직접 적지 않았어요. 기업 화면이면 블라인드 규칙(참여자 익명 번호만 표시)을 지켰어요.
+- 코드가 바뀐 만큼 `docs/frontend-common-guide.md`도 고쳤어요.
