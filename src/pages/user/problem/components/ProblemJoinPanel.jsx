@@ -1,16 +1,15 @@
 import Button from '../../../../components/ui/Button.jsx'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 import { toFullDateText } from '../../../../utils/date.js'
-import useCountdown from '../hooks/useCountdown.js'
 import { getJoinNotes } from '../utils/joinNotes.js'
 import JoinStatus from './JoinStatus.jsx'
 
 // PC에서 본문 오른쪽에 붙어 따라다니는 참여 칸
-export default function ProblemJoinPanel({ problem }) {
+// - countdown: 마감까지 남은 시간(useCountdown의 결과). 상세 화면이 한 번만 세서 넘겨 준다
+export default function ProblemJoinPanel({ problem, countdown }) {
   const { status, publishedAt, deadlineAt, timeLimitMinutes } = problem
 
-  // 마감까지 남은 시간. 1초마다 바뀐다
-  const countdown = useCountdown(deadlineAt)
+  // 마감까지 남은 시간 (D-day와 시계 문구)
   const { dday, clock } = countdown
 
   // 서버가 마감으로 표시했거나 마감 시각이 지났으면 마감이다
