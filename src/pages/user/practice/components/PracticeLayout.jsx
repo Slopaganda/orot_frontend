@@ -10,10 +10,6 @@ export default function PracticeLayout({ children, fit = false, wide = false }) 
         fit ? 'flex flex-col lg:h-svh lg:pt-26 lg:pb-6' : ''
       }`}
     >
-      {/* 메인의 물빛. 화면 아래에 옅게 깐다 */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -bottom-65 left-1/2 h-180 w-500 -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--color-pond),transparent)]" />
-      </div>
       <div className={`relative ${fit ? 'flex min-h-0 flex-1 flex-col' : wide ? '' : 'mx-auto max-w-240'}`}>{children}</div>
     </div>
   )

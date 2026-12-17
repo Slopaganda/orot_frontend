@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom'
+import { USER_BACKDROP } from '../../constants/backdrop.js'
 import ForbiddenBoundary from '../ui/ForbiddenBoundary.jsx'
 import UserHeaderV2 from './UserHeaderV2.jsx'
 
@@ -6,7 +7,7 @@ import UserHeaderV2 from './UserHeaderV2.jsx'
 export default function UserLayoutV2() {
   return (
     // overflow-clip: 화면 밖으로 넘친 물결을 자른다
-    <div className="relative min-h-svh overflow-clip bg-cream font-sans break-keep text-ink">
+    <div className="relative min-h-svh overflow-clip font-sans break-keep text-ink" style={{ background: USER_BACKDROP }}>
       <UserHeaderV2 />
       <main>
         <ForbiddenBoundary>
