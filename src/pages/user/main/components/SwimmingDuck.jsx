@@ -101,11 +101,7 @@ export default function SwimmingDuck() {
 
   return (
     <div ref={stageRef} className="absolute inset-0 overflow-hidden">
-      {/* 물 */}
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-65 left-1/2 h-180 w-500 -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--color-pond),transparent)]"
-      />
+      {/* 물결 */}
       <canvas ref={waterRef} aria-hidden="true" className={`pointer-events-none absolute bottom-0 left-0 h-115 w-full ${hidden}`} />
 
       {/* 움직이는 오리가 준비될 때까지 보이는 그림 */}

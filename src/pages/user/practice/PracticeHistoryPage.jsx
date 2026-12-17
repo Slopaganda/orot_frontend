@@ -7,7 +7,7 @@ import PracticeLayout from './components/PracticeLayout.jsx'
 import StatusPill from './components/StatusPill.jsx'
 import { EmptyView, ErrorView, LoadingView } from './components/StatusView.jsx'
 import { formatDateTime } from './utils/practiceFormat.js'
-import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './utils/practiceStyle.js'
+import { PAGE_TITLE, PRIMARY_BUTTON, SECONDARY_BUTTON } from './utils/practiceStyle.js'
 
 // 한 쪽에 보여 줄 풀이 수
 const PAGE_SIZE = 10
@@ -20,7 +20,7 @@ const PASSED_OPTIONS = [
 ]
 
 const SELECT_STYLE =
-  'min-h-10 cursor-pointer rounded-[10px] border border-field bg-surface px-3 text-[13.5px] font-semibold text-ink outline-none focus:border-ink'
+  'min-h-11 cursor-pointer rounded-full border border-r-12 border-transparent bg-surface pl-4 text-[14px] font-semibold text-ink focus-visible:outline-2 focus-visible:outline-ink'
 
 // 내 연습 기록 화면 (/practice/submissions)
 // 분야·난이도·통과 여부로 거르고, 최신순으로 10개씩 보여 준다
@@ -65,15 +65,15 @@ export default function PracticeHistoryPage() {
     <PracticeLayout>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[26px] font-extrabold tracking-tight">내 연습 기록</h1>
-          <p className="mt-1.5 text-[14px] text-muted">내가 푼 연습 문제와 채점 결과를 최신순으로 보여 드려요.</p>
+          <h1 className={PAGE_TITLE}>내 연습 기록</h1>
+          <p className="mt-3 text-[15.5px] text-muted">내가 푼 연습 문제와 채점 결과를 최신순으로 보여 드려요.</p>
         </div>
         <Link to={PATH.PRACTICE} className={PRIMARY_BUTTON}>
           <Sparkles aria-hidden="true" size={16} />새 문제 풀기
         </Link>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-2">
+      <div className="mt-8 flex flex-wrap items-center gap-2">
         <label className="sr-only" htmlFor="filter-field">분야</label>
         <select id="filter-field" value={fieldId} onChange={(e) => updateFilter('fieldId', e.target.value)} className={SELECT_STYLE}>
           <option value="">분야 전체</option>
@@ -155,36 +155,36 @@ export default function PracticeHistoryPage() {
 // - dimmed: 다음 쪽을 불러오는 동안 흐리게 보여 준다
 function SubmissionTable({ items, dimmed }) {
   return (
-    <div className={`overflow-x-auto rounded-2xl border border-line bg-surface ${dimmed ? 'opacity-60' : ''}`}>
-      <table className="w-full min-w-[720px] border-collapse text-[13.5px]">
+    <div className={`overflow-x-auto rounded-3xl bg-surface px-2 ${dimmed ? 'opacity-60' : ''}`}>
+      <table className="w-full min-w-[720px] border-collapse text-[14.5px]">
         <thead>
-          <tr className="border-b border-line bg-canvas text-left text-[12.5px] font-bold text-muted">
-            <th scope="col" className="px-4 py-2.5">문제</th>
-            <th scope="col" className="px-4 py-2.5">분야</th>
-            <th scope="col" className="px-4 py-2.5">난이도</th>
-            <th scope="col" className="px-4 py-2.5">결과</th>
-            <th scope="col" className="px-4 py-2.5">제출</th>
-            <th scope="col" className="px-4 py-2.5"><span className="sr-only">다시 풀기</span></th>
+          <tr className="border-b border-line text-left text-[13px] text-muted">
+            <th scope="col" className="px-4 py-3.5">문제</th>
+            <th scope="col" className="px-4 py-3.5">분야</th>
+            <th scope="col" className="px-4 py-3.5">난이도</th>
+            <th scope="col" className="px-4 py-3.5">결과</th>
+            <th scope="col" className="px-4 py-3.5">제출</th>
+            <th scope="col" className="px-4 py-3.5"><span className="sr-only">다시 풀기</span></th>
           </tr>
         </thead>
         <tbody>
           {items.map((item) => (
             <tr key={item.practiceSubmissionId} className="border-b border-line/70 last:border-b-0">
-              <td className="max-w-[320px] px-4 py-3">
+              <td className="max-w-[320px] px-4 py-4">
                 <Link to={practiceResultPath(item.practiceSubmissionId)} className="font-bold hover:underline">
                   {item.title}
                 </Link>
               </td>
-              <td className="whitespace-nowrap px-4 py-3 text-label">{item.fieldName}</td>
-              <td className="whitespace-nowrap px-4 py-3 text-label">{DIFFICULTY_LABEL[item.difficulty] ?? item.difficulty}</td>
-              <td className="whitespace-nowrap px-4 py-3">
+              <td className="whitespace-nowrap px-4 py-4 text-label">{item.fieldName}</td>
+              <td className="whitespace-nowrap px-4 py-4 text-label">{DIFFICULTY_LABEL[item.difficulty] ?? item.difficulty}</td>
+              <td className="whitespace-nowrap px-4 py-4">
                 <span className="flex items-center gap-2">
                   <StatusPill status={item.status} passed={item.passed} />
                   {item.status === SUBMISSION_STATUS.DONE && <span className="font-bold">{item.totalScore}점</span>}
                 </span>
               </td>
-              <td className="whitespace-nowrap px-4 py-3 text-muted">{formatDateTime(item.submittedAt)}</td>
-              <td className="whitespace-nowrap px-4 py-3 text-right">
+              <td className="whitespace-nowrap px-4 py-4 text-muted">{formatDateTime(item.submittedAt)}</td>
+              <td className="whitespace-nowrap px-4 py-4 text-right">
                 <Link
                   to={practiceProblemPath(item.practiceProblemId)}
                   className="text-[13px] font-bold text-muted hover:text-ink hover:underline"
@@ -213,7 +213,7 @@ function Pagination({ page, totalPages, totalElements, onChange, disabled }) {
         onClick={() => onChange(page - 1)}
         disabled={disabled || page <= 0}
         aria-label="이전 쪽"
-        className={`${SECONDARY_BUTTON} min-h-9 px-2.5`}
+        className={`${SECONDARY_BUTTON} px-3`}
       >
         <ChevronLeft aria-hidden="true" size={18} />
       </button>
@@ -226,7 +226,7 @@ function Pagination({ page, totalPages, totalElements, onChange, disabled }) {
         onClick={() => onChange(page + 1)}
         disabled={disabled || page >= totalPages - 1}
         aria-label="다음 쪽"
-        className={`${SECONDARY_BUTTON} min-h-9 px-2.5`}
+        className={`${SECONDARY_BUTTON} px-3`}
       >
         <ChevronRight aria-hidden="true" size={18} />
       </button>

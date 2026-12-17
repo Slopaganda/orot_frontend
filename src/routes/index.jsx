@@ -25,6 +25,8 @@ import AdminEmptyPage from '../pages/admin/empty/AdminEmptyPage.jsx'
 import AdminLoginPage from '../pages/admin/login/AdminLoginPage.jsx'
 import { PATH } from '../constants/paths.js'
 import SubmissionSolvePage from '../pages/user/submission/SubmissionSolvePage.jsx'
+import CompanyApprovalPage from '../pages/admin/companies/CompanyApprovalPage.jsx'
+import EvaluationPage from '../pages/admin/evaluations/EvaluationPage.jsx'
 
 // 전체 화면 주소 모음
 export default function AppRoutes() {
@@ -39,6 +41,13 @@ export default function AppRoutes() {
       {/* 새 헤더가 있는 구직자 화면. 로그인하지 않아도 들어올 수 있다 */}
       <Route element={<UserLayoutV2 />}>
         <Route index element={<UserMainPage />} />
+        {/* 로그인한 구직자만 들어올 수 있는 화면 */}
+        <Route element={<RequireRole role="USER" />}>
+          <Route path="/practice" element={<PracticeStartPage />} />
+          <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
+          <Route path="/practice/submissions" element={<PracticeHistoryPage />} />
+          <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
+        </Route>
       </Route>
 
       {/* 헤더가 있는 구직자 화면 */}
@@ -49,10 +58,6 @@ export default function AppRoutes() {
         <Route element={<RequireRole role="USER" />}>
           <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
           <Route path="/mypage" element={<MyPage />} />
-          <Route path="/practice" element={<PracticeStartPage />} />
-          <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
-          <Route path="/practice/submissions" element={<PracticeHistoryPage />} />
-          <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
         </Route>
       </Route>
 
@@ -110,8 +115,8 @@ export default function AppRoutes() {
         <Route element={<RequireRole role="ADMIN" />}>
           <Route element={<AdminLayout />}>
             <Route index element={<Navigate to={PATH.ADMIN_COMPANIES} replace />} />
-            <Route path="companies" element={<AdminEmptyPage title="기업 승인" />} />
-            <Route path="evaluations" element={<AdminEmptyPage title="AI 평가" />} />
+            <Route path="companies" element={<CompanyApprovalPage />} />
+            <Route path="evaluations" element={<EvaluationPage />} />
             <Route path="practice-problems" element={<AdminEmptyPage title="연습문제" />} />
 
             <Route path="members" element={<AdminEmptyPage title="회원·문제" />} />
