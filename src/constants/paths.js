@@ -28,6 +28,23 @@ export const PATH = {
   CORP_INFO: '/corp/info',
   // 새 문제 출제
   CORP_PROBLEM_NEW: '/corp/problem/new',
+
+  // 관리자 첫 주소. 기업 승인 화면으로 넘어간다.
+  ADMIN_HOME: '/admin',
+  // 관리자 로그인
+  ADMIN_LOGIN: '/admin/login',
+  // 기업 승인
+  ADMIN_COMPANIES: '/admin/companies',
+  // 실패한 AI 평가
+  ADMIN_EVALUATIONS: '/admin/evaluations',
+  // 연습 문제 관리
+  ADMIN_PRACTICE: '/admin/practice-problems',
+  // 회원 관리
+  ADMIN_MEMBERS: '/admin/members',
+  // 신고 관리
+  ADMIN_REPORTS: '/admin/reports',
+  // 서비스 통계
+  ADMIN_STATS: '/admin/stats',
 }
 
 // 값이 들어가는 주소는 함수로 만든다
