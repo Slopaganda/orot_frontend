@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { getMySubmissions } from '../../../../api/submissionAPI.js'
-import { submissionSolvePath } from '../../../../constants/paths.js'
-import { useStartSubmission } from '../../../../hooks/useSubmission.js'
-import { errorMessage } from '../../../../utils/apiError.js'
+import { getMySubmissions } from '../api/submissionAPI.js'
+import { submissionSolvePath } from '../constants/paths.js'
+import { useStartSubmission } from './useSubmission.js'
+import { errorMessage } from '../utils/apiError.js'
 
 // 참여 버튼의 동작. 이미 참여한 풀이가 있으면 그 풀이로, 없으면 새로 만들어 풀이 화면으로 간다
 export default function useJoinProblem(problemId) {
