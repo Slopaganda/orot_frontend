@@ -5,6 +5,8 @@
 
 ## 기술 스택
 
+### 사용 중인 기술
+
 | 영역    | 도구                          | 쓰는 방식                                                                                         |
 |-------|-----------------------------|-----------------------------------------------------------------------------------------------|
 | 프레임워크 | React 19 + Vite             | 함수형 컴포넌트만 쓰고, 파일은 `.jsx`. 예외는 오류 경계인 `ForbiddenBoundary` 하나(클래스)예요                            |
@@ -18,12 +20,11 @@
 | 마크다운  | react-markdown + remark-gfm | 미리보기·본문 표시에 써요. 편집은 일반 textarea에 도구 버튼으로 문법을 넣어요                                              |
 | 아이콘   | lucide-react                | 필요한 아이콘만 import해요. 색은 글씨 색을 따르게(`currentColor`) 두고, 아이콘 SVG를 직접 붙여넣지 않아요                      |
 
-**아직 정하지 않은 것** (정해지기 전에는 설치하거나 직접 고르지 않고 사람에게 물어요)
+### 정해야 할 것
+
+정해지기 전에는 설치하거나 직접 고르지 않고 사람에게 물어요.
 
 - 폼 검증 라이브러리
-
-팀이 승인한 프론트 스킬은 Vercel의 `react-best-practices`, `composition-patterns`와 Anthropic의 `frontend-design`이에요. 갈릭 목록(
-`list_settings`)을 기준으로 해요.
 
 ## 폴더
 
@@ -68,14 +69,14 @@ src/
 
 **새 파일 위치**
 
-| 만들 것 | 위치 |
-|---|---|
-| 한 화면에서만 쓰는 컴포넌트·훅·함수 | 그 화면 폴더의 `components/`, `hooks/`, `utils/` |
-| 두 화면 이상이 쓰는 작은 컴포넌트 | `components/ui/` |
-| 두 화면 이상이 쓰는 화면 틀 | `components/layout/` |
-| 서버를 부르는 함수 | `api/` |
-| 그 함수를 화면에서 쓰게 하는 react-query 훅 | `hooks/` |
-| 여러 곳에서 쓰는 주소·역할 같은 값 | `constants/` |
+| 만들 것                           | 위치                                         |
+|--------------------------------|--------------------------------------------|
+| 한 화면에서만 쓰는 컴포넌트·훅·함수           | 그 화면 폴더의 `components/`, `hooks/`, `utils/` |
+| 두 화면 이상이 쓰는 작은 컴포넌트            | `components/ui/`                           |
+| 두 화면 이상이 쓰는 화면 틀               | `components/layout/`                       |
+| 서버를 부르는 함수                     | `api/`                                     |
+| 그 함수를 화면에서 쓰게 하는 react-query 훅 | `hooks/`                                   |
+| 여러 곳에서 쓰는 주소·역할 같은 값           | `constants/`                               |
 
 - 폴더는 필요해질 때 만들어요. 빈 폴더를 미리 만들지 않아요.
 - 컴포넌트 파일은 PascalCase(`FieldLabel.jsx`), 훅은 `use`로 시작하는 camelCase(`useProblems.js`)예요.
@@ -98,8 +99,9 @@ src/
 
 ### 401·403은 각 화면에서 다루지 않아요
 - 방어 코드가 한곳에서 처리해요. 화면에서는 401·403을 잡아 이동하거나 안내 문구를 만들지 않아요.
-  - 401: `axiosInstance`가 재발급하고, 실패하면 `RequireRole`이 로그인 화면으로 보내요.
+  - 401: `axiosInstance`가 재발급해요. 서버가 재발급을 401·403으로 거절한 경우에만 로그인 정보를 비우고, `RequireRole`이 로그인 화면으로 보내요. 네트워크 오류나 5xx로 실패하면 로그인 정보는 그대로예요.
   - 조회의 403(`ACCESS_DENIED`): `queryClient.js`의 `throwOnError`와 `ForbiddenBoundary`가 안내 화면을 보여 줘요. `useQuery`에 `throwOnError`를 직접 주지 않아요.
+  - 예외: 공개 메인의 `UserLayoutV2`에는 `ForbiddenBoundary`가 없어서, `useDraftSubmissions`가 `throwOnError: false`로 403도 메인 안에서 "불러오지 못했어요"로 보여 줘요. 다른 화면은 이 예외를 따라 쓰지 않아요.
 - 로그인이 필요한 화면은 `RequireRole`로 감싸요. `UserLayout`·`CorpLayout` 밖의 보호 화면은 `<ForbiddenBoundary fullScreen>`도 같이 써요.
 - 저장·제출(`useMutation`)의 오류만 화면이 `code`로 나눠 그 창 안에 안내해요.
 
@@ -121,7 +123,7 @@ src/
 ## 협업
 
 ### 브랜치와 커밋
-- 브랜치는 최신 `dev`에서 `feat/...`, `chore/...`, `docs/...`로 따고, PR의 대상은 `dev`예요. PR을 올리기 전에 `dev`를 받아서 합쳐요. (`git pull origin dev`)
+- 브랜치는 최신 `dev`에서 `feat/...`, `chore/...`, `docs/...`로 따고, PR의 대상은 `dev`예요. PR을 올리기 전에 `dev`를 받아서 합쳐요. (`git pull --no-rebase origin dev`)
 - 커밋 메시지는 `feat`, `fix`, `docs`, `refactor`, `test`, `chore` 중 하나를 앞에 붙이고, 한글 제목을 50자 이내로 써요. (예: `feat: 기업 문제 작성 1단계 화면 추가`) 본문에 바꾼 이유를 한두 줄 적어요.
 - `git add .` 대신 파일을 지정해서 add해요. `package.json`이 바뀌면 `package-lock.json`도 같이 커밋해요.
 - `main`, `dev`에는 직접 push하지 않고 PR로만 들어가요. merge는 `Create a merge commit`만 써요. 리뷰 스레드는 모두 resolve해야 merge할 수 있어요.
