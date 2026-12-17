@@ -3,7 +3,7 @@ import { parseServerTime } from '../../submission/utils/time.js'
 
 // 메인 위쪽의 제목(두 줄), 설명, 버튼 두 개에 들어갈 내용을 정한다
 
-const DRAW_PRACTICE = { label: '연습 문제 뽑기', to: PATH.PRACTICE }
+const VIEW_PRACTICE = { label: '연습 문제 보기', to: PATH.PRACTICE }
 
 // 로그인하지 않았을 때
 export const GUEST_HERO = {
@@ -23,7 +23,7 @@ function toLeftText(ms) {
 
 // 로그인했을 때. drafts는 마감이 가까운 순서로 줄 세운 쓰다 멈춘 풀이(불러오지 못했으면 undefined), now는 지금 시각(ms)
 export function getUserHero(drafts, now) {
-  const title = ['막히면, 오리에게', '먼저 설명해 보세요.']
+  const title = ['오늘은', '뭐부터 풀까요?']
 
   // 풀이가 있는데 없다고 말하지 않도록, 불러오지 못한 것과 정말 없는 것을 나눈다
   if (!drafts) {
@@ -31,7 +31,7 @@ export function getUserHero(drafts, now) {
       title,
       description: '쓰다 멈춘 풀이를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.',
       primary: { label: '기업 문제 보기', to: PATH.PROBLEMS },
-      secondary: DRAW_PRACTICE,
+      secondary: VIEW_PRACTICE,
     }
   }
 
@@ -41,9 +41,9 @@ export function getUserHero(drafts, now) {
   if (openDrafts.length === 0) {
     return {
       title,
-      description: '쓰다 멈춘 풀이가 없어요. 오늘 풀 문제를 골라 볼까요?',
+      description: '쓰다 멈춘 풀이가 없어요. 새 문제를 골라 보세요.',
       primary: { label: '기업 문제 보기', to: PATH.PROBLEMS },
-      secondary: DRAW_PRACTICE,
+      secondary: VIEW_PRACTICE,
     }
   }
 
@@ -53,6 +53,6 @@ export function getUserHero(drafts, now) {
     title,
     description: `쓰다 멈춘 기업 문제 풀이가 ${openDrafts.length}개 있어요. ${openDrafts.length > 1 ? '가장 빠른 마감' : '마감'}까지 ${left} 남았어요.`,
     primary: { label: '이어서 쓰기', to: `/submissions/${next.submissionId}/edit` },
-    secondary: DRAW_PRACTICE,
+    secondary: VIEW_PRACTICE,
   }
 }
