@@ -127,7 +127,7 @@ export async function retryEvaluation(evaluationId) {
     throw { response: { data: { code: 'NOT_FAILED', message: '실패한 평가만 다시 시도할 수 있어요.' } } }
   }
 
-  evaluations = evaluations.map((evaluation) => {
-    evaluation.evaluationId === evaluationId ? { ...evaluation, status: 'PENDING' } : evaluation
-  })
+  evaluations = evaluations.map((evaluation) =>
+    evaluation.evaluationId === evaluationId ? { ...evaluation, status: 'PENDING' } : evaluation,
+  )
 }
