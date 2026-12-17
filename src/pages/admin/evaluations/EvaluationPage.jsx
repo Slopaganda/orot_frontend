@@ -4,7 +4,7 @@ import { useFailedEvaluations, useRetryEvaluation } from '../../../hooks/useAdmi
 import { errorMessage } from '../../../utils/apiError.js'
 import { toShortDateText } from '../../../utils/date.js'
 
-// AI 평과 관리 (ADMIN-002). 실패한 평가만 모아 다시 시도한다
+// AI 평가 관리 (ADMIN-002). 실패한 평가만 모아 다시 시도한다
 export default function EvaluationPage() {
   const { data, isPending, isLoadingError, isRefetchError, refetch } = useFailedEvaluations()
   const retry = useRetryEvaluation()
