@@ -4,6 +4,7 @@ import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import FieldLabel from '../../../../components/ui/FieldLabel.jsx'
 import { useUpdateMyCompany } from '../../../../hooks/useCompany.js'
+import { errorMessage } from '../../../../utils/apiError.js'
 import SaveConfirmDialog from './SaveConfirmDialog.jsx'
 
 // 글자 수 제한. 서버의 산업 분야, 기업 소개와 같다
@@ -38,11 +39,7 @@ export default function CompanyIntroForm({ company }) {
   }
 
   // 저장에 실패했을 때 보여 줄 문구. code가 있는 응답만 서버 문구를 쓴다
-  const saveError = save.error
-    ? save.error.response?.data?.code
-      ? save.error.response.data.message
-      : '저장하지 못했어요. 잠시 후 다시 시도해 주세요.'
-    : ''
+  const saveError = save.error ? errorMessage(save.error, '저장하지 못했어요. 잠시 후 다시 시도해 주세요.') : ''
 
   return (
     <div className="flex flex-col gap-3.5">

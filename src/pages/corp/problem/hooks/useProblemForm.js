@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { errorMessage } from '../../../../utils/apiError.js'
 import { useAnalyzeProblem, useCreateProblem, useMyProblem, usePublishProblem, useUpdateProblem } from '../../../../hooks/useProblems.js'
 import { EMPTY_FORM, formatSavedAt, toAnalyzeRequest, toCreateRequest, toForm, toUpdateRequest } from '../utils/problemForm.js'
 
@@ -70,11 +71,7 @@ export default function useProblemForm(problemId) {
   const request = savedId ? update : create
 
   // 저장에 실패했을 때 보여 줄 문구. code가 있는 응답만 서버 문구를 쓴다
-  const saveError = request.error
-    ? request.error.response?.data?.code
-      ? request.error.response.data.message
-      : '저장하지 못했어요. 잠시 후 다시 시도해 주세요.'
-    : ''
+  const saveError = request.error ? errorMessage(request.error, '저장하지 못했어요. 잠시 후 다시 시도해 주세요.') : ''
 
   // 저장하지 않은 내용이 있는지. form과 savedForm을 비교해 다르면 true
   const isDirty = JSON.stringify(form) !== JSON.stringify(savedForm)
@@ -101,9 +98,7 @@ export default function useProblemForm(problemId) {
 
   // 게시: 지금 값을 함께 보내 저장하고 게시한다. 성공하면 true
   const publishError = publishing.error
-    ? publishing.error.response?.data?.code
-      ? publishing.error.response.data.message
-      : '게시하지 못했어요. 잠시 후 다시 시도해 주세요.'
+    ? errorMessage(publishing.error, '게시하지 못했어요. 잠시 후 다시 시도해 주세요.')
     : ''
 
   const publish = async () => {
@@ -121,11 +116,7 @@ export default function useProblemForm(problemId) {
   const canAnalyze = [form.title, form.situation, form.requirement].every((text) => text.trim())
 
   // 추천에 실패했을 때 보여 줄 문구. code가 있는 응답만 서버 문구를 쓴다
-  const analyzeError = analyze.error
-    ? analyze.error.response?.data?.code
-      ? analyze.error.response.data.message
-      : '추천을 받지 못했어요. 직접 골라 주세요.'
-    : ''
+  const analyzeError = analyze.error ? errorMessage(analyze.error, '추천을 받지 못했어요. 직접 골라 주세요.') : ''
 
   // 지금 입력값으로 분야·태그를 추천받아 채운다. 실패하면 기존 값은 그대로 두고 analyzeError로 알린다
   const recommend = () => {
@@ -148,7 +139,7 @@ export default function useProblemForm(problemId) {
     publishError,
     loadStatus,
     // 서버가 code와 함께 알려 준 실패 이유(없는 문제, 남의 문제 등)
-    loadError: problem.error?.response?.data?.code ? problem.error.response.data.message : '',
+    loadError: errorMessage(problem.error, ''),
     reload: problem.refetch,
     saving: request.isPending,
     saveError,

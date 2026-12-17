@@ -5,6 +5,7 @@ import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import { useDeleteMyCompanyImage, useUpdateMyCompanyImage } from '../../../../hooks/useCompany.js'
 import { toBusinessNumberText } from '../utils/businessNumber.js'
+import { errorMessage } from '../../../../utils/apiError.js'
 import { toImageUrl } from '../../../../utils/imageUrl.js'
 
 // 올릴 수 있는 사진. 서버와 같은 조건이라 보내기 전에 먼저 확인한다
@@ -78,11 +79,7 @@ export default function CompanyProfileCard({ company }) {
 
   // 걸러진 이유가 있으면 그것, 요청이 실패했으면 서버 문구(code가 있을 때만)나 기본 문구
   const errorText =
-    fileError ||
-    (failed &&
-      (failed.response?.data?.code
-        ? failed.response.data.message
-        : '대표 이미지를 바꾸지 못했어요. 잠시 후 다시 시도해 주세요.'))
+    fileError || (failed && errorMessage(failed, '대표 이미지를 바꾸지 못했어요. 잠시 후 다시 시도해 주세요.'))
 
   return (
     <aside className="grid grid-cols-[92px_minmax(0,1fr)] gap-x-3.5 overflow-hidden rounded-[22px] bg-surface px-3.5 pt-3.5 shadow-sm ring-1 ring-ink/5 md:grid-cols-[132px_minmax(0,1fr)] md:gap-x-5 md:px-4.5 md:pt-4.5 lg:sticky lg:top-28 lg:block lg:px-0 lg:pt-0 lg:text-center">
