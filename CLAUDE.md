@@ -102,7 +102,8 @@ src/
     - 다시 해도 같은 오류(예: 404)에는 버튼을 두지 않아요.
   - 비어 있음: `Message`로 데이터가 없다는 안내를 보여 줘요.
 - 저장·제출(`useMutation`)
-  - 실패: 오류를 던지지 않으니 화면이 `code`로 나눠 그 창 안에 안내해요.
+  - 실패: 화면이 `code`로 나눠 그 창 안에 안내해요.
+    - `mutate`는 오류를 던지지 않고, `mutateAsync`는 던져요. `mutateAsync`는 `try/catch`로 받아요.
   - 성공: `invalidateQueries`로 관련 목록을 다시 불러와요.
 - 진행하기 전에 다시 물어야 하는 동작(나가기, 저장, 제출 등)
   - `Message`가 아니라 `ConfirmDialog`로 진행할지 먼저 물어요.
@@ -126,8 +127,9 @@ src/
   - 401: `axiosInstance`가 로그인 토큰을 재발급하고 같은 요청을 한 번 더 보내요.
     - 서버가 401·403으로 거절하면 로그인 정보를 비우고 `RequireRole`이 로그인 화면으로 보내요.
     - 네트워크 오류나 5xx로 토큰 재발급에 실패하면 로그인 정보는 그대로 둬요.
-  - 403: 조회가 403이면 `queryClient.js`의 `throwOnError`가 오류를 위로 던져요.
-    - `ForbiddenBoundary`가 이 오류를 받아 안내 화면을 보여 줘요.
+  - 403: 조회가 403 `ACCESS_DENIED`이면 `queryClient.js`의 `throwOnError`가 오류를 위로 던져요.
+    - `ForbiddenBoundary`가 이 오류를 받아 공통 내 화면을 보여 줘요.
+    - 다른 `code`의 403(예: `INACTIVE_MEMBER`)은 던지지 않아요.
     - `useQuery`에는 `throwOnError` 옵션을 따로 주지 않아요.
 - 예외: 저장·제출(`useMutation`)의 오류는 화면이 직접 안내해요. (위 '조회·저장·확인 안내' 참고)
 
