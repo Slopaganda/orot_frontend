@@ -52,12 +52,7 @@ export function getUserHero(drafts, now) {
   return {
     title,
     description: `쓰다 멈춘 기업 문제 풀이가 ${openDrafts.length}개 있어요. ${openDrafts.length > 1 ? '가장 빠른 마감' : '마감'}까지 ${left} 남았어요.`,
-<<<<<<< HEAD
     primary: { label: '이어서 쓰기', to: submissionSolvePath(next.submissionId) },
-    secondary: DRAW_PRACTICE,
-=======
-    primary: { label: '이어서 쓰기', to: `/submissions/${next.submissionId}/edit` },
     secondary: VIEW_PRACTICE,
->>>>>>> origin/dev
   }
 }
