@@ -1,5 +1,5 @@
 // 관리자 서버 호출. 백엔드 API가 만들어지기 전까지는 아래 임시 데이터를 돌려준다.
-// TODO: ADMIN-001 API가 나오면 함수 안을 axiosInstance 호출로 바꾼다
+// TODO: ADMIN-001, ADMIN-002 API가 나오면 함수 안을 axiosInstance 호출로 바꾼다
 
 // 임시 데이터. 새로고침하면 처음 값으로 돌아간다.
 let companies = [
@@ -79,4 +79,55 @@ export async function processAdminCompany({ companyId, status, reason }) {
         }
       : company,
   )
+}
+
+// AI 평가 임시 데이터. 블라인드 규칙에 따라 참여자는 익명 번호만 둔다
+let evaluations = [
+  {
+    evaluationId: 1182,
+    problemId: 12,
+    anonymousNo: 'A-2741',
+    status: 'FAILED',
+    retryCount: 2,
+    createdAt: '2026-12-15T18:02:00',
+  },
+  {
+    evaluationId: 1179,
+    problemId: 12,
+    anonymousNo: 'A-1093',
+    status: 'FAILED',
+    retryCount: 3,
+    createdAt: '2026-12-15T18:01:00',
+  },
+  {
+    evaluationId: 1175,
+    problemId: 9,
+    anonymousNo: 'A-5520',
+    status: 'FAILED',
+    retryCount: 1,
+    createdAt: '2026-12-14T09:40:00',
+  },
+]
+
+// 실패한 평가 목록. 최근에 등록한 작업이 앞에 온다
+export async function getFailedEvaluations() {
+  await wait()
+  return evaluations
+    .filter((evaluation) => evaluation.status === 'FAILED')
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}
+
+// 실패한 평가를 다시 대기열에 넣기
+export async function retryEvaluation(evaluationId) {
+  await wait()
+  const target = evaluations.find((evaluation) => evaluation.evaluationId === evaluationId)
+
+  // 이미 대기 중이면 중복 평가가 되므로 거절
+  if (target?.status !== 'FAILED') {
+    throw { response: { data: { code: 'NOT_FAILED', message: '실패한 평가만 다시 시도할 수 있어요.' } } }
+  }
+
+  evaluations = evaluations.map((evaluation) => {
+    evaluation.evaluationId === evaluationId ? { ...evaluation, status: 'PENDING' } : evaluation
+  })
 }
