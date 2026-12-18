@@ -14,7 +14,7 @@ export const VILLAGE_COLORS = {
   '--focus': '#2F5597',
 }
 
-// 하늘과 풀밭. 3D 마을이 들어오기 전까지 배경을 채운다
+// 하늘과 풀밭. 3D 마을을 불러오는 동안이나 3D를 못 쓸 때 배경을 채운다
 export const VILLAGE_BACKDROP = 'linear-gradient(#CFEAF0 0%, #E3F1E4 46%, #BDD38F 62%, #A3C077 100%)'
 
 // 마을 위에 떠 있는 판. 상태 카드와 버튼 묶음이 같이 쓴다
