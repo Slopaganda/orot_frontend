@@ -6,7 +6,8 @@ import JoinStatus from './JoinStatus.jsx'
 
 // 태블릿·모바일에서 본문 아래에 놓이는 참여 바. 화면을 가리지 않게 따라다니지 않는다
 // - countdown: 마감까지 남은 시간(useCountdown의 결과). 상세 화면이 한 번만 세서 넘겨 준다
-export default function ProblemJoinBar({ problem, countdown }) {
+// - onJoin: 참여하기를 눌렀을 때 실행할 동작, joining: 참여를 요청하는 중인지
+export default function ProblemJoinBar({ problem, countdown, onJoin, joining }) {
   const { status, publishedAt, deadlineAt, timeLimitMinutes } = problem
 
   // 마감까지 남은 시간 (D-day와 시계 문구)
@@ -33,8 +34,8 @@ export default function ProblemJoinBar({ problem, countdown }) {
             </p>
           </div>
 
-          {/* 눌렀을 때의 동작(확인 창)은 나중에 연결한다 */}
-          <Button disabled={closed} className="min-h-12.5 w-37.5 rounded-[12px] text-[15px] font-extrabold md:min-h-13.5 md:w-55">
+          {/* 마감됐거나 요청하는 중이면 누를 수 없다 */}
+          <Button onClick={onJoin} disabled={closed || joining} className="min-h-12.5 w-37.5 rounded-[12px] text-[15px] font-extrabold md:min-h-13.5 md:w-55">
             {closed ? '마감됨' : '참여하기'}
           </Button>
         </div>

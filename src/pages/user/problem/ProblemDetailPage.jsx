@@ -4,10 +4,12 @@ import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
 import { PATH } from '../../../constants/paths.js'
 import { useProblem } from '../../../hooks/useProblems.js'
+import JoinConfirmDialog from './components/JoinConfirmDialog.jsx'
 import ProblemDetailBody from './components/ProblemDetailBody.jsx'
 import ProblemJoinBar from './components/ProblemJoinBar.jsx'
 import ProblemJoinPanel from './components/ProblemJoinPanel.jsx'
 import useCountdown from './hooks/useCountdown.js'
+import useJoinFlow from './hooks/useJoinFlow.js'
 
 // 실무 문제 상세 화면. 주소의 문제 번호로 문제를 불러온다
 export default function ProblemDetailPage() {
@@ -23,6 +25,9 @@ export default function ProblemDetailPage() {
 
   // 마감까지 남은 시간. 참여 칸(PC)과 참여 바(태블릿·모바일)가 같이 쓰므로 여기서 한 번만 센다
   const countdown = useCountdown(data?.deadlineAt, { paused: !data })
+
+  // 참여하기 버튼의 동작: 내 풀이 찾기, 확인 창 열기, 풀이 화면으로 이동
+  const joinFlow = useJoinFlow(problemId)
 
   return (
     <section className="flex flex-col">
@@ -53,10 +58,22 @@ export default function ProblemDetailPage() {
         <>
           <div className="mt-4 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_320px]">
             <ProblemDetailBody problem={data} />
-            <ProblemJoinPanel problem={data} countdown={countdown} />
+            <ProblemJoinPanel problem={data} countdown={countdown} onJoin={joinFlow.join} joining={joinFlow.joining} />
           </div>
-          <ProblemJoinBar problem={data} countdown={countdown} />
+          <ProblemJoinBar problem={data} countdown={countdown} onJoin={joinFlow.join} joining={joinFlow.joining} />
         </>
+      )}
+
+      {/* 참여 확인 창. 참여하기를 누르면 뜬다 */}
+      {joinFlow.open && (
+        <JoinConfirmDialog
+          hasSubmission={joinFlow.hasSubmission}
+          timeLimitMinutes={data.timeLimitMinutes}
+          errorMessage={joinFlow.error}
+          joining={joinFlow.joining}
+          onConfirm={joinFlow.confirm}
+          onCancel={joinFlow.close}
+        />
       )}
     </section>
   )
