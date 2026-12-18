@@ -1,5 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { getAdminCompanies, processAdminCompany } from '../api/adminAPI.js'
+import {
+  getAdminCompanies,
+  getAdminPracticeProblem,
+  getAdminPracticeProblems,
+  getFailedEvaluations,
+  processAdminCompany,
+  retryEvaluation,
+  saveAdminPracticeProblem,
+} from '../api/adminAPI.js'
 
 // 인증 상태별 기업 목록. useAdminCompanies('PENDING')처럼 부른다
 export function useAdminCompanies(status) {
@@ -17,5 +25,55 @@ export function useProcessCompany() {
     mutationFn: processAdminCompany,
     // 실패해도(이미 처리 됨) 목록을 다시 받는다. 다 받을 때까지 버튼을 잠가 두려고 Promise를 돌려줌
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['admin', 'companies'] }),
+  })
+}
+
+// 실패한 AI 평가 목록
+export function useFailedEvaluations() {
+  return useQuery({
+    queryKey: ['admin', 'evaluations'],
+    queryFn: getFailedEvaluations,
+  })
+}
+
+// 평가 재시도. mutate(evaluationId)로 부른다
+export function useRetryEvaluation() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: retryEvaluation,
+    // 목록을 다 받을 때까지 버튼이 잠겨 있도록 Promise를 돌려줌
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['admin', 'evaluations'] }),
+  })
+}
+
+// 관리자용 연습 문제 목록
+export function useAdminPracticeProblems() {
+  return useQuery({
+    queryKey: ['admin', 'practice-problems'],
+    queryFn: getAdminPracticeProblems,
+  })
+}
+
+// 관리자용 연습 문제 하나
+export function useAdminPracticeProblem(practiceProblemId) {
+  return useQuery({
+    queryKey: ['admin', 'practice-problems', practiceProblemId],
+    queryFn: () => getAdminPracticeProblem(practiceProblemId),
+    // 화면을 벗어나면 버린다. 다시 열 때 저장 전 값으로 양식이 채워지지 않게 한다
+    gcTime: 0,
+    // 없는 문제는 다시 물어봐도 같으므로 재시도하지 않는다
+    retry: (count, error) => error.response?.status !== 404 && count < 1,
+  })
+}
+
+// 연습 문제 저장. mutate({ practiceProblemId, title, situation, requirement, publish })로 부른다
+export function useSaveAdminPracticeProblem() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: saveAdminPracticeProblem,
+    // 목록과 상세를 모두 다시 받는다
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['admin', 'practice-problems'] }),
   })
 }

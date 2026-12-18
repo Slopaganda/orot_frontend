@@ -132,6 +132,8 @@ src/
 │   ├── admin/                 # 관리자(ADMIN)
 │   │   ├── login/             # 관리자 로그인
 │   │   ├── companies/         # 기업 승인
+│   │   ├── evaluations/       # 실패한 AI 평가
+│   │   ├── practice/          # 연습 문제 관리·검토
 │   │   └── empty/             # 아직 만들지 않은 화면
 │   ├── user/                  # 구직자(USER)
 │   │   ├── main/              # 메인. 로그인 없이 열린다
@@ -292,8 +294,9 @@ export function useProblems(params) {
 | `/admin/login`                   | 관리자 로그인                                | 누구나 | 있음 |
 | `/admin`                         | 기업 승인 화면으로 이동                      | 관리자 | 있음 |
 | `/admin/companies`               | 기업 승인                                    | 관리자 | 있음 |
-| `/admin/evaluations`             | 실패한 AI 평가                               | 관리자 | 임시 화면 |
-| `/admin/practice-problems`       | 연습 문제 관리                               | 관리자 | 임시 화면 |
+| `/admin/evaluations`             | 실패한 AI 평가                               | 관리자 | 있음 |
+| `/admin/practice-problems`       | 연습 문제 관리 (지금은 임시 데이터)          | 관리자 | 있음 |
+| `/admin/practice-problems/:practiceProblemId` | 연습 문제 검토·수정             | 관리자 | 있음 |
 | `/admin/members`                 | 회원 관리                                    | 관리자 | 임시 화면 |
 | `/admin/reports`                 | 신고 관리                                    | 관리자 | 임시 화면 |
 | `/admin/stats`                   | 서비스 통계                                  | 관리자 | 임시 화면 |
