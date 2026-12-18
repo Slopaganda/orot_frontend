@@ -1,8 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   checkNickname,
   getMyEmailConsent,
   getMyProfile,
+  getMySolutions,
   updateMyEmailConsent,
   updateMyProfile,
 } from '../api/userAPI.js'
@@ -76,5 +77,16 @@ export function useUpdateMyEmailConsent(email) {
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: emailConsentKey(email) })
     },
+  })
+}
+
+// 내 문제 풀이 내역. useMySolutions({ type, page, size })로 부른다
+export function useMySolutions(params) {
+  return useQuery({
+    queryKey: ['my-solutions', params],
+    queryFn: () => getMySolutions(params),
+    // 페이지나 종류를 바꾸는 동안 이전 목록을 그대로 보여 준다
+    placeholderData: keepPreviousData,
+    retry: 1,
   })
 }
