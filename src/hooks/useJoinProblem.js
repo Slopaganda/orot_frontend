@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getMySubmissions } from '../api/submissionAPI.js'
 import { submissionSolvePath } from '../constants/paths.js'
@@ -10,9 +10,12 @@ export default function useJoinProblem(problemId) {
   const navigate = useNavigate()
   const startSubmission = useStartSubmission()
   const [joining, setJoining] = useState(false)
+  const joiningRef = useRef(false)
   const [joinError, setJoinError] = useState('')
 
   const join = async () => {
+    if (joiningRef.current) return
+    joiningRef.current = true
     setJoining(true)
     setJoinError('')
     try {
@@ -25,6 +28,7 @@ export default function useJoinProblem(problemId) {
     } catch (error) {
       setJoinError(errorMessage(error, '참여하지 못했어요. 잠시 후 다시 시도해 주세요.'))
     } finally {
+      joiningRef.current = false
       setJoining(false)
     }
   }
