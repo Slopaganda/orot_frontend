@@ -1,4 +1,4 @@
-import { PATH } from '../../../../constants/paths.js'
+import { PATH, submissionSolvePath } from '../../../../constants/paths.js'
 import { parseServerTime } from '../../submission/utils/time.js'
 
 // 메인 위쪽의 제목(두 줄), 설명, 버튼 두 개에 들어갈 내용을 정한다
@@ -52,7 +52,7 @@ export function getUserHero(drafts, now) {
   return {
     title,
     description: `쓰다 멈춘 기업 문제 풀이가 ${openDrafts.length}개 있어요. ${openDrafts.length > 1 ? '가장 빠른 마감' : '마감'}까지 ${left} 남았어요.`,
-    primary: { label: '이어서 쓰기', to: `/submissions/${next.submissionId}/edit` },
+    primary: { label: '이어서 쓰기', to: submissionSolvePath(next.submissionId) },
     secondary: VIEW_PRACTICE,
   }
 }
