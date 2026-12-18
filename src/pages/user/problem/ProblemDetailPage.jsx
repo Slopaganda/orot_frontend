@@ -64,10 +64,11 @@ export default function ProblemDetailPage() {
         </>
       )}
 
-      {/* 참여 확인 창. 참여하기를 누르면 뜬다 */}
-      {joinFlow.open && (
+      {/* 참여 확인 창. 참여하기를 누르면 뜬다. 창이 열린 채 다른 문제로 이동하면 새 문제를 불러오기 전까지 열지 않는다 */}
+      {joinFlow.open && data && (
         <JoinConfirmDialog
           hasSubmission={joinFlow.hasSubmission}
+          lookupFailed={joinFlow.lookupFailed}
           timeLimitMinutes={data.timeLimitMinutes}
           errorMessage={joinFlow.error}
           joining={joinFlow.joining}

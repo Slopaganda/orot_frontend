@@ -2,7 +2,7 @@ import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 
 // 참여하기를 눌렀을 때 한 번 더 묻는 확인 창. 내 풀이가 있으면 이동할지, 없으면 참여를 시작할지 묻는다
-export default function JoinConfirmDialog({ hasSubmission, timeLimitMinutes, errorMessage, joining, onConfirm, onCancel }) {
+export default function JoinConfirmDialog({ hasSubmission, lookupFailed, timeLimitMinutes, errorMessage, joining, onConfirm, onCancel }) {
   // 제한 시간이 있으면 비공개 문제
   const isPrivate = timeLimitMinutes != null
 
@@ -17,8 +17,13 @@ export default function JoinConfirmDialog({ hasSubmission, timeLimitMinutes, err
   // 확인 버튼 글자
   let confirmText = '참여하고 시작'
 
-  // 이미 작성 중이거나 제출한 풀이가 있으면 그 풀이로 이동할지 묻는다
-  if (hasSubmission) {
+  if (lookupFailed) {
+    // 내 풀이를 확인하지 못했으면 다시 확인하게 한다
+    title = '내 풀이를 확인하지 못했어요'
+    description = '이 문제에 이미 참여했는지 확인하지 못했어요. 다시 확인해 주세요.'
+    confirmText = '다시 확인'
+  } else if (hasSubmission) {
+    // 이미 작성 중이거나 제출한 풀이가 있으면 그 풀이로 이동할지 묻는다
     title = '이미 참여한 문제예요'
     description = '작성 중이거나 제출한 풀이가 있어요. 해당 풀이로 이동할까요?'
     confirmText = '풀이로 이동'
@@ -35,7 +40,7 @@ export default function JoinConfirmDialog({ hasSubmission, timeLimitMinutes, err
 
       {/* 확인: 요청하는 중에는 다시 누를 수 없다 */}
       <Button onClick={onConfirm} disabled={joining}>
-        {joining ? '이동하는 중이에요' : confirmText}
+        {joining ? (lookupFailed ? '확인하는 중이에요' : '이동하는 중이에요') : confirmText}
       </Button>
 
       {/* 취소: 창만 닫는다 */}

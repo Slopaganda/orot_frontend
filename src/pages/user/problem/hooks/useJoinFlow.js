@@ -29,22 +29,26 @@ export default function useJoinFlow(problemId) {
   // 창 안에 보여 줄 오류 안내. 시작에 실패했을 때만 있다
   const error = startSubmission.isError ? errorMessage(startSubmission.error, JOIN_FAILED) : ''
 
+  // 풀이를 찾지 못했는지(조회 실패). 창이 열린 채 다시 찾는 중에도 유지한다
+  const lookupFailed = findMySubmission.isError || (findMySubmission.isPending && open)
+
   // 참여하기 버튼: 내 풀이가 있는지 찾고 확인 창을 연다. 이 단계에서는 풀이를 만들지 않는다
-  // 찾지 못해도 창은 연다. 풀이가 있었는데 못 찾은 거라면, 시작할 때 서버가 거절하고 그 안내가 창에 보인다
+  // 찾지 못해도 창은 열고, 창 안에서 다시 찾게 한다
   const join = () => {
     if (joining) return
     setMySubmission(null)
     findMySubmission.mutate(problemId, {
-      // 찾으면 담아 둔다. 못 찾으면(오류) 풀이가 없는 것으로 본다
+      // 찾으면 담아 둔다. 풀이가 없으면 null이다
       onSuccess: (found) => setMySubmission(found),
       // 찾든 못 찾든 확인 창은 연다
       onSettled: () => setOpen(true),
     })
   }
 
-  // 확인 창의 확인: 풀이가 있으면 그 풀이로 이동하고, 없으면 새로 시작해서 이동한다
+  // 확인 창의 확인: 못 찾았으면 다시 찾고, 풀이가 있으면 그 풀이로 이동하고, 없으면 새로 시작해서 이동한다
   const confirm = () => {
     if (joining) return
+    if (lookupFailed) return join()
     if (mySubmission) return navigate(submissionSolvePath(mySubmission.submissionId))
 
     startSubmission.mutate(Number(problemId), {
@@ -58,5 +62,5 @@ export default function useJoinFlow(problemId) {
     startSubmission.reset()
   }
 
-  return { open, error, hasSubmission: Boolean(mySubmission), joining, join, confirm, close }
+  return { open, error, lookupFailed, hasSubmission: Boolean(mySubmission), joining, join, confirm, close }
 }
