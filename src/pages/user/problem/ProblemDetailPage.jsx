@@ -16,6 +16,12 @@ export default function ProblemDetailPage() {
   // 주소에서 문제 번호를 꺼낸다
   const { problemId } = useParams()
 
+  // 문제 번호가 바뀌면 key가 달라져 상세를 새로 만든다. 이전 문제의 확인 창과 찾은 풀이가 남지 않는다
+  return <ProblemDetail key={problemId} problemId={problemId} />
+}
+
+// 문제 하나의 상세. 문제 번호가 바뀔 때마다 새로 만들어진다
+function ProblemDetail({ problemId }) {
   // 서버에서 문제 상세를 불러온다. 주소의 문제 번호가 바뀌면 자동으로 다시 불러온다
   // - data: 받은 문제, isPending: 불러오는 중, isError: 실패, error: 실패 이유, refetch: 다시 불러오기
   const { data, isPending, isError, error, refetch } = useProblem(problemId)
