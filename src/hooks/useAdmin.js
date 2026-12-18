@@ -7,6 +7,10 @@ import {
   processAdminCompany,
   retryEvaluation,
   saveAdminPracticeProblem,
+  getAdminMembers,
+  changeAdminMemberStatus,
+  getAdminProblems,
+  changeAdminProblemHidden,
 } from '../api/adminAPI.js'
 
 // 인증 상태별 기업 목록. useAdminCompanies('PENDING')처럼 부른다
@@ -75,5 +79,42 @@ export function useSaveAdminPracticeProblem() {
     mutationFn: saveAdminPracticeProblem,
     // 목록과 상세를 모두 다시 받는다
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['admin', 'practice-problems'] }),
+  })
+}
+
+// 관리자용 회원 목록
+export function useAdminMembers() {
+  return useQuery({
+    queryKey: ['admin', 'members'],
+    queryFn: getAdminMembers,
+  })
+}
+
+// 회원 활성화·비활성화. mutate({ memberId, status, reason })로 부른다
+export function useChangeMemberStatus() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: changeAdminMemberStatus,
+    // 실패해도 목록을 다시 받는다. 다 받을 때까지 버튼이 잠기도록 Promise를 돌려줌
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['admin', 'members'] }),
+  })
+}
+
+// 관리자용 실무 문제 목록
+export function useAdminProblems() {
+  return useQuery({
+    queryKey: ['admin', 'problems'],
+    queryFn: getAdminProblems,
+  })
+}
+
+// 문제 숨김·해제. mutate({ problemId, hidden, reason })로 부른다
+export function useChangeProblemHidden() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: changeAdminProblemHidden,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['admin', 'problems'] }),
   })
 }

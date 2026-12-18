@@ -7,7 +7,7 @@ import { adminPracticeProblemPath } from '../../../constants/paths.js'
 import { DIFFICULTIES, DIFFICULTY_LABEL, PRACTICE_FIELDS } from '../../../constants/practice.js'
 import { useAdminPracticeProblems } from '../../../hooks/useAdmin.js'
 import PracticeStatusBadge from './components/PracticeStatusBadge.jsx'
-import FilterSelect from './components/FilterSelect.jsx'
+import FilterSelect from '../../../components/ui/FilterSelect.jsx'
 
 // 상태 탭. 전체는 status가 null
 const TABS = [

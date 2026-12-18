@@ -30,6 +30,7 @@ import CompanyApprovalPage from '../pages/admin/companies/CompanyApprovalPage.js
 import EvaluationPage from '../pages/admin/evaluations/EvaluationPage.jsx'
 import PracticeListPage from '../pages/admin/practice/PracticeListPage.jsx'
 import PracticeReviewPage from '../pages/admin/practice/PracticeReviewPage.jsx'
+import MemberPage from '../pages/admin/members/MemberPage.jsx'
 
 // 전체 화면 주소 모음
 export default function AppRoutes() {
@@ -123,7 +124,7 @@ export default function AppRoutes() {
             <Route path="evaluations" element={<EvaluationPage />} />
             <Route path="practice-problems" element={<PracticeListPage />} />
             <Route path="practice-problems/:practiceProblemId" element={<PracticeReviewPage />} />
-            <Route path="members" element={<AdminEmptyPage title="회원·문제" />} />
+            <Route path="members" element={<MemberPage />} />
             <Route path="reports" element={<AdminEmptyPage title="신고" />} />
             <Route path="stats" element={<AdminEmptyPage title="통계" />} />
           </Route>
