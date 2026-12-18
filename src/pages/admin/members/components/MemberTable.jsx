@@ -1,0 +1,95 @@
+import { useState } from 'react'
+import Badge from '../../../../components/ui/Badge.jsx'
+import Button from '../../../../components/ui/Button.jsx'
+import Message from '../../../../components/ui/Message.jsx'
+import { useAdminMembers } from '../../../../hooks/useAdmin.js'
+import { MEMBER_STATE, ROLE_LABEL, toMemberState } from '../utils/memberState.js'
+import MemberStatusDialog from './MemberStatusDialog.jsx'
+
+// 회원 목록. 검색어와 유형·상태로 걸러서 보여 준다 (빈 글자는 전체)
+export default function MemberTable({ keyword, role, state }) {
+  // 확인 창에 띄운 회원. 닫혀 있으면 null
+  const [target, setTarget] = useState(null)
+  const { data, isPending, isLoadingError, isRefetchError, refetch } = useAdminMembers()
+
+  // '#21'처럼 적어도 찾을 수 있게 #을 뺀다
+  const word = keyword.trim().replace('#', '')
+  const members =
+    data?.filter(
+      (member) =>
+        String(member.memberId).includes(word) &&
+        (!role || member.role === role) &&
+        (!state || toMemberState(member) === state),
+    ) ?? []
+
+  return (
+    <>
+      {isPending && <Message>불러오는 중이에요.</Message>}
+
+      {(isLoadingError || isRefetchError) && (
+        <Message>
+          회원 목록을 불러오지 못했어요.
+          <Button variant="outline" onClick={() => refetch()}>
+            다시 불러오기
+          </Button>
+        </Message>
+      )}
+
+      {data && members.length === 0 && (
+        <Message>{data.length === 0 ? '회원이 없어요.' : '조건에 맞는 회원이 없어요.'}</Message>
+      )}
+
+      {members.length > 0 && (
+        <div className="overflow-x-auto">
+          <table className="w-full whitespace-nowrap text-left text-[13.5px]">
+            <thead className="border-b border-line bg-canvas text-[12.5px] text-muted">
+              <tr>
+                <th className="px-3 py-2.5">회원 ID</th>
+                <th className="px-3 py-2.5">유형</th>
+                <th className="px-3 py-2.5">계정 상태</th>
+                <th className="px-3 py-2.5">가입일</th>
+                <th className="px-3 py-2.5">
+                  <span className="sr-only">상태 바꾸기</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {members.map((member) => {
+                const memberState = toMemberState(member)
+                const { label, style } = MEMBER_STATE[memberState]
+                const action = memberState === 'ACTIVE' ? '비활성화' : '활성화'
+
+                return (
+                  <tr key={member.memberId} className="border-b border-line">
+                    <td className="px-3 py-3 font-bold tabular-nums">#{member.memberId}</td>
+                    <td className="px-3 py-3">{ROLE_LABEL[member.role]}</td>
+                    <td className="px-3 py-3">
+                      <Badge className={style}>{label}</Badge>
+                    </td>
+                    <td className="px-3 py-3 tabular-nums">{member.createdAt.slice(5, 10)}</td>
+                    <td className="h-15 px-3 py-3 text-right">
+                      {/* 탈퇴한 계정은 관리자가 바꿀 수 없다 */}
+                      {memberState !== 'WITHDRAWN' && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className={memberState === 'ACTIVE' ? 'border-error/30! text-error!' : ''}
+                          aria-label={`회원 #${member.memberId} ${action}`}
+                          onClick={() => setTarget(member)}
+                        >
+                          {action}
+                        </Button>
+                      )}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {target && <MemberStatusDialog member={target} onClose={() => setTarget(null)} />}
+    </>
+  )
+}

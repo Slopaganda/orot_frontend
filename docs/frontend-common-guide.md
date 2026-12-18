@@ -134,6 +134,7 @@ src/
 │   │   ├── companies/         # 기업 승인
 │   │   ├── evaluations/       # 실패한 AI 평가
 │   │   ├── practice/          # 연습 문제 관리·검토
+│   │   ├── members/           # 회원·문제 관리
 │   │   └── empty/             # 아직 만들지 않은 화면
 │   ├── user/                  # 구직자(USER)
 │   │   ├── main/              # 메인. 로그인 없이 열린다
@@ -156,7 +157,7 @@ src/
 │       └── contact/           # 연락 요청 보내기 (예정)
 │
 ├── components/                # 여러 페이지가 같이 쓰는 것만
-│   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, StepBar,
+│   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, StepBar, Badge, FilterSelect,
 │   │   │                      # LoginButton, LogoutButton, ForbiddenView, ForbiddenBoundary 등
 │   │   └── auth/              # 로그인·회원가입 화면에서만 쓰는 것 (LoginForm, PasswordFields 등)
 │   └── layout/                # UserLayout, CorpLayout, AdminLayout, UserHeader, CorpHeader, AdminHeader, AuthSplitLayout
@@ -297,7 +298,7 @@ export function useProblems(params) {
 | `/admin/evaluations`             | 실패한 AI 평가                               | 관리자 | 있음 |
 | `/admin/practice-problems`       | 연습 문제 관리 (지금은 임시 데이터)          | 관리자 | 있음 |
 | `/admin/practice-problems/:practiceProblemId` | 연습 문제 검토·수정             | 관리자 | 있음 |
-| `/admin/members`                 | 회원 관리                                    | 관리자 | 임시 화면 |
+| `/admin/members`                 | 회원·문제 관리 (지금은 임시 데이터)          | 관리자 | 있음 |
 | `/admin/reports`                 | 신고 관리                                    | 관리자 | 임시 화면 |
 | `/admin/stats`                   | 서비스 통계                                  | 관리자 | 임시 화면 |
 
@@ -333,6 +334,8 @@ export function useProblems(params) {
 | `FieldLabel`    | 입력칸 위의 이름 줄               |
 | `EditorFrame`   | 여러 줄 글 입력칸의 틀            |
 | `ConfirmDialog` | 확인 창                           |
+| `Badge`         | 상태 알약 (색은 `className`으로 넘김) |
+| `FilterSelect`  | 목록 위의 걸러 보기 드롭다운      |
 | `Button`        | 버튼 (`primary`, `outline`, `text`)|
 | `TypingTitle`   | 타자 치듯 나타나는 제목           |
 | `Message`       | 로딩·에러·빈 목록 안내 칸         |
