@@ -6,7 +6,6 @@ import CorpLayout from '../components/layout/CorpLayout.jsx'
 import UserMainPage from '../pages/user/main/UserMainPage.jsx'
 import ProblemDetailPage from '../pages/user/problem/ProblemDetailPage.jsx'
 import ProblemListPage from '../pages/user/problem/ProblemListPage.jsx'
-import SubmissionEditPage from '../pages/user/submission/SubmissionEditPage.jsx'
 import CorpMainPage from '../pages/corp/main/CorpMainPage.jsx'
 import CompanyInfoPage from '../pages/corp/info/CompanyInfoPage.jsx'
 import ProblemFormPage from '../pages/corp/problem/ProblemFormPage.jsx'
@@ -25,6 +24,7 @@ import AdminLayout from '../components/layout/AdminLayout.jsx'
 import AdminEmptyPage from '../pages/admin/empty/AdminEmptyPage.jsx'
 import AdminLoginPage from '../pages/admin/login/AdminLoginPage.jsx'
 import { PATH } from '../constants/paths.js'
+import SubmissionSolvePage from '../pages/user/submission/SubmissionSolvePage.jsx'
 import CompanyApprovalPage from '../pages/admin/companies/CompanyApprovalPage.jsx'
 import EvaluationPage from '../pages/admin/evaluations/EvaluationPage.jsx'
 import PracticeListPage from '../pages/admin/practice/PracticeListPage.jsx'
@@ -65,11 +65,12 @@ export default function AppRoutes() {
 
       {/* 헤더가 없는 구직자 화면. 로그인한 구직자만 들어올 수 있다 */}
       <Route element={<RequireRole role="USER" />}>
+        {/* 풀이 작성 페이지 */}
         <Route
-          path="/submissions/:submissionId/edit"
+          path="/submissions/:submissionId/solve"
           element={
             <ForbiddenBoundary fullScreen>
-              <SubmissionEditPage />
+              <SubmissionSolvePage />
             </ForbiddenBoundary>
           }
         />

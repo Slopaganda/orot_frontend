@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { isCancel } from 'axios'
 import { FileText, X } from 'lucide-react'
 import { useDeleteAttachment, useUploadAttachment } from '../../../../hooks/useSubmission.js'
-import { errorMessage } from '../utils/errors.js'
+import { errorMessage } from '../../../../utils/apiError.js'
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024
 const MAX_FILE_COUNT = 5
