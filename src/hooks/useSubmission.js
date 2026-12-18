@@ -67,13 +67,12 @@ export function useStartSubmission() {
   return useMutation({ mutationFn: startSubmission })
 }
 
-// 참여 버튼. 취소하지 않은 내 풀이가 있으면 그 번호를, 없으면 새로 만든 풀이 번호를 돌려준다
-export function useJoinSubmission() {
+// 이 문제에 취소하지 않은 내 풀이를 찾는다. 있으면 그 풀이를, 없으면 null을 돌려준다.
+export function useFindMySubmission() {
   return useMutation({
     mutationFn: async (problemId) => {
       const { items } = await getMySubmissions({ problemId, size: 20 })
-      const mine = items.find((item) => item.status !== 'CANCELED')
-      return mine ? mine.submissionId : (await startSubmission(Number(problemId))).submissionId
+      return items.find((item) => item.status !== 'CANCELED') ?? null
     },
   })
 }
