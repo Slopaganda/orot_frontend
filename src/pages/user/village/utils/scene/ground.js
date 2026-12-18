@@ -49,5 +49,7 @@ export function createGround(landSize) {
   }
 
   // 끝은 안개에 가려서 보이지 않는다
-  return new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), material)
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), material)
+  ground.receiveShadow = true
+  return ground
 }
