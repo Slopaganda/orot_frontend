@@ -67,6 +67,17 @@ export function useStartSubmission() {
   return useMutation({ mutationFn: startSubmission })
 }
 
+// 참여 버튼. 취소하지 않은 내 풀이가 있으면 그 번호를, 없으면 새로 만든 풀이 번호를 돌려준다
+export function useJoinSubmission() {
+  return useMutation({
+    mutationFn: async (problemId) => {
+      const { items } = await getMySubmissions({ problemId, size: 20 })
+      const mine = items.find((item) => item.status !== 'CANCELED')
+      return mine ? mine.submissionId : (await startSubmission(Number(problemId))).submissionId
+    },
+  })
+}
+
 export function useSaveSubmission() {
   return useMutation({
     mutationFn: ({ submissionId, body }) => saveSubmission(submissionId, body),
