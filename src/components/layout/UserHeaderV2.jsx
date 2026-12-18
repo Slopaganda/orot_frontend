@@ -10,7 +10,6 @@ import useAuthStore from '../../stores/authStore.js'
 const MENUS = [
   { label: '기업 문제', to: PATH.PROBLEMS },
   { label: '연습 문제', to: PATH.PRACTICE },
-  { label: '육각형', to: PATH.HOME },
   { label: '내 공간', to: PATH.HOME },
 ]
 

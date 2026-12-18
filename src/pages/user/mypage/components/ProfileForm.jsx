@@ -1,9 +1,8 @@
 import { useState } from 'react'
-import { CircleAlert, Lock } from 'lucide-react'
-import Button from '../../../../components/ui/Button.jsx'
+import { CircleAlert } from 'lucide-react'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
-import Input from '../../../../components/ui/Input.jsx'
 import { useCheckNickname, useUpdateMyProfile } from '../../../../hooks/useUser.js'
+import { PRIMARY_BUTTON, SECONDARY_BUTTON } from '../../practice/utils/practiceStyle.js'
 
 // 서버 오류를 화면 문구로 바꾼다. 400은 서버 문구, 그 밖에는 기본 문구
 function getErrorMessage(error) {
@@ -56,75 +55,77 @@ export default function ProfileForm({ profile }) {
   }
 
   return (
-    <section className="mt-5 rounded-2xl border border-line bg-surface p-4 md:rounded-[18px] md:px-5.5 md:py-5">
-      <h2 className="mb-4 text-base font-extrabold">내 정보</h2>
-
-      <form onSubmit={handleSubmit} noValidate>
-        {/* 이메일: 가입할 때 정한 값이라 고칠 수 없다 */}
-        <p className="mb-2 text-[13px] font-bold text-label">이메일</p>
-        <p className="flex min-h-[46px] items-center justify-between rounded-[10px] border border-line bg-canvas px-3.5 text-[14.5px] text-muted">
-          <span className="min-w-0 truncate">{profile.email}</span>
-          <Lock aria-hidden="true" size={16} className="flex-none" />
+    <form onSubmit={handleSubmit} noValidate>
+      {/* 이메일: 가입할 때 정한 값이라 고칠 수 없다 */}
+      <div className="grid gap-x-6 gap-y-2 border-b border-ink/15 py-6 sm:grid-cols-[140px_1fr]">
+        <p className="text-[14.5px] font-semibold text-muted">이메일</p>
+        <p className="text-[16px] font-semibold break-all">
+          {profile.email}
           <span className="sr-only">(수정할 수 없어요)</span>
         </p>
+      </div>
 
-        <label htmlFor="profile-nickname" className="mb-2 mt-5 block text-[13px] font-bold text-label">
+      <div className="grid gap-x-6 gap-y-2 border-b border-ink/15 py-6 sm:grid-cols-[140px_1fr]">
+        <label htmlFor="profile-nickname" className="text-[14.5px] font-semibold text-muted sm:pt-3">
           닉네임
         </label>
-        <div className="flex gap-2">
-          <Input
-            id="profile-nickname"
-            autoComplete="nickname"
-            maxLength={20}
-            placeholder="2~20자"
-            value={nickname}
-            readOnly={update.isPending}
-            onChange={handleChange}
-            aria-describedby="profile-nickname-help"
-          />
-          <Button
-            onClick={() => check.mutate({ nickname: trimmed })}
-            disabled={!isChanged || !isValidLength || check.isPending || update.isPending}
-            variant="outline"
-            className="min-w-[112px] whitespace-nowrap"
-          >
-            중복 확인
-          </Button>
-        </div>
+        <div>
+          <div className="flex flex-wrap gap-2">
+            <input
+              id="profile-nickname"
+              autoComplete="nickname"
+              maxLength={20}
+              placeholder="2~20자"
+              value={nickname}
+              readOnly={update.isPending}
+              onChange={handleChange}
+              aria-describedby="profile-nickname-help"
+              className="min-h-11.5 w-full min-w-0 rounded-xl border border-ink/20 bg-surface px-3.5 text-[16px] font-semibold transition-colors outline-none placeholder:text-muted focus:border-ink focus:ring-3 focus:ring-ink/8 sm:w-auto sm:flex-1"
+            />
+            {/* 버튼은 닉네임을 고쳤을 때만 보인다 */}
+            {isChanged && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => check.mutate({ nickname: trimmed })}
+                  disabled={!isValidLength || check.isPending || update.isPending}
+                  className={`${SECONDARY_BUTTON} flex-1 sm:flex-none`}
+                >
+                  중복 확인
+                </button>
+                <button type="submit" disabled={!canSave} className={`${PRIMARY_BUTTON} flex-1 sm:flex-none`}>
+                  {update.isPending ? '저장하는 중' : '저장하기'}
+                </button>
+              </>
+            )}
+          </div>
 
-        {/* 입력칸 아래 안내: 확인 결과 > 확인 실패 > 길이 안내 순서로 하나만 보인다 */}
-        <div id="profile-nickname-help" className="mt-1.5 min-h-5 text-[12.5px] font-semibold">
-          {isChecked ? (
-            <p role="status" className={isAvailable ? 'text-success' : 'text-error'}>
-              {isAvailable ? '✓ 사용할 수 있는 닉네임이에요' : '이미 사용 중인 닉네임이에요'}
-            </p>
-          ) : check.isError ? (
-            <p role="alert" className="text-error">
-              {getErrorMessage(check.error)}
-            </p>
-          ) : (
-            isChanged && <p className="text-muted">2~20자로 적고 중복 확인을 눌러 주세요.</p>
+          {/* 입력칸 아래 안내: 저장 결과 > 확인 결과 > 확인 실패 > 길이 안내 순서로 하나만 보인다 */}
+          <div id="profile-nickname-help" className="text-[13.5px] font-semibold *:mt-2.5">
+            {update.isSuccess && !isChanged ? (
+              <p role="status" className="text-success">
+                닉네임을 바꿨어요.
+              </p>
+            ) : isChecked ? (
+              <p role="status" className={isAvailable ? 'text-success' : 'text-error'}>
+                {isAvailable ? '사용할 수 있는 닉네임이에요. 저장하기를 눌러 주세요.' : '이미 사용 중인 닉네임이에요.'}
+              </p>
+            ) : check.isError ? (
+              <p role="alert" className="text-error">
+                {getErrorMessage(check.error)}
+              </p>
+            ) : (
+              isChanged && <p className="text-muted">2~20자로 적고 중복 확인을 눌러 주세요.</p>
+            )}
+          </div>
+
+          {update.isError && (
+            <NoticeBox tone="error" icon={CircleAlert} role="alert" className="mt-3">
+              {getErrorMessage(update.error)}
+            </NoticeBox>
           )}
         </div>
-
-        {update.isError && (
-          <NoticeBox tone="error" icon={CircleAlert} role="alert" className="mt-3">
-            {getErrorMessage(update.error)}
-          </NoticeBox>
-        )}
-
-        <div className="mt-4 flex items-center justify-end gap-3">
-          {/* 저장 직후, 다시 고치기 전까지만 보인다 */}
-          {update.isSuccess && !isChanged && (
-            <p role="status" className="text-[13px] font-semibold text-success">
-              닉네임을 바꿨어요.
-            </p>
-          )}
-          <Button type="submit" disabled={!canSave}>
-            {update.isPending ? '저장하는 중' : '저장하기'}
-          </Button>
-        </div>
-      </form>
-    </section>
+      </div>
+    </form>
   )
 }

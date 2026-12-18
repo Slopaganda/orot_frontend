@@ -49,6 +49,7 @@ export default function AppRoutes() {
           <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
           <Route path="/practice/submissions" element={<PracticeHistoryPage />} />
           <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
+          <Route path="/mypage" element={<MyPage />} />
         </Route>
       </Route>
 
@@ -59,7 +60,6 @@ export default function AppRoutes() {
         {/* 로그인한 구직자만 들어올 수 있는 화면 */}
         <Route element={<RequireRole role="USER" />}>
           <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
-          <Route path="/mypage" element={<MyPage />} />
         </Route>
       </Route>
 
