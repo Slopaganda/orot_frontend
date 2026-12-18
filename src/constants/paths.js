@@ -26,6 +26,8 @@ export const PATH = {
   CORP_SIGNUP: '/corp/signup',
   // 기업 정보
   CORP_INFO: '/corp/info',
+  // 문제 출제 소개
+  CORP_PROBLEM: '/corp/problem',
   // 새 문제 출제
   CORP_PROBLEM_NEW: '/corp/problem/new',
 

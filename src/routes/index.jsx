@@ -9,6 +9,7 @@ import ProblemListPage from '../pages/user/problem/ProblemListPage.jsx'
 import CorpMainPage from '../pages/corp/main/CorpMainPage.jsx'
 import CompanyInfoPage from '../pages/corp/info/CompanyInfoPage.jsx'
 import ProblemFormPage from '../pages/corp/problem/ProblemFormPage.jsx'
+import ProblemIntroPage from '../pages/corp/problem/ProblemIntroPage.jsx'
 import UserLoginPage from '../pages/user/login/UserLoginPage.jsx'
 import CorpLoginPage from '../pages/corp/login/CorpLoginPage.jsx'
 import UserSignupPage from '../pages/user/signup/UserSignupPage.jsx'
@@ -87,6 +88,7 @@ export default function AppRoutes() {
           <Route element={<CorpLayout />}>
             <Route index element={<CorpMainPage />} />
             <Route path="info" element={<CompanyInfoPage />} />
+            <Route path="problem" element={<ProblemIntroPage />} />
           </Route>
 
           {/* 헤더가 없는 기업 화면 */}

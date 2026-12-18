@@ -50,8 +50,8 @@ export default function ProblemFormPage() {
     if (await saveIfChanged()) goStep(name)
   }
 
-  // 출제 화면을 나가면 기업 메인으로 이동한다
-  const exit = () => navigate(PATH.CORP_HOME)
+// 출제 화면을 나가면 문제 출제 소개 화면으로 이동한다
+  const exit = () => navigate(PATH.CORP_PROBLEM)
 
   // 1단계 [다음 →]: 저장하고 2단계로 간다
   const handleWriteNext = async () => {

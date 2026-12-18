@@ -6,7 +6,7 @@ import { PATH } from '../../constants/paths.js'
 // 기업 메뉴 목록
 const MENUS = [
   { label: '대시보드', to: PATH.CORP_HOME },
-  { label: '문제 출제', to: PATH.CORP_PROBLEM_NEW },
+  { label: '문제 출제', to: PATH.CORP_PROBLEM },
   { label: '기업 정보', to: PATH.CORP_INFO },
 ]
 
