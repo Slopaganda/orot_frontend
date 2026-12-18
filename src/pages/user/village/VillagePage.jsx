@@ -1,0 +1,50 @@
+import { LogOut } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { PATH } from '../../../constants/paths.js'
+import { useMyVillage } from '../../../hooks/useVillage.js'
+import VillageStatusCard from './components/VillageStatusCard.jsx'
+import { DARK_BUTTON, ICON_BUTTON, PANEL, VILLAGE_BACKDROP, VILLAGE_COLORS } from './utils/villageStyle.js'
+
+// 내 마을 (/village). 연습 문제로 받은 포인트와 레벨을 보여 준다
+// 사이트와 별개인 게임 화면이라 헤더 없이 화면 전체를 쓰고, 나가기 버튼으로 메인에 돌아간다
+export default function VillagePage() {
+  const { data: village, isPending, isError, refetch } = useMyVillage()
+
+  return (
+    <main
+      className="relative h-svh overflow-hidden font-sans text-[15px] font-medium break-keep text-(--text)"
+      style={{ ...VILLAGE_COLORS, background: VILLAGE_BACKDROP }}
+    >
+      <h1 className="sr-only">내 마을</h1>
+
+      {/* 불러오는 중 */}
+      {isPending && (
+        <p role="status" className="grid h-full place-items-center">
+          마을을 짓고 있어요
+        </p>
+      )}
+
+      {/* 불러오지 못했을 때. 받아 둔 마을이 있으면 다시 조회가 실패해도 그대로 보여 준다 */}
+      {isError && !village && (
+        <div className="grid h-full place-items-center px-5">
+          <div role="alert" className={`flex flex-col items-center gap-4 rounded-3xl px-8 py-7 text-center ${PANEL}`}>
+            <p className="font-[650]">마을을 불러오지 못했어요.</p>
+            <button type="button" onClick={() => refetch()} className={DARK_BUTTON}>
+              다시 불러오기
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 왼쪽 위: 내 상태. 누르면 펼쳐진다 */}
+      {village && <VillageStatusCard village={village} />}
+
+      {/* 오른쪽 위: 나가기. 글자 없이 그림만 보여 준다 */}
+      <div className={`absolute top-5 right-4 rounded-full p-1.25 md:top-[clamp(20px,4vh,44px)] md:right-[4vw] ${PANEL}`}>
+        <Link to={PATH.HOME} aria-label="마을에서 나가기" title="나가기" className={ICON_BUTTON}>
+          <LogOut aria-hidden="true" size={22} />
+        </Link>
+      </div>
+    </main>
+  )
+}
