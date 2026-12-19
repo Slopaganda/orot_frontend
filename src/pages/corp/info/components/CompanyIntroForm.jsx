@@ -30,9 +30,16 @@ export default function CompanyIntroForm({ company }) {
   // 저장 전 확인 창이 열려 있는지
   const [asking, setAsking] = useState(false)
 
+  // 확인 창을 열어 둔 사이 심사 중이 되면 창을 닫는다. 심사 중에는 확인 창이 쓰는 문구가 없다
+  if (underReview && asking) setAsking(false)
+
   // 확인 창에서 신청·수정을 누르면 창을 닫고 저장한다
   const handleConfirm = () => {
     setAsking(false)
+
+    // 확인 창을 열어 둔 사이 심사 중이 되었으면 보내지 않는다
+    if (underReview) return
+
     save.mutate({ industry, introduction })
   }
 
@@ -107,6 +114,7 @@ export default function CompanyIntroForm({ company }) {
 
       {/* 저장 확인 창: 저장 버튼을 누르면 상태에 맞는 문구로 먼저 묻는다 */}
       {asking &&
+        !underReview &&
         createPortal(
           <SaveConfirmDialog
             status={company.verificationStatus}
