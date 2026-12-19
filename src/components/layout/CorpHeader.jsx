@@ -5,7 +5,7 @@ import { useLogout } from '../../hooks/useAuth.js'
 
 // 기업 메뉴 목록. to가 없는 메뉴는 화면이 아직 없어서 누를 수 없다
 const MENUS = [
-  { label: '문제 관리', to: null },
+  { label: '문제 관리', to: PATH.CORP_PROBLEM },
   { label: '답안 검토', to: null },
   { label: '기업 정보', to: PATH.CORP_INFO },
 ]
