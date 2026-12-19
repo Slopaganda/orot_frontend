@@ -6,6 +6,8 @@
 | 번호 | 화면 | 파일 |
 |---|---|---|
 | 04 | 문제 관리 | 04-manage.html |
+| 04 | 문제 관리 · 태블릿 | 04-manage-tablet.html |
+| 04 | 문제 관리 · 모바일 | 04-manage-mobile.html |
 | 05 | 문제 관리 (문제 없음) | 05-manage-empty.html |
 | 06 | 문제 작성 | 06-write.html |
 | 07 | 문제 작성 (작성 후 · 미리보기) | 07-write-filled.html |

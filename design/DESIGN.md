@@ -31,6 +31,8 @@ design/
       ├─ 02-signup-1-email.html    ← 회원가입 1/2 · 회사 이메일 인증
       ├─ 03-signup-2-info.html     ← 회원가입 2/2 · 비밀번호 · 기업명 · 사업자등록번호 · 동의
       ├─ 04-manage.html            ← 문제 관리 (출제한 문제 표, 상태 · 마감 · 답안 수, 새 문제 작성하기)
+      ├─ 04-manage-tablet.html     ← 문제 관리 · 태블릿 (한 단, 배너 오른쪽 카드 숨김, 표 칸 폭 고정)
+      ├─ 04-manage-mobile.html     ← 문제 관리 · 모바일 (표가 카드로 쌓임, 위 메뉴는 숨김)
       ├─ 05-manage-empty.html      ← 문제 관리 (출제한 문제가 없을 때)
       ├─ 06-write.html             ← 문제 출제 1/3 · 문제 작성 (빈 상태)
       ├─ 07-write-filled.html      ← 문제 출제 1/3 · 문제 작성 (작성 후 미리보기)
