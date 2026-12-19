@@ -27,7 +27,7 @@ const SAMPLE_CARDS = [
     title: 'CI/CD 배포 지연 병목 진단',
     meta: 'D-2 · 비공개 60분 · 참여 34명',
     tags: ['Docker', 'BuildKit'],
-    position: 'top-37.5 left-22 z-10 -rotate-1 shadow-[0_40px_80px] shadow-point/30',
+    position: 'top-37.5 left-22 z-10 -rotate-1 shadow-[0_40px_80px] shadow-blue-ink/30',
   },
   {
     badge: '마감',
@@ -44,7 +44,7 @@ const fieldColor = (name) => FIELDS.find((field) => field.name === name)?.color
 
 function SampleCard({ badge, field, title, meta, tags, position }) {
   return (
-    <div className={`absolute w-95 rounded-[26px] bg-surface p-6 shadow-[0_30px_60px] shadow-point/20 ring-1 ring-surface ${position}`}>
+    <div className={`absolute w-95 rounded-[26px] bg-surface p-6 shadow-[0_30px_60px] shadow-blue-ink/20 ring-1 ring-surface ${position}`}>
       <div className="flex gap-1.5">
         <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 text-xs font-bold text-label">{badge}</span>
         <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${fieldColor(field)}`}>{field}</span>
@@ -63,7 +63,7 @@ function SampleCard({ badge, field, title, meta, tags, position }) {
 }
 
 // 문제 출제 소개. 출제를 시작하기 전에 순서를 알려 주고, 새 문제 작성으로 보낸다
-export default function ProblemIntroPage() {
+export default function ProblemListPage() {
   const navigate = useNavigate()
 
   return (
@@ -98,7 +98,7 @@ export default function ProblemIntroPage() {
         <ol className="mt-12 flex flex-wrap gap-2.5">
           {STEPS.map(({ title, desc }, index) => (
             <li key={title} className="flex items-center gap-2.5 rounded-[18px] bg-surface/70 py-3 pr-4 pl-3 ring-1 ring-surface">
-              <span className="flex size-7.5 flex-none items-center justify-center rounded-full bg-point-light text-[13px] font-extrabold text-point">
+              <span className="flex size-7.5 flex-none items-center justify-center rounded-full bg-blue-bg text-[13px] font-extrabold text-blue-ink">
                 {index + 1}
               </span>
               <div>
@@ -112,7 +112,7 @@ export default function ProblemIntroPage() {
 
       {/* 꾸밈이라 PC에서만 보여 준다 */}
       <div aria-hidden="true" className="relative hidden h-130 lg:block">
-        <span className="absolute top-2.5 left-10 size-4.5 rounded-full bg-point-line" />
+        <span className="absolute top-2.5 left-10 size-4.5 rounded-full bg-blue-line" />
         <span className="absolute top-30 right-10 size-3 rounded-full bg-job-data-line" />
         <span className="absolute bottom-10 left-7.5 size-5.5 rounded-full bg-job-frontend-line" />
         {SAMPLE_CARDS.map((card) => (

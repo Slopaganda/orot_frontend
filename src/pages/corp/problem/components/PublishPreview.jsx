@@ -1,12 +1,11 @@
-import { Clock, ImageIcon, Lock } from 'lucide-react'
+import { ImageIcon, Lock } from 'lucide-react'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
-import { toDeadlineText } from '../../../../utils/date.js'
 
 // 3단계 ③: 참여자의 문제 목록에서 어떻게 보이는지 미리 보여 준다
 // - form: 모든 단계의 입력값. 여기서는 title, fieldNames, tags, settings만 보여 준다
 export default function PublishPreview({ form }) {
   const { title, fieldNames, tags, settings } = form
-  const { visibility, deadlineDate, deadlineTime } = settings
+  const { visibility } = settings
 
   return (
     <>
@@ -30,22 +29,18 @@ export default function PublishPreview({ form }) {
             </div>
           )}
         </div>
-        {/* 아래: 기업명, 제목, 태그, 마감일 */}
+        {/* 아래: 기업명, 제목, 태그. 마감일은 왼쪽 마스코트 말풍선에 보여 준다 */}
         <div className="p-3.5">
           {/* 기업명은 아직 폼에 없어서 임시로 적는다 */}
           <p className="text-xs font-bold text-muted">내 기업</p>
           <h3 className="mt-1 line-clamp-2 text-sm font-extrabold">{title}</h3>
-          <ul className="mt-3 mb-3.5 flex gap-1.5 overflow-hidden py-px">
+          <ul className="mt-3 flex gap-1.5 overflow-hidden py-px">
             {tags.slice(0, 3).map((tag) => (
               <li key={tag} className="shrink-0 rounded-full bg-canvas px-2.75 py-1 text-xs font-bold text-label ring-1 ring-line">
                 #{tag}
               </li>
             ))}
           </ul>
-          <p className="inline-flex w-full items-center gap-1.5 border-t border-line pt-3 text-xs font-semibold text-muted">
-            <Clock size={14} aria-hidden="true" />
-            {deadlineDate ? toDeadlineText(new Date(`${deadlineDate}T${deadlineTime}:00`)) : '마감일 미정'}
-          </p>
         </div>
       </article>
     </>

@@ -4,11 +4,10 @@ import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import AnalyzingCards from '../components/AnalyzingCards.jsx'
 import FieldPicker from '../components/FieldPicker.jsx'
-import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 import PublishPreview from '../components/PublishPreview.jsx'
 import ReviewCard from '../components/ReviewCard.jsx'
 import TagEditor from '../components/TagEditor.jsx'
-import { parseDate, toDday } from '../../../../utils/date.js'
+import { toDeadlineText } from '../../../../utils/date.js'
 import { isPastDeadline } from '../utils/problemForm.js'
 
 // AI 분석 화면을 최소한 보여 주는 시간(ms). 답이 더 빨리 와도 이만큼은 기다린다
@@ -95,10 +94,10 @@ export default function ReviewStep({ form, onChange, onSave, onMove, onPublish, 
           visual={
             <div className="mt-auto flex flex-col items-center gap-1.5">
               <img src={analyzingImage} alt="" className="w-full max-w-[290px]" />
-              <p className="flex items-center gap-2 whitespace-nowrap rounded-full border border-point-line bg-surface px-2.5 py-1 text-[11px] font-bold text-point">
+              <p className="flex items-center gap-2 whitespace-nowrap rounded-full border border-blue-line bg-surface px-2.5 py-1 text-[11px] font-bold text-blue-ink">
                 <span aria-hidden="true" className="relative flex h-2 w-2">
-                  {loading && <span className="absolute inset-0 rounded-full bg-point motion-safe:animate-ping" />}
-                  <span className="relative h-2 w-2 rounded-full bg-point" />
+                  {loading && <span className="absolute inset-0 rounded-full bg-blue-ink motion-safe:animate-ping" />}
+                  <span className="relative h-2 w-2 rounded-full bg-blue-ink" />
                 </span>
                 {loading ? '가장 적합한 문제 분야와 기술 태그를 추출하는 중이에요' : failed ? analyzeError : '다음 단계에서 분야를 확인해 주세요'}
               </p>
@@ -152,7 +151,7 @@ export default function ReviewStep({ form, onChange, onSave, onMove, onPublish, 
           {...common}
           chip="게시 전 확인"
           title={'문제를 게시하기 전에\n마지막으로 확인해 주세요'}
-          bubble={deadlineDate && `마감 ${toDday(parseDate(deadlineDate))}`}
+          bubble={deadlineDate && toDeadlineText(new Date(`${deadlineDate}T${deadlineTime}:00`))}
           onPrev={() => goView('tag')}
           nextLabel={publishing ? '게시 중...' : '게시하기'}
           onNext={publish}
@@ -160,7 +159,7 @@ export default function ReviewStep({ form, onChange, onSave, onMove, onPublish, 
         >
           <PublishPreview form={form} />
 
-          {missing.length > 0 && <p className="mt-3 text-[13px] font-semibold text-rust">아직 필요해요: {missing.join(', ')}</p>}
+          {missing.length > 0 && <p className="mt-3 text-[13px] font-semibold text-orange-ink">아직 필요해요: {missing.join(', ')}</p>}
           <div className="flex gap-2">
             {missingWrite.length > 0 && (
               <Button variant="text" size="sm" onClick={() => onMove('write')} disabled={busy}>
@@ -173,7 +172,6 @@ export default function ReviewStep({ form, onChange, onSave, onMove, onPublish, 
               </Button>
             )}
           </div>
-          <NoticeBox className="mt-3">게시하면 문제 내용과 평가 기준을 수정할 수 없어요.</NoticeBox>
         </ReviewCard>
       )}
 

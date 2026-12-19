@@ -58,16 +58,16 @@ function ResultCard({ title, lines, passed, first = false }) {
         className="absolute -left-[26px] top-0 h-1/2 w-6 rounded-bl-xl border-b-2 border-l-2 border-line"
       />
       <div
-        className={`flex items-center gap-2.5 rounded-xl border bg-surface px-[13px] py-[11px] ${passed ? 'border-success/30' : 'border-line'}`}
+        className={`flex items-center gap-2.5 rounded-xl border bg-surface px-[13px] py-[11px] ${passed ? 'border-green-line' : 'border-line'}`}
       >
         {/* 충족은 체크, 미충족은 빼기 표시 */}
         {passed ? (
-          <CircleCheckBig aria-hidden="true" size={20} className="flex-none text-success" />
+          <CircleCheckBig aria-hidden="true" size={20} className="flex-none text-green-ink" />
         ) : (
           <CircleMinus aria-hidden="true" size={20} className="flex-none text-muted/60" />
         )}
         <div className="min-w-0">
-          <b className={`block text-[13.5px] ${passed ? 'text-success' : 'text-muted'}`}>{title}</b>
+          <b className={`block text-[13.5px] ${passed ? 'text-green-ink' : 'text-muted'}`}>{title}</b>
           <p className="mt-0.5 text-[12.5px] leading-normal text-ink">
             <Lines lines={lines} />
           </p>
@@ -99,10 +99,10 @@ export default function CriteriaFlow() {
 
         {/* 3단계: 지금 쓰는 기준이 쓰이는 곳이라 파란 점선 상자가 깜빡이며 강조 */}
         <Step number={3} active>
-          <div className="animate-point-pulse rounded-[14px] border-[1.5px] border-dashed border-point-line bg-point-light px-[13px] pb-3 pt-[11px]">
+          <div className="animate-blue-pulse rounded-[14px] border-[1.5px] border-dashed border-blue-line bg-blue-bg px-[13px] pb-3 pt-[11px]">
             <div className="flex items-center gap-1.5">
               <b className="text-[14.5px]">AI 1차 평가</b>
-              <span className="ml-auto rounded-full bg-surface px-2 py-[3px] text-[11px] font-extrabold text-point">
+              <span className="ml-auto rounded-full bg-surface px-2 py-[3px] text-[11px] font-extrabold text-blue-ink">
                 이 기준이 쓰여요
               </span>
             </div>

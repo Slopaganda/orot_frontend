@@ -2,9 +2,9 @@ import { Lightbulb } from 'lucide-react'
 
 // 상자 색
 const TONES = {
-  notice: 'border-notice-line bg-notice text-notice-ink',
-  success: 'border-success/30 bg-[color-mix(in_srgb,var(--color-success)_10%,var(--color-surface))] text-success',
-  error: 'border-error/30 bg-[color-mix(in_srgb,var(--color-error)_8%,var(--color-surface))] text-error',
+  notice: 'border-yellow-line bg-yellow-bg text-yellow-ink',
+  success: 'border-green-line bg-green-bg text-green-ink',
+  error: 'border-red-line bg-red-bg text-red-ink',
 }
 
 // 상자 크기

@@ -1,12 +1,12 @@
 // 알약 색 목록. 색을 늘리려면 한 줄 추가한다
 const TONES = {
-  success: 'bg-success/10 text-success',
-  muted: 'bg-muted/10 text-muted',
-  rust: 'bg-rust/10 text-rust',
+  green: 'bg-green-bg text-green-ink',
+  gray: 'bg-gray-bg text-gray-ink',
+  orange: 'bg-orange-bg text-orange-ink',
 }
 
 // 항목 이름 줄. id는 연결할 입력칸의 id(없으면 생략), title은 이름, text는 알약 문구, tone은 알약 색
-export default function FieldLabel({ id, title, text, tone = 'muted' }) {
+export default function FieldLabel({ id, title, text, tone = 'gray' }) {
   return (
     <div className="mb-2.5 flex items-center gap-2">
       {/* 이름. 누르면 id가 같은 입력칸에 커서가 간다 */}

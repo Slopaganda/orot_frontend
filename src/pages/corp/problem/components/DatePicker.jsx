@@ -21,7 +21,7 @@ export default function DatePicker({ value, onChange }) {
         startMonth={new Date()}
         // 일요일은 주황색
         modifiers={{ sunday: { dayOfWeek: [0] } }}
-        modifiersClassNames={{ sunday: 'text-rust' }}
+        modifiersClassNames={{ sunday: 'text-orange-ink' }}
         // 이동 화살표는 ‹ › 글자
         components={{ Chevron: ({ orientation }) => <span>{orientation === 'left' ? '‹' : '›'}</span> }}
         classNames={{
@@ -32,7 +32,7 @@ export default function DatePicker({ value, onChange }) {
           button_previous: 'w-5 cursor-pointer text-center aria-disabled:cursor-default aria-disabled:text-muted/40',
           button_next: 'w-5 cursor-pointer text-center aria-disabled:cursor-default aria-disabled:text-muted/40',
           month_grid: '-mx-[3px] w-[calc(100%+6px)] table-fixed border-separate border-spacing-[3px]',
-          weekday: 'py-1.5 text-[11.5px] font-bold text-muted first:text-rust',
+          weekday: 'py-1.5 text-[11.5px] font-bold text-muted first:text-orange-ink',
           // group: 칸의 상태(선택·오늘·지난 날)에 따라 안쪽 버튼 모양이 바뀐다
           day: 'group p-0 text-center',
           day_button:

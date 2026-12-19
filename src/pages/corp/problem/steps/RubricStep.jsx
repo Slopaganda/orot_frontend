@@ -32,7 +32,7 @@ export default function RubricStep({ form, onChange, onPrev, onNext, canNext, sa
         <div className="min-h-0 flex-1 overflow-auto rounded-[20px] bg-canvas p-5.5">
           <div className="flex min-h-full flex-col rounded-[18px] border border-line bg-surface px-7.5 py-5.5">
             {/* 요구 사항: 마크다운 편집기를 정하기 전까지 일반 입력칸 */}
-            <FieldLabel id="problem-requirement" title="요구 사항" text="참여자에게 보여요" tone="success" />
+            <FieldLabel id="problem-requirement" title="요구 사항" text="참여자에게 보여요" tone="green" />
             <EditorFrame
               id="problem-requirement"
               value={requirement}
@@ -48,7 +48,7 @@ export default function RubricStep({ form, onChange, onPrev, onNext, canNext, sa
 
             {/* 평가 기준: 남는 높이를 요구 사항 칸과 반씩 나눈다 */}
             <div className="mt-5.5 flex flex-1 flex-col">
-              <FieldLabel id="problem-criteria" title="평가 기준" text="참여자에게 안 보여요" />
+              <FieldLabel id="problem-criteria" title="평가 기준" text="AI 평가에 쓰여요" tone="green" />
               {/* 도구 줄의 가이드 버튼은 비어 있을 때만 눌린다(쓴 내용이 지워지지 않게) */}
               <EditorFrame
                 id="problem-criteria"
