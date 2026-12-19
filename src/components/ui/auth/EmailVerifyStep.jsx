@@ -122,7 +122,7 @@ export default function EmailVerifyStep({ emailLabel, email, onEmailChange, emai
         </p>
       )}
       {isWaiting && !sendCode.isError && (
-        <p className="mt-2 text-[12.5px] font-semibold text-success">✓ 인증번호를 보냈어요 · {sentTo}</p>
+        <p className="mt-2 text-[12.5px] font-semibold text-green-ink">✓ 인증번호를 보냈어요 · {sentTo}</p>
       )}
 
       {isWaiting && (
@@ -171,7 +171,7 @@ export default function EmailVerifyStep({ emailLabel, email, onEmailChange, emai
       )}
 
       {isVerified && (
-        <p role="status" className="mt-4 rounded-xl bg-success/10 px-4 py-3.5 text-sm font-bold text-success">
+        <p role="status" className="mt-4 rounded-xl bg-green-bg px-4 py-3.5 text-sm font-bold text-green-ink">
           ✓ 이메일 인증이 완료됐어요
         </p>
       )}

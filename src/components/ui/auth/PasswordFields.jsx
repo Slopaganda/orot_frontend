@@ -41,7 +41,7 @@ export default function PasswordFields({ password, passwordConfirm, onPasswordCh
 
       <div id="signup-password-help" aria-live="polite" className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
         {passwordConfirm !== '' && (
-          <p className={`font-bold ${isMatch ? 'text-success' : 'text-error'}`}>
+          <p className={`font-bold ${isMatch ? 'text-green-ink' : 'text-error'}`}>
             {isMatch ? '✓ 비밀번호가 일치해요' : '비밀번호가 일치하지 않아요'}
           </p>
         )}
