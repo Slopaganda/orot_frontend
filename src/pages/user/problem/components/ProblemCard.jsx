@@ -70,7 +70,7 @@ export default function ProblemCard({ problem }) {
         </div>
       </Link>
       {canBookmark && (
-        <BookmarkButton problemId={problemId} initialBookmarked={bookmarked} className="absolute top-3 right-3" />
+        <BookmarkButton problemId={problemId} bookmarked={bookmarked} className="absolute top-3 right-3" />
       )}
     </div>
   )

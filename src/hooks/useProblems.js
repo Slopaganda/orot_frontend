@@ -1,4 +1,4 @@
-import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { addBookmark, analyzeProblem, createProblem, getMyProblem, getMyProblems, getProblem, getProblems, publishProblem, removeBookmark, updateProblem } from '../api/problemAPI.js'
 import useAuthStore from '../stores/authStore.js'
 
@@ -82,7 +82,11 @@ export function useProblem(problemId) {
 
 // 관심 문제 담기·해제. mutate({ problemId, bookmarked })로 부른다
 export function useToggleBookmark() {
+  const queryClient = useQueryClient()
+
   return useMutation({
     mutationFn: ({ problemId, bookmarked }) => (bookmarked ? removeBookmark(problemId) : addBookmark(problemId)),
+    // 담은 문제가 바뀌었으니 문제 목록을 다시 불러온다. 관심 문제만 보기의 카드와 개수도 따라 바뀐다
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['problems'] }),
   })
 }
