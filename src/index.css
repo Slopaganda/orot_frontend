@@ -59,6 +59,37 @@
   --color-job-security-bg: #EDEEF0;
   --color-job-security-ink: #333D4C;
   --color-job-security-line: #CBCFD5;
+
+  /* ===== 기업 디자인 색 ===== */
+
+  /* 남색: 주 버튼, 로그아웃, 페이지 번호, 선택 */
+  --color-corp-navy: #10142F;
+  --color-corp-navy-hover: #2C2A70;
+  --color-corp-navy-soft: #E8EAF2;
+
+  /* 글자와 면 */
+  --color-corp-canvas: #F6F7F9;
+  --color-corp-text-4: #8A929B;
+  --color-corp-placeholder: #A3AAB3;
+  --color-corp-soft: #F1F3F6;
+  --color-corp-divider: #EFF1F4;
+
+  /* 상태: 모집 중(초록), 모집 마감(파랑), 주의 배경 */
+  --color-corp-green: #13794A;
+  --color-corp-green-bg: #E6F6EE;
+  --color-corp-green-dot: #1FA463;
+  --color-corp-blue: #1D5BBF;
+  --color-corp-blue-bg: #E6F0FD;
+  --color-corp-warning-bg: #FCEEE6;
+
+  /* 역할을 아직 정하지 않은 색 (디자인에서 10번 이상 쓰임). 이름은 값으로 두고, 화면을 고치며 정리한다 */
+  --color-corp-d9e2f6: #D9E2F6;
+  --color-corp-e3e7ef: #E3E7EF;
+  --color-corp-b4bcc9: #B4BCC9;
+  --color-corp-f3f4fa: #F3F4FA;
+  --color-corp-ecedf0: #ECEDF0;
+  --color-corp-c3c6e9: #C3C6E9;
+  --color-corp-8a3a18: #8A3A18;
 }
 
 :root {

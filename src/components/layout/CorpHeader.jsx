@@ -1,47 +1,70 @@
 import { Link, NavLink } from 'react-router-dom'
-import LoginButton from '../ui/LoginButton.jsx'
-import LogoutButton from '../ui/LogoutButton.jsx'
+import logo from '../../assets/orot-logo.svg'
 import { PATH } from '../../constants/paths.js'
+import { useLogout } from '../../hooks/useAuth.js'
 
-// 기업 메뉴 목록
+// 기업 메뉴 목록. to가 없는 메뉴는 화면이 아직 없어서 누를 수 없다
 const MENUS = [
-  { label: '대시보드', to: PATH.CORP_HOME },
-  { label: '문제 출제', to: PATH.CORP_PROBLEM },
+  { label: '문제 관리', to: null },
+  { label: '답안 검토', to: null },
   { label: '기업 정보', to: PATH.CORP_INFO },
 ]
 
+// 메뉴 글자의 공통 모양. 지금 화면의 메뉴는 남색 밑줄이 붙는다
+const MENU_BASE = 'border-b-2 py-1.5 text-base font-bold'
+
 // 기업 화면 위쪽의 로고, 메뉴, 로그아웃
 export default function CorpHeader() {
+  // 로그아웃 요청. 성공하면 useLogout이 랜딩으로 새로 열어 준다
+  const logout = useLogout()
+
   return (
-    <header className="sticky top-0 z-30 bg-surface/50 px-4.5 pt-4 pb-3 backdrop-blur-md md:px-6 md:pt-5.5 lg:px-8">
-      <div className="mx-auto grid max-w-340 grid-cols-[1fr_auto_1fr] items-center">
-        <Link to={PATH.CORP_HOME} className="flex items-center gap-2 text-lg font-extrabold">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs font-black text-surface">O</span>
-          Orot
+    <header className="h-22">
+      <div className="mx-auto grid h-full max-w-300 grid-cols-[1fr_auto] items-center gap-6 px-5 md:grid-cols-[1fr_auto_1fr]">
+        {/* 왼쪽: 로고. 누르면 기업 홈으로 간다 */}
+        <Link to={PATH.CORP_HOME} aria-label="Orot 기업 홈" className="justify-self-start">
+          <img src={logo} alt="" className="h-7.5 w-auto max-w-none" />
         </Link>
 
-        {/* 모바일에서는 메뉴를 숨기고 로고와 로그아웃만 보인다 */}
-        <nav aria-label="주 메뉴" className="hidden gap-0.5 rounded-full border border-surface bg-surface/60 p-1.25 shadow-md backdrop-blur-lg md:flex">
-          {MENUS.map(({ label, to }) => (
-            <NavLink
-              key={label}
-              to={to}
-              end
-              className={({ isActive }) =>
-                `flex h-9.5 items-center justify-center rounded-full px-3.25 text-[13.5px] lg:h-10 lg:min-w-23 lg:px-4 lg:text-sm ${
-                  isActive ? 'bg-surface font-extrabold text-ink shadow-sm' : 'font-semibold text-muted hover:text-ink'
-                }`
-              }
-            >
-              {label}
-            </NavLink>
-          ))}
+        {/* 가운데: 메뉴. 모바일에서는 숨기고 로고와 로그아웃만 보인다 */}
+        <nav aria-label="기업 메뉴" className="hidden gap-10 md:flex">
+          {MENUS.map(({ label, to }) =>
+            to ? (
+              <NavLink
+                key={label}
+                to={to}
+                end
+                className={({ isActive }) =>
+                  `${MENU_BASE} ${isActive ? 'border-corp-navy text-corp-navy' : 'border-transparent text-muted hover:text-ink'}`
+                }
+              >
+                {label}
+              </NavLink>
+            ) : (
+              // 화면이 아직 없는 메뉴: 눌러도 이동하지 않는다
+              <span key={label} aria-disabled="true" className={`${MENU_BASE} cursor-default border-transparent text-corp-text-4`}>
+                {label}
+              </span>
+            ),
+          )}
         </nav>
 
-        {/* 오른쪽 끝: 임시 로그인·로그아웃. 알림·마이페이지 자리가 정해지면 함께 옮긴다 */}
-        <div className="col-start-3 justify-self-end">
-          <LoginButton loginPath={PATH.CORP_LOGIN} />
-          <LogoutButton />
+        {/* 오른쪽: 로그아웃. 실패하면 안내가 버튼 왼쪽에 보인다 */}
+        <div className="col-start-2 flex items-center gap-3 justify-self-end md:col-start-3">
+          {logout.isError && (
+            <p role="alert" className="break-keep text-right text-[13px] font-semibold text-error">
+              로그아웃 하지 못했어요. 잠시 후 다시 시도해 주세요.
+            </p>
+          )}
+
+          <button
+            type="button"
+            onClick={() => logout.mutate()}
+            disabled={logout.isPending}
+            className="inline-flex min-h-11 flex-none cursor-pointer items-center rounded-full bg-corp-navy px-6.5 text-[15px] font-extrabold text-surface hover:bg-corp-navy-hover disabled:cursor-default disabled:opacity-50"
+          >
+            {logout.isPending ? '로그아웃 중...' : '로그아웃'}
+          </button>
         </div>
       </div>
     </header>
