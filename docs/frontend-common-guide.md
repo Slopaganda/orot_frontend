@@ -211,7 +211,7 @@ src/
 ```js
 // src/api/problemAPI.js (예시)
 export async function getProblems(params) {
-  const { data } = await axiosInstance.get("/api/problems", { params });
+  const { data } = await axiosInstance.get("/api/problems/user", { params });
   return data;
 }
 
