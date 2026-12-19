@@ -45,7 +45,7 @@ export default function CompanyIntroForm({ company }) {
     <div className="flex flex-col gap-3.5">
       {/* 산업 분야: 한 줄 입력칸과 글자 수 */}
       <section className="rounded-2xl border border-line bg-surface p-4 md:rounded-[18px] md:px-5.5 md:py-5">
-        <FieldLabel id="company-industry" title="산업 분야" text="산업 분야는 필수 입력이에요" tone="rust" />
+        <FieldLabel id="company-industry" title="산업 분야" text="산업 분야는 필수 입력이에요" tone="orange" />
         <input
           id="company-industry"
           type="text"
@@ -68,7 +68,7 @@ export default function CompanyIntroForm({ company }) {
 
       {/* 기업 소개: 여러 줄 입력칸과 글자 수 */}
       <section className="rounded-2xl border border-line bg-surface p-4 md:rounded-[18px] md:px-5.5 md:py-5">
-        <FieldLabel id="company-introduction" title="기업 소개" text="기업 소개는 필수 입력이에요" tone="rust" />
+        <FieldLabel id="company-introduction" title="기업 소개" text="기업 소개는 필수 입력이에요" tone="orange" />
         <textarea
           id="company-introduction"
           required

@@ -15,7 +15,7 @@ export default function CompanyBasicInfo({ company }) {
     <section className="rounded-2xl border border-line bg-surface p-4 md:rounded-[18px] md:px-5.5 md:py-5">
       <div className="mb-3 flex items-center gap-2">
         <h2 className="text-base font-extrabold">기업 정보</h2>
-        <span className="inline-flex items-center gap-1.25 rounded-full bg-point-light px-2.5 py-1 text-xs font-extrabold text-point ring-1 ring-point-line ring-inset">
+        <span className="inline-flex items-center gap-1.25 rounded-full bg-blue-bg px-2.5 py-1 text-xs font-extrabold text-blue-ink ring-1 ring-blue-line ring-inset">
           <Lock aria-hidden="true" size={12} />
           가입 정보 · 수정 불가
         </span>
