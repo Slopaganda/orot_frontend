@@ -43,7 +43,7 @@ export default function CompanyInfoPage() {
       {/* 다시 조회에 실패하면 지우지 않고 숨긴다. 지우면 적던 글이 날아간다 */}
       {data && (
         <div className={isRefetchError ? 'hidden' : undefined}>
-          <VerificationBand status={data.verificationStatus} />
+          <VerificationBand status={data.verificationStatus} reason={data.processedReason} />
           <div className="mt-3.5 grid items-start gap-4 md:mt-4.5 lg:gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
             <CompanyProfileCard company={data} />
             <CompanyTabs company={data} />

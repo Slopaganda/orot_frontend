@@ -11,12 +11,14 @@ const BANDS = {
 
 // 화면 위에 인증 상태를 알리는 띠
 // - status: 'NOT_REQUESTED' | 'PENDING' | 'APPROVED' | 'REJECTED'
-export default function VerificationBand({ status }) {
+// - reason: 관리자가 남긴 사유. 반려되었을 때만 문구 아래에 보여 준다
+export default function VerificationBand({ status, reason }) {
   const { tone, icon, text } = BANDS[status]
 
   return (
     <NoticeBox role="status" tone={tone} size="lg" icon={icon}>
-      {text}
+      <p>{text}</p>
+      {status === 'REJECTED' && reason && <p className="font-semibold whitespace-pre-line">반려 사유: {reason}</p>}
     </NoticeBox>
   )
 }
