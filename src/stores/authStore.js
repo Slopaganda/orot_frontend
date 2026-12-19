@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { setAccessTokenGetter, setAuthHandlers } from '../axios/axiosInstance.js'
 import queryClient from '../queryClient.js'
+import { getTokenSubject } from '../utils/jwt.js'
 
 // 로그인 정보가 새로고침하면 사라지므로 localStorage보다 안전함
 const useAuthStore = create((set) => ({
@@ -26,9 +27,20 @@ const useAuthStore = create((set) => ({
 // axios가 요청을 보낼 때마다 여기서 토큰을 꺼내 씀
 setAccessTokenGetter(() => useAuthStore.getState().accessToken)
 
-// 토큰 재발급 결과를 로그인 정보에 반영함
+// 재발급에 성공했을 때와 로그인이 만료됐을 때 할 일을 axios에 연결함
 setAuthHandlers({
-  onReissue: (data) => useAuthStore.getState().setAuth(data),
+  // 토큰 재발급 결과를 로그인 정보에 반영함
+  onReissue: (data) => {
+    // 이전 토큰과 새 토큰의 계정이 다른지 본다. 다른 탭에서 다른 계정으로 로그인하면 다르다
+    const { accessToken, setAuth } = useAuthStore.getState()
+    const isOtherAccount = accessToken && getTokenSubject(accessToken) !== getTokenSubject(data.accessToken)
+
+    // 새 토큰을 먼저 저장한다. 다시 불러오는 조회가 새 계정으로 나간다
+    setAuth(data)
+
+    // 계정이 다르면 이전 계정의 조회 결과를 지우고 다시 불러온다
+    if (isOtherAccount) void queryClient.resetQueries()
+  },
   // 로그인이 만료되면 로그인 정보와 이전 계정의 조회 결과를 비운다.
   onExpire: () => {
     // 로그인했던 사람의 토큰. 처음부터 로그인하지 않은 방문자는 없다
