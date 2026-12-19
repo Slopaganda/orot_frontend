@@ -30,18 +30,20 @@ design/
       ├─ 01-login.html             ← 로그인
       ├─ 02-signup-1-email.html    ← 회원가입 1/2 · 회사 이메일 인증
       ├─ 03-signup-2-info.html     ← 회원가입 2/2 · 비밀번호 · 기업명 · 사업자등록번호 · 동의
-      ├─ 04-problem-intro.html     ← 문제 출제 소개 (출제 시작 전 화면, 위에 헤더, 새 문제 작성하기 · 임시 저장 이어 쓰기)
-      ├─ 05-write.html             ← 문제 출제 1/3 · 문제 작성 (빈 상태)
-      ├─ 06-write-filled.html      ← 문제 출제 1/3 · 문제 작성 (작성 후 미리보기)
-      ├─ 07-rubric.html            ← 문제 출제 2/3 · 요구사항 · 평가 기준 (빈 상태)
-      ├─ 08-rubric-guide.html      ← 문제 출제 2/3 · 요구사항 · 평가 기준 (가이드로 시작한 뒤)
-      ├─ 09-review-analyzing.html  ← 문제 출제 3/3 · AI 분석 중
-      ├─ 10-review-field.html      ← 문제 출제 3/3 · ① 직무 분야
-      ├─ 11-review-tags.html       ← 문제 출제 3/3 · ② 기술 태그
-      ├─ 12-review-confirm.html    ← 문제 출제 3/3 · ③ 게시 전 확인
-      ├─ 13-company-info.html        ← 기업 정보 (가입 정보 조회, 산업 분야 · 기업 소개 · 대표 이미지, 인증 신청)
-      ├─ 13-company-info-tablet.html ← 기업 정보 · 태블릿 (한 단, 프로필이 위로 올라감)
-      └─ 13-company-info-mobile.html ← 기업 정보 · 모바일 (한 단, 위 메뉴는 숨김)
+      ├─ 04-manage.html            ← 문제 관리 (출제한 문제 표, 상태 · 마감 · 답안 수, 새 문제 작성하기)
+      ├─ 05-manage-empty.html      ← 문제 관리 (출제한 문제가 없을 때)
+      ├─ 06-write.html             ← 문제 출제 1/3 · 문제 작성 (빈 상태)
+      ├─ 07-write-filled.html      ← 문제 출제 1/3 · 문제 작성 (작성 후 미리보기)
+      ├─ 08-rubric.html            ← 문제 출제 2/3 · 요구사항 · 평가 기준 (빈 상태)
+      ├─ 09-rubric-guide.html      ← 문제 출제 2/3 · 요구사항 · 평가 기준 (가이드로 시작한 뒤)
+      ├─ 10-review-analyzing.html  ← 문제 출제 3/3 · AI 분석 중
+      ├─ 11-review-field.html      ← 문제 출제 3/3 · ① 직무 분야
+      ├─ 12-review-tags.html       ← 문제 출제 3/3 · ② 기술 태그
+      ├─ 13-review-publish.html    ← 문제 출제 3/3 · ③ 게시 전 확인
+      ├─ 14-info.html              ← 기업 정보 (가입 정보 조회, 산업 분야 · 기업 소개 · 대표 이미지, 인증 신청)
+      ├─ 14-info-tablet.html       ← 기업 정보 · 태블릿 (한 단, 프로필이 위로 올라감)
+      ├─ 14-info-mobile.html       ← 기업 정보 · 모바일 (한 단, 위 메뉴는 숨김)
+      └─ palette.html              ← 기업 화면 색상 팔레트 (색을 역할별로 묶은 설명 화면)
 ```
 
 - 유저와 기업은 폴더와 페이지를 따로 두고, 공통 컴포넌트만 같이 써요.
