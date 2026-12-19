@@ -19,9 +19,9 @@ const ICON_BUTTON =
   'flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-label disabled:opacity-40'
 
 // 왼쪽의 기업 카드. 대표 이미지, 기업명, 사업자등록번호를 보여 준다
-// - company: 내 기업 정보 응답. 여기서는 companyName, businessNumber, imageUrl을 쓴다
+// - company: 내 기업 정보 응답. 여기서는 companyName, businessNumber, imageUrl, verificationStatus를 쓴다
 export default function CompanyProfileCard({ company }) {
-  const { companyName, businessNumber, imageUrl } = company
+  const { companyName, businessNumber, imageUrl, verificationStatus } = company
 
   // 이미지 업로드 요청
   const upload = useUpdateMyCompanyImage()
@@ -38,8 +38,11 @@ export default function CompanyProfileCard({ company }) {
   // 되돌릴지 묻는 확인 창을 띄웠는지
   const [asking, setAsking] = useState(false)
 
-  // 둘 중 하나라도 요청 중이면 버튼을 잠근다
-  const isBusy = upload.isPending || remove.isPending
+  // 심사 중인지. 심사 중에는 서버가 수정을 막는다
+  const underReview = verificationStatus === 'PENDING'
+
+  // 둘 중 하나라도 요청 중이거나 심사 중이면 버튼을 잠근다
+  const isBusy = upload.isPending || remove.isPending || underReview
 
   // 파일을 고르면 확인한 뒤 바로 올린다
   const handleFile = (e) => {
@@ -50,6 +53,9 @@ export default function CompanyProfileCard({ company }) {
 
     // 선택창에서 취소하면 아무것도 하지 않는다
     if (!file) return
+
+    // 선택창을 열어 둔 사이 심사 중이 되었으면 보내지 않는다
+    if (underReview) return
 
     // 지난 실패 안내를 지운다
     upload.reset()
@@ -66,6 +72,9 @@ export default function CompanyProfileCard({ company }) {
   // 확인 창에서 '변경'을 누르면 사진을 지운다
   const handleRemove = () => {
     setAsking(false)
+
+    // 확인 창을 열어 둔 사이 심사 중이 되었으면 보내지 않는다
+    if (underReview) return
 
     // 지난 실패 안내를 지운다
     setFileError('')

@@ -1,6 +1,6 @@
 import axiosInstance from '../axios/axiosInstance.js'
 
-// GET: 내 기업 정보 불러오기. { companyName, businessNumber, joinedAt, updatedAt, industry, introduction, imageUrl, verificationStatus }를 돌려준다
+// GET: 내 기업 정보 불러오기. { companyName, businessNumber, joinedAt, updatedAt, industry, introduction, imageUrl, verificationStatus, processedReason }를 돌려준다
 export async function getMyCompany() {
   const { data } = await axiosInstance.get('/api/companies/me')
   return data

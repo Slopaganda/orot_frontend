@@ -1,17 +1,12 @@
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 
-// 상태마다 다른 창의 제목, 설명, 확인 버튼 글
+// 상태마다 다른 창의 제목, 설명, 확인 버튼 글. 심사 중(PENDING)에는 저장할 수 없어서 없다
 const TEXTS = {
   NOT_REQUESTED: {
     title: '인증을 신청할까요?',
     description: '입력한 내용으로 기업 인증을 신청해요.\n승인되면 실무 문제를 출제할 수 있어요.',
     confirm: '신청',
-  },
-  PENDING: {
-    title: '심사 중인 내용을 수정할까요?',
-    description: '수정한 내용으로 심사가 진행돼요.\n승인되면 실무 문제를 출제할 수 있어요.',
-    confirm: '수정',
   },
   APPROVED: {
     title: '기업 정보를 수정할까요?',
