@@ -29,8 +29,9 @@ export default function ProblemListPage() {
     setPage(0)
   }
 
-  // 목록 제목. 고른 상태의 이름이다
-  const title = STATUS_MENUS.find((menu) => menu.value === status).label
+  // 고른 상태의 메뉴. 제목과 빈 목록 안내에 쓴다
+  const menu = STATUS_MENUS.find((item) => item.value === status)
+  const title = menu.label
 
   return (
     <>
@@ -66,12 +67,13 @@ export default function ProblemListPage() {
                   <span className="flex size-18 items-center justify-center rounded-full bg-corp-navy-soft text-corp-navy">
                     <CopyPlus aria-hidden="true" size={32} strokeWidth={1.75} />
                   </span>
-                  <p className="text-xl font-extrabold tracking-[-0.02em] text-ink break-keep">
-                    아직 출제한 문제가 없어요
-                  </p>
-                  <p className="text-sm font-normal text-corp-text-4 break-keep">
-                    실무에서 있었던 일을 문제로 내면, 이곳에서 답안과 결과를 확인할 수 있어요.
-                  </p>
+                  <p className="text-xl font-extrabold tracking-[-0.02em] text-ink break-keep">{menu.empty}</p>
+                  {/* 출제를 권하는 설명은 전체가 비었을 때만 보여 준다 */}
+                  {status === undefined && (
+                    <p className="text-sm font-normal text-corp-text-4 break-keep">
+                      실무에서 있었던 일을 문제로 내면, 이곳에서 답안과 결과를 확인할 수 있어요.
+                    </p>
+                  )}
                 </Message>
               ) : (
                 <>

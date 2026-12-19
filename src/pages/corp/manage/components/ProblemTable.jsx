@@ -1,5 +1,5 @@
 import { ChevronRight } from 'lucide-react'
-import { toShortDateText } from '../../../../utils/date.js'
+import { toFullDateText } from '../../../../utils/date.js'
 
 // 상태별 알약 문구와 색
 const STATUS = {
@@ -10,13 +10,13 @@ const STATUS = {
 
 // 표의 칸 너비. 큰 화면은 15 : 40 : 20 : 10 : 15로 나눈다. 머리글과 각 줄이 같이 쓴다
 const COLUMNS =
-  'sm:grid-cols-[84px_minmax(0,1fr)_150px_44px_104px] sm:gap-x-3.5 lg:grid-cols-[minmax(0,15fr)_minmax(0,40fr)_minmax(0,20fr)_minmax(0,10fr)_minmax(0,15fr)] lg:gap-x-4'
+  'sm:grid-cols-[84px_minmax(0,1fr)_150px_44px_104px] sm:gap-x-3.5 lg:grid-cols-[minmax(0,12fr)_minmax(0,40fr)_minmax(0,25fr)_minmax(0,08fr)_minmax(0,15fr)] lg:gap-x-4'
 
 // 상태에 따라 다음 할 일 버튼 문구와 모양을 고른다. 화면이 생기기 전까지 누르면 아무 일도 없다
 function getAction(problem) {
   if (problem.status === 'OPEN') return { label: '문제 보기', primary: false }
   if (problem.status === 'DRAFT') return { label: '이어 쓰기', primary: false }
-  return problem.reviewed ? { label: '결과 보기', primary: false } : { label: '답안 검토', primary: true }
+  return { label: '답안 검토', primary: true }
 }
 
 // 출제한 문제 표. items는 목록 한 쪽이다
@@ -38,6 +38,8 @@ export default function ProblemTable({ items }) {
           const status = STATUS[problem.status]
           const action = getAction(problem)
           const isDraft = problem.status === 'DRAFT'
+          // 임시 저장은 마지막 저장 시각, 그 밖에는 마감 시각을 보여 준다
+          const dateValue = isDraft ? problem.updatedAt : problem.deadlineAt
           return (
             <div
               key={problem.problemId}
@@ -52,8 +54,8 @@ export default function ProblemTable({ items }) {
               <b className="order-3 col-span-2 line-clamp-2 text-[15.5px] font-extrabold tracking-[-0.02em] sm:order-none sm:col-span-1 sm:line-clamp-1">
                 {problem.title}
               </b>
-              <span className="order-4 text-[13px] whitespace-nowrap text-muted sm:order-none lg:text-sm">
-                {toShortDateText(new Date(problem.at))}{' '}
+              <span className="order-4 text-[13px] text-muted sm:order-none lg:text-sm">
+                <span className="whitespace-nowrap">{dateValue ? toFullDateText(new Date(dateValue)) : '–'}</span>{' '}
                 <span className="text-corp-text-4">{isDraft ? '저장' : '마감'}</span>
               </span>
               <span className="order-2 text-right text-sm font-semibold text-muted sm:order-none sm:text-center">
