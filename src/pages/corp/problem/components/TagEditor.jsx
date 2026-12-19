@@ -7,9 +7,6 @@ const TAG_MAX = 10
 const TAG_LENGTH = 30
 
 // 3단계 ②: 기술 태그 입력과 삭제
-// - value: 태그 목록
-// - onChange: 바뀐 목록을 넘겨 부른다
-// - disabled: 저장·게시 중이면 못 고친다
 export default function TagEditor({ value, onChange, disabled }) {
   // 입력칸에 쓰고 있는 글
   const [text, setText] = useState('')

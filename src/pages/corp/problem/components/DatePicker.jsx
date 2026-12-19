@@ -3,8 +3,6 @@ import { ko } from 'react-day-picker/locale'
 import { parseDate, toDateString } from '../../../../utils/date.js'
 
 // 마감일 달력 (react-day-picker). 오늘 이전은 고를 수 없다
-// - value: 고른 날짜 '2026-12-20' (안 골랐으면 '')
-// - onChange: 고른 날짜를 같은 모양으로 넘겨 부른다
 export default function DatePicker({ value, onChange }) {
   return (
     <div className="rounded-2xl border border-line bg-surface p-3">

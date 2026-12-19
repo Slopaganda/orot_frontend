@@ -2,7 +2,6 @@ import { ImageIcon, Lock } from 'lucide-react'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
 
 // 3단계 ③: 참여자의 문제 목록에서 어떻게 보이는지 미리 보여 준다
-// - form: 모든 단계의 입력값. 여기서는 title, fieldNames, tags, settings만 보여 준다
 export default function PublishPreview({ form }) {
   const { title, fieldNames, tags, settings } = form
   const { visibility } = settings

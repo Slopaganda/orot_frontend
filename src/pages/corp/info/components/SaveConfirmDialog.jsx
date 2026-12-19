@@ -21,7 +21,6 @@ const TEXTS = {
 }
 
 // 저장하기 전에 묻는 확인 창
-// - status: 지금 인증 상태 / onConfirm: 저장하기 / onCancel: 창 닫기
 export default function SaveConfirmDialog({ status, onConfirm, onCancel }) {
   const { title, description, confirm } = TEXTS[status]
 
