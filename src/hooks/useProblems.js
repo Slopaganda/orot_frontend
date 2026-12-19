@@ -1,5 +1,8 @@
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
-import { analyzeProblem, createProblem, getMyProblem, getProblem, getProblems, publishProblem, updateProblem } from '../api/problemAPI.js'
+import { addBookmark, analyzeProblem, createProblem, getMyProblem, getMyProblems, getProblem, getProblems, publishProblem, removeBookmark, updateProblem } from '../api/problemAPI.js'
+import useAuthStore from '../stores/authStore.js'
+
+// ─────────── 기업 (출제·관리) ───────────
 
 // 문제 만들기. mutateAsync(body)로 부른다
 export function useCreateProblem() {
@@ -22,7 +25,14 @@ export function usePublishProblem() {
   })
 }
 
-// 문제 불러오기. useMyProblem(problemId, { enabled })로 부른다
+// 분야·태그 추천받기. mutate(body, { onSuccess })로 부른다
+export function useAnalyzeProblem() {
+  return useMutation({
+    mutationFn: analyzeProblem
+  })
+}
+
+// 출제 문제 불러오기. useMyProblem(problemId, { enabled })로 부른다
 export function useMyProblem(problemId, { enabled }) {
   return useQuery({
     queryKey: ['problem', problemId],
@@ -33,30 +43,46 @@ export function useMyProblem(problemId, { enabled }) {
   })
 }
 
-// 분야·태그 추천받기. mutate(body, { onSuccess })로 부른다
-export function useAnalyzeProblem() {
-  return useMutation({
-    mutationFn: analyzeProblem
+// 출제 문제 목록 불러오기. useMyProblems({ status, page, size })로 부른다
+export function useMyProblems(params) {
+  return useQuery({
+    queryKey: ['my-problems', params],
+    queryFn: () => getMyProblems(params),
+    retry: 1,
   })
 }
 
-// 문제 목록 불러오기. useProblemList({ keyword, field, includePublic, includePrivate, sort, page, size })로 부른다
+// ─────────── 참여자 (둘러보기·관심 문제) ───────────
+
+// 참여자용 문제 목록 불러오기. useProblemList({ keyword, field, includePublic, includePrivate, sort, page, size })로 부른다
 export function useProblemList(params) {
+  // 로그인 확인이 끝났는지. 새로고침하면 토큰을 다시 받아 오는 동안은 서버가 로그인하지 않은 사람으로 보고 담은 문제를 알려 주지 않는다
+  const initialized = useAuthStore((state) => state.initialized)
+
   return useQuery({
     queryKey: ['problems', params],
     queryFn: () => getProblems(params),
+    // 로그인 확인이 끝난 뒤에 불러온다
+    enabled: initialized,
     retry: 1,
     // 조건이 바뀌어도 새 목록이 올 때까지 이전 목록을 보여 준다
     placeholderData: keepPreviousData,
   })
 }
 
-// 문제 상세 불러오기. 참여자가 보는 문제 한 건이다. useProblem(problemId)로 부른다
+// 참여자용 문제 상세 불러오기. 참여자가 보는 문제 한 건이다. useProblem(problemId)로 부른다
 export function useProblem(problemId) {
   return useQuery({
     queryKey: ['problem-detail', problemId],
     queryFn: () => getProblem(problemId),
     // 없는 문제(404)는 다시 불러도 같아서 재시도하지 않는다
     retry: (count, error) => error.response?.status !== 404 && count < 1,
+  })
+}
+
+// 관심 문제 담기·해제. mutate({ problemId, bookmarked })로 부른다
+export function useToggleBookmark() {
+  return useMutation({
+    mutationFn: ({ problemId, bookmarked }) => (bookmarked ? removeBookmark(problemId) : addBookmark(problemId)),
   })
 }
