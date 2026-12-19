@@ -104,7 +104,7 @@ export default function CorpInfoStep({ email, emailToken, onBack, onEmailExpired
         {isChecked && (
           <p
             role="status"
-            className={`mt-1.5 text-[12.5px] font-semibold ${isAvailable ? 'text-success' : 'text-error'}`}
+            className={`mt-1.5 text-[12.5px] font-semibold ${isAvailable ? 'text-green-ink' : 'text-error'}`}
           >
             {isAvailable ? '✓ 사용할 수 있는 번호예요' : '이미 등록된 사업자등록번호예요'}
           </p>

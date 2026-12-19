@@ -2,9 +2,9 @@ import { Lightbulb } from 'lucide-react'
 
 // 상자 색
 const TONES = {
-  notice: 'border-notice-line bg-notice text-notice-ink',
-  success: 'border-success/30 bg-[color-mix(in_srgb,var(--color-success)_10%,var(--color-surface))] text-success',
-  error: 'border-error/30 bg-[color-mix(in_srgb,var(--color-error)_8%,var(--color-surface))] text-error',
+  yellow: 'border-yellow-line bg-yellow-bg text-yellow-ink',
+  green: 'border-green-line bg-green-bg text-green-ink',
+  error: 'border-red-line bg-red-bg text-red-ink',
 }
 
 // 상자 크기
@@ -18,7 +18,7 @@ const SIZES = {
 // - tone: 색. size: 크기. icon: lucide 아이콘
 // - className: 바깥 여백. 쓰는 곳에서 정한다
 // - 나머지 값(role 등)은 바깥 <div>에 그대로 넘긴다
-export default function NoticeBox({ children, tone = 'notice', size = 'md', icon: Icon = Lightbulb, className = '', ...props }) {
+export default function NoticeBox({ children, tone = 'yellow', size = 'md', icon: Icon = Lightbulb, className = '', ...props }) {
   return (
     <div
       className={`flex items-center gap-2.5 break-keep border leading-[1.6] tracking-[-0.01em] ${SIZES[size]} ${TONES[tone]} ${className}`}

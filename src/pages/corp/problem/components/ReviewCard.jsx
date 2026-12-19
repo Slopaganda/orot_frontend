@@ -20,8 +20,8 @@ export default function ReviewCard({ chip, title, bubble, visual, loading, faile
       <div className="m-auto w-full max-w-[880px] break-keep rounded-[26px] border border-line bg-surface">
         <div className="grid grid-cols-2 p-3">
           {/* 왼쪽 안내 패널: 작은 표시, 큰 문구, 마스코트 */}
-          <div className="flex min-h-[400px] flex-col rounded-[20px] border-[1.5px] border-dashed border-point/50 bg-canvas p-8">
-            <span className="flex items-center gap-1.5 self-start rounded-full border border-line bg-surface px-3 py-1 text-xs font-bold text-point">
+          <div className="flex min-h-[400px] flex-col rounded-[18px] border border-corp-navy-hover bg-corp-navy p-7.5">
+            <span className="flex items-center gap-1.5 self-start rounded-full border border-surface/30 bg-surface/10 px-3 py-1 text-xs font-bold text-surface/70">
               {loading ? (
                 <LoaderCircle aria-hidden="true" size={13} strokeWidth={3} className="motion-safe:animate-spin" />
               ) : failed ? (
@@ -31,16 +31,16 @@ export default function ReviewCard({ chip, title, bubble, visual, loading, faile
               )}
               {chip}
             </span>
-            <TypingTitle key={title} text={title} className="mt-5 text-2xl font-extrabold leading-9 tracking-tight" />
+            <TypingTitle key={title} text={title} className="mt-5 text-[28px] font-extrabold leading-9 tracking-tight text-surface" />
 
             {visual || (
               <div className="mt-auto flex items-center justify-end gap-1 pt-6">
                 {bubble && (
-                  <span className="mb-16 min-w-0 rounded-xl rounded-br-sm border border-line bg-surface px-3 py-1.5 text-[12.5px] font-extrabold leading-5 text-point">
+                  <span className="mb-16 min-w-0 rounded-xl rounded-br-sm border border-line bg-surface px-3 py-1.5 text-[12.5px] font-extrabold leading-5 text-blue-ink">
                     {bubble}
                   </span>
                 )}
-                <img src={mascot} alt="" className="w-28 drop-shadow-[0_14px_18px_color-mix(in_srgb,var(--color-point)_25%,transparent)] motion-safe:animate-float" />
+                <img src={mascot} alt="" className="w-28 drop-shadow-[0_14px_18px_color-mix(in_srgb,var(--color-blue-ink)_25%,transparent)] motion-safe:animate-float" />
               </div>
             )}
           </div>
@@ -60,7 +60,7 @@ export default function ReviewCard({ chip, title, bubble, visual, loading, faile
             이전
           </Button>
           <div className="flex min-w-0 items-center gap-3">
-            {hint && <p className="break-keep text-right text-[13px] font-semibold text-rust">{hint}</p>}
+            {hint && <p className="break-keep text-right text-[13px] font-semibold text-orange-ink">{hint}</p>}
             <Button onClick={onNext} disabled={busy || nextDisabled} className="flex shrink-0 items-center gap-2">
               {nextLabel}
               <ArrowRight aria-hidden="true" size={16} />

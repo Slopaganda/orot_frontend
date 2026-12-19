@@ -9,7 +9,7 @@ export default function AnalyzingCards({ done = false, failed = false }) {
     <>
       <div className="flex items-center justify-between">
         <b className="text-sm">직무 분야 선택</b>
-        <span className="rounded-full border border-point-line bg-point-light px-2.5 py-1 text-xs font-bold text-point">{failed ? '분석 실패' : done ? '분석 완료' : '분석 중'}</span>
+        <span className="rounded-full border border-blue-line bg-blue-bg px-2.5 py-1 text-xs font-bold text-blue-ink">{failed ? '분석 실패' : done ? '분석 완료' : '분석 중'}</span>
       </div>
 
       {/* 회색 네모는 아이콘과 이름 자리. 빛이 왼쪽에서 오른쪽으로 지나간다 */}

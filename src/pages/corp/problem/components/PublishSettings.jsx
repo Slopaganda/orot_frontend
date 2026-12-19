@@ -108,7 +108,7 @@ export default function PublishSettings({ value, onChange, onNext, canSubmit, sa
         {/* 마감 시각: 마감일과 합쳐 "지금보다 이후"인지 확인하고, 지났으면 아래에 안내가 뜬다 */}
         <p className="mb-2 mt-3.5 text-[13px] font-bold text-muted">마감 시각</p>
         <TimePicker value={deadlineTime} onChange={(time) => onChange({ deadlineTime: time })} />
-        {pastDeadline && <p className="mt-2 text-xs font-semibold text-rust">지금보다 이후 시각으로 정해 주세요</p>}
+        {pastDeadline && <p className="mt-2 text-xs font-semibold text-orange-ink">지금보다 이후 시각으로 정해 주세요</p>}
       </div>
 
       {/* 제목이 있고(canSubmit) 마감이 지나지 않았을 때만 눌린다 */}
