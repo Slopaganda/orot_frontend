@@ -38,8 +38,6 @@ function Column({ label, items, selected, onPick }) {
 }
 
 // 마감 시각 선택. 칸을 누르면 오전/오후 · 시 · 분 목록이 아래로 내려온다
-// - value: 고른 시각 '18:00' (24시간, 비어 있으면 '00:00')
-// - onChange: 바뀐 시각을 같은 모양으로 넘겨 부른다
 export default function TimePicker({ value, onChange }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)

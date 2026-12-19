@@ -2,8 +2,6 @@
 const SHIMMER = 'after:absolute after:inset-0 after:-translate-x-full after:bg-linear-100 after:from-transparent after:via-surface/75 after:to-transparent motion-safe:after:animate-shimmer'
 
 // 3단계 ⓪: AI가 분석하는 동안 분야 카드 자리를 빈 모양으로 보여 준다
-// - done: 분석이 끝났으면 true. 빛 효과를 멈추고 표시를 바꾼다
-// - failed: 끝났는데 실패했으면 true. 표시를 '분석 실패'로 바꾼다
 export default function AnalyzingCards({ done = false, failed = false }) {
   return (
     <>
