@@ -1,9 +1,9 @@
 import Button from '../../../../components/ui/Button.jsx'
+import JoinStatus from '../../../../components/ui/JoinStatus.jsx'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 import { toShortDateText } from '../../../../utils/date.js'
 import { getJoinNotes } from '../utils/joinNotes.js'
 import DetailBookmarkButton from './DetailBookmarkButton.jsx'
-import JoinStatus from './JoinStatus.jsx'
 
 // 태블릿·모바일에서 본문 아래에 놓이는 참여 바. 화면을 가리지 않게 따라다니지 않는다
 export default function ProblemJoinBar({ problem, countdown, onJoin, joining }) {
