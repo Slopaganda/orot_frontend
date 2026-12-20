@@ -56,7 +56,6 @@ export default function AppRoutes() {
           <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
           <Route path="/practice/submissions" element={<PracticeHistoryPage />} />
           <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
-          <Route path="/mypage" element={<MyPage />} />
         </Route>
       </Route>
 
@@ -68,6 +67,7 @@ export default function AppRoutes() {
         <Route element={<RequireRole role="USER" />}>
           <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
           <Route path="/submissions/:submissionId" element={<SubmissionResultPage />} />
+          <Route path="/mypage" element={<MyPage />} />
         </Route>
       </Route>
 

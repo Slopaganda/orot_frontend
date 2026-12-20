@@ -1,6 +1,5 @@
 import { Hexagon, ListChecks, UserRound } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
-import { BACKDROP } from '../../../constants/backdrop.js'
 import { useMyProfile } from '../../../hooks/useUser.js'
 import EmailConsentSection from './components/EmailConsentSection.jsx'
 import FieldHexagonSection from './components/FieldHexagonSection.jsx'
@@ -41,12 +40,8 @@ export default function MyPage() {
   const profile = status === 404 ? null : data
 
   return (
-    // 헤더와 구조는 새 디자인 그대로 두고, 배경만 이전 마이페이지와 같은 푸른 회색(BACKDROP)으로 덮는다
-    // 헤더가 본문 위에 겹쳐 있어서 min-h-svh로 화면 전체를 칠한다
-    <div
-      className="flex min-h-svh flex-col px-4.5 pt-24 pb-16 md:px-6 md:pt-32 lg:h-svh lg:px-8 lg:pt-28 lg:pb-8"
-      style={{ background: BACKDROP }}
-    >
+    // 헤더·배경·좌우 여백은 UserLayout이 준다
+    <div className="flex flex-col lg:h-[calc(100svh-9.5rem)]">
       <div className="mx-auto flex w-full max-w-250 min-h-0 flex-1 flex-col gap-6 lg:flex-row lg:gap-10">
         {/* 왼쪽 메뉴. 좁은 화면에서는 위쪽에 가로로 늘어선다 */}
         <aside className="flex-none lg:w-52">
