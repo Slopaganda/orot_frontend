@@ -79,6 +79,11 @@
   --color-blue-line: #C9D7EC;
   --color-blue-bg: #EEF3FA;
 
+  /* 보라 알약 */
+  --color-violet-ink: #4E358D;
+  --color-violet-line: #D6CCEE;
+  --color-violet-bg: #F0EDF9;
+
   /* 회색 알약 */
   --color-gray-ink: #5F6B78;
   --color-gray-line: #E6E8EC;

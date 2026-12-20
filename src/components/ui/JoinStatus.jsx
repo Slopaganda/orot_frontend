@@ -1,12 +1,12 @@
 // tone으로 정한 알약 색. tone이 없으면 접수 중은 파랑(point), 마감은 회색을 쓴다
 const TONES = {
-  green: 'bg-green-bg text-green-ink ring-green-line',
   blue: 'bg-blue-bg text-blue-ink ring-blue-line',
+  violet: 'bg-violet-bg text-violet-ink ring-violet-line',
 }
 
 // 접수 상태 알약. 접수 중이면 점이 깜빡이고, 마감됐으면 점이 멈춘다
 // - closed: 마감 여부. 점이 깜빡일지 정한다
-// - tone: 색을 직접 고를 때 'green' 또는 'blue'. 없으면 접수 중은 point, 마감은 회색
+// - tone: 색을 직접 고를 때 'blue' 또는 'violet'. 없으면 접수 중은 point, 마감은 회색
 export default function JoinStatus({ children, closed = false, tone }) {
   const color = tone
     ? TONES[tone]
