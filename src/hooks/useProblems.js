@@ -86,7 +86,12 @@ export function useToggleBookmark() {
 
   return useMutation({
     mutationFn: ({ problemId, bookmarked }) => (bookmarked ? removeBookmark(problemId) : addBookmark(problemId)),
-    // 담은 문제가 바뀌었으니 문제 목록을 다시 불러온다. 관심 문제만 보기의 카드와 개수도 따라 바뀐다
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['problems'] }),
+    // 담은 문제가 바뀌었으니 문제 목록과 상세를 다시 불러온다. 관심 문제만 보기의 카드와 개수도 따라 바뀐다
+    // 둘 다 끝날 때까지 보내는 중으로 보게 해서, 새 값이 오기 전에 버튼을 다시 누르지 못한다
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['problems'] }),
+        queryClient.invalidateQueries({ queryKey: ['problem-detail'] }),
+      ]),
   })
 }
