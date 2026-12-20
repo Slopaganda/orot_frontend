@@ -3,22 +3,18 @@ import { isCancel } from 'axios'
 import { FileText, X } from 'lucide-react'
 import { useDeleteAttachment, useUploadAttachment } from '../../../../hooks/useSubmission.js'
 import { errorMessage } from '../../../../utils/apiError.js'
+import { formatFileSize } from '../../../../utils/fileSize.js'
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024
 const MAX_FILE_COUNT = 5
 const EXTENSIONS = ['pdf', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'txt', 'md', 'java', 'py', 'js', 'ts', 'kt', 'sql', 'json', 'yml', 'yaml']
 const ACCEPT = EXTENSIONS.map((ext) => `.${ext}`).join(',')
 
-function formatSize(bytes) {
-  if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)}MB`
-  return `${Math.max(1, Math.round(bytes / 1024))}KB`
-}
-
 function rejectReason(file) {
   const ext = file.name.includes('.') ? file.name.split('.').pop().toLowerCase() : ''
   if (!EXTENSIONS.includes(ext)) return '올릴 수 없는 파일 형식이에요'
   if (file.size === 0) return '빈 파일은 올릴 수 없어요'
-  if (file.size > MAX_FILE_SIZE) return `${formatSize(file.size)} · 10MB가 넘어 올릴 수 없어요`
+  if (file.size > MAX_FILE_SIZE) return `${formatFileSize(file.size)} · 10MB가 넘어 올릴 수 없어요`
   return ''
 }
 
@@ -105,7 +101,7 @@ export default function AttachmentList({ submissionId, attachments, disabled }) 
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[13.5px] font-bold">{file.fileName}</span>
-              <span className="block text-xs font-semibold text-muted tabular-nums">{formatSize(file.size)}</span>
+              <span className="block text-xs font-semibold text-muted tabular-nums">{formatFileSize(file.size)}</span>
             </span>
             <button
               type="button"

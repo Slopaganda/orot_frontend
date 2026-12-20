@@ -1,0 +1,39 @@
+import Badge from '../../../../components/ui/Badge.jsx'
+import { toShortDateText } from '../../../../utils/date.js'
+
+const CONTACT_TAGS = {
+  PROVIDED: { label: '연락처 받음', className: 'bg-green-bg text-green-ink' },
+  DENIED: { label: '비공개', className: 'bg-gray-bg text-gray-ink' },
+}
+
+// 왼쪽의 통과 답안 목록. 참여자는 익명 번호로만 보여 준다
+export default function PassedAnswerList({ answers, selectedId, onSelect }) {
+  return (
+    <nav aria-label="통과 답안" className="rounded-3xl border border-gray-line bg-surface p-3">
+      <h2 className="px-2 pt-1 pb-2 text-sm font-extrabold">통과 답안 {answers.length}</h2>
+      <ul className="flex flex-col gap-1 lg:max-h-[70vh] lg:overflow-y-auto">
+        {answers.map((answer) => {
+          const tag = CONTACT_TAGS[answer.contactStatus]
+          return (
+            <li key={answer.submissionId}>
+              <button
+                type="button"
+                aria-current={answer.submissionId === selectedId ? 'true' : undefined}
+                onClick={() => onSelect(answer.submissionId)}
+                className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-2xl px-3.5 py-3 text-left hover:bg-corp-canvas aria-[current=true]:bg-corp-navy-soft"
+              >
+                <span>
+                  <b className="block text-[15px] font-extrabold tabular-nums">{answer.anonymousNo}</b>
+                  <span className="text-xs text-muted tabular-nums">
+                    {toShortDateText(new Date(answer.submittedAt))} 제출
+                  </span>
+                </span>
+                {tag && <Badge className={tag.className}>{tag.label}</Badge>}
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}

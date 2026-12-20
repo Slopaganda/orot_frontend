@@ -1,7 +1,7 @@
 import { ArrowRight, Clock, Trash2, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
-import { corpProblemEditPath } from '../../../../constants/paths.js'
+import { corpAnswerPath, corpProblemEditPath } from '../../../../constants/paths.js'
 import { toFullDateText } from '../../../../utils/date.js'
 
 // 넓은 화면의 칸 너비. 임시 저장은 작성 현황이, 그 밖에는 분야와 풀이 수가 들어간다
@@ -42,8 +42,10 @@ export default function ProblemTable({ items, isDraft }) {
   )
 }
 
-// 표의 한 줄. 줄 전체가 문제 작성 화면으로 가는 링크다
+// 표의 한 줄. 줄 전체가 링크다. 모집 마감은 답안 검토로, 그 밖에는 문제 작성 화면으로 간다
 function ProblemRow({ problem, isDraft, columns }) {
+  const isClosed = problem.status === 'CLOSED'
+
   // 임시 저장은 마지막 저장 시각, 그 밖에는 마감 시각
   const dateValue = isDraft ? problem.updatedAt : problem.deadlineAt
 
@@ -52,7 +54,7 @@ function ProblemRow({ problem, isDraft, columns }) {
 
   return (
     <Link
-      to={corpProblemEditPath(problem.problemId)}
+      to={isClosed ? corpAnswerPath(problem.problemId) : corpProblemEditPath(problem.problemId)}
       className={`group grid gap-x-4 gap-y-2 px-5 py-4 hover:bg-corp-canvas max-lg:grid-cols-2 lg:items-center lg:px-6 ${columns}`}
     >
       <b className="line-clamp-2 text-base max-lg:col-span-2 leading-snug font-extrabold tracking-[-0.02em] break-keep">
@@ -92,7 +94,7 @@ function ProblemRow({ problem, isDraft, columns }) {
       )}
 
       <span className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-[10px] border border-gray-line bg-surface px-4 text-[13px] font-extrabold whitespace-nowrap group-hover:text-corp-navy-hover lg:justify-self-start">
-        {isDraft ? '이어 쓰기' : '문제 상세'}
+        {isDraft ? '이어 쓰기' : isClosed ? '답안 검토' : '문제 상세'}
         <ArrowRight aria-hidden="true" size={15} />
       </span>
     </Link>
