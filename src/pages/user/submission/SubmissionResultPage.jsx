@@ -22,7 +22,7 @@ export default function SubmissionResultPage() {
   return (
     <div className="mx-auto flex max-w-220 flex-col">
       <Link
-        to={PATH.MYPAGE}
+        to={PATH.MYPAGE_SOLUTIONS}
         className="inline-flex min-h-9.5 items-center gap-1.5 self-start rounded-full bg-surface pr-3.5 pl-2.5 text-[13.5px] font-bold text-label shadow-sm ring-1 ring-ink/10"
       >
         <ArrowLeft size={16} aria-hidden="true" />내 풀이 내역
