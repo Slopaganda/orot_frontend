@@ -52,8 +52,11 @@ export function useRequestContact() {
 
   return useMutation({
     mutationFn: ({ problemId, submissionId }) => requestContact(problemId, submissionId),
-    onSuccess: (contact, { problemId, submissionId }) => {
-      queryClient.setQueryData(answerReviewKeys.submission(problemId, submissionId), (old) => old && { ...old, contact })
+    onSuccess: async (contact, { problemId, submissionId }) => {
+      const submissionKey = answerReviewKeys.submission(problemId, submissionId)
+      // 요청 전에 시작한 조회가 늦게 끝나 새 연락처를 덮어쓰지 않게 한다
+      await queryClient.cancelQueries({ queryKey: submissionKey })
+      queryClient.setQueryData(submissionKey, (old) => old && { ...old, contact })
       queryClient.invalidateQueries({ queryKey: answerReviewKeys.detail(problemId) })
       queryClient.invalidateQueries({ queryKey: answerReviewKeys.lists })
     },
