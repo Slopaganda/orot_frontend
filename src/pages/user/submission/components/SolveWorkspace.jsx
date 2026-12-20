@@ -345,6 +345,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
       )}
       {activeDialog === 'done' && (
         <DoneDialog
+          submissionId={submissionId}
           anonymousNo={submitted?.anonymousNo}
           problemDeadline={formatDeadline(parseServerTime(problem.deadlineAt))}
           onClose={() => setDialog(null)}
