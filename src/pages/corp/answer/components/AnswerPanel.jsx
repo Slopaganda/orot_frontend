@@ -43,6 +43,15 @@ export default function AnswerPanel({ problemId, answer }) {
         />
       )}
 
+      {submission.isError && tab === 'evaluation' && (
+        <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-[13.5px] text-muted">
+          연락처 상태를 불러오지 못했어요.
+          <Button variant="outline" size="sm" onClick={() => submission.refetch()}>
+            다시 불러오기
+          </Button>
+        </div>
+      )}
+
       <div role="group" aria-label="답안 보기" className="mt-5 flex flex-wrap gap-1 rounded-2xl bg-canvas p-1">
         {TABS.map(({ id, label }) => (
           <button
