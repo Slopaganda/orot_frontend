@@ -1,9 +1,9 @@
 import { Lock } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import { PATH } from '../../constants/paths.js'
-import { HOME_PATH } from '../../constants/role.js'
-import useAuthStore from '../../stores/authStore.js'
-import Button from './Button.jsx'
+import { PATH } from '../../../constants/paths.js'
+import { HOME_PATH } from '../../../constants/role.js'
+import useAuthStore from '../../../stores/authStore.js'
+import Button from '../Button.jsx'
 
 // 접근할 수 없는 페이지 안내. 서버가 403(ACCESS_DENIED)을 던질 때 보여 준다
 // - fullScreen: 헤더가 없는 화면에서 화면 전체에 가운데 정렬로 보여 줄 때

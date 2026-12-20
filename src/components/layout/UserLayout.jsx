@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import { BACKDROP } from '../../constants/backdrop.js'
-import ForbiddenBoundary from '../ui/ForbiddenBoundary.jsx'
+import ForbiddenBoundary from '../ui/guard/ForbiddenBoundary.jsx'
 import UserHeader from './UserHeader.jsx'
 
 // 구직자 화면의 틀. 위에 헤더를 두고 아래에 각 화면을 넣는다

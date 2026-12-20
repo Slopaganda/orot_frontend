@@ -1,7 +1,7 @@
 import { useQueryErrorResetBoundary } from '@tanstack/react-query'
 import { Component } from 'react'
 import { useLocation } from 'react-router-dom'
-import { isForbidden } from '../../utils/apiError.js'
+import { isForbidden } from '../../../utils/apiError.js'
 import ForbiddenView from './ForbiddenView.jsx'
 
 // 오류 경계. 안쪽 화면에서 던져진 403을 받아 ForbiddenView로 바꿔 그린다

@@ -55,7 +55,8 @@ src/
 │
 ├── components/         # 두 군데 이상에서 쓰는 것만
 │   ├── ui/             # 버튼, 입력칸, 안내 상자 같은 작은 조각
-│   │   └── auth/       # 로그인·회원가입 화면에만 사용
+│   │   ├── auth/       # 로그인·회원가입 화면에만 사용
+│   │   └── guard/      # 403 접근 제한 처리 (ForbiddenBoundary, ForbiddenView)
 │   └── layout/         # 공용 헤더, 공용 레이아웃 같은 화면 틀
 │
 ├── routes/

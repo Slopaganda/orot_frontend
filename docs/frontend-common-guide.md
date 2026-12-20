@@ -158,8 +158,9 @@ src/
 │
 ├── components/                # 여러 페이지가 같이 쓰는 것만
 │   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, StepBar, Badge, FilterSelect,
-│   │   │                      # LoginButton, LogoutButton, ForbiddenView, ForbiddenBoundary 등
-│   │   └── auth/              # 로그인·회원가입 화면에서만 쓰는 것 (LoginForm, PasswordFields 등)
+│   │   │                      # LoginButton, LogoutButton 등
+│   │   ├── auth/              # 로그인·회원가입 화면에서만 쓰는 것 (LoginForm, PasswordFields 등)
+│   │   └── guard/             # 403 접근 제한 처리 (ForbiddenBoundary, ForbiddenView)
 │   └── layout/                # UserLayout, CorpLayout, AdminLayout, UserHeader, CorpHeader, AdminHeader, AuthSplitLayout
 │
 ├── routes/                    # 라우트 정의
