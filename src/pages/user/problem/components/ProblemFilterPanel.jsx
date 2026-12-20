@@ -7,12 +7,13 @@ import { FIELDS } from '../../../../constants/fields.js'
 const FIELD_OPTIONS = [{ name: '', label: '전체', icon: LayoutGrid }, ...FIELDS.map(({ name, icon }) => ({ name, label: name, icon }))]
 
 // 문제 목록의 필터: 검색, 직무 분야, 공개 여부. PC는 왼쪽에 두고, 좁은 화면은 서랍 안에 넣는다
-// - filters: { keyword, field, includePublic, includePrivate }
-// - onChange: 분야·공개 여부가 바뀌었을 때 바뀐 값만 담아 부른다. 예) onChange({ field: '백엔드' })
+// - filters: { keyword, field, includePublic, includePrivate, bookmarkedOnly }
+// - canBookmark: 관심 문제를 담을 수 있는 구직자인지. 아니면 관심 문제만 보기 칸을 보여 주지 않는다
+// - onChange: 분야·공개 여부·관심 문제만 보기가 바뀌었을 때 바뀐 값만 담아 부른다. 예) onChange({ field: '백엔드' })
 // - onSearch: 검색 버튼을 누르거나 엔터를 쳤을 때 검색어를 넘겨 부른다
 // - onReset: 필터 초기화 버튼을 눌렀을 때
-export default function ProblemFilterPanel({ filters, onChange, onSearch, onReset }) {
-  const { keyword, field, includePublic, includePrivate } = filters
+export default function ProblemFilterPanel({ filters, canBookmark, onChange, onSearch, onReset }) {
+  const { keyword, field, includePublic, includePrivate, bookmarkedOnly } = filters
   const searchForm = useRef(null)
 
   const handleSearch = (e) => {
@@ -77,6 +78,13 @@ export default function ProblemFilterPanel({ filters, onChange, onSearch, onRese
         <Checkbox label="공개 문제" checked={includePublic} onChange={(checked) => onChange({ includePublic: checked })} />
         <Checkbox label="비공개 문제" checked={includePrivate} onChange={(checked) => onChange({ includePrivate: checked })} />
       </div>
+
+      {/* 관심 문제: 구직자에게만 보인다. 분야·풀이 방식과 함께 쓸 수 있다 */}
+      {canBookmark && (
+        <div className="mt-3 border-t border-line px-1.5 pt-2.5">
+          <Checkbox label="관심 문제만 보기" checked={bookmarkedOnly} onChange={(checked) => onChange({ bookmarkedOnly: checked })} />
+        </div>
+      )}
 
       {/* 맨 아래: 필터 초기화. mt-auto로 패널이 길어도 바닥에 붙는다 */}
       <div className="mt-auto flex justify-center border-t border-line pt-2.5">
