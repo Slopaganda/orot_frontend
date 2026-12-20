@@ -71,9 +71,8 @@ export default function MemberTable({ keyword, role, state }) {
                       {/* 탈퇴한 계정은 관리자가 바꿀 수 없다 */}
                       {memberState !== 'WITHDRAWN' && (
                         <Button
-                          variant="outline"
+                          variant={memberState === 'ACTIVE' ? 'dangerOutline' : 'outline'}
                           size="sm"
-                          className={memberState === 'ACTIVE' ? 'border-error/30! text-error!' : ''}
                           aria-label={`회원 #${member.memberId} ${action}`}
                           onClick={() => setTarget(member)}
                         >

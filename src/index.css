@@ -13,64 +13,76 @@
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
   --font-sans: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
-  /* 대표 색상 (design/DESIGN.md 2장) */
+  /* =====  대표 색상 ===== */
+  
   --color-ink: #121B23;
   --color-muted: #5F6B78;
-  --color-rust: #D65A2B;
   --color-canvas: #F6F7F9;
   --color-surface: #FFFFFF;
   --color-line: #E6E8EC;
+  --color-label: #3A4450;
+  --color-field: #D9DDE3;
+
+  --color-error: #B42318;
+  --color-error-ink: #B42318;
+  --color-error-line: #E8BDBA;
+  --color-error-bg: #F8E9E8;
+
+  --color-rust: #D65A2B;
+  --color-rust-ink: #D65A2B;
+  --color-rust-line: #F3CEBF;
+  --color-rust-bg: #FBEEEA;
+
   --color-success: #1E7A45;
-  --color-notice: #FFF6E5;
-  --color-notice-line: #F5E1B8;
+  --color-success-ink: #1E7A45;
+  --color-success-line: #BCD7C7;
+  --color-success-bg: #E8F2EC;
+
   --color-notice-ink: #5C3D0A;
-  
-  /* 포인트 파랑 (평가 기준 3단계 강조) */
+  --color-notice-line: #F5E1B8;
+  --color-notice-bg: #FFF6E5;
+  --color-notice: #FFF6E5;
+
   --color-point: #2F5597;
-  --color-point-line: #C9D7EC;
+  --color-point-ink: #2F5597;
   --color-point-light: #EEF3FA;
+  --color-point-line: #C9D7EC;
+  --color-point-bg: #EEF3FA;
 
-  /* ===== 알약·안내 (공용) ===== */
-
-  /* 초록 알약 */
-  --color-green-ink: #1E7A45;
-  --color-green-line: #BCD7C7;
-  --color-green-bg: #E8F2EC;
-
-  /* 노랑 알약 */
-  --color-yellow-ink: #5C3D0A;
-  --color-yellow-line: #F5E1B8;
-  --color-yellow-bg: #FFF6E5;
-
-  /* 파랑 알약 */
-  --color-blue-ink: #2F5597;
-  --color-blue-line: #C9D7EC;
-  --color-blue-bg: #EEF3FA;
-
-  /* 주황 알약 */
-  --color-orange-ink: #D65A2B;
-  --color-orange-line: #F3CEBF;
-  --color-orange-bg: #FBEEEA;
-
-  /* 회색 알약 */
-  --color-gray-ink: #5F6B78;
-  --color-gray-line: #E6E8EC;
-  --color-gray-bg: #EFF0F2;
+  /* 구직자 메인 */
+  --color-cream: #F2EFE8;
+  --color-duck: #FFC928;
+  --color-pond: #DCE7EE;
 
   /* 빨강 알약 */
   --color-red-ink: #B42318;
   --color-red-line: #E8BDBA;
   --color-red-bg: #F8E9E8;
 
-  /* 구직자 메인 */
-  --color-cream: #F2EFE8;
-  --color-duck: #FFC928;
-  --color-pond: #DCE7EE;
-  
-  /* 로그인·회원가입 */
-  --color-label: #3A4450;
-  --color-field: #D9DDE3;
-  --color-error: #B42318;
+  /* 주황 알약 */
+  --color-orange-ink: #D65A2B;
+  --color-orange-line: #F3CEBF;
+  --color-orange-bg: #FBEEEA;
+
+  /* 노랑 알약 */
+  --color-yellow-ink: #5C3D0A;
+  --color-yellow-line: #F5E1B8;
+  --color-yellow-bg: #FFF6E5;
+
+  /* 초록 알약 */
+  --color-green-ink: #1E7A45;
+  --color-green-line: #BCD7C7;
+  --color-green-bg: #E8F2EC;
+
+  /* 파랑 알약 */
+  --color-blue-ink: #2F5597;
+  --color-blue-line: #C9D7EC;
+  --color-blue-bg: #EEF3FA;
+
+  /* 회색 알약 */
+  --color-gray-ink: #5F6B78;
+  --color-gray-line: #E6E8EC;
+  --color-gray-bg: #EFF0F2;
 
   /* 직무 분야 알약*/
   --color-job-backend-bg: #EAEEF5;

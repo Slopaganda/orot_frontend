@@ -14,10 +14,6 @@ const SIZES = {
 }
 
 // 아이콘이 붙은 안내 상자
-// - children: 안내 문구. 여러 줄이면 <p>를 나란히 넣는다
-// - tone: 색. size: 크기. icon: lucide 아이콘
-// - className: 바깥 여백. 쓰는 곳에서 정한다
-// - 나머지 값(role 등)은 바깥 <div>에 그대로 넘긴다
 export default function NoticeBox({ children, tone = 'yellow', size = 'md', icon: Icon = Lightbulb, className = '', ...props }) {
   return (
     <div

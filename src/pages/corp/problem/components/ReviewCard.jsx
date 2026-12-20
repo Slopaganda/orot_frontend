@@ -1,7 +1,7 @@
 import { ArrowRight, Check, CircleAlert, LoaderCircle } from 'lucide-react'
 import mascot from '../../../../assets/mascot.svg'
 import Button from '../../../../components/ui/Button.jsx'
-import TypingTitle from '../../../../components/ui/TypingTitle.jsx'
+import TypingTitle from './TypingTitle.jsx'
 
 // 3단계의 네 화면이 같이 쓰는 카드: 왼쪽 안내 패널 + 오른쪽 내용 + 아래 버튼
 export default function ReviewCard({ chip, title, bubble, visual, loading, failed, hint, children, onPrev, nextLabel, onNext, nextDisabled, busy, errorMessage }) {

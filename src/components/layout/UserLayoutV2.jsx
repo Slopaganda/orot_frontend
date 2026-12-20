@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import { USER_BACKDROP } from '../../constants/backdrop.js'
-import ForbiddenBoundary from '../ui/ForbiddenBoundary.jsx'
+import ForbiddenBoundary from '../ui/guard/ForbiddenBoundary.jsx'
 import UserHeaderV2 from './UserHeaderV2.jsx'
 
 // 새 헤더를 쓰는 구직자 화면의 공통 틀. 헤더가 본문 위에 겹쳐 있어서, 본문은 여백 없이 화면 전체를 쓴다

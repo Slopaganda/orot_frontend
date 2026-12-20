@@ -38,7 +38,7 @@ export default function ProblemJoinBar({ problem, countdown, onJoin, joining }) 
             <DetailBookmarkButton problemId={problemId} bookmarked={bookmarked} iconOnly className="size-12.5 rounded-[12px] px-0 md:size-13.5" />
 
             {/* 참여하기: 마감됐거나 요청하는 중이면 누를 수 없다 */}
-            <Button onClick={onJoin} disabled={closed || joining} className="min-h-12.5 w-37.5 rounded-[12px] text-[15px] font-extrabold md:min-h-13.5 md:w-55">
+            <Button size="lg" onClick={onJoin} disabled={closed || joining} className="min-h-12.5 w-37.5 md:min-h-13.5 md:w-55">
               {closed ? '마감됨' : '참여하기'}
             </Button>
           </div>

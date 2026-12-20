@@ -2,12 +2,12 @@ import { SlidersHorizontal } from 'lucide-react'
 import { useState } from 'react'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
+import Pagination from '../../../components/ui/Pagination.jsx'
 import { useProblemList } from '../../../hooks/useProblems.js'
 import useAuthStore from '../../../stores/authStore.js'
 import ProblemCard from './components/ProblemCard.jsx'
 import ProblemFilterDrawer from './components/ProblemFilterDrawer.jsx'
 import ProblemFilterPanel from './components/ProblemFilterPanel.jsx'
-import ProblemPagination from './components/ProblemPagination.jsx'
 import ProblemSortTabs from './components/ProblemSortTabs.jsx'
 import useProblemFilters from './hooks/useProblemFilters.js'
 
@@ -107,7 +107,7 @@ export default function ProblemListPage() {
       {/* 왼쪽 필터와 오른쪽 목록 전체의 가운데에 놓으려고 두 칸에 걸친다 */}
       {data && data.items.length > 0 && (
         <div className="lg:col-span-2">
-          <ProblemPagination page={page} totalPages={data.totalPages} onChange={handlePageChange} />
+          <Pagination page={page} totalPages={data.totalPages} onChange={handlePageChange} />
         </div>
       )}
 

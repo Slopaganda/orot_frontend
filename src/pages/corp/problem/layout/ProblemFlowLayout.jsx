@@ -1,5 +1,5 @@
 import { Monitor } from 'lucide-react'
-import StepBar from '../../../../components/ui/StepBar.jsx'
+import StepBar from '../components/StepBar.jsx'
 
 // 단계 표시줄에 보이는 단계 이름
 const STEPS = ['문제 작성', '요구 사항 · 평가 기준', '분야 · 태그 · 게시']

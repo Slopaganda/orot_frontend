@@ -104,9 +104,10 @@ export default function CompanyIntroForm({ company }) {
         <p role="alert" className="text-[13px] font-semibold text-error">{saveError}</p>
         {/* 두 칸을 채워야 눌린다. 저장 중에는 두 번 보내지 않게 막고, 심사 중에는 저장하지 못한다 */}
         <Button
+          size="lg"
           disabled={!filled || save.isPending || underReview}
           onClick={() => setAsking(true)}
-          className="min-h-12.5 w-full flex-none rounded-[12px] text-[15px] font-extrabold md:w-40"
+          className="min-h-12.5 w-full flex-none md:w-40"
         >
           {save.isPending ? '저장 중…' : '저장'}
         </Button>

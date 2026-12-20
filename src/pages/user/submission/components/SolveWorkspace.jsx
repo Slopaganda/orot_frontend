@@ -304,13 +304,14 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           <div className="flex gap-2">
             <Button
               variant="outline"
+              size="lg"
               onClick={() => autosave.saveNow().catch(() => {})}
               disabled={!editable || autosave.saving}
-              className="min-h-12 flex-1 rounded-[14px]"
+              className="flex-1"
             >
               임시 저장
             </Button>
-            <Button onClick={openSubmit} disabled={!editable || exiting} className="min-h-12 flex-[1.4] rounded-[14px]">
+            <Button size="lg" onClick={openSubmit} disabled={!editable || exiting} className="flex-[1.4]">
               제출하기
             </Button>
           </div>
