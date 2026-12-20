@@ -34,3 +34,20 @@ export function toDeadlineText(date) {
 export function toFullDateText(date) {
   return `${date.getFullYear()}.${toShortDateText(date)}`
 }
+
+// 마감까지 남은 시간을 D-day와 시계 문구로 바꾼다. now는 지금 시각(ms)
+export function getCountdown(deadlineAt, now) {
+  const SECOND = 1000
+  const remaining = new Date(deadlineAt).getTime() - now
+
+  if (remaining <= 0) return { closed: true, dday: '마감', clock: null }
+
+  const days = Math.floor(remaining / (86400 * SECOND))
+  if (days > 0) return { closed: false, dday: `D-${days}`, clock: null }
+
+  const secondsLeft = Math.floor(remaining / SECOND)
+  const hours = Math.floor(secondsLeft / 3600)
+  const minutes = Math.floor((secondsLeft % 3600) / 60)
+  const seconds = secondsLeft % 60
+  return { closed: false, dday: 'D-DAY', clock: `${pad(hours)}:${pad(minutes)}:${pad(seconds)}` }
+}

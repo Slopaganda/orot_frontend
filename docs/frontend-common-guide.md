@@ -174,7 +174,7 @@ src/
 │                              # (useAdmin, useAuth, useSignup, useUser, useCompany, useProblems, useSubmission, usePractice, useAnswerReviews)
 ├── constants/                 # 주소(paths), 역할(role), 분야, 연습 문제 같은 고정값
 ├── assets/                    # 이미지
-└── utils/                     # 날짜, 문자열, 오류 판별 등 작은 함수
+└── utils/                     # 날짜, 문자열, 오류 판별 등 작은 함수 (남은 시간 계산 `getCountdown`은 date.js)
 ```
 
 - 이 트리는 **앞으로 완성할 모습**이다. 아직 없는 폴더와 파일은 필요해질 때 만든다.
@@ -289,6 +289,7 @@ export function useProblems(params) {
 | `/corp/problem/:problemId?step=` | 문제 출제 (`write`, `rubric`, `review`)      | 기업   | 있음   |
 | `/corp/problem`                  | 문제 관리 (상태별 3열: 임시 저장·모집 중·모집 마감) | 기업   | 있음   |
 | `/corp/problem/list/:status`     | 문제 관리 상태별 전체 목록 (`draft`, `open`, `closed`). 표, 제목 검색, 모집 중·마감은 분야 칩, 10개씩 | 기업   | (제안) |
+| `/corp/problem/:problemId/view`  | 문제 상세 (모집 중·마감). 상황·요구사항·평가 기준 탭, 모집 현황(D-day, 제한 시간, 게시일, 마감일, 제출된 답안). 마감이면 답안 검토 카드(통과 답안 수, `/corp/answer/:problemId`로 이동). 임시 저장 문제는 막음 | 기업   | 있음 |
 | `/corp/answer?review=&sort=&page=` | 답안 검토 목록                              | 기업   | 있음   |
 | `/corp/answer/:problemId?submission=` | 답안 검토 상세 (통과 답안, 연락처 요청)  | 기업   | 있음   |
 | `/submissions/:submissionId`     | 실무 풀이 결과                               | 참여자 | 있음   |
@@ -343,6 +344,7 @@ export function useProblems(params) {
 | `FilterSelect`  | 목록 위의 걸러 보기 드롭다운      |
 | `Button`        | 버튼 (`variant`: `primary`, `outline`, `text`, `danger`, `dangerOutline` / `size`: `sm`, `md`, `lg`) |
 | `Pagination`    | 목록 아래 페이지 번호 (3개씩 묶음) |
+| `JoinStatus`    | 접수·모집 상태 알약 (진행 중 파랑·깜빡임, 마감 회색. `tone`: `blue`, `violet`로 색을 직접 고름) |
 | `Message`       | 로딩·에러·빈 목록 안내 칸         |
 | `FieldChip`     | 직무 분야 알약 (분야별 색·아이콘) |
 | `NoticeBox`     | 아이콘이 붙은 안내 상자 (`notice`, `success`, `error`) |

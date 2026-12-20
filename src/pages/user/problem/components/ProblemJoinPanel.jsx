@@ -1,9 +1,9 @@
 import Button from '../../../../components/ui/Button.jsx'
+import JoinStatus from '../../../../components/ui/JoinStatus.jsx'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 import { toFullDateText } from '../../../../utils/date.js'
 import { getJoinNotes } from '../utils/joinNotes.js'
 import DetailBookmarkButton from './DetailBookmarkButton.jsx'
-import JoinStatus from './JoinStatus.jsx'
 
 // PC에서 본문 오른쪽에 붙어 따라다니는 참여 칸
 export default function ProblemJoinPanel({ problem, countdown, onJoin, joining }) {
