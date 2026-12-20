@@ -1,7 +1,7 @@
 import { ArrowRight, Clock, Trash2, Users } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
-import { corpProblemEditPath } from '../../../../constants/paths.js'
+import { corpProblemDetailPath, corpProblemEditPath } from '../../../../constants/paths.js'
 import { toFullDateText } from '../../../../utils/date.js'
 
 // 넓은 화면의 칸 너비. 임시 저장은 작성 현황이, 그 밖에는 분야와 풀이 수가 들어간다
@@ -30,7 +30,7 @@ export default function ProblemTable({ items, isDraft }) {
         ))}
       </div>
 
-      {/* */}
+      {/* 문제 목록 */}
       <ul>
         {items.map((problem) => (
           <li key={problem.problemId} className="border-b border-corp-divider last:border-b-0">
@@ -42,8 +42,11 @@ export default function ProblemTable({ items, isDraft }) {
   )
 }
 
-// 표의 한 줄. 줄 전체가 문제 작성 화면으로 가는 링크다
+// 표의 한 줄. 줄 전체가 링크다. 임시 저장은 작성 화면으로, 모집 중·마감은 문제 상세로 간다
 function ProblemRow({ problem, isDraft, columns }) {
+  // 지금 보고 있는 전체 목록 주소. 문제 상세에서 뒤로 갈 때 이 목록으로 돌아오게 넘긴다
+  const { pathname } = useLocation()
+
   // 임시 저장은 마지막 저장 시각, 그 밖에는 마감 시각
   const dateValue = isDraft ? problem.updatedAt : problem.deadlineAt
 
@@ -52,7 +55,8 @@ function ProblemRow({ problem, isDraft, columns }) {
 
   return (
     <Link
-      to={corpProblemEditPath(problem.problemId)}
+      to={isDraft ? corpProblemEditPath(problem.problemId) : corpProblemDetailPath(problem.problemId)}
+      state={{ from: pathname }}
       className={`group grid gap-x-4 gap-y-2 px-5 py-4 hover:bg-corp-canvas max-lg:grid-cols-2 lg:items-center lg:px-6 ${columns}`}
     >
       <b className="line-clamp-2 text-base max-lg:col-span-2 leading-snug font-extrabold tracking-[-0.02em] break-keep">
