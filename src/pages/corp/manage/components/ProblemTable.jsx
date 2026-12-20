@@ -5,8 +5,8 @@ import { corpProblemDetailPath, corpProblemEditPath } from '../../../../constant
 import { toFullDateText } from '../../../../utils/date.js'
 
 // 넓은 화면의 칸 너비. 임시 저장은 작성 현황이, 그 밖에는 분야와 답안 수가 들어간다
-const DRAFT_COLUMNS = 'lg:grid-cols-[minmax(0,3fr)_minmax(0,3fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'
-const OTHER_COLUMNS = 'lg:grid-cols-[minmax(0,3fr)_minmax(0,3fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'
+const DRAFT_COLUMNS = 'lg:grid-cols-[minmax(0,4fr)_minmax(0,2fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'
+const OTHER_COLUMNS = 'lg:grid-cols-[minmax(0,4fr)_minmax(0,2fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'
 
 // 상태별 전체 목록의 표. items는 목록의 문제들, isDraft는 임시 저장 목록인지다
 export default function ProblemTable({ items, isDraft }) {
