@@ -45,7 +45,7 @@ export default function CompanyDetail({ company, onProcess }) {
       </dl>
 
       <div className="mt-4.5 flex gap-2">
-        <Button variant="outline" className="flex-1 border-error/30! text-error!" onClick={() => onProcess('REJECTED')}>
+        <Button variant="dangerOutline" className="flex-1" onClick={() => onProcess('REJECTED')}>
           반려
         </Button>
         <Button className="flex-1" onClick={() => onProcess('APPROVED')}>

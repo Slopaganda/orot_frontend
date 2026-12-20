@@ -59,7 +59,7 @@ export default function ProblemJoinPanel({ problem, countdown, onJoin, joining }
         </dl>
 
         {/* 참여하기: 마감됐거나 요청하는 중이면 누를 수 없다 */}
-        <Button onClick={onJoin} disabled={closed || joining} className="min-h-12 w-full rounded-[12px] text-[15px] font-extrabold">
+        <Button size="lg" onClick={onJoin} disabled={closed || joining} className="w-full">
           {closed ? '마감된 문제예요' : '참여하기'}
         </Button>
 
