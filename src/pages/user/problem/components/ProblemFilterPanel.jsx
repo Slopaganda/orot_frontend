@@ -49,8 +49,8 @@ export default function ProblemFilterPanel({ filters, canBookmark, onChange, onS
         </Button>
       </form>
 
-      {/* 직무 분야: 하나만 고른다. 전체는 name이 빈 글자라서 분야 조건이 없어진다 */}
-      <nav aria-label="직무 분야" className="mt-4 flex flex-col">
+      {/* 직무 분야: 하나만 고른다. 전체는 name이 빈 글자라서 분야 조건이 없어진다. 선택 테두리(ring)가 항목 밖으로 1.5px 나와서, 항목 사이를 띄워 다음 항목에 가려지지 않게 한다 */}
+      <nav aria-label="직무 분야" className="mt-4 flex flex-col gap-0.5">
         {FIELD_OPTIONS.map(({ name, label, icon: Icon }) => {
           const selected = field === name
           return (
