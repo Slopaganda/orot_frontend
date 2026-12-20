@@ -5,21 +5,22 @@ const openAsModal = (dialog) => {
 }
 
 // 확인 창의 틀. title은 제목, description은 설명, children은 버튼, onCancel은 닫을 때 실행할 동작
-// dismissible이 false면 Esc와 바깥 클릭으로 닫히지 않는다 (기본은 닫힘)
 export default function ConfirmDialog({ id = 'confirm-dialog', title, description, onCancel, dismissible = true, children }) {
   return (
     <dialog
       ref={openAsModal}
       aria-labelledby={`${id}-title`}
-      // 닫지 못하게 했으면 Esc를 막는다
+      // Esc를 누르면 닫는다. 닫으면 안 되는 상태면 닫지 않는다
       onCancel={(e) => !dismissible && e.preventDefault()}
-      // Esc로 닫혔을 때. 다시 열려 있으면 무시하고, 닫지 못하게 했으면 다시 연다
+      // 창이 닫힌 뒤에 실행된다
+      // - 닫아도 되면: 부모에게 알린다
+      // - 닫으면 안 되면: 창을 다시 연다
       onClose={(e) => {
         if (e.currentTarget.open) return
         if (dismissible) onCancel()
         else e.currentTarget.showModal()
       }}
-      // 바깥 어두운 영역을 눌렀을 때 모달을 닫는다
+      // 창 밖의 어두운 곳을 누르면 닫는다. 닫으면 안 되는 상태면 닫지 않는다
       onClick={(e) => dismissible && e.target === e.currentTarget && onCancel()}
       className="m-auto w-[calc(100%-2rem)] max-w-[400px] rounded-[20px] border border-line bg-surface p-0 text-ink"
     >
