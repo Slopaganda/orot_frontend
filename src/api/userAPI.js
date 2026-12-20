@@ -1,6 +1,7 @@
 import axiosInstance from '../axios/axiosInstance.js'
 
-// GET: 내 프로필 불러오기. 성공하면 { email, nickname }을 돌려준다
+// GET: 내 프로필 불러오기. 성공하면 { email, nickname, createdAt, updatedAt }을 돌려준다
+// createdAt은 가입 일시, updatedAt은 마지막 수정 시각이고 '2026-12-15T10:10:00' 모양이다
 export async function getMyProfile() {
   const { data } = await axiosInstance.get('/api/users/me')
   return data
@@ -12,7 +13,7 @@ export async function checkNickname({ nickname }) {
   return data
 }
 
-// PATCH: 내 프로필 저장. 성공하면 바뀐 { email, nickname }을 돌려준다
+// PATCH: 내 프로필 저장. 성공하면 바뀐 { email, nickname, createdAt, updatedAt }을 돌려준다
 export async function updateMyProfile({ nickname }) {
   const { data } = await axiosInstance.patch('/api/users/me', { nickname })
   return data
