@@ -4,7 +4,7 @@ import FieldChip from '../../../../components/ui/FieldChip.jsx'
 import { corpProblemDetailPath, corpProblemEditPath } from '../../../../constants/paths.js'
 import { toFullDateText } from '../../../../utils/date.js'
 
-// 넓은 화면의 칸 너비. 임시 저장은 작성 현황이, 그 밖에는 분야와 풀이 수가 들어간다
+// 넓은 화면의 칸 너비. 임시 저장은 작성 현황이, 그 밖에는 분야와 답안 수가 들어간다
 const DRAFT_COLUMNS = 'lg:grid-cols-[minmax(0,3fr)_minmax(0,3fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'
 const OTHER_COLUMNS = 'lg:grid-cols-[minmax(0,3fr)_minmax(0,3fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'
 
@@ -16,14 +16,14 @@ export default function ProblemTable({ items, isDraft }) {
   // 표 머리 글자. 상태에 따라 다르다
   const heads = isDraft
     ? ['문제', '작성 현황', '마지막 저장', '삭제', '이동']
-    : ['문제', '분야', '마감일', '풀이', '이동']
+    : ['문제', '분야', '마감일', '답안', '이동']
 
   return (
     <div>
       {/* 표 머리 */}
       <div
         role="presentation"
-        className={`hidden gap-4 border-b border-corp-divider px-6 py-3 text-xs font-extrabold text-corp-text-4 lg:grid ${columns}`}
+        className={`hidden gap-4 border-b border-line bg-canvas px-6 py-3 text-xs font-extrabold text-muted lg:grid ${columns}`}
       >
         {heads.map((head) => (
           <span key={head}>{head}</span>
@@ -72,7 +72,7 @@ function ProblemRow({ problem, isDraft, columns }) {
         <span className="text-corp-text-4 lg:hidden">{isDraft ? '마지막 저장' : '마감'}</span>
       </span>
 
-      {/* 풀이 수 칸. 임시 저장은 이 칸 자체가 없다 */}
+      {/* 답안 수 칸. 임시 저장은 이 칸 자체가 없다 */}
       {!isDraft && (
         <span className="inline-flex items-center gap-1 text-[13.5px] font-bold text-muted max-lg:col-span-2">
           <Users aria-hidden="true" size={14} className="text-corp-text-4" />
