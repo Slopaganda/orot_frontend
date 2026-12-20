@@ -116,18 +116,20 @@ design/
 
 `src/components/ui/`에 둬요. 이름과 쓰이는 곳만 정했고, 크기는 구현하면서 정해요.
 
-- `Button`: 모든 화면의 버튼. `variant`는 `primary`(진한 바탕), `outline`(테두리), `text`(글자만). `size`는 `md`, `sm`
+- `Button`: 모든 화면의 버튼. `variant`는 `primary`(진한 바탕), `outline`(테두리), `text`(글자만), `danger`(채운 빨강, 되돌리기 어려운 동작을 확정), `dangerOutline`(연한 빨강, 승인 옆의 반려처럼 무게를 맞출 때). `size`는 `md`(기본), `sm`(표 안·입력칸 옆), `lg`(참여하기·제출하기 같은 화면의 주요 행동)
 - `Input`: 한 줄 입력칸. `className`으로 덧붙이고, 나머지 값은 `<input>`에 그대로 넘겨요
-- `StepBar`: 회원가입(2단계), 문제 출제(3단계)
+- `Badge`: 상태를 보여 주는 알약. 글자색과 배경색은 쓰는 쪽이 `className`으로 넘겨요 (관리자 표, 기업 인증·연습 문제 상태)
+- `Pagination`: 목록 아래 페이지 번호. 번호를 3개씩 묶어 보여 주고, 화살표는 묶음 단위로 건너뛰어요 (구직자 실무 문제 목록, 기업 문제 관리 목록)
 - `EditorFrame`: 글 입력칸의 틀 (위쪽 도구 줄 + 입력칸). 도구 줄에 둘 내용은 쓰는 쪽이 정해요. 마크다운 편집기는 아직 정하지 않아 일반 입력칸을 써요
 - `FieldLabel`: 입력칸 위의 이름 줄. 이름 옆에 작은 알약 표시(문구 + 색 `success`/`muted`)를 달 수 있어요
 - `FieldChip`: 직무 분야 알약 (분야별 색 + 작은 아이콘). 분야 이름·아이콘·색 연결은 `src/constants/fields.js`에 있어요
 - `NoticeBox`: 아이콘이 붙은 안내 상자 (출제 화면, 문제 상세 참여 칸 등). `tone`은 `notice`(기본), `success`, `error`, `size`는 `md`, `lg`, `icon`은 기본이 전구예요. 여러 줄이면 `<p>`를 나란히 넣어요
-- `TypingTitle`: 타자 치듯 한 글자씩 나타나는 제목. 글자 크기와 여백은 쓰는 쪽이 `className`으로 정해요
 - `ConfirmDialog`: 확인 창의 껍데기 (출제 나가기 확인, 게시 확인, 기업 정보 저장 확인·완료, 회원 탈퇴 확인). 문구와 버튼은 쓰는 쪽이 정해요
 - `Message`: 로딩·에러·빈 목록을 알리는 안내 칸 (실무 문제 목록, 상세). 글자와 버튼은 쓰는 쪽이 정해요
-- `ForbiddenView`: 접근할 수 없는 페이지 안내 (서버가 403을 줄 때). 직접 쓰지 않고 `ForbiddenBoundary`가 보여 줘요
-- `ForbiddenBoundary`: 403 오류를 받아 `ForbiddenView`를 보여 주는 틀. 화면 틀이나 보호 화면을 감싸요
+- `ForbiddenView`: 접근할 수 없는 페이지 안내 (서버가 403을 줄 때). 직접 쓰지 않고 `ForbiddenBoundary`가 보여 줘요 (`ui/guard/`)
+- `ForbiddenBoundary`: 403 오류를 받아 `ForbiddenView`를 보여 주는 틀. 화면 틀이나 보호 화면을 감싸요 (`ui/guard/`)
 - `LoginButton`, `LogoutButton`: 헤더의 로그인·로그아웃 버튼. 로그인 여부에 따라 둘 중 하나만 보여요
+
+한 화면에서만 쓰는 것은 `ui/`에 두지 않고 그 화면 폴더에 둬요. 기업 문제 출제의 단계 표시줄 `StepBar`(3단계), 타자 치듯 나타나는 제목 `TypingTitle`은 `pages/corp/problem/components/`에 있어요.
 
 아이콘은 `lucide-react`에서 필요한 것만 import해요. 디자인 HTML에 인라인 SVG로 들어 있는 아이콘도 같은 뜻의 lucide 아이콘으로 바꿔 써요(모양은 조금 달라질 수 있어요).

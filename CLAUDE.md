@@ -94,6 +94,7 @@ src/
 - 새 UI를 만들기 전에 `components/ui/`와 `components/layout/`을 먼저 봐요. 있으면 그걸 써서 다른 화면과 비슷하게 만들어요.
 - 디자인과 정확히 일치하지 않아도 최대한 공통 컴포넌트를 써요.`props`나 `className`으로 최대한 맞춰서 사용해요.
   - (버튼 `Button`, 입력칸 `Input`, 확인 창 `ConfirmDialog`, 안내 상자 `NoticeBox`, 로딩·오류·빈 목록 `Message` 등)
+  - 버튼 모양은 `variant`(`primary`·`outline`·`text`·`danger`·`dangerOutline`)와 `size`(`sm`·`md`·`lg`)로 맞추고, `!`로 덮어쓰지 않아요. 없는 모양이 필요하면 `Button`에 추가해요.
 - 없을 때만 새로 만들어요. 한 화면에서만 쓰면 그 화면 폴더에, 두 곳 이상에서 쓰게 되면 `components/`로 옮기고 사람에게 알려요.
 
 ### 조회·저장·확인 안내
@@ -136,6 +137,7 @@ src/
 
 ### 그 밖에 통일할 것
 - 색은 `design/DESIGN.md`의 토큰만 써요. 색 값을 직접 추가하지 않아요.
+  - 상태 색(`error`·`success`·`notice`·`point`·`rust`)은 새 화면에서 `-ink`(글씨)·`-line`(테두리)·`-bg`(배경) 이름을 써요. `bg-error/10`처럼 투명도로 배경을 흉내 내지 않아요.
 - 아이콘은 `lucide-react`만 써요. SVG를 직접 붙여넣지 않아요.
 - 코드 모양은 `.prettierrc`를 따라요.
 - 한국어 문장은 단어 중간에서 줄이 바뀌지 않게 `break-keep`을 써요.

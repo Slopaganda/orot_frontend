@@ -157,7 +157,7 @@ src/
 │       └── contact/           # 연락 요청 보내기 (예정)
 │
 ├── components/                # 여러 페이지가 같이 쓰는 것만
-│   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, StepBar, Badge, FilterSelect,
+│   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, Badge, FilterSelect,
 │   │   │                      # LoginButton, LogoutButton 등
 │   │   ├── auth/              # 로그인·회원가입 화면에서만 쓰는 것 (LoginForm, PasswordFields 등)
 │   │   └── guard/             # 403 접근 제한 처리 (ForbiddenBoundary, ForbiddenView)
@@ -333,14 +333,13 @@ export function useProblems(params) {
 
 | 이름            | 쓰임                              |
 | --------------- | --------------------------------- |
-| `StepBar`       | 단계 표시줄 (문제 출제) |
 | `FieldLabel`    | 입력칸 위의 이름 줄               |
 | `EditorFrame`   | 여러 줄 글 입력칸의 틀            |
 | `ConfirmDialog` | 확인 창                           |
 | `Badge`         | 상태 알약 (색은 `className`으로 넘김) |
 | `FilterSelect`  | 목록 위의 걸러 보기 드롭다운      |
-| `Button`        | 버튼 (`primary`, `outline`, `text`)|
-| `TypingTitle`   | 타자 치듯 나타나는 제목           |
+| `Button`        | 버튼 (`variant`: `primary`, `outline`, `text`, `danger`, `dangerOutline` / `size`: `sm`, `md`, `lg`) |
+| `Pagination`    | 목록 아래 페이지 번호 (3개씩 묶음) |
 | `Message`       | 로딩·에러·빈 목록 안내 칸         |
 | `FieldChip`     | 직무 분야 알약 (분야별 색·아이콘) |
 | `NoticeBox`     | 아이콘이 붙은 안내 상자 (`notice`, `success`, `error`) |
