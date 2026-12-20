@@ -63,7 +63,14 @@ export const practiceResultPath = (practiceSubmissionId) => `/practice/submissio
 // 문제 출제 화면의 채점 기준 단계
 export const corpProblemRubricPath = (problemId) => `/corp/problem/${problemId}?step=rubric`
 
+// 임시 저장한 문제 이어 쓰기 (문제 출제 화면의 첫 단계)
+export const corpProblemEditPath = (problemId) => `/corp/problem/${problemId}`
+
+// 상태별 출제 문제 전체 목록. status는 주소에 쓰는 소문자 이름('draft', 'open', 'closed')
+export const corpProblemStatusPath = (status) => `/corp/problem/list/${status}`
+
 // 실무 풀이 작성
 export const submissionSolvePath = (submissionId) => `/submissions/${submissionId}/solve`
+
 // 관리자 연습 문제 검토·수정
 export const adminPracticeProblemPath = (practiceProblemId) => `/admin/practice-problems/${practiceProblemId}`
