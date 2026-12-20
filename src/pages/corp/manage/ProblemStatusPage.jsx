@@ -91,7 +91,7 @@ function StatusList({ column }) {
           </div>
         </div>
 
-        <nav aria-label="상태 바꾸기" className="flex gap-1 rounded-xl border border-gray-line bg-corp-canvas p-1">
+        <nav aria-label="상태 바꾸기" className="flex gap-1 rounded-xl bg-surface p-1">
           {STATUS_COLUMNS.map((item) => {
             const selected = item.status === status
             return (
@@ -100,9 +100,7 @@ function StatusList({ column }) {
                 to={corpProblemStatusPath(item.param)}
                 aria-current={selected ? 'page' : undefined}
                 className={`inline-flex min-h-9 items-center gap-2 rounded-[10px] border px-3.5 text-[13.5px] font-extrabold whitespace-nowrap ${
-                  selected
-                    ? 'border-gray-line bg-surface text-ink shadow-sm'
-                    : 'border-transparent text-muted hover:text-ink'
+                  selected ? item.tabClass : 'border-transparent text-muted hover:text-ink'
                 }`}
               >
                 <i aria-hidden="true" className={`size-2 rounded-full ${item.dotClass}`} />
