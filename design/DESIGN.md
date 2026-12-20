@@ -70,9 +70,14 @@ design/
 | `--color-point`       | `#2F5597` | 포인트 파랑 글씨 (평가 기준 3단계)       |
 | `--color-point-line`  | `#C9D7EC` | 포인트 파랑 테두리                  |
 | `--color-point-light` | `#EEF3FA` | 포인트 파랑 배경                   |
-| `--color-label`       | `#3A4450` | 입력칸 이름 글씨 (로그인·회원가입)        |
-| `--color-field`       | `#D9DDE3` | 입력칸 테두리 (로그인·회원가입)          |
-| `--color-error`       | `#B42318` | 오류 문구                       |
+| `--color-label`       | `#3A4450` | 입력칸 이름과 항목 이름 글씨             |
+| `--color-field`       | `#D9DDE3` | 입력칸 테두리                     |
+| `--color-error`       | `#B42318` | 오류 문구, 위험한 동작 (`Button`의 `danger`) |
+| `--color-error-ink` / `-line` / `-bg` | `#B42318` / `#E8BDBA` / `#F8E9E8` | `error`의 새 이름 (글씨 / 테두리 / 배경) |
+| `--color-success-ink` / `-line` / `-bg` | `#1E7A45` / `#BCD7C7` / `#E8F2EC` | `success`의 새 이름 |
+| `--color-notice-bg` | `#FFF6E5` | `notice`의 새 이름 (`-line`, `-ink`는 그대로) |
+| `--color-point-ink` / `-bg` | `#2F5597` / `#EEF3FA` | `point`, `point-light`의 새 이름 (`-line`은 그대로) |
+| `--color-rust-ink` / `-line` / `-bg` | `#D65A2B` / `#F3CEBF` / `#FBEEEA` | `rust`의 새 이름 |
 
 직무 분야 알약은 분야마다 색이 달라요. 분야마다 바탕(`bg`), 글씨(`ink`), 테두리(`line`) 세 가지를 `--color-job-분야-bg`, `-ink`, `-line` 이름으로 정했어요. 분야 이름은 `backend`, `frontend`, `data`, `devops`, `ai`, `security`예요.
 
