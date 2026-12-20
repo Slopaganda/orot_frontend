@@ -78,5 +78,8 @@ export const corpAnswerPath = (problemId, submissionId) =>
 // 실무 풀이 작성
 export const submissionSolvePath = (submissionId) => `/submissions/${submissionId}/solve`
 
+// 실무 풀이 결과
+export const submissionResultPath = (submissionId) => `/submissions/${submissionId}`
+
 // 관리자 연습 문제 검토·수정
 export const adminPracticeProblemPath = (practiceProblemId) => `/admin/practice-problems/${practiceProblemId}`

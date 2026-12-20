@@ -5,6 +5,8 @@ import {
   deleteAttachment,
   getMySubmissions,
   getSubmission,
+  getSubmissionDetail,
+  getSubmissionEvaluation,
   saveSubmission,
   startSubmission,
   submitSubmission,
@@ -24,6 +26,27 @@ export function useSubmission(submissionId) {
     retry: false,
     refetchOnWindowFocus: false,
     gcTime: 0,
+  })
+}
+
+// 없는 풀이(404)는 다시 불러도 같아서 재시도하지 않는다
+const retryUnlessNotFound = (count, error) => error.response?.status !== 404 && count < 1
+
+// 풀이 결과 화면의 상세
+export function useSubmissionDetail(submissionId) {
+  return useQuery({
+    queryKey: ['submission-detail', String(submissionId)],
+    queryFn: () => getSubmissionDetail(submissionId),
+    retry: retryUnlessNotFound,
+  })
+}
+
+// 내 풀이의 AI 평가 결과. 평가가 끝난 풀이(PASSED, FAILED)에서만 부른다
+export function useSubmissionEvaluation(submissionId) {
+  return useQuery({
+    queryKey: ['submission-evaluation', String(submissionId)],
+    queryFn: () => getSubmissionEvaluation(submissionId),
+    retry: retryUnlessNotFound,
   })
 }
 
