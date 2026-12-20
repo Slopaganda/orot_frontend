@@ -1,80 +1,127 @@
-import { ChevronRight } from 'lucide-react'
+import { ArrowRight, Clock, Trash2, Users } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import FieldChip from '../../../../components/ui/FieldChip.jsx'
+import { corpProblemEditPath } from '../../../../constants/paths.js'
 import { toFullDateText } from '../../../../utils/date.js'
 
-// 상태별 알약 문구와 색
-const STATUS = {
-  OPEN: { label: '모집 중', pill: 'bg-green-bg text-green-ink' },
-  CLOSED: { label: '모집 마감', pill: 'bg-blue-bg text-blue-ink' },
-  DRAFT: { label: '임시 저장', pill: 'bg-gray-bg text-gray-ink' },
-}
+// 넓은 화면의 칸 너비. 임시 저장은 작성 현황이, 그 밖에는 분야와 풀이 수가 들어간다
+const DRAFT_COLUMNS = 'lg:grid-cols-[minmax(0,3fr)_minmax(0,3fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'
+const OTHER_COLUMNS = 'lg:grid-cols-[minmax(0,3fr)_minmax(0,3fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'
 
-// 표의 칸 너비. 큰 화면은 15 : 40 : 20 : 10 : 15로 나눈다. 머리글과 각 줄이 같이 쓴다
-const COLUMNS =
-  'sm:grid-cols-[84px_minmax(0,1fr)_150px_44px_104px] sm:gap-x-3.5 lg:grid-cols-[minmax(0,12fr)_minmax(0,40fr)_minmax(0,25fr)_minmax(0,08fr)_minmax(0,15fr)] lg:gap-x-4'
+// 상태별 전체 목록의 표. items는 목록의 문제들, isDraft는 임시 저장 목록인지다
+export default function ProblemTable({ items, isDraft }) {
+  // 상태에 맞는 칸 너비 클래스
+  const columns = isDraft ? DRAFT_COLUMNS : OTHER_COLUMNS
 
-// 상태에 따라 다음 할 일 버튼 문구와 모양을 고른다. 화면이 생기기 전까지 누르면 아무 일도 없다
-function getAction(problem) {
-  if (problem.status === 'OPEN') return { label: '문제 보기', primary: false }
-  if (problem.status === 'DRAFT') return { label: '이어 쓰기', primary: false }
-  return { label: '답안 검토', primary: true }
-}
+  // 표 머리 글자. 상태에 따라 다르다
+  const heads = isDraft
+    ? ['문제', '작성 현황', '마지막 저장', '삭제', '이동']
+    : ['문제', '분야', '마감일', '풀이', '이동']
 
-// 출제한 문제 표. items는 목록 한 쪽이다
-export default function ProblemTable({ items }) {
   return (
-    <div className="overflow-x-auto rounded-[20px] border border-gray-line bg-surface">
-      <div className="sm:min-w-125">
-        <div
-          className={`hidden sm:grid ${COLUMNS} bg-corp-canvas px-5 py-3 lg:px-6 text-[13px] font-bold text-corp-text-4`}
-        >
-          <span>상태</span>
-          <span>문제</span>
-          <span>마감 · 저장</span>
-          <span className="text-center">답안</span>
-          <span>다음 할 일</span>
-        </div>
-
-        {items.map((problem) => {
-          const status = STATUS[problem.status]
-          const action = getAction(problem)
-          const isDraft = problem.status === 'DRAFT'
-          // 임시 저장은 마지막 저장 시각, 그 밖에는 마감 시각을 보여 준다
-          const dateValue = isDraft ? problem.updatedAt : problem.deadlineAt
-          return (
-            <div
-              key={problem.problemId}
-              className={`${COLUMNS} grid grid-cols-[minmax(0,1fr)_auto] items-center gap-y-2 border-t border-corp-divider p-4 sm:px-5 lg:px-6`}
-            >
-              {/* 모바일은 상태 · 답안 / 제목 / 날짜 · 버튼 순서로 쌓는다. order는 모바일에서만 쓴다 */}
-              <span
-                className={`order-1 justify-self-start rounded-full px-2.75 py-1.25 text-[13px] font-extrabold whitespace-nowrap sm:order-none ${status.pill}`}
-              >
-                {status.label}
-              </span>
-              <b className="order-3 col-span-2 line-clamp-2 text-[15.5px] font-extrabold tracking-[-0.02em] sm:order-none sm:col-span-1 sm:line-clamp-1">
-                {problem.title}
-              </b>
-              <span className="order-4 text-[13px] text-muted sm:order-none lg:text-sm">
-                <span className="whitespace-nowrap">{dateValue ? toFullDateText(new Date(dateValue)) : '–'}</span>{' '}
-                <span className="text-corp-text-4">{isDraft ? '저장' : '마감'}</span>
-              </span>
-              <span className="order-2 text-right text-sm font-semibold text-muted sm:order-none sm:text-center">
-                <span className="text-[13px] text-corp-text-4 sm:hidden">답안 </span>
-                {isDraft ? '–' : problem.participantCount}
-              </span>
-              <button
-                type="button"
-                className={`order-5 inline-flex min-h-9 cursor-pointer items-center gap-1 justify-self-end rounded-[10px] border px-3 text-[13px] font-extrabold whitespace-nowrap sm:order-none sm:min-h-9.5 sm:justify-self-start sm:px-3.5 sm:text-sm ${
-                  action.primary ? 'border-corp-navy bg-corp-navy text-surface' : 'border-line bg-surface text-ink'
-                }`}
-              >
-                {action.label}
-                <ChevronRight aria-hidden="true" size={15} />
-              </button>
-            </div>
-          )
-        })}
+    <div>
+      {/* 표 머리 */}
+      <div
+        role="presentation"
+        className={`hidden gap-4 border-b border-corp-divider px-6 py-3 text-xs font-extrabold text-corp-text-4 lg:grid ${columns}`}
+      >
+        {heads.map((head) => (
+          <span key={head}>{head}</span>
+        ))}
       </div>
+
+      {/* */}
+      <ul>
+        {items.map((problem) => (
+          <li key={problem.problemId} className="border-b border-corp-divider last:border-b-0">
+            <ProblemRow problem={problem} isDraft={isDraft} columns={columns} />
+          </li>
+        ))}
+      </ul>
     </div>
+  )
+}
+
+// 표의 한 줄. 줄 전체가 문제 작성 화면으로 가는 링크다
+function ProblemRow({ problem, isDraft, columns }) {
+  // 임시 저장은 마지막 저장 시각, 그 밖에는 마감 시각
+  const dateValue = isDraft ? problem.updatedAt : problem.deadlineAt
+
+  // 화면에 보일 날짜 글자. "2026.12.18 (금) 14:32" 모양으로 만든다
+  const dateText = dateValue ? toFullDateText(new Date(dateValue)) : '–'
+
+  return (
+    <Link
+      to={corpProblemEditPath(problem.problemId)}
+      className={`group grid gap-x-4 gap-y-2 px-5 py-4 hover:bg-corp-canvas max-lg:grid-cols-2 lg:items-center lg:px-6 ${columns}`}
+    >
+      <b className="line-clamp-2 text-base max-lg:col-span-2 leading-snug font-extrabold tracking-[-0.02em] break-keep">
+        {problem.title}
+      </b>
+
+      {/* 임시 저장은 작성 현황 막대, 모집 중·마감은 분야 칩을 보여 준다 */}
+      {isDraft ? <Progress filled={problem.filledCount} /> : <Fields names={problem.fields} />}
+
+      <span className="inline-flex items-center gap-1.5 text-[13.5px] text-muted max-lg:col-span-2">
+        <Clock aria-hidden="true" size={14} className="flex-none text-corp-text-4" />
+        {dateText}
+        <span className="text-corp-text-4 lg:hidden">{isDraft ? '마지막 저장' : '마감'}</span>
+      </span>
+
+      {/* 풀이 수 칸. 임시 저장은 이 칸 자체가 없다 */}
+      {!isDraft && (
+        <span className="inline-flex items-center gap-1 text-[13.5px] font-bold text-muted max-lg:col-span-2">
+          <Users aria-hidden="true" size={14} className="text-corp-text-4" />
+          <span className="text-corp-text-4 lg:hidden">답안</span>
+          {problem.participantCount}
+        </span>
+      )}
+
+      {/* 삭제 버튼. 임시 저장의 경우에만 보여 준다 */}
+      {isDraft && (
+        <span
+          role="button"
+          aria-disabled="true"
+          aria-label="삭제"
+          onClick={(event) => event.preventDefault()}
+          className="inline-flex min-h-10 w-fit cursor-default items-center gap-1.5 text-[13px] font-bold text-corp-text-4 hover:text-red-ink max-lg:order-last max-lg:justify-self-end"
+        >
+          <Trash2 aria-hidden="true" size={15} />
+          삭제
+        </span>
+      )}
+
+      <span className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-[10px] border border-gray-line bg-surface px-4 text-[13px] font-extrabold whitespace-nowrap group-hover:text-corp-navy-hover lg:justify-self-start">
+        {isDraft ? '이어 쓰기' : '문제 상세'}
+        <ArrowRight aria-hidden="true" size={15} />
+      </span>
+    </Link>
+  )
+}
+
+// 작성 현황: 3칸 막대와 "N/3 작성"
+function Progress({ filled }) {
+  if (typeof filled !== 'number') return <span className="max-lg:hidden" />
+
+  return (
+    <span className="inline-flex items-center gap-2.5 max-lg:col-span-2">
+      <span aria-hidden="true" className="flex gap-1">
+        {[0, 1, 2].map((index) => (
+          <i key={index} className={`h-1.5 w-7 rounded-full ${index < filled ? 'bg-corp-navy' : 'bg-gray-line'}`} />
+        ))}
+      </span>
+      <span className="text-[13px] font-bold text-muted">{filled}/3 작성</span>
+    </span>
+  )
+}
+
+// 분야 알약들. 분야가 없으면 빈 칸으로 둔다
+function Fields({ names }) {
+  return (
+    <span className="flex flex-wrap gap-1.5 max-lg:col-span-2">
+      {(names ?? []).map((name) => (
+        <FieldChip key={name} name={name} />
+      ))}
+    </span>
   )
 }

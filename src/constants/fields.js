@@ -1,7 +1,6 @@
 import { AppWindow, ChartColumn, Cloud, Cpu, Server, Shield } from 'lucide-react'
 
 // 직무 분야 목록. name은 서버의 분야 이름과 같아야 한다
-// - icon: 분야 아이콘, color: 알약의 바탕·글씨·테두리 색 (토큰은 index.css의 job 색)
 export const FIELDS = [
   { name: '백엔드', icon: Server, color: 'border-job-backend-line bg-job-backend-bg text-job-backend-ink' },
   { name: '프론트엔드', icon: AppWindow, color: 'border-job-frontend-line bg-job-frontend-bg text-job-frontend-ink' },
