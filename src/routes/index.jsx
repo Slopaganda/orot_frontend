@@ -11,6 +11,7 @@ import CompanyInfoPage from '../pages/corp/info/CompanyInfoPage.jsx'
 import ProblemFormPage from '../pages/corp/problem/ProblemFormPage.jsx'
 import CorpProblemListPage from '../pages/corp/manage/ProblemListPage.jsx'
 import CorpProblemStatusPage from '../pages/corp/manage/ProblemStatusPage.jsx'
+import AnswerDetailPage from '../pages/corp/answer/AnswerDetailPage.jsx'
 import AnswerListPage from '../pages/corp/answer/AnswerListPage.jsx'
 import UserLoginPage from '../pages/user/login/UserLoginPage.jsx'
 import CorpLoginPage from '../pages/corp/login/CorpLoginPage.jsx'
@@ -92,6 +93,7 @@ export default function AppRoutes() {
             <Route index element={<CorpMainPage />} />
             <Route path="info" element={<CompanyInfoPage />} />
             <Route path="answer" element={<AnswerListPage />} />
+            <Route path="answer/:problemId" element={<AnswerDetailPage />} />
             <Route path="problem" element={<CorpProblemListPage />} />
             <Route path="problem/list/:status" element={<CorpProblemStatusPage />} />
           </Route>
