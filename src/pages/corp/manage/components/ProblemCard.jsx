@@ -17,10 +17,8 @@ export default function ProblemCard({ problem, className: tone = '' }) {
   // 카드 안쪽
   const body = (
     <>
-      {/* 제목은 두 줄까지 보이고 넘치면 말줄임 */}
-      <b className="line-clamp-2 text-[17px] leading-snug font-extrabold tracking-[-0.02em] break-keep">
-        {problem.title}
-      </b>
+      {/* 제목은 한 줄만 보이고 넘치면 말줄임 */}
+      <b className="truncate text-[17px] leading-snug font-extrabold tracking-[-0.02em] break-keep">{problem.title}</b>
       <span className="flex items-center justify-between gap-2 text-[13.5px] text-corp-text-4">
         {/* 날짜와 답안 수. 임시 저장은 아직 답안이 없어서 답안 수를 보여 주지 않는다 */}
         <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
