@@ -287,6 +287,8 @@ export function useProblems(params) {
 | `/`                              | 랜딩                                         | 누구나 | 있음   |
 | `/corp/problem/new`              | 문제 출제 (새로 만들기)                      | 기업   | 있음   |
 | `/corp/problem/:problemId?step=` | 문제 출제 (`write`, `rubric`, `review`)      | 기업   | 있음   |
+| `/corp/problem`                  | 문제 관리 (상태별 3열: 임시 저장·모집 중·모집 마감) | 기업   | 있음   |
+| `/corp/problem/list/:status`     | 문제 관리 상태별 전체 목록 (`draft`, `open`, `closed`). 표, 제목 검색, 모집 중·마감은 분야 칩, 10개씩 | 기업   | (제안) |
 | `/login`                         | 참여자 로그인                                | 누구나 | (제안) |
 | `/corp/login`                    | 기업 로그인                                  | 누구나 | (제안) |
 | `/signup`                        | 참여자 회원가입                              | 누구나 | 있음 |

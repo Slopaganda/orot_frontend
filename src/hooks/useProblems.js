@@ -43,12 +43,14 @@ export function useMyProblem(problemId, { enabled }) {
   })
 }
 
-// 출제 문제 목록 불러오기. useMyProblems({ status, page, size })로 부른다
+// 출제 문제 목록 불러오기. useMyProblems({ status, keyword, field, page, size })로 부른다
 export function useMyProblems(params) {
   return useQuery({
     queryKey: ['my-problems', params],
     queryFn: () => getMyProblems(params),
     retry: 1,
+    // 검색어나 분야가 바뀌어도 새 목록이 올 때까지 이전 목록을 보여 준다
+    placeholderData: keepPreviousData,
   })
 }
 
