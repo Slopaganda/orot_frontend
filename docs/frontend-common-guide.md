@@ -119,7 +119,8 @@ src/
 │   ├── userAPI.js             # 내 프로필, 닉네임 확인·수정
 │   ├── companyAPI.js          # 기업 정보, 대표 이미지
 │   ├── problemAPI.js          # 문제 출제·목록·상세, 분야/태그
-│   ├── submissionAPI.js       # 풀이 시작·임시저장·제출, 첨부
+│   ├── submissionAPI.js       # 풀이 시작·임시저장·제출, 첨부, 결과
+│   ├── answerReviewAPI.js     # 기업 답안 검토, 연락처 요청
 │   ├── practiceAPI.js         # AI 연습 문제
 │   ├── evaluationAPI.js       # AI 평가 결과 (예정)
 │   ├── contactAPI.js          # 기업 연락 요청, 수락/보류 (예정)
@@ -141,7 +142,7 @@ src/
 │   │   ├── login/             # 로그인
 │   │   ├── signup/            # 1단계 이메일 인증, 2단계 정보 입력
 │   │   ├── problem/           # 문제 목록(로그인 없이 열림)·상세
-│   │   ├── submission/        # 실무 풀이 작성·제출
+│   │   ├── submission/        # 실무 풀이 작성·제출, 결과
 │   │   ├── practice/          # AI 연습 문제 풀이·결과·이력
 │   │   ├── mypage/            # 내 정보
 │   │   ├── bookmark/          # 북마크한 문제 (예정)
@@ -153,8 +154,7 @@ src/
 │       ├── signup/            # 1단계 회사 이메일 인증, 2단계 정보 입력
 │       ├── info/              # 기업 정보, 대표 이미지
 │       ├── problem/           # 문제 출제
-│       ├── solution/          # 제출된 풀이·평가 확인 (예정)
-│       └── contact/           # 연락 요청 보내기 (예정)
+│       └── answer/            # 답안 검토, 연락처 요청
 │
 ├── components/                # 여러 페이지가 같이 쓰는 것만
 │   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, Badge, FilterSelect,
@@ -171,7 +171,7 @@ src/
 │   └── authStore.js           # 토큰, 역할, 로그인 확인이 끝났는지(initialized)
 │
 ├── hooks/                     # react-query 훅. 도메인별로 묶는다
-│                              # (useAdmin, useAuth, useSignup, useUser, useCompany, useProblems, useSubmission, usePractice)
+│                              # (useAdmin, useAuth, useSignup, useUser, useCompany, useProblems, useSubmission, usePractice, useAnswerReviews)
 ├── constants/                 # 주소(paths), 역할(role), 분야, 연습 문제 같은 고정값
 ├── assets/                    # 이미지
 └── utils/                     # 날짜, 문자열, 오류 판별 등 작은 함수 (남은 시간 계산 `getCountdown`은 date.js)
@@ -290,6 +290,9 @@ export function useProblems(params) {
 | `/corp/problem`                  | 문제 관리 (상태별 3열: 임시 저장·모집 중·모집 마감) | 기업   | 있음   |
 | `/corp/problem/list/:status`     | 문제 관리 상태별 전체 목록 (`draft`, `open`, `closed`). 표, 제목 검색, 모집 중·마감은 분야 칩, 10개씩 | 기업   | (제안) |
 | `/corp/problem/:problemId/view`  | 문제 상세 (모집 중·마감). 상황·요구사항·평가 기준 탭, 모집 현황(D-day, 제한 시간, 게시일, 마감일, 제출된 답안). 임시 저장 문제는 막음 | 기업   | 있음 |
+| `/corp/answer?review=&sort=&page=` | 답안 검토 목록                              | 기업   | 있음   |
+| `/corp/answer/:problemId?submission=` | 답안 검토 상세 (통과 답안, 연락처 요청)  | 기업   | 있음   |
+| `/submissions/:submissionId`     | 실무 풀이 결과                               | 참여자 | 있음   |
 | `/login`                         | 참여자 로그인                                | 누구나 | (제안) |
 | `/corp/login`                    | 기업 로그인                                  | 누구나 | (제안) |
 | `/signup`                        | 참여자 회원가입                              | 누구나 | 있음 |
