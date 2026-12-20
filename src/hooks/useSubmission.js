@@ -32,12 +32,16 @@ export function useSubmission(submissionId) {
 // 없는 풀이(404)는 다시 불러도 같아서 재시도하지 않는다
 const retryUnlessNotFound = (count, error) => error.response?.status !== 404 && count < 1
 
-// 풀이 결과 화면의 상세
+// 평가가 끝났는지 다시 물어보는 간격
+const EVALUATION_POLL_MS = 10_000
+
+// 풀이 결과 화면의 상세. AI 평가 중이면 끝날 때까지 다시 물어본다
 export function useSubmissionDetail(submissionId) {
   return useQuery({
     queryKey: ['submission-detail', String(submissionId)],
     queryFn: () => getSubmissionDetail(submissionId),
     retry: retryUnlessNotFound,
+    refetchInterval: (query) => (query.state.data?.status === 'EVALUATING' ? EVALUATION_POLL_MS : false),
   })
 }
 
