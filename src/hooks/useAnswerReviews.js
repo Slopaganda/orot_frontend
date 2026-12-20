@@ -1,9 +1,10 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   getAnswerReview,
   getAnswerReviews,
   getReviewEvaluation,
   getReviewSubmission,
+  requestContact,
 } from '../api/answerReviewAPI.js'
 
 const answerReviewKeys = {
@@ -42,6 +43,20 @@ export function useReviewSubmission(problemId, submissionId) {
     queryKey: answerReviewKeys.submission(problemId, submissionId),
     queryFn: () => getReviewSubmission(problemId, submissionId),
     retry: retryUnlessNotFound,
+  })
+}
+
+// 연락처 요청. 성공하면 답안의 연락처를 바로 바꾸고, 목록의 태그와 요청 수를 다시 불러온다
+export function useRequestContact() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ problemId, submissionId }) => requestContact(problemId, submissionId),
+    onSuccess: (contact, { problemId, submissionId }) => {
+      queryClient.setQueryData(answerReviewKeys.submission(problemId, submissionId), (old) => old && { ...old, contact })
+      queryClient.invalidateQueries({ queryKey: answerReviewKeys.detail(problemId) })
+      queryClient.invalidateQueries({ queryKey: answerReviewKeys.lists })
+    },
   })
 }
 

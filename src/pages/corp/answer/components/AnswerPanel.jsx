@@ -3,6 +3,7 @@ import Button from '../../../../components/ui/Button.jsx'
 import Message from '../../../../components/ui/Message.jsx'
 import { useReviewEvaluation, useReviewSubmission } from '../../../../hooks/useAnswerReviews.js'
 import { toShortDateText } from '../../../../utils/date.js'
+import ContactBox from './ContactBox.jsx'
 import ContentTab from './ContentTab.jsx'
 import EvaluationTab from './EvaluationTab.jsx'
 import MaterialsTab from './MaterialsTab.jsx'
@@ -32,6 +33,15 @@ export default function AnswerPanel({ problemId, answer }) {
         <span className="text-[13px] font-extrabold text-green-ink">AI 1차 평가 통과</span>
         <span className="text-[13px] text-muted tabular-nums">{times.join(' · ')}</span>
       </div>
+
+      {submission.data && (
+        <ContactBox
+          key={answer.submissionId}
+          problemId={problemId}
+          answer={answer}
+          contact={submission.data.contact}
+        />
+      )}
 
       <div role="group" aria-label="답안 보기" className="mt-5 flex flex-wrap gap-1 rounded-2xl bg-canvas p-1">
         {TABS.map(({ id, label }) => (
