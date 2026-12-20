@@ -3,11 +3,11 @@ import logo from '../../assets/orot-logo.svg'
 import { PATH } from '../../constants/paths.js'
 import { useLogout } from '../../hooks/useAuth.js'
 
-// 기업 메뉴 목록. to가 없는 메뉴는 화면이 아직 없어서 누를 수 없다
+// 기업 메뉴 목록. end가 false면 아래 주소(상세 화면)에서도 메뉴가 켜진다
 const MENUS = [
-  { label: '문제 관리', to: PATH.CORP_PROBLEM },
-  { label: '답안 검토', to: null },
-  { label: '기업 정보', to: PATH.CORP_INFO },
+  { label: '문제 관리', to: PATH.CORP_PROBLEM, end: true },
+  { label: '답안 검토', to: PATH.CORP_ANSWER, end: false },
+  { label: '기업 정보', to: PATH.CORP_INFO, end: true },
 ]
 
 // 메뉴 글자의 공통 모양. 지금 화면의 메뉴는 남색 밑줄이 붙는다
@@ -28,25 +28,18 @@ export default function CorpHeader() {
 
         {/* 가운데: 메뉴. 모바일에서는 숨기고 로고와 로그아웃만 보인다 */}
         <nav aria-label="기업 메뉴" className="hidden gap-10 md:flex">
-          {MENUS.map(({ label, to }) =>
-            to ? (
-              <NavLink
-                key={label}
-                to={to}
-                end
-                className={({ isActive }) =>
-                  `${MENU_BASE} ${isActive ? 'border-corp-navy text-corp-navy' : 'border-transparent text-muted hover:text-ink'}`
-                }
-              >
-                {label}
-              </NavLink>
-            ) : (
-              // 화면이 아직 없는 메뉴: 눌러도 이동하지 않는다
-              <span key={label} aria-disabled="true" className={`${MENU_BASE} cursor-default border-transparent text-corp-text-4`}>
-                {label}
-              </span>
-            ),
-          )}
+          {MENUS.map(({ label, to, end }) => (
+            <NavLink
+              key={label}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                `${MENU_BASE} ${isActive ? 'border-corp-navy text-corp-navy' : 'border-transparent text-muted hover:text-ink'}`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
         </nav>
 
         {/* 오른쪽: 로그아웃. 실패하면 안내가 버튼 왼쪽에 보인다 */}
