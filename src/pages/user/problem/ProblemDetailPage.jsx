@@ -26,7 +26,7 @@ function ProblemDetail({ problemId }) {
   // - data: 받은 문제, isPending: 불러오는 중, isError: 실패, error: 실패 이유, refetch: 다시 불러오기
   const { data, isPending, isError, error, refetch } = useProblem(problemId)
 
-  // 없는 문제(404)는 다시 불러도 같아서 다시 시도 버튼 없이 알린다
+  // 없는 문제와 마감된 문제(404)는 다시 불러도 같아서 다시 시도 버튼 없이 알린다
   const notFound = error?.response?.status === 404
 
   // 마감까지 남은 시간. 참여 칸(PC)과 참여 바(태블릿·모바일)가 같이 쓰므로 여기서 한 번만 센다
@@ -50,7 +50,7 @@ function ProblemDetail({ problemId }) {
 
       {isError && (
         <Message>
-          {notFound ? '찾을 수 없는 문제예요.' : '문제를 불러오지 못했어요.'}
+          {notFound ? '마감되었거나 찾을 수 없는 문제예요.' : '문제를 불러오지 못했어요.'}
           {!notFound && (
             <Button variant="outline" onClick={() => refetch()}>
               다시 시도

@@ -1,6 +1,4 @@
 // 접수 상태 알약. 접수 중이면 파랗고 점이 깜빡이고, 마감됐으면 회색이고 점이 멈춘다
-// - children: 알약에 적을 글자. 예) 접수 진행 중
-// - closed: 마감됐는지
 export default function JoinStatus({ children, closed = false }) {
   return (
     <span

@@ -7,7 +7,6 @@ const openAsModal = (dialog) => {
 }
 
 // 좁은 화면(태블릿·모바일)에서 왼쪽에 열리는 서랍. 안에 필터 내용(children)을 넣는다
-// - onClose: 닫기 버튼, 바깥 어두운 영역, Esc를 눌렀을 때. 열려 있을 때만 그린다
 export default function ProblemFilterDrawer({ onClose, children }) {
   return (
     <dialog

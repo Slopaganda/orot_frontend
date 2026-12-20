@@ -7,15 +7,13 @@ import { FIELDS } from '../../../../constants/fields.js'
 const FIELD_OPTIONS = [{ name: '', label: '전체', icon: LayoutGrid }, ...FIELDS.map(({ name, icon }) => ({ name, label: name, icon }))]
 
 // 문제 목록의 필터: 검색, 직무 분야, 공개 여부. PC는 왼쪽에 두고, 좁은 화면은 서랍 안에 넣는다
-// - filters: { keyword, field, includePublic, includePrivate, bookmarkedOnly }
-// - canBookmark: 관심 문제를 담을 수 있는 구직자인지. 아니면 관심 문제만 보기 칸을 보여 주지 않는다
-// - onChange: 분야·공개 여부·관심 문제만 보기가 바뀌었을 때 바뀐 값만 담아 부른다. 예) onChange({ field: '백엔드' })
-// - onSearch: 검색 버튼을 누르거나 엔터를 쳤을 때 검색어를 넘겨 부른다
-// - onReset: 필터 초기화 버튼을 눌렀을 때
 export default function ProblemFilterPanel({ filters, canBookmark, onChange, onSearch, onReset }) {
   const { keyword, field, includePublic, includePrivate, bookmarkedOnly } = filters
+
+  // 검색창 <form>. 초기화할 때 치다 만 글자를 비우려고 직접 가리킨다
   const searchForm = useRef(null)
 
+  // 검색 버튼이나 엔터를 눌렀을 때. 입력한 검색어를 부모에게 넘긴다
   const handleSearch = (e) => {
     e.preventDefault()
     onSearch(new FormData(e.currentTarget).get('keyword'))
@@ -51,8 +49,8 @@ export default function ProblemFilterPanel({ filters, canBookmark, onChange, onS
         </Button>
       </form>
 
-      {/* 직무 분야: 하나만 고른다. 전체는 name이 빈 글자라서 분야 조건이 없어진다 */}
-      <nav aria-label="직무 분야" className="mt-4 flex flex-col">
+      {/* 직무 분야: 하나만 고른다. 전체는 name이 빈 글자라서 분야 조건이 없어진다. 선택 테두리(ring)가 항목 밖으로 1.5px 나와서, 항목 사이를 띄워 다음 항목에 가려지지 않게 한다 */}
+      <nav aria-label="직무 분야" className="mt-4 flex flex-col gap-0.5">
         {FIELD_OPTIONS.map(({ name, label, icon: Icon }) => {
           const selected = field === name
           return (
