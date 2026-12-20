@@ -2,7 +2,7 @@ import { ChevronLeft } from 'lucide-react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
-import { PATH } from '../../../constants/paths.js'
+import { corpProblemStatusPath, PATH } from '../../../constants/paths.js'
 import { useMyProblem } from '../../../hooks/useProblems.js'
 import ProblemDetailBody from './components/ProblemDetailBody.jsx'
 import ProblemDetailHeader from './components/ProblemDetailHeader.jsx'
@@ -24,7 +24,7 @@ function ProblemDetail({ problemId }) {
 
   // 전체 목록에서 들어왔으면 그 목록으로, 그 밖에는 문제 관리 첫 화면으로 돌아간다
   const { state } = useLocation()
-  const listPath = state?.from?.startsWith('/corp/problem/list/') ? state.from : null
+  const listPath = state?.from?.startsWith(corpProblemStatusPath('')) ? state.from : null
 
   // 없는 문제(404)는 다시 불러도 같아서 다시 시도 버튼 없이 알린다
   const notFound = error?.response?.status === 404
