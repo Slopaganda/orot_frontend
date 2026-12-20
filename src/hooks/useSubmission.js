@@ -41,7 +41,8 @@ export function useSubmissionDetail(submissionId) {
     queryKey: ['submission-detail', String(submissionId)],
     queryFn: () => getSubmissionDetail(submissionId),
     retry: retryUnlessNotFound,
-    refetchInterval: (query) => (query.state.data?.status === 'EVALUATING' ? EVALUATION_POLL_MS : false),
+    refetchInterval: ({ state }) =>
+      state.data?.status === 'EVALUATING' && state.error?.response?.status !== 404 ? EVALUATION_POLL_MS : false,
   })
 }
 

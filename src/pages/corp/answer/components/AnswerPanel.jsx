@@ -14,12 +14,17 @@ const TABS = [
   { id: 'materials', label: '프롬프트 · 첨부' },
 ]
 
+const isNotFound = (query) => query.error?.response?.status === 404
+
 // 오른쪽의 선택한 답안. answer는 통과 답안 목록의 한 건이고, 답안을 바꿔도 보던 탭은 유지한다
 export default function AnswerPanel({ problemId, answer }) {
   const [tab, setTab] = useState('evaluation')
   const submission = useReviewSubmission(problemId, answer.submissionId)
   const evaluation = useReviewEvaluation(problemId, answer.submissionId)
   const query = tab === 'evaluation' ? evaluation : submission
+
+  // 다시 조회가 404면 받아 둔 이전 답안과 연락처도 쓰지 않는다
+  const data = isNotFound(query) ? null : query.data
 
   const times = [
     `${toShortDateText(new Date(answer.submittedAt))} 제출`,
@@ -34,7 +39,7 @@ export default function AnswerPanel({ problemId, answer }) {
         <span className="text-[13px] text-muted tabular-nums">{times.join(' · ')}</span>
       </div>
 
-      {submission.data && (
+      {submission.data && !isNotFound(submission) && (
         <ContactBox
           key={answer.submissionId}
           problemId={problemId}
@@ -45,10 +50,12 @@ export default function AnswerPanel({ problemId, answer }) {
 
       {submission.isError && tab === 'evaluation' && (
         <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-[13.5px] text-muted">
-          연락처 상태를 불러오지 못했어요.
-          <Button variant="outline" size="sm" onClick={() => submission.refetch()}>
-            다시 불러오기
-          </Button>
+          {isNotFound(submission) ? '답안을 찾을 수 없어요.' : '연락처 상태를 불러오지 못했어요.'}
+          {!isNotFound(submission) && (
+            <Button variant="outline" size="sm" onClick={() => submission.refetch()}>
+              다시 불러오기
+            </Button>
+          )}
         </div>
       )}
 
@@ -69,18 +76,16 @@ export default function AnswerPanel({ problemId, answer }) {
       <div className="mt-5">
         {query.isPending && <Message>불러오는 중이에요.</Message>}
         {query.isError && <LoadError query={query} />}
-        {query.data && tab === 'evaluation' && <EvaluationTab evaluation={query.data} />}
-        {query.data && tab === 'content' && <ContentTab content={query.data.content} evaluation={evaluation.data} />}
-        {query.data && tab === 'materials' && (
-          <MaterialsTab aiUsage={query.data.aiUsage} attachments={query.data.attachments} />
-        )}
+        {data && tab === 'evaluation' && <EvaluationTab evaluation={data} />}
+        {data && tab === 'content' && <ContentTab content={data.content} evaluation={evaluation.data} />}
+        {data && tab === 'materials' && <MaterialsTab aiUsage={data.aiUsage} attachments={data.attachments} />}
       </div>
     </section>
   )
 }
 
 function LoadError({ query }) {
-  if (query.error.response?.status === 404) return <Message>답안을 찾을 수 없어요.</Message>
+  if (isNotFound(query)) return <Message>답안을 찾을 수 없어요.</Message>
 
   return (
     <Message>

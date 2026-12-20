@@ -41,7 +41,8 @@ export default function SubmissionResultPage() {
         </Message>
       )}
 
-      {data && (
+      {/* 다시 조회가 404면 받아 둔 이전 결과도 보여 주지 않는다 */}
+      {data && !notFound && (
         <div className="mt-4 flex flex-col gap-4">
           <ResultCard detail={data} />
           {data.isPublic ? (

@@ -38,7 +38,7 @@ export default function AnswerDetailPage() {
         </Message>
       )}
 
-      {data && (
+      {data && !notFound && (
         <>
           <ProblemSummary problem={data.problem} />
           {data.problem.reviewState === 'EVALUATING' ? (
