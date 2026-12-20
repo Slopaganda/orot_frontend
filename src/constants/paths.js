@@ -30,6 +30,8 @@ export const PATH = {
   CORP_PROBLEM: '/corp/problem',
   // 새 문제 출제
   CORP_PROBLEM_NEW: '/corp/problem/new',
+  // 답안 검토 목록
+  CORP_ANSWER: '/corp/answer',
 
   // 관리자 첫 주소. 기업 승인 화면으로 넘어간다.
   ADMIN_HOME: '/admin',
@@ -68,6 +70,10 @@ export const corpProblemEditPath = (problemId) => `/corp/problem/${problemId}`
 
 // 상태별 출제 문제 전체 목록. status는 주소에 쓰는 소문자 이름('draft', 'open', 'closed')
 export const corpProblemStatusPath = (status) => `/corp/problem/list/${status}`
+
+// 답안 검토 문제 상세. submissionId가 있으면 그 답안을 연다
+export const corpAnswerPath = (problemId, submissionId) =>
+  `/corp/answer/${problemId}${submissionId ? `?submission=${submissionId}` : ''}`
 
 // 실무 풀이 작성
 export const submissionSolvePath = (submissionId) => `/submissions/${submissionId}/solve`
