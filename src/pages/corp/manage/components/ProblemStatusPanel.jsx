@@ -2,6 +2,7 @@ import { Users } from 'lucide-react'
 import JoinStatus from '../../../../components/ui/JoinStatus.jsx'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 import { toFullDateText } from '../../../../utils/date.js'
+import AnswerReviewCard from './AnswerReviewCard.jsx'
 
 // 날짜 글자. 값이 없으면 '-'
 const dateText = (value) => (value ? toFullDateText(new Date(value)) : '-')
@@ -19,19 +20,19 @@ export default function ProblemStatusPanel({ problem, countdown }) {
   return (
     <aside className="flex flex-col gap-4 self-start max-lg:order-first">
       <section className="overflow-hidden rounded-[22px] bg-surface shadow-sm ring-1 ring-ink/5">
-        {/* 위: 모집 상태와 마감까지 남은 시간. 문제 관리 목록처럼 모집 중은 초록, 마감은 파랑이다 */}
+        {/* 위: 모집 상태와 마감까지 남은 시간. 문제 관리 목록처럼 모집 중은 파랑, 마감은 보라다 */}
         <div
-          className={`border-b px-5 pt-5 pb-4.5 ${closed ? 'border-blue-line bg-blue-bg' : 'border-green-line bg-green-bg'}`}
+          className={`border-b px-5 pt-5 pb-4.5 ${closed ? 'border-violet-line bg-violet-bg' : 'border-blue-line bg-blue-bg'}`}
         >
           <div className="flex items-center justify-between">
             <h2 className="text-[12.5px] font-bold text-muted">모집 현황</h2>
-            <JoinStatus closed={closed} tone={closed ? 'blue' : 'green'}>
+            <JoinStatus closed={closed} tone={closed ? 'violet' : 'blue'}>
               {closed ? '모집 마감' : '모집 중'}
             </JoinStatus>
           </div>
           <p className="mt-2 flex items-baseline gap-2.5">
             <b
-              className={`text-4xl leading-none font-extrabold tracking-[-0.03em] ${closed ? 'text-blue-ink' : 'text-green-ink'}`}
+              className={`text-4xl leading-none font-extrabold tracking-[-0.03em] ${closed ? 'text-violet-ink' : 'text-blue-ink'}`}
             >
               {closed ? '모집 마감' : dday}
             </b>
@@ -69,6 +70,9 @@ export default function ProblemStatusPanel({ problem, countdown }) {
           </div>
         </dl>
       </section>
+
+      {/* 모집 마감이면 답안 검토로 가는 카드 */}
+      {closed && <AnswerReviewCard problemId={problem.problemId} />}
 
       {/* 모집 중에는 제출된 답안의 내용을 볼 수 없다는 안내 */}
       {!closed && (
