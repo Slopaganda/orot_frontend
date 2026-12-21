@@ -4,6 +4,7 @@ import { FileText, X } from 'lucide-react'
 import { useDeleteAttachment, useUploadAttachment } from '../../../../hooks/useSubmission.js'
 import { errorMessage } from '../../../../utils/apiError.js'
 import { formatFileSize } from '../../../../utils/fileSize.js'
+import DeleteAttachmentDialog from '../dialogs/DeleteAttachmentDialog.jsx'
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024
 const MAX_FILE_COUNT = 5
@@ -27,6 +28,7 @@ export default function AttachmentList({ submissionId, attachments, disabled }) 
 
   const [pending, setPending] = useState([])
   const [dragging, setDragging] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState(null)
 
   const uploadingCount = pending.filter((item) => !item.error).length
   const total = attachments.length + uploadingCount
@@ -72,6 +74,13 @@ export default function AttachmentList({ submissionId, attachments, disabled }) 
     dropItem(item.key)
   }
 
+  const askDelete = (file) => {
+    remove.reset()
+    setDeleteTarget(file)
+  }
+  const confirmDelete = () =>
+    remove.mutate({ submissionId, attachmentId: deleteTarget.attachmentId }, { onSuccess: () => setDeleteTarget(null) })
+
   const onDrop = (e) => {
     e.preventDefault()
     setDragging(false)
@@ -106,7 +115,7 @@ export default function AttachmentList({ submissionId, attachments, disabled }) 
             <button
               type="button"
               aria-label={`${file.fileName} 지우기`}
-              onClick={() => remove.mutate({ submissionId, attachmentId: file.attachmentId })}
+              onClick={() => askDelete(file)}
               disabled={disabled || remove.isPending}
               className={closeButton}
             >
@@ -147,12 +156,6 @@ export default function AttachmentList({ submissionId, attachments, disabled }) 
         ))}
       </ul>
 
-      {remove.isError && (
-        <p role="alert" className="mt-2 text-xs font-semibold text-error">
-          {errorMessage(remove.error, '파일을 지우지 못했어요. 다시 시도해 주세요.')}
-        </p>
-      )}
-
       {canAdd && (
         <label
           onDragOver={(e) => {
@@ -181,6 +184,16 @@ export default function AttachmentList({ submissionId, attachments, disabled }) 
       )}
 
       <p className="mt-2.5 text-xs text-muted">출제 기업과 나만 열어 볼 수 있어요.</p>
+
+      {deleteTarget && !disabled && (
+        <DeleteAttachmentDialog
+          fileName={deleteTarget.fileName}
+          deleting={remove.isPending}
+          error={remove.isError ? errorMessage(remove.error, '파일을 지우지 못했어요. 다시 시도해 주세요.') : ''}
+          onConfirm={confirmDelete}
+          onCancel={() => setDeleteTarget(null)}
+        />
+      )}
     </section>
   )
 }
