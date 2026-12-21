@@ -5,6 +5,14 @@ import { loadModel } from './models.js'
 // 나란히 놓으면 이어지는 건물
 const WALL_MODELS = ['wall', 'garden-gate', 'star-beacon']
 
+// 반쪽 성벽을 돌리는 횟수(0~3)마다 이어지는 이웃 칸의 방향
+const SIDES = [
+  [0, -1],
+  [-1, 0],
+  [0, 1],
+  [1, 0],
+]
+
 // 바닥이 없어서 둘레에 풀이 자라는 것
 export const GRASSY_MODELS = ['wall', 'cherry-tree', 'tree-bench', 'pine-grove']
 
@@ -29,18 +37,36 @@ export async function createItems(items, landSize, level, cache) {
       const alongX = countWalls([x - 1, y], [x + 1, y])
       const alongY = countWalls([x, y - 1], [x, y + 1])
 
-      // 성벽 줄의 양 끝에는 레벨 3부터 탑이 선다
-      const isWallEnd = modelName === 'wall' && level >= 3 && (alongY || alongX) < 2
-      const model = await loadModel(isWallEnd ? 'wall-tower' : modelName, level, cache)
-      if (!model) return
+      // 놓을 조각. 성벽이 두 방향으로 이어지는 칸(꺾이거나 갈라지는 곳)은
+      // 가운데에 기둥을 세우고, 이웃한 성벽 쪽마다 반쪽 성벽을 이어 틈이 없게 한다
+      const pieces = []
+      if (modelName === 'wall' && alongX && alongY) {
+        pieces.push({ modelName: 'wall-post', turn: 0 })
+        SIDES.forEach(([dx, dy], turn) => {
+          if (wallCells.has(`${x + dx},${y + dy}`)) pieces.push({ modelName: 'wall-half', turn })
+        })
+      } else {
+        // 성벽 줄의 양 끝에는 레벨 3부터 탑이 선다
+        const isWallEnd = modelName === 'wall' && level >= 3 && (alongY || alongX) < 2
 
-      const item = model.clone()
+        // 성벽과 성문은 이웃한 성벽 쪽으로 저절로 돌아간다. 이웃이 있으면 놓인 방향은 쓰지 않는다
+        let turn = direction
+        if (modelName === 'wall' && (alongX || alongY)) turn = alongY ? 0 : 1
+        if (modelName === 'garden-gate' && (alongX || alongY)) turn = alongY ? 1 : 0
+        pieces.push({ modelName: isWallEnd ? 'wall-tower' : modelName, turn })
+      }
+
+      const models = await Promise.all(pieces.map((piece) => loadModel(piece.modelName, level, cache)))
+      if (models.includes(null)) return
+
+      const item = new THREE.Group()
       item.position.set(toPosition(x, landSize), 0, toPosition(y, landSize))
-      item.rotation.y = (direction * Math.PI) / 2
-
-      // 성벽과 성문은 이웃한 성벽 쪽으로 저절로 돌아간다
-      if (modelName === 'wall' && !alongY && alongX) item.rotation.y += Math.PI / 2
-      if (modelName === 'garden-gate' && alongY) item.rotation.y += Math.PI / 2
+      item.userData.height = Math.max(...models.map((model) => model.userData.height))
+      models.forEach((model, i) => {
+        const part = model.clone()
+        part.rotation.y = (pieces[i].turn * Math.PI) / 2
+        item.add(part)
+      })
       group.add(item)
     }),
   )
