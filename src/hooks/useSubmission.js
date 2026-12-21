@@ -125,10 +125,13 @@ export function useCancelSubmission() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: cancelSubmission,
-    onSuccess: (_, submissionId) =>
+    onSuccess: async (_, submissionId) => {
+      // 취소 전에 시작한 조회가 늦게 끝나 취소 상태를 덮어쓰지 않게 한다
+      await queryClient.cancelQueries({ queryKey: submissionKey(submissionId) })
       queryClient.setQueryData(submissionKey(submissionId), (old) =>
         old && { ...old, submission: { ...old.submission, status: 'CANCELED' } },
-      ),
+      )
+    },
   })
 }
 
