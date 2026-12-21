@@ -6,7 +6,7 @@ export function useChangePassword() {
   return useMutation({ mutationFn: changePassword })
 }
 
-// 회원 탈퇴. 성공하면 로그인 정보를 비우고 화면을 새로 열어 이전 회원의 데이터까지 지운다
+// 회원 탈퇴. 성공한 뒤의 화면 처리는 WithdrawSection의 완료 창에서 한다
 export function useWithdraw() {
   return useMutation({ mutationFn: withdraw })
 }

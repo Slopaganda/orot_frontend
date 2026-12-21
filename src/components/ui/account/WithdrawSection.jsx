@@ -63,7 +63,7 @@ export default function WithdrawSection() {
         탈퇴하기
       </Button>
 
-      {isOpen && (
+      {isOpen && !withdraw.isSuccess && (
         <ConfirmDialog
           id="withdraw-dialog"
           title="정말 탈퇴할까요?"
@@ -119,8 +119,8 @@ export default function WithdrawSection() {
       {withdraw.isSuccess && (
         <ConfirmDialog
           id="withdraw-done"
-          title="탈퇴가 완료됐어요."
-          descript="그 동안 이용해 주셔서 감사합니다."
+          title="탈퇴가 완료됐어요"
+          description="그동안 이용해 주셔서 감사합니다."
           onCancel={finish}
           dismissible={false}
         >
