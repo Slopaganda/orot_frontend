@@ -30,7 +30,7 @@ export default function CancelDialog({ isPrivate, canceling, error, onConfirm, o
         <Button variant="outline" onClick={onCancel} className="flex-1">
           계속 쓰기
         </Button>
-        <Button onClick={onConfirm} disabled={canceling} className="flex-1 border-error! bg-error!">
+        <Button variant="danger" onClick={onConfirm} disabled={canceling} className="flex-1">
           {canceling ? '취소하는 중…' : '풀이 취소'}
         </Button>
       </div>

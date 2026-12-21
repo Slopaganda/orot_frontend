@@ -9,7 +9,11 @@ import ProblemListPage from '../pages/user/problem/ProblemListPage.jsx'
 import CorpMainPage from '../pages/corp/main/CorpMainPage.jsx'
 import CompanyInfoPage from '../pages/corp/info/CompanyInfoPage.jsx'
 import ProblemFormPage from '../pages/corp/problem/ProblemFormPage.jsx'
-import CorpProblemListPage from '../pages/corp/problem/ProblemListPage.jsx'
+import CorpProblemListPage from '../pages/corp/manage/ProblemListPage.jsx'
+import CorpProblemStatusPage from '../pages/corp/manage/ProblemStatusPage.jsx'
+import CorpProblemDetailPage from '../pages/corp/manage/ProblemDetailPage.jsx'
+import AnswerDetailPage from '../pages/corp/answer/AnswerDetailPage.jsx'
+import AnswerListPage from '../pages/corp/answer/AnswerListPage.jsx'
 import UserLoginPage from '../pages/user/login/UserLoginPage.jsx'
 import CorpLoginPage from '../pages/corp/login/CorpLoginPage.jsx'
 import UserSignupPage from '../pages/user/signup/UserSignupPage.jsx'
@@ -21,13 +25,14 @@ import PracticeStartPage from '../pages/user/practice/PracticeStartPage.jsx'
 import PracticeSolvePage from '../pages/user/practice/PracticeSolvePage.jsx'
 import PracticeHistoryPage from '../pages/user/practice/PracticeHistoryPage.jsx'
 import PracticeResultPage from '../pages/user/practice/PracticeResultPage.jsx'
-import ForbiddenBoundary from '../components/ui/ForbiddenBoundary.jsx'
+import ForbiddenBoundary from '../components/ui/guard/ForbiddenBoundary.jsx'
 import RequireRole from './RequireRole.jsx'
 import AdminLayout from '../components/layout/AdminLayout.jsx'
 import AdminEmptyPage from '../pages/admin/empty/AdminEmptyPage.jsx'
 import AdminLoginPage from '../pages/admin/login/AdminLoginPage.jsx'
 import { PATH } from '../constants/paths.js'
 import SubmissionSolvePage from '../pages/user/submission/SubmissionSolvePage.jsx'
+import SubmissionResultPage from '../pages/user/submission/SubmissionResultPage.jsx'
 import CompanyApprovalPage from '../pages/admin/companies/CompanyApprovalPage.jsx'
 import EvaluationPage from '../pages/admin/evaluations/EvaluationPage.jsx'
 import PracticeListPage from '../pages/admin/practice/PracticeListPage.jsx'
@@ -67,6 +72,7 @@ export default function AppRoutes() {
         {/* 로그인한 구직자만 들어올 수 있는 화면 */}
         <Route element={<RequireRole role="USER" />}>
           <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
+          <Route path="/submissions/:submissionId" element={<SubmissionResultPage />} />
         </Route>
       </Route>
 
@@ -95,6 +101,10 @@ export default function AppRoutes() {
             <Route index element={<CorpMainPage />} />
             <Route path="info" element={<CompanyInfoPage />} />
             <Route path="problem" element={<CorpProblemListPage />} />
+            <Route path="problem/list/:status" element={<CorpProblemStatusPage />} />
+            <Route path="problem/:problemId/view" element={<CorpProblemDetailPage />} />
+            <Route path="answer" element={<AnswerListPage />} />
+            <Route path="answer/:problemId" element={<AnswerDetailPage />} />
           </Route>
 
           {/* 헤더가 없는 기업 화면 */}

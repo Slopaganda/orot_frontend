@@ -11,11 +11,7 @@ const FIELDS = [
 ]
 
 // 3단계 ①: 분야 카드. 여러 개 고를 수 있다
-// - value: 고른 분야 이름 목록
-// - onChange: 바뀐 목록을 넘겨 부른다
-// - disabled: 저장·게시 중이면 못 누른다
-// - recommended: AI가 추천한 분야 이름 목록. 'AI 추천' 표시를 붙인다
-export default function FieldPicker({ value, onChange, disabled, recommended = [] }) {
+export default function FieldPicker({ value, onChange, disabled }) {
   // 고른 분야를 다시 누르면 뺀다
   const toggle = (name) => onChange(value.includes(name) ? value.filter((f) => f !== name) : [...value, name])
 
@@ -50,12 +46,7 @@ export default function FieldPicker({ value, onChange, disabled, recommended = [
                 </span>
               )}
 
-              <span className="flex flex-wrap items-center gap-1.5">
-                {name}
-                {recommended.includes(name) && (
-                  <span className="rounded-full border border-blue-line bg-blue-bg px-[7px] py-0.5 text-[10.5px] text-blue-ink">AI 추천</span>
-                )}
-              </span>
+              <span className="flex flex-wrap items-center gap-1.5">{name}</span>
             </button>
           )
         })}

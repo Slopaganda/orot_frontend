@@ -59,7 +59,7 @@ export default function WithdrawSection() {
       <p className="mt-2 max-w-[480px] break-keep text-[13.5px] leading-6 text-muted">
         탈퇴하면 이 계정으로 더 이상 로그인할 수 없어요.
       </p>
-      <Button variant="outline" onClick={open} className="mt-4 !text-error">
+      <Button variant="dangerOutline" onClick={open} className="mt-4">
         탈퇴하기
       </Button>
 
@@ -107,7 +107,7 @@ export default function WithdrawSection() {
               </p>
             )}
 
-            <Button type="submit" disabled={password === '' || withdraw.isPending} className="!bg-error !border-error">
+            <Button type="submit" variant="danger" disabled={password === '' || withdraw.isPending}>
               {withdraw.isPending ? '탈퇴하는 중...' : '탈퇴하기'}
             </Button>
             <Button variant="outline" onClick={close} disabled={withdraw.isPending}>

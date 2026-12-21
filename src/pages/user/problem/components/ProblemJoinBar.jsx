@@ -1,14 +1,13 @@
 import Button from '../../../../components/ui/Button.jsx'
+import JoinStatus from '../../../../components/ui/JoinStatus.jsx'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 import { toShortDateText } from '../../../../utils/date.js'
 import { getJoinNotes } from '../utils/joinNotes.js'
-import JoinStatus from './JoinStatus.jsx'
+import DetailBookmarkButton from './DetailBookmarkButton.jsx'
 
 // 태블릿·모바일에서 본문 아래에 놓이는 참여 바. 화면을 가리지 않게 따라다니지 않는다
-// - countdown: 마감까지 남은 시간(useCountdown의 결과). 상세 화면이 한 번만 세서 넘겨 준다
-// - onJoin: 참여하기를 눌렀을 때 실행할 동작, joining: 참여를 요청하는 중인지
 export default function ProblemJoinBar({ problem, countdown, onJoin, joining }) {
-  const { status, publishedAt, deadlineAt, timeLimitMinutes } = problem
+  const { problemId, status, publishedAt, deadlineAt, timeLimitMinutes, bookmarked } = problem
 
   // 마감까지 남은 시간 (D-day와 시계 문구)
   const { dday, clock } = countdown
@@ -34,10 +33,15 @@ export default function ProblemJoinBar({ problem, countdown, onJoin, joining }) 
             </p>
           </div>
 
-          {/* 마감됐거나 요청하는 중이면 누를 수 없다 */}
-          <Button onClick={onJoin} disabled={closed || joining} className="min-h-12.5 w-37.5 rounded-[12px] text-[15px] font-extrabold md:min-h-13.5 md:w-55">
-            {closed ? '마감됨' : '참여하기'}
-          </Button>
+          <div className="flex items-center gap-2">
+            {/* 관심 문제 저장: 좁아서 글 없이 아이콘만 */}
+            <DetailBookmarkButton problemId={problemId} bookmarked={bookmarked} iconOnly className="size-12.5 rounded-[12px] px-0 md:size-13.5" />
+
+            {/* 참여하기: 마감됐거나 요청하는 중이면 누를 수 없다 */}
+            <Button size="lg" onClick={onJoin} disabled={closed || joining} className="min-h-12.5 w-37.5 md:min-h-13.5 md:w-55">
+              {closed ? '마감됨' : '참여하기'}
+            </Button>
+          </div>
         </div>
 
         {/* 아래: 시작일·마감일·제한 시간 한 줄과 안내 */}

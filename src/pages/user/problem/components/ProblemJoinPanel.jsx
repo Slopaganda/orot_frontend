@@ -1,14 +1,13 @@
 import Button from '../../../../components/ui/Button.jsx'
+import JoinStatus from '../../../../components/ui/JoinStatus.jsx'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 import { toFullDateText } from '../../../../utils/date.js'
 import { getJoinNotes } from '../utils/joinNotes.js'
-import JoinStatus from './JoinStatus.jsx'
+import DetailBookmarkButton from './DetailBookmarkButton.jsx'
 
 // PC에서 본문 오른쪽에 붙어 따라다니는 참여 칸
-// - countdown: 마감까지 남은 시간(useCountdown의 결과). 상세 화면이 한 번만 세서 넘겨 준다
-// - onJoin: 참여하기를 눌렀을 때 실행할 동작, joining: 참여를 요청하는 중인지
 export default function ProblemJoinPanel({ problem, countdown, onJoin, joining }) {
-  const { status, publishedAt, deadlineAt, timeLimitMinutes } = problem
+  const { problemId, status, publishedAt, deadlineAt, timeLimitMinutes, bookmarked } = problem
 
   // 마감까지 남은 시간 (D-day와 시계 문구)
   const { dday, clock } = countdown
@@ -59,10 +58,13 @@ export default function ProblemJoinPanel({ problem, countdown, onJoin, joining }
           </div>
         </dl>
 
-        {/* 마감됐거나 요청하는 중이면 누를 수 없다 */}
-        <Button onClick={onJoin} disabled={closed || joining} className="min-h-12 w-full rounded-[12px] text-[15px] font-extrabold">
+        {/* 참여하기: 마감됐거나 요청하는 중이면 누를 수 없다 */}
+        <Button size="lg" onClick={onJoin} disabled={closed || joining} className="w-full">
           {closed ? '마감된 문제예요' : '참여하기'}
         </Button>
+
+        {/* 관심 문제 저장 버튼 */}
+        <DetailBookmarkButton problemId={problemId} bookmarked={bookmarked} className="-mt-1.5 min-h-11 w-full rounded-[12px] text-[14px]" />
 
         <NoticeBox>
           {notes.map((text) => (

@@ -2,11 +2,12 @@ import { SlidersHorizontal } from 'lucide-react'
 import { useState } from 'react'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
+import Pagination from '../../../components/ui/Pagination.jsx'
 import { useProblemList } from '../../../hooks/useProblems.js'
+import useAuthStore from '../../../stores/authStore.js'
 import ProblemCard from './components/ProblemCard.jsx'
 import ProblemFilterDrawer from './components/ProblemFilterDrawer.jsx'
 import ProblemFilterPanel from './components/ProblemFilterPanel.jsx'
-import ProblemPagination from './components/ProblemPagination.jsx'
 import ProblemSortTabs from './components/ProblemSortTabs.jsx'
 import useProblemFilters from './hooks/useProblemFilters.js'
 
@@ -18,14 +19,17 @@ export default function ProblemListPage() {
   // 좁은 화면에서 필터 서랍이 열려 있는지
   const [drawerOpen, setDrawerOpen] = useState(false)
 
+  // 관심 문제는 구직자만 담을 수 있어서, 관심 문제만 보기 칸도 구직자에게만 보여 준다
+  const isUser = useAuthStore((state) => state.role === 'USER')
+
   // 서버에서 목록을 불러온다. 값이 바뀌면 자동으로 다시 불러온다
   // - data: 받은 목록, isPending: 처음 로딩 중, isError: 실패,
   //   isPlaceholderData: 이전 목록을 보여 주는 중, refetch: 다시 불러오기
   const { data, isPending, isError, isPlaceholderData, refetch } = useProblemList(params)
 
   // 기본값과 다른 필터의 개수. 필터 패널이 서랍 안에 숨는 태블릿·모바일에서 사용한다
-  const { keyword, field, includePublic, includePrivate } = filters
-  const activeCount = [keyword, field, !includePublic, !includePrivate].filter(Boolean).length
+  const { keyword, field, includePublic, includePrivate, bookmarkedOnly } = filters
+  const activeCount = [keyword, field, !includePublic, !includePrivate, bookmarkedOnly].filter(Boolean).length
 
   // 페이지를 바꾸면 맨 위로 올라간다
   const handlePageChange = (newPage) => {
@@ -35,7 +39,7 @@ export default function ProblemListPage() {
 
   // 필터 내용. PC는 왼쪽 칸에, 좁은 화면은 서랍 안에 똑같이 넣는다
   const panel = (
-    <ProblemFilterPanel filters={filters} onChange={changeFilter} onSearch={searchKeyword} onReset={resetFilters} />
+    <ProblemFilterPanel filters={filters} canBookmark={isUser} onChange={changeFilter} onSearch={searchKeyword} onReset={resetFilters} />
   )
 
   return (
@@ -96,10 +100,16 @@ export default function ProblemListPage() {
                 <ProblemCard key={problem.problemId} problem={problem} />
               ))}
             </div>
-            <ProblemPagination page={page} totalPages={data.totalPages} onChange={handlePageChange} />
           </>
         )}
       </section>
+
+      {/* 왼쪽 필터와 오른쪽 목록 전체의 가운데에 놓으려고 두 칸에 걸친다 */}
+      {data && data.items.length > 0 && (
+        <div className="lg:col-span-2">
+          <Pagination page={page} totalPages={data.totalPages} onChange={handlePageChange} />
+        </div>
+      )}
 
       {drawerOpen && <ProblemFilterDrawer onClose={() => setDrawerOpen(false)}>{panel}</ProblemFilterDrawer>}
     </div>

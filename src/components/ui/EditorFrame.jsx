@@ -2,22 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import Button from './Button.jsx'
 
 // 글 입력칸의 틀. 테두리 하나 안에 위쪽 도구 줄(toolbar)과 입력칸을 묶는다
-// 글이 비어 있을 때 안내 화면을 보여 주고, [작성 시작하기]를 누르면 입력칸으로 바뀐다
-// readOnly: true면 글을 고칠 수 없다(보이는 모양은 그대로, 선택·복사는 된다). 저장하는 동안 글이 바뀌지 않게 할 때 쓴다
 export default function EditorFrame({ id, value, onChange, placeholder, toolbar, empty, readOnly = false, className = '' }) {
+  const EmptyIcon = empty?.icon
+
+  // 입력칸을 직접 가리키는 손잡이. 입력칸에 커서를 둘 때 사용한다
   const textareaRef = useRef(null)
 
   // 작성 시작하기를 눌렀는지. 한 번 시작하면 글을 다 지워도 입력칸이 그대로 남는다
   const [started, setStarted] = useState(false)
 
+  // 안내 화면을 보일지. 아직 시작하기를 누르지 않았을 때만 보인다
   const showEmpty = empty && value === '' && !started
 
   // 시작하기를 누르면 입력칸에 바로 커서를 둔다
   useEffect(() => {
     if (started) textareaRef.current?.focus()
   }, [started])
-
-  const EmptyIcon = empty?.icon
 
   return (
     <div
@@ -35,6 +35,7 @@ export default function EditorFrame({ id, value, onChange, placeholder, toolbar,
             <p className="mt-3 whitespace-pre-line text-[14.5px] font-semibold leading-[1.7] text-muted/75">{empty.text}</p>
             <Button
               onClick={() => setStarted(true)}
+              // readOnly: true 글은 수정할 수 없다
               disabled={readOnly}
               variant="outline"
               size="sm"
@@ -44,7 +45,7 @@ export default function EditorFrame({ id, value, onChange, placeholder, toolbar,
             </Button>
           </div>
         ) : (
-          // 입력 화면: 틀 안을 채우고, 글이 길어지면 안에서 스크롤된다
+          // 입력 화면: 글이 길어지면 안에서 스크롤된다
           <textarea
             ref={textareaRef}
             id={id}

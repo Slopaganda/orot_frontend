@@ -73,9 +73,8 @@ export default function ProblemTable({ keyword, state }) {
                       {/* 취소된 문제는 관리자가 바꿀 수 없다 */}
                       {problem.status !== 'CANCELED' && (
                         <Button
-                          variant="outline"
+                          variant={isHidden ? 'outline' : 'dangerOutline'}
                           size="sm"
-                          className={isHidden ? '' : 'border-error/30! text-error!'}
                           aria-label={`문제 #${problem.problemId} ${action}`}
                           onClick={() => setTarget(problem)}
                         >

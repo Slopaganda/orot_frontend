@@ -14,6 +14,7 @@ export default function useProblemFilters() {
   const field = searchParams.get('field') ?? ''
   const includePublic = searchParams.get('includePublic') !== 'false'
   const includePrivate = searchParams.get('includePrivate') !== 'false'
+  const bookmarkedOnly = searchParams.get('bookmarkedOnly') === 'true'
   const sort = searchParams.get('sort') === 'LATEST' ? 'LATEST' : 'DEADLINE'
 
   // 주소의 page는 1부터, 서버와 페이지 번호 칸은 0부터다. 여기서는 0부터로 맞춘다
@@ -29,6 +30,7 @@ export default function useProblemFilters() {
         field: prev.get('field') ?? '',
         includePublic: prev.get('includePublic') !== 'false',
         includePrivate: prev.get('includePrivate') !== 'false',
+        bookmarkedOnly: prev.get('bookmarkedOnly') === 'true',
         sort: prev.get('sort') === 'LATEST' ? 'LATEST' : 'DEADLINE',
         page: 1,
         ...patch,
@@ -39,13 +41,14 @@ export default function useProblemFilters() {
       if (next.field) params.set('field', next.field)
       if (!next.includePublic) params.set('includePublic', 'false')
       if (!next.includePrivate) params.set('includePrivate', 'false')
+      if (next.bookmarkedOnly) params.set('bookmarkedOnly', 'true')
       if (next.sort !== 'DEADLINE') params.set('sort', next.sort)
       if (next.page > 1) params.set('page', next.page)
       return params
     })
   }
 
-  // 필터 패널에서 분야·공개 여부가 바뀌었을 때
+  // 필터 패널에서 분야·공개 여부·관심 문제만 보기가 바뀌었을 때
   const changeFilter = (patch) => {
     updateSearchParams(patch)
   }
@@ -72,7 +75,7 @@ export default function useProblemFilters() {
 
   return {
     // 화면에 보여 줄 값
-    filters: { keyword, field, includePublic, includePrivate },
+    filters: { keyword, field, includePublic, includePrivate, bookmarkedOnly },
     sort,
     page,
     // 서버에 보낼 값
@@ -81,6 +84,7 @@ export default function useProblemFilters() {
       field: field || undefined,
       includePublic,
       includePrivate,
+      bookmarkedOnly: bookmarkedOnly || undefined,
       sort,
       page,
       size: PAGE_SIZE,

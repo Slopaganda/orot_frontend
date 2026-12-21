@@ -5,6 +5,8 @@ import {
   deleteAttachment,
   getMySubmissions,
   getSubmission,
+  getSubmissionDetail,
+  getSubmissionEvaluation,
   saveSubmission,
   startSubmission,
   submitSubmission,
@@ -24,6 +26,32 @@ export function useSubmission(submissionId) {
     retry: false,
     refetchOnWindowFocus: false,
     gcTime: 0,
+  })
+}
+
+// 없는 풀이(404)는 다시 불러도 같아서 재시도하지 않는다
+const retryUnlessNotFound = (count, error) => error.response?.status !== 404 && count < 1
+
+// 평가가 끝났는지 다시 물어보는 간격
+const EVALUATION_POLL_MS = 10_000
+
+// 풀이 결과 화면의 상세. AI 평가 중이면 끝날 때까지 다시 물어본다
+export function useSubmissionDetail(submissionId) {
+  return useQuery({
+    queryKey: ['submission-detail', String(submissionId)],
+    queryFn: () => getSubmissionDetail(submissionId),
+    retry: retryUnlessNotFound,
+    refetchInterval: ({ state }) =>
+      state.data?.status === 'EVALUATING' && state.error?.response?.status !== 404 ? EVALUATION_POLL_MS : false,
+  })
+}
+
+// 내 풀이의 AI 평가 결과. 평가가 끝난 풀이(PASSED, FAILED)에서만 부른다
+export function useSubmissionEvaluation(submissionId) {
+  return useQuery({
+    queryKey: ['submission-evaluation', String(submissionId)],
+    queryFn: () => getSubmissionEvaluation(submissionId),
+    retry: retryUnlessNotFound,
   })
 }
 
@@ -97,7 +125,13 @@ export function useCancelSubmission() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: cancelSubmission,
-    onSuccess: (_, submissionId) => queryClient.removeQueries({ queryKey: submissionKey(submissionId) }),
+    onSuccess: async (_, submissionId) => {
+      // 취소 전에 시작한 조회가 늦게 끝나 취소 상태를 덮어쓰지 않게 한다
+      await queryClient.cancelQueries({ queryKey: submissionKey(submissionId) })
+      queryClient.setQueryData(submissionKey(submissionId), (old) =>
+        old && { ...old, submission: { ...old.submission, status: 'CANCELED' } },
+      )
+    },
   })
 }
 

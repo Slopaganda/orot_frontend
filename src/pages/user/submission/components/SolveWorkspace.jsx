@@ -12,9 +12,11 @@ import {
   useSubmitSubmission,
 } from '../../../../hooks/useSubmission.js'
 import CancelDialog from '../dialogs/CancelDialog.jsx'
+import CanceledDialog from '../dialogs/CanceledDialog.jsx'
 import DoneDialog from '../dialogs/DoneDialog.jsx'
 import ExitFailedDialog from '../dialogs/ExitFailedDialog.jsx'
 import OneMinuteDialog from '../dialogs/OneMinuteDialog.jsx'
+import SaveDialog from '../dialogs/SaveDialog.jsx'
 import SubmitDialog from '../dialogs/SubmitDialog.jsx'
 import TimeoutDialog from '../dialogs/TimeoutDialog.jsx'
 import useAutosave from '../hooks/useAutosave.js'
@@ -29,6 +31,8 @@ import SolveTimer from './SolveTimer.jsx'
 
 const FIVE_MINUTES = 5 * 60_000
 const ONE_MINUTE = 60_000
+
+const SAVE_DIALOGS = ['saved', 'saveFailed']
 
 const LOCKED_TEXT = {
   SUBMITTED: '제출한 풀이예요. 고칠 수 없고, 마감 전까지 취소만 할 수 있어요.',
@@ -91,6 +95,19 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
     return () => window.removeEventListener('beforeunload', warn)
   }, [editable, autosave.dirty])
 
+  // 저장하는 동안 다른 창이 열렸으면 그 창을 그대로 둔다
+  const openSaveDialog = (next) => setDialog((current) => (!current || SAVE_DIALOGS.includes(current) ? next : current))
+  // 저장 창을 닫으면 번호가 바뀌어, 늦게 온 결과로 창을 다시 열지 않는다
+  const saveIdRef = useRef(0)
+  const saveDraft = async () => {
+    const saveId = ++saveIdRef.current
+    try {
+      if ((await autosave.saveNow()) !== 'skipped' && saveId === saveIdRef.current) openSaveDialog('saved')
+    } catch {
+      if (saveId === saveIdRef.current) openSaveDialog('saveFailed')
+    }
+  }
+
   const [exiting, setExiting] = useState(false)
   const exitIdRef = useRef(0)
   const exit = async () => {
@@ -111,9 +128,13 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
     }
     if (exitId === exitIdRef.current) navigate(PATH.PROBLEMS)
   }
-  const stayHere = () => {
+  const stopExit = () => {
     exitIdRef.current += 1
     setExiting(false)
+  }
+  const stayHere = () => {
+    saveIdRef.current += 1
+    stopExit()
     setDialog(null)
   }
   useEffect(
@@ -174,24 +195,26 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   const submitError = submitMutation.error ? errorMessage(submitMutation.error, '제출하지 못했어요. 잠시 후 다시 시도해 주세요.') : ''
 
   const cancelMutation = useCancelSubmission()
+  const showCanceled = () => {
+    stopExit()
+    setDialog('canceled')
+  }
   const cancel = () =>
     canCancel &&
     cancelMutation.mutate(submissionId, {
-      onSuccess: () => navigate(PATH.PROBLEMS, { replace: true }),
+      onSuccess: showCanceled,
       onError: async () => {
         await refresh()
-        if (queryClient.getQueryData(submissionKey)?.submission.status === 'CANCELED') {
-          queryClient.removeQueries({ queryKey: submissionKey })
-          navigate(PATH.PROBLEMS, { replace: true })
-        }
+        if (queryClient.getQueryData(submissionKey)?.submission.status === 'CANCELED') showCanceled()
       },
     })
 
+  const isSaveDialog = SAVE_DIALOGS.includes(dialog)
   let activeDialog = dialog
-  if (ended && (dialog === 'submit' || dialog === 'cancel')) activeDialog = null
-  if (!isDraft && dialog === 'submit') activeDialog = null
+  if (ended && (dialog === 'submit' || dialog === 'cancel' || isSaveDialog)) activeDialog = null
+  if (!isDraft && (dialog === 'submit' || isSaveDialog)) activeDialog = null
   if (isDraft && ended && !timeoutClosed && dialog !== 'done') activeDialog = 'timeout'
-  else if (!dialog && editable && remaining <= ONE_MINUTE && !oneMinuteClosed) activeDialog = 'oneMinute'
+  else if ((!dialog || isSaveDialog) && editable && remaining <= ONE_MINUTE && !oneMinuteClosed) activeDialog = 'oneMinute'
 
   let saveText = ''
   if (!isDraft) saveText = submission.status === 'CANCELED' ? '취소한 풀이' : '제출 완료'
@@ -304,19 +327,31 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           <div className="flex gap-2">
             <Button
               variant="outline"
-              onClick={() => autosave.saveNow().catch(() => {})}
-              disabled={!editable || autosave.saving}
-              className="min-h-12 flex-1 rounded-[14px]"
+              size="lg"
+              onClick={saveDraft}
+              disabled={!editable || autosave.saving || exiting}
+              className="flex-1"
             >
               임시 저장
             </Button>
-            <Button onClick={openSubmit} disabled={!editable || exiting} className="min-h-12 flex-[1.4] rounded-[14px]">
+            <Button size="lg" onClick={openSubmit} disabled={!editable || exiting} className="flex-[1.4]">
               제출하기
             </Button>
           </div>
         </aside>
       </div>
 
+      {(activeDialog === 'saved' || activeDialog === 'saveFailed') && (
+        <SaveDialog
+          failed={activeDialog === 'saveFailed'}
+          savedAt={savedAt}
+          saving={autosave.saving}
+          exiting={exiting}
+          onRetry={saveDraft}
+          onExit={exit}
+          onClose={stayHere}
+        />
+      )}
       {activeDialog === 'submit' && (
         <SubmitDialog
           summary={summary}
@@ -340,11 +375,13 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           onCancel={() => {
             submitIdRef.current += 1
             setOneMinuteClosed(true)
+            setDialog(null)
           }}
         />
       )}
       {activeDialog === 'done' && (
         <DoneDialog
+          submissionId={submissionId}
           anonymousNo={submitted?.anonymousNo}
           problemDeadline={formatDeadline(parseServerTime(problem.deadlineAt))}
           onClose={() => setDialog(null)}
@@ -358,6 +395,9 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           onConfirm={cancel}
           onCancel={() => setDialog(null)}
         />
+      )}
+      {activeDialog === 'canceled' && (
+        <CanceledDialog isPrivate={isPrivate} onClose={() => navigate(PATH.PROBLEMS, { replace: true })} />
       )}
       {activeDialog === 'exitFailed' && (
         <ExitFailedDialog

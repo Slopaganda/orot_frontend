@@ -9,9 +9,6 @@ const STATUS = {
 }
 
 // 입력 화면을 보여 줄 수 없을 때의 안내
-// - status: 'loading' | 'error' | 'locked'
-// - message: 서버가 알려 준 실패 이유. 있으면 기본 문구 대신 보여 준다
-// - onRetry: [다시 시도], onExit: [홈으로]
 export default function LoadStatus({ status, message, onRetry, onExit }) {
   const { icon: Icon, title, text } = STATUS[status]
 

@@ -2,7 +2,9 @@ import { useLogout } from '../../hooks/useAuth.js'
 import useAuthStore from '../../stores/authStore.js'
 
 export default function LogoutButton() {
+  // 로그인한 사람의 역할. 로그인하지 않았으면 비어 있다
   const role = useAuthStore((state) => state.role)
+
   const logout = useLogout()
 
   if (!role) return null
