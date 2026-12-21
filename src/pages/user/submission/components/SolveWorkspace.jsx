@@ -15,6 +15,7 @@ import CancelDialog from '../dialogs/CancelDialog.jsx'
 import DoneDialog from '../dialogs/DoneDialog.jsx'
 import ExitFailedDialog from '../dialogs/ExitFailedDialog.jsx'
 import OneMinuteDialog from '../dialogs/OneMinuteDialog.jsx'
+import SaveDialog from '../dialogs/SaveDialog.jsx'
 import SubmitDialog from '../dialogs/SubmitDialog.jsx'
 import TimeoutDialog from '../dialogs/TimeoutDialog.jsx'
 import useAutosave from '../hooks/useAutosave.js'
@@ -29,6 +30,8 @@ import SolveTimer from './SolveTimer.jsx'
 
 const FIVE_MINUTES = 5 * 60_000
 const ONE_MINUTE = 60_000
+
+const SAVE_DIALOGS = ['saved', 'saveFailed']
 
 const LOCKED_TEXT = {
   SUBMITTED: '제출한 풀이예요. 고칠 수 없고, 마감 전까지 취소만 할 수 있어요.',
@@ -90,6 +93,16 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
     window.addEventListener('beforeunload', warn)
     return () => window.removeEventListener('beforeunload', warn)
   }, [editable, autosave.dirty])
+
+  // 저장하는 동안 다른 창이 열렸으면 그 창을 그대로 둔다
+  const openSaveDialog = (next) => setDialog((current) => (!current || SAVE_DIALOGS.includes(current) ? next : current))
+  const saveDraft = async () => {
+    try {
+      if ((await autosave.saveNow()) !== 'skipped') openSaveDialog('saved')
+    } catch {
+      openSaveDialog('saveFailed')
+    }
+  }
 
   const [exiting, setExiting] = useState(false)
   const exitIdRef = useRef(0)
@@ -187,11 +200,12 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
       },
     })
 
+  const isSaveDialog = SAVE_DIALOGS.includes(dialog)
   let activeDialog = dialog
-  if (ended && (dialog === 'submit' || dialog === 'cancel')) activeDialog = null
-  if (!isDraft && dialog === 'submit') activeDialog = null
+  if (ended && (dialog === 'submit' || dialog === 'cancel' || isSaveDialog)) activeDialog = null
+  if (!isDraft && (dialog === 'submit' || isSaveDialog)) activeDialog = null
   if (isDraft && ended && !timeoutClosed && dialog !== 'done') activeDialog = 'timeout'
-  else if (!dialog && editable && remaining <= ONE_MINUTE && !oneMinuteClosed) activeDialog = 'oneMinute'
+  else if ((!dialog || isSaveDialog) && editable && remaining <= ONE_MINUTE && !oneMinuteClosed) activeDialog = 'oneMinute'
 
   let saveText = ''
   if (!isDraft) saveText = submission.status === 'CANCELED' ? '취소한 풀이' : '제출 완료'
@@ -305,8 +319,8 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
             <Button
               variant="outline"
               size="lg"
-              onClick={() => autosave.saveNow().catch(() => {})}
-              disabled={!editable || autosave.saving}
+              onClick={saveDraft}
+              disabled={!editable || autosave.saving || exiting}
               className="flex-1"
             >
               임시 저장
@@ -318,6 +332,17 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
         </aside>
       </div>
 
+      {(activeDialog === 'saved' || activeDialog === 'saveFailed') && (
+        <SaveDialog
+          failed={activeDialog === 'saveFailed'}
+          savedAt={savedAt}
+          saving={autosave.saving}
+          exiting={exiting}
+          onRetry={saveDraft}
+          onExit={exit}
+          onClose={stayHere}
+        />
+      )}
       {activeDialog === 'submit' && (
         <SubmitDialog
           summary={summary}
@@ -341,6 +366,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           onCancel={() => {
             submitIdRef.current += 1
             setOneMinuteClosed(true)
+            setDialog(null)
           }}
         />
       )}
