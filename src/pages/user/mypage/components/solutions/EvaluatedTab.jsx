@@ -11,7 +11,7 @@ const STATUS = ['PASSED', 'FAILED']
 // 풀이가 하나도 없을 때의 안내
 const EMPTY = {
   title: '아직 평가가 끝난 풀이가 없어요',
-  description: '기업 평가가 끝나면 결과와 피드백을\n여기에서 확인할 수 있어요.',
+  description: 'AI 1차 평가가 끝나면 결과와 피드백을\n여기에서 확인할 수 있어요.',
   to: PATH.PROBLEMS,
   linkText: '실무 문제 보러 가기',
 }
