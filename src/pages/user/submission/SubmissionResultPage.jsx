@@ -13,6 +13,9 @@ import { RESULT_STATUS, isEvaluated } from './utils/resultStatus.js'
 
 const CARD = 'rounded-[20px] bg-surface p-5 shadow-sm ring-1 ring-ink/5 md:p-7'
 
+// 풀이 상태별로 돌아갈 마이페이지 탭. 그 밖의 상태와 불러오기 전에는 임시 저장
+const BACK_TAB = { SUBMITTED: 'submitted', EVALUATING: 'waiting', PASSED: 'evaluated', FAILED: 'evaluated' }
+
 // 실무 풀이 결과 (/submissions/:submissionId). 상태와 AI 피드백, 공개 문제면 문제와 제출한 답안을 보여 준다
 export default function SubmissionResultPage() {
   const { submissionId } = useParams()
@@ -22,7 +25,7 @@ export default function SubmissionResultPage() {
   return (
     <div className="mx-auto flex max-w-220 flex-col">
       <Link
-        to={PATH.MYPAGE_SOLUTIONS}
+        to={`${PATH.MYPAGE}?tab=${BACK_TAB[data?.status] ?? 'draft'}`}
         className="inline-flex min-h-9.5 items-center gap-1.5 self-start rounded-full bg-surface pr-3.5 pl-2.5 text-[13.5px] font-bold text-label shadow-sm ring-1 ring-ink/10"
       >
         <ArrowLeft size={16} aria-hidden="true" />내 풀이 내역

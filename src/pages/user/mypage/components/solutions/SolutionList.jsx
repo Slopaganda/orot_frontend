@@ -101,8 +101,8 @@ export default function SolutionList({ title, status, empty, renderRow }) {
           )}
         </div>
 
-        {/* 페이지 번호 */}
-        <Pagination page={page} totalPages={data.totalPages} onChange={setPage} />
+        {/* 페이지 번호. 이전 목록을 보여 주는 동안에는 눌러도 무시한다 */}
+        <Pagination page={page} totalPages={data.totalPages} onChange={(next) => !isPlaceholderData && setPage(next)} />
       </div>
     </section>
   )

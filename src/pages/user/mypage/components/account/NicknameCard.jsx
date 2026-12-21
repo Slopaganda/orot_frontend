@@ -125,7 +125,7 @@ export default function NicknameCard({ profile }) {
           </Button>
         </div>
 
-        {/* 입력칸 아래 안내. 저장 결과 > 확인 결과 > 확인 실패 순서로 하나만 보이고, 알릴 것이 없으면 아무것도 그리지 않는다 */}
+        {/* 입력칸 아래 안내. 저장 결과 > 확인 결과 > 확인 실패 > 길이 안내 순서로 하나만 보이고, 알릴 것이 없으면 아무것도 그리지 않는다 */}
         <div id="nickname-help" className="empty:hidden">
           {update.isSuccess && !isChanged ? (
             <p role="status" className="mt-2 px-0.5 text-[12.5px] font-semibold text-success">
@@ -141,6 +141,10 @@ export default function NicknameCard({ profile }) {
           ) : check.isError ? (
             <p role="alert" className="mt-2 px-0.5 text-[12.5px] font-semibold text-error">
               {getErrorMessage(check.error)}
+            </p>
+          ) : isChanged && !isValidLength ? (
+            <p role="status" className="mt-2 px-0.5 text-[12.5px] font-semibold text-error">
+              {MIN_LENGTH}~{MAX_LENGTH}자로 적어 주세요.
             </p>
           ) : null}
         </div>
