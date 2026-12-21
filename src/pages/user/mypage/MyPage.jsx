@@ -14,8 +14,9 @@ export default function MyPage() {
   // 그룹은 제목에, 아아템은 왼쪽 메뉴의 선택 표시와 탭 화면에 사용한다
   const { group, item } = found
 
+  // 왼쪽 메뉴 : 본문 = 2.2 : 7.8. 왼쪽은 실무 문제 목록의 필터 패널처럼 279px보다 좁아지지 않게 한다
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,8fr)] lg:items-start lg:gap-8">
+    <div className="grid gap-6 lg:grid-cols-[minmax(279px,2.2fr)_minmax(0,7.8fr)] lg:items-start lg:gap-8">
       <MyPageSidebar currentTab={item.tab} />
 
       <main>
