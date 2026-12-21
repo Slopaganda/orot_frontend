@@ -1,10 +1,8 @@
 import { useState } from 'react'
-import { CircleCheck } from 'lucide-react'
 import { useChangePassword } from '../../../hooks/useAccount.js'
 import { getPasswordError } from '../../../utils/password.js'
 import Button from '../Button.jsx'
 import Input from '../Input.jsx'
-import NoticeBox from '../NoticeBox.jsx'
 import PasswordFields from '../auth/PasswordFields.jsx'
 
 // 서버가 보낸 오류 코드에 맞는 안내 문구를 고른다
@@ -75,9 +73,9 @@ export default function ChangePasswordSection() {
         )}
 
         {change.isSuccess && (
-          <NoticeBox tone="green" icon={CircleCheck} role="status" className="mt-3">
-            <p>비밀번호를 바꿨어요.</p>
-          </NoticeBox>
+          <p role="status" className="mt-2.5 text-[13px] font-bold text-green-ink">
+            비밀번호를 바꿨어요.
+          </p>
         )}
 
         <Button type="submit" disabled={!canSubmit || change.isPending} className="mt-4">

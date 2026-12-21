@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { CircleAlert, CircleCheck } from 'lucide-react'
 import AuthSplitLayout from '../../../components/layout/AuthSplitLayout.jsx'
 import Button from '../../../components/ui/Button.jsx'
-import NoticeBox from '../../../components/ui/NoticeBox.jsx'
 import PasswordFields from '../../../components/ui/auth/PasswordFields.jsx'
 import { PATH } from '../../../constants/paths.js'
 import { useResetPassword } from '../../../hooks/useAuth.js'
@@ -42,9 +40,9 @@ export default function ResetPasswordPage() {
 
         {reset.isSuccess && (
           <>
-            <NoticeBox tone="green" icon={CircleCheck} role="status" className="mt-6">
-              <p>비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.</p>
-            </NoticeBox>
+            <p role="status" className="mt-6 text-[13px] font-bold text-green-ink">
+              비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.
+            </p>
             <Link
               to={PATH.LOGIN}
               className="mt-5 flex min-h-11 w-full items-center justify-center rounded-[10px] border border-ink bg-ink text-[14.5px] font-bold text-surface"
@@ -56,9 +54,9 @@ export default function ResetPasswordPage() {
 
         {!reset.isSuccess && isLinkInvalid && (
           <>
-            <NoticeBox tone="error" icon={CircleAlert} role="alert" className="mt-6">
-              <p>재설정 링크가 만료됐거나 올바르지 않아요. 새 링크를 받아 주세요.</p>
-            </NoticeBox>
+            <p role="alert" className="mt-6 text-[13px] text-error">
+              재설정 링크가 만료됐거나 올바르지 않아요. 새 링크를 받아 주세요.
+            </p>
             <Link
               to={PATH.FORGOT_PASSWORD}
               className="mt-5 flex min-h-11 w-full items-center justify-center rounded-[10px] border border-ink bg-ink text-[14.5px] font-bold text-surface"
