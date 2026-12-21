@@ -97,11 +97,14 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
 
   // 저장하는 동안 다른 창이 열렸으면 그 창을 그대로 둔다
   const openSaveDialog = (next) => setDialog((current) => (!current || SAVE_DIALOGS.includes(current) ? next : current))
+  // 저장 창을 닫으면 번호가 바뀌어, 늦게 온 결과로 창을 다시 열지 않는다
+  const saveIdRef = useRef(0)
   const saveDraft = async () => {
+    const saveId = ++saveIdRef.current
     try {
-      if ((await autosave.saveNow()) !== 'skipped') openSaveDialog('saved')
+      if ((await autosave.saveNow()) !== 'skipped' && saveId === saveIdRef.current) openSaveDialog('saved')
     } catch {
-      openSaveDialog('saveFailed')
+      if (saveId === saveIdRef.current) openSaveDialog('saveFailed')
     }
   }
 
@@ -125,9 +128,13 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
     }
     if (exitId === exitIdRef.current) navigate(PATH.PROBLEMS)
   }
-  const stayHere = () => {
+  const stopExit = () => {
     exitIdRef.current += 1
     setExiting(false)
+  }
+  const stayHere = () => {
+    saveIdRef.current += 1
+    stopExit()
     setDialog(null)
   }
   useEffect(
@@ -188,13 +195,17 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   const submitError = submitMutation.error ? errorMessage(submitMutation.error, '제출하지 못했어요. 잠시 후 다시 시도해 주세요.') : ''
 
   const cancelMutation = useCancelSubmission()
+  const showCanceled = () => {
+    stopExit()
+    setDialog('canceled')
+  }
   const cancel = () =>
     canCancel &&
     cancelMutation.mutate(submissionId, {
-      onSuccess: () => setDialog('canceled'),
+      onSuccess: showCanceled,
       onError: async () => {
         await refresh()
-        if (queryClient.getQueryData(submissionKey)?.submission.status === 'CANCELED') setDialog('canceled')
+        if (queryClient.getQueryData(submissionKey)?.submission.status === 'CANCELED') showCanceled()
       },
     })
 

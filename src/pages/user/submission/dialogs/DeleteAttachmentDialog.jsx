@@ -14,7 +14,7 @@ export default function DeleteAttachmentDialog({ fileName, deleting, error, onCo
       <p className="rounded-xl bg-canvas px-3.5 py-3 text-[13.5px] font-bold wrap-anywhere">{fileName}</p>
 
       {error && (
-        <p role="alert" className="break-keep text-[13px] font-semibold text-error">
+        <p role="alert" className="break-keep text-[13px] font-semibold text-error-ink">
           {error}
         </p>
       )}
