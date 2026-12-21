@@ -1,5 +1,5 @@
 import { ChevronLeft } from 'lucide-react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
 import { PATH } from '../../../constants/paths.js'
@@ -12,6 +12,7 @@ import ProblemSummary from './components/ProblemSummary.jsx'
 // 기업 답안 검토 상세. 선택한 답안은 주소의 submission에 두고, 없으면 첫 번째 통과 답안을 연다
 export default function AnswerDetailPage() {
   const { problemId } = useParams()
+  const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const { data, isPending, isError, error, refetch } = useAnswerReview(problemId)
 
@@ -19,15 +20,19 @@ export default function AnswerDetailPage() {
   const selected = answers.find((answer) => String(answer.submissionId) === searchParams.get('submission')) ?? answers[0]
   const notFound = error?.response?.status === 404
 
+  // 들어온 화면으로 돌아간다. 주소로 바로 열어 앞 화면이 없으면 목록으로 간다
+  const goBack = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate(PATH.CORP_ANSWER, { replace: true }))
+
   return (
     <>
-      <Link
-        to={PATH.CORP_ANSWER}
-        className="mt-3 inline-flex items-center gap-1 text-base font-bold text-muted hover:text-ink"
+      <button
+        type="button"
+        onClick={goBack}
+        className="mt-3 inline-flex cursor-pointer items-center gap-1 self-start text-base font-bold text-muted hover:text-ink"
       >
         <ChevronLeft aria-hidden="true" size={20} />
-        답안 검토로
-      </Link>
+        뒤로
+      </button>
 
       {isPending && <Message>문제를 불러오는 중이에요.</Message>}
 
@@ -48,7 +53,7 @@ export default function AnswerDetailPage() {
               <PassedAnswerList
                 answers={answers}
                 selectedId={selected.submissionId}
-                onSelect={(submissionId) => setSearchParams({ submission: submissionId })}
+                onSelect={(submissionId) => setSearchParams({ submission: submissionId }, { replace: true })}
               />
               <AnswerPanel problemId={problemId} answer={selected} />
             </div>
