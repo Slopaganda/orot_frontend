@@ -32,7 +32,12 @@ export default function AnswerPanel({ problemId, answer }) {
   ].filter(Boolean)
 
   return (
-    <section aria-label="선택한 답안" className="min-w-0 rounded-3xl border border-gray-line bg-surface p-5 sm:p-6">
+    // 답안을 바꾸면 맨 위부터 보이도록 key를 준다
+    <section
+      key={answer.submissionId}
+      aria-label="선택한 답안"
+      className="rounded-3xl border border-gray-line bg-surface p-5 sm:p-6 lg:h-full lg:overflow-y-auto"
+    >
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h2 className="text-xl font-extrabold tabular-nums">{answer.anonymousNo}</h2>
         <span className="text-[13px] font-extrabold text-green-ink">AI 1차 평가 통과</span>

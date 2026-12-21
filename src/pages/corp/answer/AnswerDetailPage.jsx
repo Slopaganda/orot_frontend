@@ -24,7 +24,7 @@ export default function AnswerDetailPage() {
   const goBack = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate(PATH.CORP_ANSWER, { replace: true }))
 
   return (
-    <>
+    <div className="flex flex-col lg:h-[calc(100dvh-9rem)] lg:min-h-140">
       <button
         type="button"
         onClick={goBack}
@@ -49,19 +49,22 @@ export default function AnswerDetailPage() {
           {data.problem.reviewState === 'EVALUATING' ? (
             <EvaluatingNotice submissionCount={data.problem.submissionCount} />
           ) : selected ? (
-            <div className="mt-4 grid items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
+            <div className="mt-4 grid gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[18rem_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)]">
               <PassedAnswerList
                 answers={answers}
                 selectedId={selected.submissionId}
                 onSelect={(submissionId) => setSearchParams({ submission: submissionId }, { replace: true })}
               />
-              <AnswerPanel problemId={problemId} answer={selected} />
+              {/* 스크롤바가 둥근 모서리 밖으로 나오지 않게 감싼다 */}
+              <div className="min-w-0 lg:overflow-hidden lg:rounded-3xl">
+                <AnswerPanel problemId={problemId} answer={selected} />
+              </div>
             </div>
           ) : (
             <Message>AI 1차 평가를 통과한 답안이 없어요.</Message>
           )}
         </>
       )}
-    </>
+    </div>
   )
 }
