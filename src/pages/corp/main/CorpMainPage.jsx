@@ -16,7 +16,7 @@ export default function CorpMainPage() {
           <StarSpace />
         </Suspense>
 
-        <section className="pointer-events-none relative z-10 mx-auto flex h-full max-w-300 items-start px-[6vw] pt-[clamp(44px,9vh,96px)] sm:items-center sm:px-5 sm:pt-0 sm:pb-[5vh]">
+        <section className="pointer-events-none relative z-10 mx-auto flex h-full max-w-300 items-start px-5 pt-[clamp(44px,9vh,96px)] sm:items-center sm:pt-0 sm:pb-[5vh]">
           <div className="transition duration-1000 starting:translate-y-3 starting:opacity-0 sm:max-w-[59%]">
             <p className="mb-5 text-[11px] tracking-[0.29em] whitespace-nowrap text-space-eyebrow sm:mb-[clamp(22px,3vh,32px)] sm:text-[clamp(12px,1.17vw,20px)] sm:tracking-[0.38em]">
               DISCOVER YOUR STARS
