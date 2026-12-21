@@ -6,11 +6,11 @@ import { PATH } from '../../constants/paths.js'
 import { useLogout } from '../../hooks/useAuth.js'
 import useAuthStore from '../../stores/authStore.js'
 
-// 메뉴 목록. 화면이 아직 없는 메뉴는 메인으로 보낸다 (UserHeader와 같은 규칙)
+// 메뉴 목록
 const MENUS = [
   { label: '기업 문제', to: PATH.PROBLEMS },
   { label: '연습 문제', to: PATH.PRACTICE },
-  { label: '내 공간', to: PATH.HOME },
+  { label: '내 공간', to: PATH.VILLAGE },
 ]
 
 // 누를 수 있는 것들의 공통 모양. 누르면 살짝 작아지고, 키보드로 고르면 테두리가 보인다
