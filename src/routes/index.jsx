@@ -14,6 +14,8 @@ import UserLoginPage from '../pages/user/login/UserLoginPage.jsx'
 import CorpLoginPage from '../pages/corp/login/CorpLoginPage.jsx'
 import UserSignupPage from '../pages/user/signup/UserSignupPage.jsx'
 import CorpSignupPage from '../pages/corp/signup/CorpSignupPage.jsx'
+import ForgotPasswordPage from '../pages/user/password/ForgotPasswordPage.jsx'
+import ResetPasswordPage from '../pages/user/password/ResetPasswordPage.jsx'
 import MyPage from '../pages/user/mypage/MyPage.jsx'
 import PracticeStartPage from '../pages/user/practice/PracticeStartPage.jsx'
 import PracticeSolvePage from '../pages/user/practice/PracticeSolvePage.jsx'
@@ -41,6 +43,9 @@ export default function AppRoutes() {
       {/* 구직자 화면 */}
       <Route path="/login" element={<UserLoginPage />} />
       <Route path="/signup" element={<UserSignupPage />} />
+      {/* 개인·기업 회원이 함께 쓰는 비밀번호 재설정 */}
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
 
       {/* 새 헤더가 있는 구직자 화면. 로그인하지 않아도 들어올 수 있다 */}
       <Route element={<UserLayoutV2 />}>

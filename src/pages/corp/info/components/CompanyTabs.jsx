@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Clock } from 'lucide-react'
 import { toShortDateText } from '../../../../utils/date.js'
+import ChangePasswordSection from '../../../../components/ui/account/ChangePasswordSection.jsx'
+import WithdrawSection from '../../../../components/ui/account/WithdrawSection.jsx'
 import CompanyBasicInfo from './CompanyBasicInfo.jsx'
 import CompanyIntroForm from './CompanyIntroForm.jsx'
 
@@ -8,6 +10,7 @@ import CompanyIntroForm from './CompanyIntroForm.jsx'
 const TABS = [
   { id: 'info', label: '기업 정보' },
   { id: 'intro', label: '기업 소개' },
+  { id: 'account', label: '계정 설정' },
 ]
 
 // 오른쪽 칸. '기업 정보'와 '기업 소개' 탭을 오간다
@@ -75,6 +78,16 @@ export default function CompanyTabs({ company }) {
         </div>
         <div id="company-panel-intro" role="tabpanel" aria-labelledby="company-tab-intro" hidden={tab !== 'intro'}>
           <CompanyIntroForm company={company} />
+        </div>
+        <div
+          id="company-panel-account"
+          role="tabpanel"
+          aria-labelledby="company-tab-account"
+          hidden={tab !== 'account'}
+          className="flex flex-col gap-10"
+        >
+          <ChangePasswordSection />
+          <WithdrawSection />
         </div>
       </div>
     </section>

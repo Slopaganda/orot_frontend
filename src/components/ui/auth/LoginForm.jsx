@@ -107,13 +107,16 @@ export default function LoginForm({ description, emailLabel, memberRole }) {
         {login.isPending ? '로그인 중...' : '로그인'}
       </button>
 
-      {signupLink && (
-        <p className="mt-3.5 text-right text-[13px]">
+      <p className="mt-3.5 flex justify-between text-[13px]">
+        <Link to={PATH.FORGOT_PASSWORD} className="font-bold text-muted">
+          비밀번호를 잊으셨나요?
+        </Link>
+        {signupLink && (
           <Link to={signupLink.to} className="font-extrabold">
             {signupLink.label}
           </Link>
-        </p>
-      )}
+        )}
+      </p>
     </form>
   )
 }

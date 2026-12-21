@@ -1,7 +1,9 @@
-import { Hexagon, ListChecks, UserRound } from 'lucide-react'
+import { Hexagon, ListChecks, Settings, UserRound } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import { BACKDROP } from '../../../constants/backdrop.js'
 import { useMyProfile } from '../../../hooks/useUser.js'
+import ChangePasswordSection from '../../../components/ui/account/ChangePasswordSection.jsx'
+import WithdrawSection from '../../../components/ui/account/WithdrawSection.jsx'
 import EmailConsentSection from './components/EmailConsentSection.jsx'
 import FieldHexagonSection from './components/FieldHexagonSection.jsx'
 import ProfileForm from './components/ProfileForm.jsx'
@@ -13,6 +15,7 @@ const MENUS = [
   { value: 'profile', label: '내 정보', icon: UserRound },
   { value: 'solutions', label: '풀이 내역', icon: ListChecks },
   { value: 'hexagon', label: '분야 육각형', icon: Hexagon },
+  { value: 'account', label: '계정 설정', icon: Settings },
 ]
 
 // 왼쪽 메뉴 한 칸의 모양. 고른 칸은 진하게 채운다
@@ -112,6 +115,13 @@ export default function MyPage() {
           {tab === 'hexagon' && (
             <div className="border-t border-ink/15">
               <FieldHexagonSection />
+            </div>
+          )}
+
+          {tab === 'account' && (
+            <div className="flex flex-col gap-10 border-t border-ink/15 py-6">
+              <ChangePasswordSection />
+              <WithdrawSection />
             </div>
           )}
         </section>
