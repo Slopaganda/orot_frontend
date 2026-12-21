@@ -12,6 +12,7 @@ import {
   useSubmitSubmission,
 } from '../../../../hooks/useSubmission.js'
 import CancelDialog from '../dialogs/CancelDialog.jsx'
+import CanceledDialog from '../dialogs/CanceledDialog.jsx'
 import DoneDialog from '../dialogs/DoneDialog.jsx'
 import ExitFailedDialog from '../dialogs/ExitFailedDialog.jsx'
 import OneMinuteDialog from '../dialogs/OneMinuteDialog.jsx'
@@ -190,13 +191,10 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   const cancel = () =>
     canCancel &&
     cancelMutation.mutate(submissionId, {
-      onSuccess: () => navigate(PATH.PROBLEMS, { replace: true }),
+      onSuccess: () => setDialog('canceled'),
       onError: async () => {
         await refresh()
-        if (queryClient.getQueryData(submissionKey)?.submission.status === 'CANCELED') {
-          queryClient.removeQueries({ queryKey: submissionKey })
-          navigate(PATH.PROBLEMS, { replace: true })
-        }
+        if (queryClient.getQueryData(submissionKey)?.submission.status === 'CANCELED') setDialog('canceled')
       },
     })
 
@@ -386,6 +384,9 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           onConfirm={cancel}
           onCancel={() => setDialog(null)}
         />
+      )}
+      {activeDialog === 'canceled' && (
+        <CanceledDialog isPrivate={isPrivate} onClose={() => navigate(PATH.PROBLEMS, { replace: true })} />
       )}
       {activeDialog === 'exitFailed' && (
         <ExitFailedDialog

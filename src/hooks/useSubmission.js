@@ -125,7 +125,10 @@ export function useCancelSubmission() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: cancelSubmission,
-    onSuccess: (_, submissionId) => queryClient.removeQueries({ queryKey: submissionKey(submissionId) }),
+    onSuccess: (_, submissionId) =>
+      queryClient.setQueryData(submissionKey(submissionId), (old) =>
+        old && { ...old, submission: { ...old.submission, status: 'CANCELED' } },
+      ),
   })
 }
 
