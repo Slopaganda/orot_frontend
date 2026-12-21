@@ -291,7 +291,7 @@ export function useProblems(params) {
 | `/corp/problem/list/:status`     | 문제 관리 상태별 전체 목록 (`draft`, `open`, `closed`). 표, 제목 검색, 모집 중·마감은 분야 칩, 10개씩 | 기업   | (제안) |
 | `/corp/problem/:problemId/view`  | 문제 상세 (모집 중·마감). 상황·요구사항·평가 기준 탭, 모집 현황(D-day, 제한 시간, 게시일, 마감일, 제출된 답안). 마감이면 답안 검토 카드(통과 답안 수, `/corp/answer/:problemId`로 이동). 임시 저장 문제는 막음 | 기업   | 있음 |
 | `/corp/answer?review=&sort=&page=` | 답안 검토 목록                              | 기업   | 있음   |
-| `/corp/answer/:problemId?submission=` | 답안 검토 상세 (통과 답안, 연락처 요청)  | 기업   | 있음   |
+| `/corp/answer/:problemId?submission=` | 답안 검토 상세 (통과 답안, 연락처 요청). 뒤로는 들어온 화면으로 감 | 기업   | 있음   |
 | `/submissions/:submissionId`     | 실무 풀이 결과                               | 참여자 | 있음   |
 | `/login`                         | 참여자 로그인                                | 누구나 | (제안) |
 | `/corp/login`                    | 기업 로그인                                  | 누구나 | (제안) |
