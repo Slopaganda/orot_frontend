@@ -1,0 +1,47 @@
+// 마을 화면의 색. 사이트와 별개인 게임 화면이라 index.css가 아니라 3D 마을 시안을 따르고, 여기 한곳에 모은다
+
+// ─────────── 카드와 버튼 (2D) ───────────
+
+// 화면 맨 바깥에 style로 넣으면 안쪽에서 bg-(--paper)처럼 쓴다
+// - paper: 카드와 버튼 바탕, sand: 카드 안의 선과 막대 바탕, sand-light: 버튼에 마우스를 올렸을 때
+// - text: 기본 글씨, text-soft: 보조 글씨, gold: 칭호, leaf: 레벨 막대, focus: 키보드로 골랐을 때 테두리
+// - shadow: 떠 있는 판의 그림자
+export const VILLAGE_COLORS = {
+  '--paper': '#FFFDF8',
+  '--sand': '#E6DFD0',
+  '--sand-light': '#EFE9DC',
+  '--text': '#121B23',
+  '--text-soft': '#3D4A55',
+  '--gold': '#FFC928',
+  '--leaf': '#1F7A4A',
+  '--focus': '#2F5597',
+  '--shadow': 'rgba(70, 50, 20, 0.28)',
+}
+
+// 하늘과 풀밭. 3D 마을을 불러오는 동안이나 3D를 못 쓸 때 배경을 채운다
+export const VILLAGE_BACKDROP = 'linear-gradient(#CFEAF0 0%, #E3F1E4 46%, #BDD38F 62%, #A3C077 100%)'
+
+// ─────────── 3D 마을 ───────────
+
+// 낮 하늘색. 먼 땅을 가리는 안개도 같은 색이다
+export const SKY_COLOR = '#CFEAF0'
+
+// 햇빛, 하늘에서 내려오는 빛, 땅에서 반사되는 빛
+export const SUN_COLOR = '#FFF0D6'
+export const ABOVE_COLOR = '#E9F2FF'
+export const BELOW_COLOR = '#CDB990'
+
+// 풀밭. 두 초록을 섞어 얼룩을 만든다
+export const GRASS_DARK = '#97B96C'
+export const GRASS_LIGHT = '#AEC77F'
+
+// 풀포기 색
+export const TUFT_COLORS = ['#9CBB66', '#AECA78', '#8FB25C', '#B9CF82']
+
+// 들꽃 세 가지. [꽃잎, 가운데]와 줄기
+export const FLOWER_COLORS = [
+  ['#FFFDF6', '#FFC93F'],
+  ['#FFCF4D', '#B9762A'],
+  ['#F49AB4', '#FFE08A'],
+]
+export const STEM_COLOR = '#7FA650'

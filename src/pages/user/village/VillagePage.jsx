@@ -3,8 +3,10 @@ import { LogOut } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PATH } from '../../../constants/paths.js'
 import { useMyVillage } from '../../../hooks/useVillage.js'
+import SceneBoundary from './components/SceneBoundary.jsx'
 import VillageStatusCard from './components/VillageStatusCard.jsx'
-import { DARK_BUTTON, ICON_BUTTON, PANEL, VILLAGE_BACKDROP, VILLAGE_COLORS } from './utils/villageStyle.js'
+import { VILLAGE_BACKDROP, VILLAGE_COLORS } from './utils/colors.js'
+import { DARK_BUTTON, ICON_BUTTON, PANEL } from './utils/villageStyle.js'
 
 // 3D 라이브러리가 커서 마을에 들어올 때만 내려받는다
 const VillageScene = lazy(() => import('./components/VillageScene.jsx'))
@@ -38,9 +40,11 @@ export default function VillagePage() {
 
       {/* 3D 마을. 위에 뜨는 카드와 버튼보다 먼저 그려 뒤에 깔린다 */}
       {village && (
-        <Suspense fallback={<VillageLoading />}>
-          <VillageScene landSize={village.landSize} />
-        </Suspense>
+        <SceneBoundary>
+          <Suspense fallback={<VillageLoading />}>
+            <VillageScene landSize={village.landSize} />
+          </Suspense>
+        </SceneBoundary>
       )}
 
       {/* 왼쪽 위: 내 상태. 누르면 펼쳐진다 */}

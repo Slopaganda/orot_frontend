@@ -1,16 +1,7 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { FLOWER_COLORS, STEM_COLOR, TUFT_COLORS } from '../colors.js'
 import { CELL } from './ground.js'
-
-// 풀포기 색
-const TUFT_COLORS = ['#9CBB66', '#AECA78', '#8FB25C', '#B9CF82']
-
-// 들꽃 세 가지. [꽃잎, 가운데]
-const FLOWER_COLORS = [
-  ['#FFFDF6', '#FFC93F'],
-  ['#FFCF4D', '#B9762A'],
-  ['#F49AB4', '#FFE08A'],
-]
 
 // 늘 같은 순서로 나오는 0~1 난수. 다시 들어와도 풀과 꽃이 같은 자리에 있다
 function createRandom(seed) {
@@ -71,7 +62,7 @@ function paint(geometry, color) {
 // 들꽃 하나. 줄기, 가운데, 꽃잎 다섯 장을 한 모양으로 합친다
 function createFlowerGeometry([petal, center]) {
   const parts = [
-    paint(new THREE.CylinderGeometry(0.007, 0.009, 0.2, 4).translate(0, 0.1, 0), '#7FA650'),
+    paint(new THREE.CylinderGeometry(0.007, 0.009, 0.2, 4).translate(0, 0.1, 0), STEM_COLOR),
     paint(new THREE.IcosahedronGeometry(0.021, 1).translate(0, 0.21, 0), center),
   ]
   for (let i = 0; i < 5; i++) {

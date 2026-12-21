@@ -1,11 +1,8 @@
 import * as THREE from 'three'
+import { GRASS_DARK, GRASS_LIGHT } from '../colors.js'
 
 // 한 칸의 길이. 3D 공간에서 쓰는 단위다
 export const CELL = 4
-
-// 풀밭 색. 두 초록을 섞어 얼룩을 만든다
-const GRASS_DARK = '#97B96C'
-const GRASS_LIGHT = '#AEC77F'
 
 // 자리(p)마다 0~1 사이의 부드러운 무늬 값을 주는 셰이더 함수
 const NOISE = `

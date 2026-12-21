@@ -85,7 +85,7 @@ export default function AppRoutes() {
         />
         {/* 내 마을 페이지 */}
         <Route
-          path="/village"
+          path={PATH.VILLAGE}
           element={
             <ForbiddenBoundary fullScreen>
               <VillagePage />

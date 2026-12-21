@@ -1,11 +1,9 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { ABOVE_COLOR, BELOW_COLOR, SKY_COLOR, SUN_COLOR } from '../colors.js'
 import { createGrass } from './grass.js'
 import { CELL, createGround } from './ground.js'
-
-// 낮 하늘색. 먼 땅을 가리는 안개도 같은 색이다
-const SKY = '#CFEAF0'
 
 // 처음에 마을을 바라보는 방향(좌우)과 높이(위아래). 단위는 라디안이다
 const VIEW_TURN = 0.74
@@ -30,16 +28,19 @@ export function createVillageScene(container, landSize) {
 
   // 하늘과 안개
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(SKY)
-  scene.fog = new THREE.Fog(SKY)
+  scene.background = new THREE.Color(SKY_COLOR)
+  scene.fog = new THREE.Fog(SKY_COLOR)
 
   // 빛. 햇빛, 하늘에서 내려오는 빛, 주변에서 반사되는 빛
-  const sun = new THREE.DirectionalLight('#FFF0D6', 3.1)
+  const sun = new THREE.DirectionalLight(SUN_COLOR, 3.1)
   sun.position.set(0, 21, 15)
-  scene.add(sun, new THREE.HemisphereLight('#E9F2FF', '#CDB990', 0.95))
+  scene.add(sun, new THREE.HemisphereLight(ABOVE_COLOR, BELOW_COLOR, 0.95))
   const pmrem = new THREE.PMREMGenerator(renderer)
-  const environment = pmrem.fromScene(new RoomEnvironment(), 0.04)
+  // 빛을 계산할 때만 쓰는 방 모양이라 다 만든 뒤 바로 정리한다
+  const room = new RoomEnvironment()
+  const environment = pmrem.fromScene(room, 0.04)
   pmrem.dispose()
+  room.dispose()
   scene.environment = environment.texture
   scene.environmentIntensity = 0.42
 
