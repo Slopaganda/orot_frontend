@@ -23,6 +23,7 @@ import PracticeStartPage from '../pages/user/practice/PracticeStartPage.jsx'
 import PracticeSolvePage from '../pages/user/practice/PracticeSolvePage.jsx'
 import PracticeHistoryPage from '../pages/user/practice/PracticeHistoryPage.jsx'
 import PracticeResultPage from '../pages/user/practice/PracticeResultPage.jsx'
+import VillagePage from '../pages/user/village/VillagePage.jsx'
 import ForbiddenBoundary from '../components/ui/guard/ForbiddenBoundary.jsx'
 import RequireRole from './RequireRole.jsx'
 import AdminLayout from '../components/layout/AdminLayout.jsx'
@@ -79,6 +80,15 @@ export default function AppRoutes() {
           element={
             <ForbiddenBoundary fullScreen>
               <SubmissionSolvePage />
+            </ForbiddenBoundary>
+          }
+        />
+        {/* 내 마을 페이지 */}
+        <Route
+          path={PATH.VILLAGE}
+          element={
+            <ForbiddenBoundary fullScreen>
+              <VillagePage />
             </ForbiddenBoundary>
           }
         />
