@@ -18,7 +18,7 @@ export default function ContactRequestDialog({ problemId, submissionId, anonymou
     <ConfirmDialog
       id="contact-request-dialog"
       title={`${anonymousNo}에게 연락처를 요청할까요?`}
-      description="참여자가 이메일 제공에 동의했다면 바로 이메일을 볼 수 있어요."
+      description="요청하면 바로 이메일을 볼 수 있어요. 이메일 제공 동의를 철회한 참여자의 이메일은 볼 수 없어요."
       dismissible={!request.isPending}
       onCancel={onClose}
     >

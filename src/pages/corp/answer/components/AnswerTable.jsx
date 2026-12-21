@@ -4,8 +4,8 @@ import { corpAnswerPath } from '../../../../constants/paths.js'
 import { toFullDateText } from '../../../../utils/date.js'
 import ReviewStateBadge from './ReviewStateBadge.jsx'
 
-const COLUMNS = 'lg:grid-cols-[6rem_9rem_minmax(0,1fr)_11rem_3.5rem_4.5rem_6rem]'
-const HEADS = ['상태', '분야', '문제', '마감일', '제출', '통과', '연락처 요청']
+const COLUMNS = 'lg:grid-cols-[6rem_9rem_minmax(0,1fr)_11rem_3.5rem_4.5rem]'
+const HEADS = ['상태', '분야', '문제', '마감일', '제출', '통과']
 
 // 답안 검토 게시판. 줄을 누르면 그 문제의 답안 검토 상세로 간다
 export default function AnswerTable({ items }) {
@@ -32,7 +32,6 @@ export default function AnswerTable({ items }) {
 
 function AnswerRow({ item }) {
   const evaluating = item.reviewState === 'EVALUATING'
-  const left = item.passCount - item.contactCount
 
   return (
     <Link
@@ -56,14 +55,6 @@ function AnswerRow({ item }) {
       </span>
       <Count label="제출">{item.submissionCount}</Count>
       <Count label="통과">{evaluating ? '평가 중' : item.passCount}</Count>
-      <Count label="연락처 요청">
-        {evaluating ? '–' : item.contactCount}
-        {!evaluating && item.passCount > 0 && (
-          <span className="text-xs font-semibold text-corp-text-4 max-lg:ml-1 lg:block">
-            {left > 0 ? `남은 ${left}` : '모두 요청'}
-          </span>
-        )}
-      </Count>
     </Link>
   )
 }
