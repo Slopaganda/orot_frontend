@@ -1,0 +1,35 @@
+import { Link } from 'react-router-dom'
+import { ArrowRight, Coins } from 'lucide-react'
+import { PATH } from '../../../../constants/paths.js'
+import { formatPoint } from '../../village/utils/format.js'
+import { withJosa } from '../../village/utils/korean.js'
+import { SECONDARY_BUTTON } from '../utils/practiceStyle.js'
+
+// 채점 결과로 받은 포인트와 레벨업 안내. 처음 통과한 문제에만 서버가 reward를 보낸다
+// - reward: { point, levelUp: { level, title, landSize } | null }
+export default function RewardNotice({ reward }) {
+  const { point, levelUp } = reward
+
+  return (
+    <section
+      aria-labelledby="reward-title"
+      className="mt-4 flex flex-wrap items-center gap-4 rounded-3xl bg-surface p-6 sm:p-7"
+    >
+      <Coins aria-hidden="true" size={28} className="flex-none text-duck" />
+      <div className="min-w-48 flex-1">
+        <h2 id="reward-title" className="text-lg font-extrabold tracking-tight">
+          {formatPoint(point)}포인트를 받았어요
+        </h2>
+        <p className="mt-1 text-[13.5px] text-muted break-keep">
+          {levelUp
+            ? `레벨 ${levelUp.level} ${withJosa(levelUp.title, '이', '가')} 됐어요. 마을 땅이 ${levelUp.landSize}×${levelUp.landSize}칸으로 넓어졌어요.`
+            : '마을 상점에서 포인트로 건물을 지을 수 있어요.'}
+        </p>
+      </div>
+      <Link to={PATH.VILLAGE} className={`w-full sm:w-auto ${SECONDARY_BUTTON}`}>
+        내 마을 가기
+        <ArrowRight aria-hidden="true" size={16} />
+      </Link>
+    </section>
+  )
+}

@@ -1,13 +1,11 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { FOCUS, PANEL } from '../utils/villageStyle.js'
-
-// 숫자에 쉼표를 넣는다. 1840 → 1,840
-const formatPoint = (point) => point.toLocaleString('ko-KR')
+import { formatPoint } from '../utils/format.js'
+import { FOCUS, LIGHT_BUTTON, PANEL } from '../utils/villageStyle.js'
 
 // 내 상태 카드. 평소에는 칭호와 레벨만 보이고, 누르면 포인트가 펼쳐진다
-// - village: 서버에서 받은 내 마을
-export default function VillageStatusCard({ village }) {
+// - village: 서버에서 받은 내 마을, onHistoryOpen: 포인트 내역 버튼을 누르면 부른다
+export default function VillageStatusCard({ village, onHistoryOpen }) {
   const { level, title, totalPoint, nextLevelPoint, pointToNextLevel, balance, fields } = village
 
   // 카드가 펼쳐져 있는지. 마을을 가리지 않게 접힌 채로 시작한다
@@ -78,6 +76,11 @@ export default function VillageStatusCard({ village }) {
               </div>
             ))}
           </dl>
+
+          {/* 포인트를 언제 받고 썼는지 */}
+          <button type="button" onClick={onHistoryOpen} className={`mt-3 w-full text-sm ${LIGHT_BUTTON}`}>
+            포인트 내역 보기
+          </button>
         </div>
       )}
     </section>

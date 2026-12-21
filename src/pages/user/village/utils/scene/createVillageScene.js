@@ -6,6 +6,7 @@ import { createGrass } from './grass.js'
 import { CELL, createGround } from './ground.js'
 import { createItems, createRoadFinder } from './items.js'
 import { createLight } from './light.js'
+import { createPicker } from './picker.js'
 import { createResidents } from './residents.js'
 import { createWaterMaterial } from './water.js'
 
@@ -20,7 +21,7 @@ const IDLE_INTERVAL = 30
 const LIGHT_INTERVAL = 20000
 
 // 마을 3D 화면을 만들어 container 안에 넣는다
-// 돌려받은 setItems로 아이템을 놓고, 화면을 나갈 때 dispose로 모두 정리한다
+// 돌려받은 setItems로 아이템을 놓고, setPicking으로 놓을 칸을 고르게 하고, 화면을 나갈 때 dispose로 모두 정리한다
 // - container: 3D 화면이 들어갈 요소
 // - landSize: 내 땅 한 변의 칸 수 (5, 7, 10, 14)
 export function createVillageScene(container, landSize) {
@@ -104,6 +105,9 @@ export function createVillageScene(container, landSize) {
   const observer = new ResizeObserver(resize)
   observer.observe(container)
   resize()
+
+  // 아이템을 놓을 칸 고르기
+  const picker = createPicker(scene, camera, renderer.domElement, landSize, models)
 
   // 화면을 옮겨도 내 땅 밖으로 나가지 않게 한다
   const keepInside = () => {
@@ -202,6 +206,7 @@ export function createVillageScene(container, landSize) {
     renderer.setAnimationLoop(null)
     observer.disconnect()
     controls.dispose()
+    picker.dispose()
     disposeAll(scene)
     models.forEach((loading) => loading.then((model) => model && disposeAll(model)))
     waterMaterial.dispose()
@@ -211,7 +216,7 @@ export function createVillageScene(container, landSize) {
     renderer.domElement.remove()
   }
 
-  return { setItems, dispose }
+  return { setItems, setPicking: picker.setPicking, dispose }
 }
 
 // 모델 파일에 적혀 있는 움직임의 이름

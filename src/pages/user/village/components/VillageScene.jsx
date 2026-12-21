@@ -11,7 +11,9 @@ function canShow3D() {
 
 // 3D 마을. 화면 전체를 채운다
 // - landSize: 내 땅 한 변의 칸 수, level: 내 레벨, items: 내 아이템 목록, fields: 분야별 포인트 목록
-export default function VillageScene({ landSize, level, items, fields }) {
+// - picking: 아이템을 놓을 칸을 고르는 중일 때 { cells, item, chosen }, 아니면 null
+// - onPickCell: 노란 칸을 누르면 (x, y)로 부른다
+export default function VillageScene({ landSize, level, items, fields, picking, onPickCell }) {
   // 3D 화면이 들어갈 자리
   const containerRef = useRef(null)
 
@@ -35,6 +37,11 @@ export default function VillageScene({ landSize, level, items, fields }) {
   useEffect(() => {
     sceneRef.current?.setItems(items, level, fields)
   }, [landSize, level, items, fields])
+
+  // 칸 고르기를 보여 준다. 마을이 바뀌면 이웃한 길과 호수의 모양도 다시 맞춘다
+  useEffect(() => {
+    sceneRef.current?.setPicking(picking && { ...picking, items, level }, onPickCell)
+  }, [landSize, picking, items, level, onPickCell])
 
   // 3D 대신 하늘과 풀밭 배경 위에 안내를 보여 준다
   if (!isSupported) {
