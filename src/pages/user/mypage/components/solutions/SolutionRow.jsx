@@ -1,0 +1,43 @@
+import { ArrowRight, Building2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import FieldChip from '../../../../../components/ui/FieldChip.jsx'
+
+// 풀이 목록의 한 줄. 줄 전체가 링크다
+export default function SolutionRow({ to, title, companyName, meta, fieldNames = [], actionText, children }) {
+  return (
+    <li>
+      <Link
+        to={to}
+        className="group grid gap-3 px-5 py-4 hover:bg-canvas lg:grid-cols-[minmax(0,35fr)_minmax(0,22fr)_minmax(0,28fr)_minmax(0,15fr)] lg:items-center lg:gap-6"
+      >
+        {/* 문제 제목과 기업 */}
+        <div className="min-w-0">
+          <p className="truncate text-[15.5px] font-extrabold">{title}</p>
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 text-[13px] text-muted tabular-nums">
+            <span className="flex items-center gap-1.5">
+              <Building2 aria-hidden="true" size={13} />
+              {companyName}
+            </span>
+            {meta && <span>{meta}</span>}
+          </p>
+        </div>
+
+        {/* 분야 */}
+        <div className="flex flex-wrap gap-1.5">
+          {fieldNames.map((name) => (
+            <FieldChip key={name} name={name} />
+          ))}
+        </div>
+
+        {/* 마감일이나 결과 */}
+        <div className="text-[14px] font-extrabold break-keep tabular-nums">{children}</div>
+
+        {/* 이동 버튼 모양. 줄이 링크라서 버튼을 쓰지 않는다 */}
+        <span className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-[10px] border border-line bg-surface px-4 text-[13px] font-extrabold whitespace-nowrap group-hover:text-blue-ink lg:justify-self-end">
+          {actionText}
+          <ArrowRight aria-hidden="true" size={15} />
+        </span>
+      </Link>
+    </li>
+  )
+}

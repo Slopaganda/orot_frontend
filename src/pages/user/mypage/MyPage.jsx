@@ -1,6 +1,10 @@
 import { useSearchParams } from 'react-router-dom'
 import AccountTab from './components/account/AccountTab.jsx'
 import MyPageSidebar from './components/MyPageSidebar.jsx'
+import DraftTab from './components/solutions/DraftTab.jsx'
+import EvaluatedTab from './components/solutions/EvaluatedTab.jsx'
+import SubmittedTab from './components/solutions/SubmittedTab.jsx'
+import WaitingTab from './components/solutions/WaitingTab.jsx'
 import { DEFAULT_TAB, findMenu } from './utils/menus.js'
 
 // 마이페이지. 왼쪽 메뉴로 탭을 고르고, 탭은 주소의 ?tab= 에 담는다
@@ -24,7 +28,13 @@ export default function MyPage() {
         <h1 className="text-[28px] font-extrabold tracking-[-0.03em] sm:text-[32px]">{group.title ?? item.label}</h1>
 
         {/* 탭별 화면 */}
-        <div className="mt-4">{item.tab === 'account' && <AccountTab />}</div>
+        <div className="mt-4">
+          {item.tab === 'account' && <AccountTab />}
+          {item.tab === 'draft' && <DraftTab />}
+          {item.tab === 'submitted' && <SubmittedTab />}
+          {item.tab === 'waiting' && <WaitingTab />}
+          {item.tab === 'evaluated' && <EvaluatedTab />}
+        </div>
       </main>
     </div>
   )
