@@ -1,11 +1,12 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { ABOVE_COLOR, BELOW_COLOR, SKY_COLOR, SUN_COLOR } from '../colors.js'
+import { createCars } from './cars.js'
 import { createGrass } from './grass.js'
 import { CELL, createGround } from './ground.js'
 import { createItems, createRoadFinder } from './items.js'
-import { createTown } from './town.js'
+import { createLight } from './light.js'
+import { createResidents } from './residents.js'
 import { createWaterMaterial } from './water.js'
 
 // 처음에 마을을 바라보는 방향(좌우)과 높이(위아래). 단위는 라디안이다
@@ -14,6 +15,9 @@ const VIEW_TILT = 0.5
 
 // 만지지 않을 때 그리는 간격(ms). 1초에 30번만 그려 발열과 배터리를 아낀다
 const IDLE_INTERVAL = 30
+
+// 하늘의 밝기를 시각에 맞추는 간격(ms)
+const LIGHT_INTERVAL = 20000
 
 // 마을 3D 화면을 만들어 container 안에 넣는다
 // 돌려받은 setItems로 아이템을 놓고, 화면을 나갈 때 dispose로 모두 정리한다
@@ -35,24 +39,9 @@ export function createVillageScene(container, landSize) {
   renderer.shadowMap.autoUpdate = false
   container.append(renderer.domElement)
 
-  // 하늘과 안개
+  // 하늘과 빛. 그림자는 내 땅과 그 둘레까지만 그린다
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(SKY_COLOR)
-  scene.fog = new THREE.Fog(SKY_COLOR)
-
-  // 빛. 햇빛, 하늘에서 내려오는 빛, 주변에서 반사되는 빛
-  const sun = new THREE.DirectionalLight(SUN_COLOR, 3.1)
-  sun.position.set(0, 21, 15)
-  sun.castShadow = true
-  sun.shadow.mapSize.setScalar(isSmall ? 2048 : 4096)
-  sun.shadow.radius = 5
-  sun.shadow.bias = -0.0003
-  sun.shadow.normalBias = 0.035
-
-  // 그림자를 그리는 범위. 내 땅과 가까운 이웃집까지 들어오게 넉넉히 잡는다
-  const reach = half + 18
-  Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: -60, far: 110 })
-  scene.add(sun, new THREE.HemisphereLight(ABOVE_COLOR, BELOW_COLOR, 0.95))
+  const light = createLight(scene, half + 12, isSmall)
   const pmrem = new THREE.PMREMGenerator(renderer)
   // 빛을 계산할 때만 쓰는 방 모양이라 다 만든 뒤 바로 정리한다
   const room = new RoomEnvironment()
@@ -60,7 +49,6 @@ export function createVillageScene(container, landSize) {
   pmrem.dispose()
   room.dispose()
   scene.environment = environment.texture
-  scene.environmentIntensity = 0.42
 
   scene.add(createGround(landSize))
 
@@ -68,10 +56,11 @@ export function createVillageScene(container, landSize) {
   const time = { value: 0 }
   const waterMaterial = createWaterMaterial(time)
 
-  // 땅 위에 놓인 것, 거기 심은 풀, 이웃 동네. setItems가 채운다
+  // 땅 위에 놓인 것, 거기 심은 풀, 차, 주민. setItems가 채운다
   let itemGroup = new THREE.Group()
   let grass = new THREE.Group()
-  let town = new THREE.Group()
+  let cars = null
+  let residents = null
 
   // 한 번 불러온 모델과 스스로 움직이는 부품
   const models = new Map()
@@ -136,27 +125,32 @@ export function createVillageScene(container, landSize) {
     renderer.domElement.addEventListener(name, touch, { passive: true })
   }
 
+  // 밝기를 마지막으로 맞춘 시각
+  let litAt = -Infinity
+
   // 아이템을 땅에 놓는다. 모델을 다 불러온 뒤에 전에 놓은 것과 바꾼다
-  // - items: 서버에서 받은 아이템 목록, level: 내 레벨
+  // - items: 서버에서 받은 아이템 목록, level: 내 레벨, fields: 분야별 포인트 목록
   let lastRequest = 0
-  const setItems = async (items, level) => {
+  const setItems = async (items, level, fields) => {
     const request = ++lastRequest
-    const isRoad = createRoadFinder(items, landSize)
-    const [nextGroup, nextTown] = await Promise.all([
+    const isRoad = createRoadFinder(items)
+    const [nextGroup, nextCars, nextResidents] = await Promise.all([
       createItems(items, landSize, level, isRoad, models),
-      createTown(landSize, isRoad, isSmall, models),
+      createCars(items, landSize, isRoad, models),
+      createResidents(items, fields, landSize, models),
     ])
 
     // 불러오는 동안 아이템이 또 바뀌었거나 화면을 나갔으면 그만둔다
     if (request !== lastRequest) return
 
-    scene.remove(itemGroup, grass, town)
+    scene.remove(itemGroup, grass)
+    if (cars) scene.remove(cars.group, residents.group)
     disposeAll(grass)
-    town.children.forEach((mesh) => mesh.dispose())
     itemGroup = nextGroup
-    town = nextTown
+    cars = nextCars
+    residents = nextResidents
     grass = createGrass(landSize, time, isSmall, items)
-    scene.add(itemGroup, grass, town)
+    scene.add(itemGroup, grass, cars.group, residents.group)
 
     movers = []
     itemGroup.traverse((object) => {
@@ -166,7 +160,12 @@ export function createVillageScene(container, landSize) {
       if ('swim' in object.userData) object.traverse((part) => (part.castShadow = false))
       if (object.material?.name === 'water') object.material = waterMaterial
     })
-    renderer.shadowMap.needsUpdate = true
+
+    // 차와 주민은 움직이므로 그림자를 모델에 붙은 판으로 대신한다
+    for (const { group } of [cars, residents]) group.traverse((object) => (object.castShadow = false))
+
+    // 새로 놓은 것의 불빛과 그림자도 지금 시각에 맞춘다
+    litAt = -Infinity
     resize()
   }
 
@@ -176,9 +175,17 @@ export function createVillageScene(container, landSize) {
     if (now - touchedAt > 1200 && now - drawnAt < IDLE_INTERVAL) return
     const seconds = Math.min(0.05, (now - drawnAt) / 1000)
     drawnAt = now
+    const date = new Date()
+    if (now - litAt > LIGHT_INTERVAL) {
+      litAt = now
+      light.update(date)
+      renderer.shadowMap.needsUpdate = true
+    }
     if (!isStill) {
       time.value = now / 1000
       movers.forEach((object) => move(object, time.value, seconds))
+      residents?.update(seconds, date)
+      cars?.update(seconds, date, residents.people)
     }
     controls.update()
 
@@ -198,7 +205,7 @@ export function createVillageScene(container, landSize) {
     disposeAll(scene)
     models.forEach((loading) => loading.then((model) => model && disposeAll(model)))
     waterMaterial.dispose()
-    sun.dispose()
+    light.dispose()
     environment.dispose()
     renderer.dispose()
     renderer.domElement.remove()

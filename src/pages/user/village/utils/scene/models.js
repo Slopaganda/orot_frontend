@@ -19,7 +19,7 @@ export function loadModel(modelName, level, cache) {
   if (!cache.has(url)) {
     const loading = loader
       .loadAsync(url)
-      .then(({ scene }) => prepareModel(scene))
+      .then(({ scene, animations }) => Object.assign(prepareModel(scene), { animations }))
       .catch(() => {
         // 다음에 다시 불러올 수 있게 지운다
         cache.delete(url)
@@ -33,8 +33,10 @@ export function loadModel(modelName, level, cache) {
 // 그림자를 켜고, 카메라가 꼭대기까지 담을 수 있게 높이를 적어 둔다
 function prepareModel(model) {
   model.traverse((object) => {
-    object.castShadow = true
-    object.receiveShadow = true
+    // 불빛과 바닥 그림자를 그린 판에는 그림자가 생기지 않는다
+    const isPlate = ['glow', 'shade'].includes(object.material?.name)
+    object.castShadow = !isPlate
+    object.receiveShadow = !isPlate
   })
   model.userData.height = new THREE.Box3().setFromObject(model).max.y
   return model

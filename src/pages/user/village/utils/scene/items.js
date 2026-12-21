@@ -28,7 +28,7 @@ const createFinder = (items, modelNames) => {
 
 // 땅에 놓인 아이템을 모두 만든다. 보관함에 있거나 모델 파일이 없는 아이템은 건너뛴다
 // - items: 서버에서 받은 아이템 목록, landSize: 땅 한 변의 칸 수, level: 내 레벨
-// - isRoad: 그 칸이 길인지 알려 주는 함수. 이웃 동네의 길도 포함한다
+// - isRoad: 그 칸이 길인지 알려 주는 함수
 // - cache: 한 번 불러온 모델을 모아 둔 Map
 export async function createItems(items, landSize, level, isRoad, cache) {
   const group = new THREE.Group()
@@ -86,24 +86,5 @@ export async function createItems(items, landSize, level, isRoad, cache) {
   return group
 }
 
-// 그 칸이 길인지 알려 주는 함수를 만든다. 땅 밖은 이웃 동네의 길이다
-export function createRoadFinder(items, landSize) {
-  const isMyRoad = createFinder(items, ROAD_MODELS)
-  const last = landSize - 1
-
-  // 내 길이 땅 끝에 곧게 닿으면 이웃 동네로 이어진다
-  const isExit = (x, y, dx, dy) => isMyRoad(x, y) && isMyRoad(x - dx, y - dy)
-
-  // 이웃 동네의 길은 네 칸마다 하나씩 있다
-  const isTownLine = (cell) => (cell < 0 ? (cell + 2) % 4 === 0 : cell > last && (cell - last - 2) % 4 === 0)
-
-  return (x, y) => {
-    const isInsideX = x >= 0 && x <= last
-    const isInsideY = y >= 0 && y <= last
-    if (isInsideX && isInsideY) return isMyRoad(x, y)
-    if (isTownLine(x) || isTownLine(y)) return true
-    if (isInsideY) return x < 0 ? isExit(0, y, -1, 0) : isExit(last, y, 1, 0)
-    if (isInsideX) return y < 0 ? isExit(x, 0, 0, -1) : isExit(x, last, 0, 1)
-    return false
-  }
-}
+// 그 칸이 길인지 알려 주는 함수를 만든다
+export const createRoadFinder = (items) => createFinder(items, ROAD_MODELS)

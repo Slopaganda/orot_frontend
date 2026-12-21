@@ -1,11 +1,13 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { LogOut } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PATH } from '../../../constants/paths.js'
 import { useMyVillage } from '../../../hooks/useVillage.js'
+import EmptyVillageGuide from './components/EmptyVillageGuide.jsx'
 import SceneBoundary from './components/SceneBoundary.jsx'
 import VillageStatusCard from './components/VillageStatusCard.jsx'
-import { VILLAGE_BACKDROP, VILLAGE_COLORS } from './utils/colors.js'
+import { getDaylight } from './utils/daylight.js'
+import { VILLAGE_BACKDROP, VILLAGE_COLORS, VILLAGE_NIGHT_BACKDROP, VILLAGE_NIGHT_TEXT } from './utils/colors.js'
 import { DARK_BUTTON, ICON_BUTTON, PANEL } from './utils/villageStyle.js'
 
 // 3D 라이브러리가 커서 마을에 들어올 때만 내려받는다
@@ -16,15 +18,18 @@ const VillageScene = lazy(() => import('./components/VillageScene.jsx'))
 export default function VillagePage() {
   const { data: village, isPending, isError, refetch } = useMyVillage()
 
+  // 들어왔을 때 밤인지. 3D를 불러오는 동안의 배경을 3D 하늘과 맞춘다
+  const [isNight] = useState(() => getDaylight(new Date()).night > 0.66)
+
   return (
     <main
       className="relative h-svh overflow-hidden font-sans text-[15px] font-medium break-keep text-(--text)"
-      style={{ ...VILLAGE_COLORS, background: VILLAGE_BACKDROP }}
+      style={{ ...VILLAGE_COLORS, background: isNight ? VILLAGE_NIGHT_BACKDROP : VILLAGE_BACKDROP }}
     >
       <h1 className="sr-only">내 마을</h1>
 
       {/* 불러오는 중 */}
-      {isPending && <VillageLoading />}
+      {isPending && <VillageLoading isNight={isNight} />}
 
       {/* 불러오지 못했을 때. 받아 둔 마을이 있으면 다시 조회가 실패해도 그대로 보여 준다 */}
       {isError && !village && (
@@ -41,11 +46,19 @@ export default function VillagePage() {
       {/* 3D 마을. 위에 뜨는 카드와 버튼보다 먼저 그려 뒤에 깔린다 */}
       {village && (
         <SceneBoundary>
-          <Suspense fallback={<VillageLoading />}>
-            <VillageScene landSize={village.landSize} level={village.level} items={village.items} />
+          <Suspense fallback={<VillageLoading isNight={isNight} />}>
+            <VillageScene
+              landSize={village.landSize}
+              level={village.level}
+              items={village.items}
+              fields={village.fields}
+            />
           </Suspense>
         </SceneBoundary>
       )}
+
+      {/* 아래: 아직 받은 포인트가 없으면 연습 문제를 안내한다 */}
+      {village?.totalPoint === 0 && <EmptyVillageGuide />}
 
       {/* 왼쪽 위: 내 상태. 누르면 펼쳐진다 */}
       {village && <VillageStatusCard village={village} />}
@@ -63,9 +76,13 @@ export default function VillagePage() {
 }
 
 // 마을이나 3D 파일을 불러오는 동안 보이는 글
-function VillageLoading() {
+function VillageLoading({ isNight }) {
   return (
-    <p role="status" className="grid h-full place-items-center">
+    <p
+      role="status"
+      className="grid h-full place-items-center"
+      style={{ color: isNight ? VILLAGE_NIGHT_TEXT : undefined }}
+    >
       마을을 짓고 있어요
     </p>
   )
