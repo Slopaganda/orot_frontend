@@ -32,11 +32,3 @@ export async function updateMyEmailConsent({ agreed }) {
   const { data } = await axiosInstance.patch('/api/users/me/email-consent', { agreed }, { timeout: 15000 })
   return data
 }
-
-// GET: 내 문제 풀이 내역 (실무·연습을 최신순으로 섞은 목록)
-// params는 { type, page, size }. type은 'COMPANY' | 'PRACTICE'이고, 없으면 둘 다 온다
-// { items, page, size, totalElements, totalPages }를 돌려준다
-export async function getMySolutions(params) {
-  const { data } = await axiosInstance.get('/api/users/me/solutions', { params })
-  return data
-}

@@ -48,9 +48,12 @@ export async function getSubmissionEvaluation(submissionId) {
   return data
 }
 
-// GET: 내 풀이 목록 불러오기. status를 주면 그 상태만, 없으면 전부. 최근에 만든 순서로 { items, page, size, totalElements, totalPages, serverOffset }을 돌려준다
-export async function getMySubmissions({ problemId, status, page = 0, size = 20 } = {}) {
-  const response = await axiosInstance.get('/api/submissions', { params: { problemId, status, page, size } })
+// GET: 내 풀이 목록 불러오기. status를 주면 그 상태만, 없으면 전부. keyword(문제 제목·기업 이름)와 field(분야 이름)로도 거른다.
+// 최근에 만든 순서로 { items, page, size, totalElements, totalPages, serverOffset }을 돌려준다
+export async function getMySubmissions({ problemId, status, keyword, field, page = 0, size = 20 } = {}) {
+  const response = await axiosInstance.get('/api/submissions', {
+    params: { problemId, status, keyword, field, page, size },
+  })
   return { ...response.data, serverOffset: toServerOffset(response) }
 }
 
