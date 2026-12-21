@@ -2,7 +2,7 @@ import { splitByQuotes } from '../utils/splitByQuotes.js'
 
 // 전체 답안 탭. AI가 근거로 인용한 문장은 초록 배경으로 칠한다
 export default function ContentTab({ content, evaluation }) {
-  const quotes = evaluation ? [...evaluation.required, ...evaluation.disqualifying].map((item) => item.quote) : []
+  const quotes = [evaluation?.required?.quote, evaluation?.disqualifying?.quote]
   const parts = splitByQuotes(content ?? '', quotes)
 
   return (
