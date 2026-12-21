@@ -122,6 +122,18 @@
   --color-corp-placeholder: #A3AAB3;
   --color-corp-divider: #EFF1F4;
 
+  /* 기업 홈 우주 배경 */
+  --color-space: #080B19;
+  --color-space-ink: #F9F9FF;
+  --color-space-eyebrow: #C3C6E9;
+  --color-space-desc: #D4D5EB;
+  --color-space-caption: #A8AFD0;
+  --color-space-control: #C4C9E5;
+  --color-space-control-bg: #12183245;
+  --color-space-control-line: #C3CAFF40;
+  --color-space-control-hover: #323B64;
+  --color-space-focus: #A0B7FF;
+
 }
 
 :root {
