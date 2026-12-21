@@ -18,8 +18,8 @@ const EMPTY = {
 
 // 평가 결과별 배지 모양
 const RESULT = {
-  PASSED: { label: '기업 전달', icon: Check, className: 'bg-success-bg text-success-ink' },
-  FAILED: { label: '1차 탈락', icon: X, className: 'bg-error-bg text-error-ink' },
+  PASSED: { label: '기업에 풀이 전달', icon: Check, className: 'bg-success-bg text-success-ink' },
+  FAILED: { label: 'AI 1차 평가 탈락', icon: X, className: 'bg-error-bg text-error-ink' },
 }
 
 // 마이페이지 '평가 완료' 탭
