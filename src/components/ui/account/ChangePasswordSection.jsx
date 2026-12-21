@@ -25,6 +25,11 @@ export default function ChangePasswordSection() {
 
   const canSubmit = currentPassword !== '' && !getPasswordError(newPassword) && newPassword === newPasswordConfirm
 
+  // 입력을 고치면 이전 요청의 결과를 지운다. 보내는 중에는 지우지 않는다
+  const clearResult = () => {
+    if (change.isError || change.isSuccess) change.reset()
+  }
+
   const handleSubmit = (e) => {
     e.preventDefault()
     change.mutate(
@@ -55,25 +60,34 @@ export default function ChangePasswordSection() {
           type="password"
           autoComplete="current-password"
           value={currentPassword}
-          onChange={(e) => setCurrentPassword(e.target.value)}
+          onChange={(e) => {
+            clearResult()
+            setCurrentPassword(e.target.value)
+          }}
         />
 
         <p className="mb-2 mt-4 text-[13px] font-bold text-label">새 비밀번호</p>
         <PasswordFields
           password={newPassword}
           passwordConfirm={newPasswordConfirm}
-          onPasswordChange={setNewPassword}
-          onPasswordConfirmChange={setNewPasswordConfirm}
+          onPasswordChange={(value) => {
+            clearResult()
+            setNewPassword(value)
+          }}
+          onPasswordConfirmChange={(value) => {
+            clearResult()
+            setNewPasswordConfirm(value)
+          }}
         />
 
         {change.isError && (
-          <p role="alert" className="mt-2.5 text-[13px] text-error">
+          <p role="alert" className="mt-2.5 text-[13px] text-error-ink">
             {getErrorMessage(change.error)}
           </p>
         )}
 
         {change.isSuccess && (
-          <p role="status" className="mt-2.5 text-[13px] font-bold text-green-ink">
+          <p role="status" className="mt-2.5 text-[13px] font-bold text-success-ink">
             비밀번호를 바꿨어요.
           </p>
         )}

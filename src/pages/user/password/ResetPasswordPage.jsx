@@ -40,7 +40,7 @@ export default function ResetPasswordPage() {
 
         {reset.isSuccess && (
           <>
-            <p role="status" className="mt-6 text-[13px] font-bold text-green-ink">
+            <p role="status" className="mt-6 text-[13px] font-bold text-success-ink">
               비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.
             </p>
             <Link
@@ -54,7 +54,7 @@ export default function ResetPasswordPage() {
 
         {!reset.isSuccess && isLinkInvalid && (
           <>
-            <p role="alert" className="mt-6 text-[13px] text-error">
+            <p role="alert" className="mt-6 text-[13px] text-error-ink">
               재설정 링크가 만료됐거나 올바르지 않아요. 새 링크를 받아 주세요.
             </p>
             <Link
@@ -76,7 +76,7 @@ export default function ResetPasswordPage() {
             />
 
             {reset.isError && (
-              <p role="alert" className="mt-2.5 text-[13px] text-error">
+              <p role="alert" className="mt-2.5 text-[13px] text-error-ink">
                 {getErrorMessage(reset.error)}
               </p>
             )}
