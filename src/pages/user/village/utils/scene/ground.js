@@ -5,7 +5,7 @@ import { GRASS_DARK, GRASS_LIGHT } from '../colors.js'
 export const CELL = 4
 
 // 자리(p)마다 0~1 사이의 부드러운 무늬 값을 주는 셰이더 함수
-const NOISE = `
+export const NOISE = `
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
@@ -25,7 +25,7 @@ float patchy = smoothstep(.2, .8, noise(r * .31) * .65 + noise(w * .13 + 5.) * .
 grass *= mix(vec3(1.), lightGrass / diffuse, patchy);
 grass = mix(grass, grass * vec3(1.12, 1.06, .82), smoothstep(.55, .8, noise(r * .8 + 7.)));
 float outside = max(abs(w.x), abs(w.y)) - half_;
-grass *= mix(vec3(1.), vec3(.72, .84, .72), smoothstep(0., 3.5, outside + (noise(w * .7) - .5) * 2.));
+grass *= mix(vec3(1.), vec3(.86, .93, .84), smoothstep(0., 3.5, outside + (noise(w * .7) - .5) * 2.));
 diffuseColor.rgb = grass;`
 
 // 땅. 내 땅과 바깥 풀밭을 한 장으로 깐다

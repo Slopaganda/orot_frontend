@@ -4,7 +4,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { ABOVE_COLOR, BELOW_COLOR, SKY_COLOR, SUN_COLOR } from '../colors.js'
 import { createGrass } from './grass.js'
 import { CELL, createGround } from './ground.js'
-import { createItems } from './items.js'
+import { createItems, createRoadFinder } from './items.js'
+import { createTown } from './town.js'
+import { createWaterMaterial } from './water.js'
 
 // 처음에 마을을 바라보는 방향(좌우)과 높이(위아래). 단위는 라디안이다
 const VIEW_TURN = 0.74
@@ -47,8 +49,8 @@ export function createVillageScene(container, landSize) {
   sun.shadow.bias = -0.0003
   sun.shadow.normalBias = 0.035
 
-  // 그림자를 그리는 범위. 돌려 놓은 땅의 모서리까지 들어오게 넉넉히 잡는다
-  const reach = half * 1.2 + 6
+  // 그림자를 그리는 범위. 내 땅과 가까운 이웃집까지 들어오게 넉넉히 잡는다
+  const reach = half + 18
   Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: -60, far: 110 })
   scene.add(sun, new THREE.HemisphereLight(ABOVE_COLOR, BELOW_COLOR, 0.95))
   const pmrem = new THREE.PMREMGenerator(renderer)
@@ -62,17 +64,18 @@ export function createVillageScene(container, landSize) {
 
   scene.add(createGround(landSize))
 
-  // 흐른 시간(초). 풀을 흔들 때 쓴다
+  // 흐른 시간(초). 풀과 물결을 움직일 때 쓴다
   const time = { value: 0 }
+  const waterMaterial = createWaterMaterial(time)
 
-  // 땅 위에 놓인 것과 거기 심은 풀. setItems가 채운다
+  // 땅 위에 놓인 것, 거기 심은 풀, 이웃 동네. setItems가 채운다
   let itemGroup = new THREE.Group()
   let grass = new THREE.Group()
+  let town = new THREE.Group()
 
-  // 한 번 불러온 모델, 스스로 도는 부품, 바람에 흔들리는 나무
+  // 한 번 불러온 모델과 스스로 움직이는 부품
   const models = new Map()
-  let spinners = []
-  let trees = []
+  let movers = []
 
   // 카메라. 끌면 돌아가고, 휠이나 두 손가락으로 확대한다
   const camera = new THREE.PerspectiveCamera(24, 1, 1, 520)
@@ -138,22 +141,30 @@ export function createVillageScene(container, landSize) {
   let lastRequest = 0
   const setItems = async (items, level) => {
     const request = ++lastRequest
-    const nextGroup = await createItems(items, landSize, level, models)
+    const isRoad = createRoadFinder(items, landSize)
+    const [nextGroup, nextTown] = await Promise.all([
+      createItems(items, landSize, level, isRoad, models),
+      createTown(landSize, isRoad, isSmall, models),
+    ])
 
     // 불러오는 동안 아이템이 또 바뀌었거나 화면을 나갔으면 그만둔다
     if (request !== lastRequest) return
 
-    scene.remove(itemGroup, grass)
+    scene.remove(itemGroup, grass, town)
     disposeAll(grass)
+    town.children.forEach((mesh) => mesh.dispose())
     itemGroup = nextGroup
+    town = nextTown
     grass = createGrass(landSize, time, isSmall, items)
-    scene.add(itemGroup, grass)
+    scene.add(itemGroup, grass, town)
 
-    spinners = []
-    trees = []
+    movers = []
     itemGroup.traverse((object) => {
-      if (object.userData.spin) spinners.push(object)
-      if (object.userData.sway) trees.push(object)
+      if (MOVES.some((name) => name in object.userData)) movers.push(object)
+
+      // 그림자는 늘 다시 그리지 않아서, 헤엄치는 오리에게는 넣지 않는다
+      if ('swim' in object.userData) object.traverse((part) => (part.castShadow = false))
+      if (object.material?.name === 'water') object.material = waterMaterial
     })
     renderer.shadowMap.needsUpdate = true
     resize()
@@ -167,12 +178,7 @@ export function createVillageScene(container, landSize) {
     drawnAt = now
     if (!isStill) {
       time.value = now / 1000
-      spinners.forEach((object) => {
-        object.rotation.y -= seconds * object.userData.spin
-      })
-      trees.forEach((object) => {
-        object.rotation.z = Math.sin(time.value * 1.1 + object.id) * 0.014
-      })
+      movers.forEach((object) => move(object, time.value, seconds))
     }
     controls.update()
 
@@ -191,6 +197,7 @@ export function createVillageScene(container, landSize) {
     controls.dispose()
     disposeAll(scene)
     models.forEach((loading) => loading.then((model) => model && disposeAll(model)))
+    waterMaterial.dispose()
     sun.dispose()
     environment.dispose()
     renderer.dispose()
@@ -198,6 +205,36 @@ export function createVillageScene(container, landSize) {
   }
 
   return { setItems, dispose }
+}
+
+// 모델 파일에 적혀 있는 움직임의 이름
+const MOVES = ['spin', 'sway', 'wheel', 'bob', 'swim', 'ripple']
+
+// 스스로 움직이는 부품을 조금 움직인다. 움직임은 모델 파일에 적혀 있다
+// - spin: 옆으로 돈다, sway: 바람에 흔들린다, wheel: 바퀴처럼 돈다, bob: 위아래로 떠 있다
+// - swim: 둥글게 헤엄친다, ripple: 물결 고리가 퍼지며 사라진다
+function move(object, time, seconds) {
+  const { spin, sway, wheel, bob, swim, ripple } = object.userData
+  if (spin) object.rotation.y -= seconds * spin
+  if (sway) object.rotation.z = Math.sin(time * 1.1 + object.id) * 0.014
+  if (bob) object.position.y = Math.sin(time * 0.9) * bob
+  if (swim) {
+    const angle = time * 0.22
+    object.position.set(Math.cos(angle) * swim, 0, Math.sin(angle) * swim)
+    object.rotation.y = 0.62 + Math.sin(angle) * 0.35
+  }
+  if (ripple !== undefined) {
+    const spread = (time * 0.3 + ripple) % 1
+    object.scale.setScalar(0.75 + spread * 0.75)
+    object.material.opacity = (1 - spread) * 0.45
+  }
+  if (!wheel) return
+  object.rotation.z -= seconds * wheel
+
+  // 대관람차의 칸은 바퀴가 돌아도 똑바로 매달려 있다
+  object.children.forEach((child) => {
+    if (child.userData.hang) child.rotation.z = -object.rotation.z
+  })
 }
 
 // 안에 든 모양과 재질을 그래픽 메모리에서 지운다
