@@ -4,8 +4,8 @@ import { useWithdraw } from '../../../hooks/useAccount.js'
 import Button from '../Button.jsx'
 import ConfirmDialog from '../ConfirmDialog.jsx'
 import Input from '../Input.jsx'
-import { PATH } from '../../../constants/paths.js'
 import useAuthStore from '../../../stores/authStore.js'
+import { getTokenSubject } from '../../../utils/jwt.js'
 
 // 탈퇴 사유 최대 글자 수 (서버 규칙과 같다)
 const MAX_REASON_LENGTH = 200
@@ -21,7 +21,8 @@ function getErrorMessage(error) {
 }
 
 // 회원 탈퇴 칸. 버튼을 누르면 확인 창이 열리고, 비밀번호를 한 번 더 입력해야 탈퇴된다
-export default function WithdrawSection() {
+// 탈퇴가 끝난 뒤의 완료 창은 앱 전체의 WithdrawDoneDialog가 맡는다
+function WithdrawForm() {
   const [isOpen, setIsOpen] = useState(false)
   const [password, setPassword] = useState('')
   const [reason, setReason] = useState('')
@@ -43,12 +44,6 @@ export default function WithdrawSection() {
     setPassword('')
     setReason('')
     setIsOpen(false)
-  }
-
-  // 완료 창을 닫을 때: 로그인 정보를 비우고, 화면을 새로 열어 이전 회원의 데이터까지 지운다
-  const finish = () => {
-    useAuthStore.getState().clearAuth()
-    window.location.replace(PATH.HOME)
   }
 
   const handleSubmit = (e) => {
@@ -133,19 +128,13 @@ export default function WithdrawSection() {
           </ConfirmDialog>,
           document.body,
         )}
-      {withdraw.isSuccess &&
-        createPortal(
-          <ConfirmDialog
-            id="withdraw-done"
-            title="탈퇴가 완료됐어요"
-            description="그동안 이용해 주셔서 감사합니다."
-            onCancel={finish}
-            dismissible={false}
-          >
-            <Button onClick={finish}>확인</Button>
-          </ConfirmDialog>,
-          document.body,
-        )}
     </section>
   )
+}
+
+// 로그인한 계정이 바뀌면 입력하던 내용을 버리고 새로 만든다. 이전 계정의 비밀번호가 새 계정으로 나가지 않게 한다
+export default function WithdrawSection() {
+  const subject = useAuthStore((state) => getTokenSubject(state.accessToken))
+
+  return <WithdrawForm key={subject} />
 }

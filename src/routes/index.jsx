@@ -33,7 +33,6 @@ import AdminEmptyPage from '../pages/admin/empty/AdminEmptyPage.jsx'
 import AdminLoginPage from '../pages/admin/login/AdminLoginPage.jsx'
 import { PATH } from '../constants/paths.js'
 import SubmissionSolvePage from '../pages/user/submission/SubmissionSolvePage.jsx'
-import SubmissionResultPage from '../pages/user/submission/SubmissionResultPage.jsx'
 import CompanyApprovalPage from '../pages/admin/companies/CompanyApprovalPage.jsx'
 import EvaluationPage from '../pages/admin/evaluations/EvaluationPage.jsx'
 import PracticeListPage from '../pages/admin/practice/PracticeListPage.jsx'
@@ -62,7 +61,6 @@ export default function AppRoutes() {
           <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
           <Route path="/practice/submissions" element={<PracticeHistoryPage />} />
           <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
-          <Route path="/mypage" element={<MyPage />} />
         </Route>
       </Route>
 
@@ -73,7 +71,8 @@ export default function AppRoutes() {
         {/* 로그인한 구직자만 들어올 수 있는 화면 */}
         <Route element={<RequireRole role="USER" />}>
           <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
-          <Route path="/submissions/:submissionId" element={<SubmissionResultPage />} />
+          <Route path="/submissions/:submissionId" element={<MyPage />} />
+          <Route path="/mypage" element={<MyPage />} />
         </Route>
       </Route>
 
@@ -106,9 +105,18 @@ export default function AppRoutes() {
 
         {/* 로그인한 기업만 들어올 수 있는 화면 */}
         <Route element={<RequireRole role="COMPANY" />}>
+          {/* 기업 홈. 우주 배경을 화면 가득 채우려고 공통 헤더를 화면이 직접 둔다 */}
+          <Route
+            index
+            element={
+              <ForbiddenBoundary fullScreen>
+                <CorpMainPage />
+              </ForbiddenBoundary>
+            }
+          />
+
           {/* 헤더가 있는 기업 화면 */}
           <Route element={<CorpLayout />}>
-            <Route index element={<CorpMainPage />} />
             <Route path="info" element={<CompanyInfoPage />} />
             <Route path="problem" element={<CorpProblemListPage />} />
             <Route path="problem/list/:status" element={<CorpProblemStatusPage />} />

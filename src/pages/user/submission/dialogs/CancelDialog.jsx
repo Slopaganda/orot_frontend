@@ -2,8 +2,8 @@ import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import Notice from '../components/Notice.jsx'
 
-// 풀이 취소 확인 창
-export default function CancelDialog({ isPrivate, canceling, error, onConfirm, onCancel }) {
+// 풀이 취소 확인 창. keepLabel은 취소하지 않고 닫는 버튼의 글자
+export default function CancelDialog({ isPrivate, canceling, error, onConfirm, onCancel, keepLabel = '계속 쓰기' }) {
   return (
     <ConfirmDialog
       id="cancel-dialog"
@@ -28,7 +28,7 @@ export default function CancelDialog({ isPrivate, canceling, error, onConfirm, o
 
       <div className="mt-2 flex gap-2">
         <Button variant="outline" onClick={onCancel} className="flex-1">
-          계속 쓰기
+          {keepLabel}
         </Button>
         <Button variant="danger" onClick={onConfirm} disabled={canceling} className="flex-1">
           {canceling ? '취소하는 중…' : '풀이 취소'}
