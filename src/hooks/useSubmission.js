@@ -42,6 +42,7 @@ export function useSubmissionDetail(submissionId) {
   return useQuery({
     queryKey: ['submission-detail', String(submissionId)],
     queryFn: () => getSubmissionDetail(submissionId),
+    enabled: submissionId !== undefined, // 풀이 번호가 없는 마이페이지 목록에서는 부르지 않는다
     retry: retryUnlessNotFound,
     refetchInterval: ({ state }) =>
       state.data?.status === 'EVALUATING' && state.error?.response?.status !== 404 ? EVALUATION_POLL_MS : false,

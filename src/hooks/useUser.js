@@ -3,10 +3,10 @@ import {
   checkNickname,
   getMyEmailConsent,
   getMyProfile,
-  getMySolutions,
   updateMyEmailConsent,
   updateMyProfile,
 } from '../api/userAPI.js'
+import { getMySubmissions } from '../api/submissionAPI.js'
 
 // 내 프로필(이메일, 닉네임) 불러오기. useMyProfile()로 부른다
 export function useMyProfile() {
@@ -80,12 +80,15 @@ export function useUpdateMyEmailConsent(email) {
   })
 }
 
-// 내 문제 풀이 내역. useMySolutions({ type, page, size })로 부른다
-export function useMySolutions(params) {
+// 내 실무 풀이 내역. useMySolutions({ status, keyword, field, page, size })로 부른다
+export function useMySolutions({ status, keyword, field, page, size } = {}) {
+  // 서버가 status=PASSED,FAILED처럼 쉼표로 이은 값을 받으므로 배열은 이어서 보낸다
+  const statusParam = Array.isArray(status) ? status.join(',') : status
+
   return useQuery({
-    queryKey: ['my-solutions', params],
-    queryFn: () => getMySolutions(params),
-    // 페이지나 종류를 바꾸는 동안 이전 목록을 그대로 보여 준다
+    queryKey: ['my-solutions', statusParam, keyword, field, page, size],
+    queryFn: () => getMySubmissions({ status: statusParam, keyword, field, page, size }),
+    // 검색 조건이나 페이지를 바꾸는 동안 이전 목록을 그대로 보여 준다
     placeholderData: keepPreviousData,
     retry: 1,
   })
