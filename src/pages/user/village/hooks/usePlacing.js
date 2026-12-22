@@ -45,8 +45,9 @@ export default function usePlacing(village, refetch, onShopOpen) {
     onShopOpen()
   }
 
-  // 노란 칸을 눌렀을 때. 지은 뒤의 안내가 떠 있으면 고르지 않는다
+  // 노란 칸을 눌렀을 때. 짓는 중이거나 지은 뒤의 안내가 떠 있으면 고르지 않는다
   const pick = (x, y) => {
+    if (buy.isPending) return
     setPlacing(
       (current) => current && current.step !== 'done' && { ...current, step: 'confirm', chosen: [x, y], error: null },
     )

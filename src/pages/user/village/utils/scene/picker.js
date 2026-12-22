@@ -50,6 +50,8 @@ export function createPicker(scene, camera, canvas, landSize, cache) {
     if (downAt && Math.hypot(event.clientX - downAt[0], event.clientY - downAt[1]) >= TAP_DISTANCE) isDragged = true
   }
   const up = (event) => {
+    // 빠르게 끌면 pointermove 없이 끝날 수 있어서 놓은 자리도 확인한다
+    move(event)
     if (!onPick || !downAt || isDragged) return
     const cell = getCell(event)
     if (cell && cells.has(cell.join())) onPick(...cell)
