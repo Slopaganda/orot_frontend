@@ -1,11 +1,9 @@
 import * as THREE from 'three'
 import { MARK_COLOR } from '../colors.js'
+import { createCellFinder, TAP_DISTANCE } from './cells.js'
 import { createRoadFinder } from './exits.js'
 import { CELL } from './ground.js'
 import { createItems, toPosition } from './items.js'
-
-// 이만큼(px)보다 덜 움직이고 뗐으면 화면을 돌린 게 아니라 누른 것이다
-const TAP_DISTANCE = 6
 
 // 아이템을 놓을 칸 고르기. 빈칸에 노란 판을 깔고, 누른 칸을 알려 주고, 고른 칸에 아이템을 미리 보여 준다
 // - canvas: 누르는 것을 받을 3D 화면, cache: 한 번 불러온 모델을 모아 둔 Map
@@ -25,26 +23,15 @@ export function createPicker(scene, camera, canvas, landSize, cache) {
   let cells = new Set()
   let onPick = null
 
-  // 누른 자리의 칸. 땅을 지나는 평면과 만나는 곳을 칸 번호로 바꾼다
-  const ray = new THREE.Raycaster()
-  const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
-  const hit = new THREE.Vector3()
-  const getCell = ({ clientX, clientY }) => {
-    const { left, top, width, height } = canvas.getBoundingClientRect()
-    ray.setFromCamera(
-      new THREE.Vector2(((clientX - left) / width) * 2 - 1, -((clientY - top) / height) * 2 + 1),
-      camera,
-    )
-    if (!ray.ray.intersectPlane(ground, hit)) return null
-    return [Math.floor(hit.x / CELL + landSize / 2), Math.floor(hit.z / CELL + landSize / 2)]
-  }
+  // 누른 자리의 칸
+  const findCell = createCellFinder(camera, canvas, landSize)
 
-  // 화면을 끌어 돌린 것은 빼고, 노란 칸을 눌렀을 때만 알린다
+  // 화면을 끌어 돌린 것은 빼고, 왼쪽 버튼이나 손가락으로 노란 칸을 눌렀을 때만 알린다
   // 끌다가 제자리로 돌아와 놓아도 끈 것으로 본다
   let downAt = null
   let isDragged = false
   const down = (event) => {
-    downAt = [event.clientX, event.clientY]
+    downAt = event.button === 0 ? [event.clientX, event.clientY] : null
     isDragged = false
   }
   const move = (event) => {
@@ -54,7 +41,7 @@ export function createPicker(scene, camera, canvas, landSize, cache) {
     // 빠르게 끌면 pointermove 없이 끝날 수 있어서 놓은 자리도 확인한다
     move(event)
     if (!onPick || !downAt || isDragged) return
-    const cell = getCell(event)
+    const { cell } = findCell(event)
     if (cell && cells.has(cell.join())) onPick(...cell)
   }
   canvas.addEventListener('pointerdown', down)

@@ -22,7 +22,7 @@ const SAMPLE_VILLAGE = {
   totalPoint: 2490,
   nextLevelPoint: 3000,
   pointToNextLevel: 510,
-  balance: 297,
+  balance: 337,
   landSize: 10,
   fields: [
     { fieldId: 1, fieldName: '백엔드', point: 1490 },
@@ -150,7 +150,7 @@ const SAMPLE_SHOP = {
         createSampleGoods(26, '벤치 쉼터', '벚나무를 둘러싼 벤치', 10, 'bench-rest'),
         createSampleGoods(27, '텃밭', '당근, 토마토, 호박과 허수아비', 10, 'vegetable-garden'),
         createSampleGoods(28, '놀이터', '미끄럼틀과 시소, 모래밭', 20, 'playground'),
-        createSampleGoods(29, '오리 동상', '헤드폰을 쓴 황금 오리', 25, 'duck-statue'),
+        createSampleGoods(29, '오리 동상', '헤드폰을 쓴 황금 오리', 777, 'duck-statue'),
         createSampleGoods(30, '주차장', '길 앞에 놓으면 차 네 대가 드나들어요', 15, 'parking-lot'),
       ],
     },
@@ -208,7 +208,7 @@ const SAMPLE_HISTORY = [
   createSampleSpend(140, '2026-12-16T22:02:00', 50, '대관람차'),
   createSampleEarn(10, '2026-12-15T20:48:00', 19, '로그 수집 파이프라인 설계하기', 'DevOps'),
   createSampleEarn(20, '2026-12-14T18:20:00', 15, '결제 테이블 인덱스 고르기', '데이터'),
-  createSampleSpend(25, '2026-12-14T18:01:00', 29, '오리 동상'),
+  createSampleSpend(10, '2026-12-14T18:01:00', 29, '파라솔 쉼터'),
 ]
 
 // 서버처럼 응답을 조금 늦게 준다. 화면의 기다리는 모습을 확인하려고 쓴다
@@ -256,6 +256,37 @@ export async function buyVillageItem({ version, itemId, x, y }) {
   const bought = createSampleItem(villageItemId, itemId, item.name, item.tab, item.modelName, x, y)
   sampleVillage = { ...sampleVillage, version: version + 1, balance: balance - item.price, items: [...items, bought] }
   SAMPLE_HISTORY.unshift(createSampleSpend(item.price, new Date().toISOString(), villageItemId, item.name))
+  return sampleVillage
+}
+
+// PUT: 꾸민 마을을 한 번에 저장한다. 바뀐 마을을 돌려준다
+// - items: 내 아이템 전부의 [{ villageItemId, x, y, direction }]. 보관함에 넣은 아이템은 x, y가 null이다
+// TODO: API가 나오면 PUT /api/users/me/village/items 호출로 바꾸고 아래 확인 코드를 지운다
+export async function saveVillageItems({ version, items }) {
+  await wait()
+  const { landSize } = sampleVillage
+  const placed = items.filter(({ x, y }) => x !== null || y !== null)
+  const cells = new Set(placed.map(({ x, y }) => `${x},${y}`))
+  const owned = new Set(sampleVillage.items.map(({ villageItemId }) => villageItemId))
+  const sent = new Set(items.map(({ villageItemId }) => villageItemId))
+  if (version !== sampleVillage.version) fail(409, 'VILLAGE_VERSION_CONFLICT', '마을이 다른 곳에서 바뀌었어요.')
+  if (items.length !== owned.size || sent.size !== owned.size || [...sent].some((id) => !owned.has(id))) {
+    fail(400, 'VILLAGE_ITEM_MISMATCH', '가진 아이템과 맞지 않아요.')
+  }
+  if (placed.some(({ x, y }) => [x, y].some((at) => !Number.isInteger(at) || at < 0 || at >= landSize))) {
+    fail(400, 'VILLAGE_OUT_OF_BOUNDS', '땅 밖이에요.')
+  }
+  if (cells.size !== placed.length) fail(400, 'VILLAGE_POSITION_TAKEN', '한 칸에 둘을 놓을 수 없어요.')
+  if (items.some(({ direction }) => ![0, 1, 2, 3].includes(direction))) {
+    fail(400, 'VILLAGE_INVALID_DIRECTION', '방향이 잘못됐어요.')
+  }
+
+  const changes = new Map(items.map((item) => [item.villageItemId, item]))
+  sampleVillage = {
+    ...sampleVillage,
+    version: version + 1,
+    items: sampleVillage.items.map((item) => ({ ...item, ...changes.get(item.villageItemId) })),
+  }
   return sampleVillage
 }
 

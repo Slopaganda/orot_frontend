@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { buyVillageItem, getMyVillage, getPointHistory, getShopItems } from '../api/villageAPI.js'
+import { buyVillageItem, getMyVillage, getPointHistory, getShopItems, saveVillageItems } from '../api/villageAPI.js'
 
 // 포인트 내역 한 쪽에 불러오는 개수
 const HISTORY_SIZE = 20
@@ -34,6 +34,16 @@ export function useBuyVillageItem() {
       queryClient.setQueryData(['my-village'], village)
       void queryClient.invalidateQueries({ queryKey: ['point-history'] })
     },
+  })
+}
+
+// 꾸민 마을 저장하기. mutate({ version, items })로 부른다
+export function useSaveVillageItems() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: saveVillageItems,
+    // 서버가 바뀐 마을을 돌려줘서 다시 조회하지 않고 바로 넣는다
+    onSuccess: (village) => queryClient.setQueryData(['my-village'], village),
   })
 }
 
