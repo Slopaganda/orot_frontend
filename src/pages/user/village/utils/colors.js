@@ -21,15 +21,20 @@ export const VILLAGE_COLORS = {
 // 하늘과 풀밭. 3D 마을을 불러오는 동안이나 3D를 못 쓸 때 배경을 채운다
 export const VILLAGE_BACKDROP = 'linear-gradient(#CFEAF0 0%, #E3F1E4 46%, #BDD38F 62%, #A3C077 100%)'
 
+// 밤에 쓰는 배경과 그 위의 글씨색
+export const VILLAGE_NIGHT_BACKDROP = 'linear-gradient(#22304F 0%, #2B3A59 46%, #33463F 62%, #2A3B33 100%)'
+export const VILLAGE_NIGHT_TEXT = '#F4F1EA'
+
 // ─────────── 3D 마을 ───────────
 
-// 낮 하늘색. 먼 땅을 가리는 안개도 같은 색이다
-export const SKY_COLOR = '#CFEAF0'
-
-// 햇빛, 하늘에서 내려오는 빛, 땅에서 반사되는 빛
-export const SUN_COLOR = '#FFF0D6'
-export const ABOVE_COLOR = '#E9F2FF'
-export const BELOW_COLOR = '#CDB990'
+// 하늘과 빛. [낮, 밤, 노을]. 하늘색은 먼 땅을 가리는 안개에도 쓴다
+// - sun: 햇빛, above: 하늘에서 내려오는 빛, below: 땅에서 반사되는 빛
+export const SKY_COLORS = {
+  sky: ['#CFEAF0', '#22304F', '#F3B98C'],
+  sun: ['#FFF0D6', '#8FA9E8', '#FF9A52'],
+  above: ['#E9F2FF', '#4A5F9A'],
+  below: ['#CDB990', '#2C3350'],
+}
 
 // 풀밭. 두 초록을 섞어 얼룩을 만든다
 export const GRASS_DARK = '#97B96C'
