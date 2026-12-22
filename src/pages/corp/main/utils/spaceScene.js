@@ -13,8 +13,10 @@ const DEAD_ZONE = 0.045
 const MAX_STEP = 0.08
 // 성운 구름이 나타나는 데 걸리는 시간(초)
 const CLOUD_FADE_TIME = 1.3
+// 처음 방향으로 되돌아가는 데 걸리는 시간(초)
+const RESET_TIME = 0.8
 
-// 별 사이를 날아가는 우주 장면을 시작하고 { setPaused, stop }을 돌려준다
+// 별 사이를 날아가는 우주 장면을 시작하고 { setPaused, resetView, stop }을 돌려준다
 // - stage: 크기와 커서 위치의 기준이 되는 요소
 // - sky: 성운 그림을 넣을 요소
 // - canvas: 별을 그릴 캔버스
@@ -51,6 +53,9 @@ export function createSpaceScene({ stage, sky, canvas }) {
   const axis = new THREE.Vector3()
   const turn = new THREE.Quaternion()
   const placedQuaternion = new THREE.Quaternion()
+  const home = new THREE.Quaternion()
+  const resetFrom = new THREE.Quaternion()
+  let resetLeft = 0
 
   const aim = (x, y) => {
     target.set(x, y)
@@ -59,6 +64,13 @@ export function createSpaceScene({ stage, sky, canvas }) {
   }
 
   const fly = (step) => {
+    if (resetLeft > 0) {
+      resetLeft = Math.max(0, resetLeft - step)
+      const progress = THREE.MathUtils.smoothstep(1 - resetLeft / RESET_TIME, 0, 1)
+      camera.quaternion.slerpQuaternions(resetFrom, home, progress)
+      camera.translateZ(-SPEED * step)
+      return
+    }
     const lag = target.lengthSq() ? 0.42 : 0.32
     const follow = -Math.expm1(-step / lag)
     const caught = lag * follow
@@ -132,6 +144,20 @@ export function createSpaceScene({ stage, sky, canvas }) {
     setPaused(value) {
       paused = value
       dirty = true
+    },
+
+    // 처음 바라보던 방향으로 되돌린다. 멈춰 있거나 모션 줄이기 설정이면 바로 바뀐다
+    resetView() {
+      target.set(0, 0)
+      smoothed.set(0, 0)
+      if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        camera.quaternion.copy(home)
+        resetLeft = 0
+        dirty = true
+        return
+      }
+      resetFrom.copy(camera.quaternion)
+      resetLeft = RESET_TIME
     },
 
     stop() {
