@@ -30,7 +30,6 @@ import RequireRole from './RequireRole.jsx'
 import AdminLayout from '../components/layout/AdminLayout.jsx'
 import AdminEmptyPage from '../pages/admin/empty/AdminEmptyPage.jsx'
 import AdminLoginPage from '../pages/admin/login/AdminLoginPage.jsx'
-import { PATH } from '../constants/paths.js'
 import SubmissionSolvePage from '../pages/user/submission/SubmissionSolvePage.jsx'
 import CompanyApprovalPage from '../pages/admin/companies/CompanyApprovalPage.jsx'
 import EvaluationPage from '../pages/admin/evaluations/EvaluationPage.jsx'
@@ -81,7 +80,7 @@ export default function AppRoutes() {
         />
         {/* 내 마을 페이지 */}
         <Route
-          path={PATH.VILLAGE}
+          path="/village"
           element={
             <ForbiddenBoundary fullScreen>
               <VillagePage />
@@ -144,7 +143,7 @@ export default function AppRoutes() {
         {/* 로그인한 관리자만 들어올 수 있는 화면 */}
         <Route element={<RequireRole role="ADMIN" />}>
           <Route element={<AdminLayout />}>
-            <Route index element={<Navigate to={PATH.ADMIN_COMPANIES} replace />} />
+            <Route index element={<Navigate to="/admin/companies" replace />} />
             <Route path="companies" element={<CompanyApprovalPage />} />
             <Route path="evaluations" element={<EvaluationPage />} />
             <Route path="practice-problems" element={<PracticeListPage />} />
