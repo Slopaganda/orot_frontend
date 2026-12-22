@@ -53,17 +53,20 @@ export default function usePlacing(village, refetch, onShopOpen) {
   }
 
   // 고른 칸에 짓는다. 실패하면 이유를 보여 주고 다시 고르게 한다
+  // 짓는 사이에 취소했거나 다른 아이템을 골랐으면 지금 화면은 그대로 둔다
   const build = () => {
     const { item, chosen } = placing
+    const update = (next) =>
+      setPlacing((current) => (current?.step === 'confirm' && current.item === item ? next : current))
     buy.mutate(
       { version: village.version, itemId: item.itemId, x: chosen[0], y: chosen[1] },
       {
-        onSuccess: () => setPlacing({ step: 'done', item, chosen: null, error: null }),
+        onSuccess: () => update({ step: 'done', item, chosen: null, error: null }),
         onError: (error) => {
           const code = errorCode(error)
           if (code === 'VILLAGE_VERSION_CONFLICT') void refetch()
           const message = BUY_ERRORS[code] ?? '짓지 못했어요. 잠시 후 다시 시도해 주세요.'
-          setPlacing({ step: 'pick', item, chosen: null, error: message })
+          update({ step: 'pick', item, chosen: null, error: message })
         },
       },
     )

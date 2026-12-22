@@ -39,17 +39,23 @@ export function createPicker(scene, camera, canvas, landSize, cache) {
   }
 
   // 화면을 끌어 돌린 것은 빼고, 노란 칸을 눌렀을 때만 알린다
+  // 끌다가 제자리로 돌아와 놓아도 끈 것으로 본다
   let downAt = null
+  let isDragged = false
   const down = (event) => {
     downAt = [event.clientX, event.clientY]
+    isDragged = false
+  }
+  const move = (event) => {
+    if (downAt && Math.hypot(event.clientX - downAt[0], event.clientY - downAt[1]) >= TAP_DISTANCE) isDragged = true
   }
   const up = (event) => {
-    if (!onPick || !downAt) return
-    const moved = Math.hypot(event.clientX - downAt[0], event.clientY - downAt[1])
-    const cell = moved < TAP_DISTANCE && getCell(event)
+    if (!onPick || !downAt || isDragged) return
+    const cell = getCell(event)
     if (cell && cells.has(cell.join())) onPick(...cell)
   }
   canvas.addEventListener('pointerdown', down)
+  canvas.addEventListener('pointermove', move)
   canvas.addEventListener('pointerup', up)
 
   // 고르기를 보여 준다. picking이 null이면 모두 치운다
@@ -87,6 +93,7 @@ export function createPicker(scene, camera, canvas, landSize, cache) {
   const dispose = () => {
     lastRequest++
     canvas.removeEventListener('pointerdown', down)
+    canvas.removeEventListener('pointermove', move)
     canvas.removeEventListener('pointerup', up)
     markGeometry.dispose()
     markMaterial.dispose()
