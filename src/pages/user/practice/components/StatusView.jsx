@@ -7,7 +7,7 @@ import { SECONDARY_BUTTON } from '../utils/practiceStyle.js'
 // 상자 틀. 아이콘, 문구, 아래 버튼 자리를 가운데에 세로로 놓는다
 function StatusBox({ icon: Icon, iconClassName = 'text-muted', title, description, children, role }) {
   return (
-    <div role={role} className="flex flex-col items-center rounded-2xl border border-line bg-surface px-6 py-14 text-center">
+    <div role={role} className="flex flex-col items-center rounded-3xl bg-surface px-6 py-14 text-center">
       <Icon aria-hidden="true" size={36} strokeWidth={1.75} className={iconClassName} />
       <p className="mt-3 text-[15px] font-extrabold">{title}</p>
       {description && <p className="mt-1.5 max-w-[420px] text-[13.5px] leading-6 text-muted">{description}</p>}

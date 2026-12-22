@@ -6,7 +6,6 @@ import { DIFFICULTIES, PRACTICE_FIELDS } from '../../../constants/practice.js'
 import { useDrawPracticeProblem } from '../../../hooks/usePractice.js'
 import PracticeLayout from './components/PracticeLayout.jsx'
 import { getErrorMessage } from './utils/practiceFormat.js'
-import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './utils/practiceStyle.js'
 
 // 문제를 받지 못했을 때 이 화면에서만 쓰는 문구
 const DRAW_ERROR_MESSAGES = {
@@ -14,6 +13,12 @@ const DRAW_ERROR_MESSAGES = {
   PRACTICE_PROBLEM_NOT_FOUND: '아직 이 분야와 난이도의 문제가 없어요. 다른 조합을 골라 주세요.',
   FIELD_NOT_FOUND: '고른 분야를 찾을 수 없어요. 다른 분야를 골라 주세요.',
 }
+
+// 시작 화면의 버튼 모양. 다른 연습 문제 화면은 practiceStyle.js의 둥근 버튼을 쓴다
+const BUTTON =
+  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-[18px] text-[14.5px] font-bold disabled:cursor-default disabled:opacity-40'
+const PRIMARY_BUTTON = `${BUTTON} bg-ink text-surface hover:bg-ink/90`
+const SECONDARY_BUTTON = `${BUTTON} border border-line bg-surface text-ink hover:bg-canvas`
 
 // AI 연습 문제 시작 화면 (/practice)
 // 분야와 난이도를 고르고 [문제 받기]를 누르면 문제 하나를 무작위로 받아 풀이 화면으로 간다
