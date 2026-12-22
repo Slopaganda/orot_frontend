@@ -8,7 +8,6 @@ import EmailConsentCard from './EmailConsentCard.jsx'
 import NicknameCard from './NicknameCard.jsx'
 
 // 서버가 주는 '2026-12-15T10:10:00' 모양의 시각을 정한 모양의 글자로 바꾼다. 읽을 수 없으면 빈 글자
-// - value: 서버의 시각, format: Date를 글자로 바꾸는 함수(toFullDateText 등)
 function formatDateTime(value, format) {
   const date = new Date(value)
   return value && !Number.isNaN(date.getTime()) ? format(date) : ''

@@ -4,7 +4,7 @@ import Button from '../../../../../components/ui/Button.jsx'
 import Input from '../../../../../components/ui/Input.jsx'
 import NoticeBox from '../../../../../components/ui/NoticeBox.jsx'
 import { useCheckNickname, useUpdateMyProfile } from '../../../../../hooks/useUser.js'
-import AccountCard from './AccountCard.jsx'
+import MyPageCard from '../MyPageCard.jsx'
 
 // 닉네임 길이 제한
 const MIN_LENGTH = 2
@@ -96,7 +96,7 @@ export default function NicknameCard({ profile }) {
         : '중복 확인'
 
   return (
-    <AccountCard title="닉네임">
+    <MyPageCard title="닉네임">
       <form onSubmit={handleSubmit} noValidate>
         <div className="flex flex-wrap gap-2.5">
           {/* 입력칸. 오른쪽 안에 지금 글자 수와 최대 글자 수를 보여 준다 */}
@@ -156,6 +156,6 @@ export default function NicknameCard({ profile }) {
           </NoticeBox>
         )}
       </form>
-    </AccountCard>
+    </MyPageCard>
   )
 }

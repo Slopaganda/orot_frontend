@@ -5,7 +5,7 @@ import ConfirmDialog from '../../../../../components/ui/ConfirmDialog.jsx'
 import NoticeBox from '../../../../../components/ui/NoticeBox.jsx'
 import { useMyEmailConsent, useUpdateMyEmailConsent } from '../../../../../hooks/useUser.js'
 import { pad } from '../../../../../utils/date.js'
-import AccountCard from './AccountCard.jsx'
+import MyPageCard from '../MyPageCard.jsx'
 
 // 서버가 주는 '2026-12-15T10:10:00' 모양의 시각을 '2026.12.15'로 바꾼다
 function formatDate(value) {
@@ -51,7 +51,7 @@ export default function EmailConsentCard({ email }) {
   const agreedDate = consent?.agreed ? formatDate(consent.agreedAt) : ''
 
   return (
-    <AccountCard>
+    <MyPageCard>
       <div className="flex items-center gap-5">
         <div className="min-w-0 flex-1">
           <h3 className="text-base font-extrabold">이메일 제공 동의</h3>
@@ -131,6 +131,6 @@ export default function EmailConsentCard({ email }) {
           </Button>
         </ConfirmDialog>
       )}
-    </AccountCard>
+    </MyPageCard>
   )
 }
