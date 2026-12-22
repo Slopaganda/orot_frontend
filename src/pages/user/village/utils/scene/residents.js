@@ -26,8 +26,7 @@ const SIGHT_TABS = ['SHOP', 'PROP', 'LANDMARK']
 // 걷는 속도(1초에 가는 거리)
 const SPEED = 0.72
 
-// 주민이 다닐 수 없는 것과 구경하지 않는 것
-const BLOCKED_MODELS = [...LAKE_MODELS, 'wall', 'garden-gate']
+// 구경하지 않는 것
 const NOT_SIGHTS = [...LAKE_MODELS, ...ROAD_MODELS, 'parking-lot']
 
 // 포인트를 받은 분야마다 주민을 한 명씩 만든다. 돌려받은 update를 부를 때마다 조금씩 움직인다
@@ -37,8 +36,9 @@ const NOT_SIGHTS = [...LAKE_MODELS, ...ROAD_MODELS, 'parking-lot']
 export async function createResidents(items, fields, landSize, cache) {
   const group = new THREE.Group()
   const placed = items.filter(({ x }) => x !== null)
+  // 주민은 호수를 건널 수 없다
   const blocked = new Set(
-    placed.filter(({ modelName }) => BLOCKED_MODELS.includes(modelName)).map(({ x, y }) => `${x},${y}`),
+    placed.filter(({ modelName }) => LAKE_MODELS.includes(modelName)).map(({ x, y }) => `${x},${y}`),
   )
 
   // 길목에서 갈 수 있는 이웃 길목. 두 칸 사이를 지나가므로 한쪽이라도 막힌 칸이면 못 간다

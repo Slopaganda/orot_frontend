@@ -36,24 +36,33 @@ export const VILLAGE_NIGHT_TEXT = '#F4F1EA'
 // 하늘과 빛. [낮, 밤, 노을]. 하늘색은 먼 땅을 가리는 안개에도 쓴다
 // - sun: 햇빛, above: 하늘에서 내려오는 빛, below: 땅에서 반사되는 빛
 export const SKY_COLORS = {
-  sky: ['#CFEAF0', '#22304F', '#F3B98C'],
-  sun: ['#FFF0D6', '#8FA9E8', '#FF9A52'],
-  above: ['#E9F2FF', '#4A5F9A'],
-  below: ['#CDB990', '#2C3350'],
+  sky: ['#CBE8F2', '#1E2C50', '#F6BC98'],
+  sun: ['#FFF1DA', '#93ADF0', '#FF9C5C'],
+  above: ['#E6F1FF', '#4D64A6'],
+  below: ['#CBBF8E', '#2B3558'],
 }
 
-// 풀밭. 두 초록을 섞어 얼룩을 만든다
-export const GRASS_DARK = '#97B96C'
-export const GRASS_LIGHT = '#AEC77F'
+// 풀밭. 두 초록을 섞어 얼룩을 만들고, 토끼풀은 더 진하게 칠한다
+export const GRASS_DARK = '#94BD68'
+export const GRASS_LIGHT = '#ABCB78'
+export const GRASS_DEEP = '#6FA653'
+
+// 개울가 모래와 개울물. 물은 [깊은 곳, 얕은 곳]
+export const SAND_COLOR = '#E3D0A2'
+export const STREAM_COLORS = ['#5BB4C2', '#A2DCD0']
+
+// 밤에 떠다니는 반딧불이
+export const FIREFLY_COLOR = '#F4F58A'
 
 // 풀포기 색
-export const TUFT_COLORS = ['#9CBB66', '#AECA78', '#8FB25C', '#B9CF82']
+export const TUFT_COLORS = ['#93C161', '#A9D074', '#82B355', '#B8D882']
 
-// 들꽃 세 가지. [꽃잎, 가운데]와 줄기
+// 들꽃 네 가지. [꽃잎, 가운데]와 줄기
 export const FLOWER_COLORS = [
   ['#FFFDF6', '#FFC93F'],
   ['#FFCF4D', '#B9762A'],
   ['#F49AB4', '#FFE08A'],
+  ['#B79AEB', '#FFF0B8'],
 ]
 export const STEM_COLOR = '#7FA650'
 

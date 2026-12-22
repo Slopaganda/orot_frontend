@@ -3,33 +3,25 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { FLOWER_COLORS, STEM_COLOR, TUFT_COLORS } from '../colors.js'
 import { CELL } from './ground.js'
 import { GRASSY_MODELS } from './items.js'
+import { createRandom } from './random.js'
 
-// 늘 같은 순서로 나오는 0~1 난수. 다시 들어와도 풀과 꽃이 같은 자리에 있다
-function createRandom(seed) {
-  let value = seed
-  return () => {
-    value = (value * 16807) % 2147483647
-    return value / 2147483647
-  }
-}
-
-// 풀포기 하나. 휘어진 잎 여섯 장이고, 밑동은 어둡고 끝은 밝다
+// 풀포기 하나. 휘어진 넓은 잎 다섯 장이고, 밑동은 어둡고 끝은 밝다
 function createTuftGeometry() {
   const positions = []
   const normals = []
   const colors = []
 
-  for (let i = 0; i < 6; i++) {
-    const angle = i * 1.05 + (i % 2) * 0.4
+  for (let i = 0; i < 5; i++) {
+    const angle = i * 1.26 + (i % 2) * 0.35
     const dx = Math.cos(angle)
     const dz = Math.sin(angle)
-    const height = [0.2, 0.15, 0.24, 0.17, 0.21, 0.14][i]
+    const height = [0.21, 0.15, 0.25, 0.17, 0.2][i]
     const bend = 0.05 + (i % 3) * 0.025
 
     // 잎의 한 점. t는 밑동 0에서 끝 1, side는 왼쪽 -1과 오른쪽 1
     const point = (t, side) => {
       const reach = 0.02 + bend * t * t * 1.5
-      const width = 0.019 * side * (1 - t)
+      const width = 0.03 * side * (1 - t * t)
       return [dx * reach - dz * width, height * t * (1 - 0.12 * t), dz * reach + dx * width]
     }
 
@@ -63,11 +55,11 @@ function paint(geometry, color) {
 // 들꽃 하나. 줄기, 가운데, 꽃잎 다섯 장을 한 모양으로 합친다
 function createFlowerGeometry([petal, center]) {
   const parts = [
-    paint(new THREE.CylinderGeometry(0.007, 0.009, 0.2, 4).translate(0, 0.1, 0), STEM_COLOR),
-    paint(new THREE.IcosahedronGeometry(0.021, 1).translate(0, 0.21, 0), center),
+    paint(new THREE.CylinderGeometry(0.007, 0.009, 0.2, 3, 1, true).translate(0, 0.1, 0), STEM_COLOR),
+    paint(new THREE.IcosahedronGeometry(0.024, 0).translate(0, 0.21, 0), center),
   ]
   for (let i = 0; i < 5; i++) {
-    const leaf = new THREE.CircleGeometry(0.026, 7)
+    const leaf = new THREE.CircleGeometry(0.027, 5)
       .scale(1, 1.35, 1)
       .translate(0, 0.042, 0)
       .rotateX(-Math.PI / 2 + 0.3)
@@ -140,7 +132,7 @@ export function createGrass(landSize, time, isSmall, items) {
 
   // 풀포기. 군데군데 비워서 뭉쳐 자란 것처럼 보이게 한다
   const tufts = []
-  for (let i = 0; i < cells * (isSmall ? 110 : 190); i++) {
+  for (let i = 0; i < cells * (isSmall ? 60 : 115); i++) {
     const x = (random() - 0.5) * (size - 0.7)
     const z = (random() - 0.5) * (size - 0.7)
     const patch = Math.sin(x * 1.3 + 1) * Math.cos(z * 1.7) + Math.sin(x * 0.6 - z * 0.8) * 0.6

@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 import { MARK_COLOR } from '../colors.js'
+import { createRoadFinder } from './exits.js'
 import { CELL } from './ground.js'
-import { createItems, createRoadFinder, toPosition } from './items.js'
+import { createItems, toPosition } from './items.js'
 
 // 이만큼(px)보다 덜 움직이고 뗐으면 화면을 돌린 게 아니라 누른 것이다
 const TAP_DISTANCE = 6
@@ -75,7 +76,7 @@ export function createPicker(scene, camera, canvas, landSize, cache) {
       const [x, y] = picking.chosen
       const ghost = { ...picking.item, villageItemId: 'preview', x, y, direction: 0 }
       const items = [...picking.items, ghost]
-      const built = await createItems(items, landSize, picking.level, createRoadFinder(items), cache)
+      const built = await createItems(items, landSize, picking.level, createRoadFinder(items, landSize), cache)
       preview = built.children.find(
         ({ position }) => position.x === toPosition(x, landSize) && position.z === toPosition(y, landSize),
       )

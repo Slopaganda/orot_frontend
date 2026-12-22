@@ -12,8 +12,9 @@ const GLOWS = {
 }
 
 // 햇빛과 하늘빛을 만들어 scene에 넣는다. 돌려받은 update로 시각에 맞춰 바꾼다
+// - nightLevel: 밤 정도를 적어 둘 곳. 반딧불이가 같이 쓴다
 // - reach: 그림자를 그리는 범위, isSmall: 휴대폰처럼 작은 화면인지
-export function createLight(scene, reach, isSmall) {
+export function createLight(scene, reach, isSmall, nightLevel) {
   const sun = new THREE.DirectionalLight()
   sun.castShadow = true
   sun.shadow.mapSize.setScalar(isSmall ? 2048 : 4096)
@@ -31,6 +32,7 @@ export function createLight(scene, reach, isSmall) {
   const mix = (color, [day, dark], night) => color.set(day).lerp(new THREE.Color(dark), night)
   const update = (date) => {
     const { night, sunset, side } = getDaylight(date)
+    nightLevel.value = night
 
     mix(scene.background, SKY_COLORS.sky, night).lerp(
       new THREE.Color(SKY_COLORS.sky[2]),
