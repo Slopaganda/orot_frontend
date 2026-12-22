@@ -55,7 +55,7 @@ export default function AnswerPanel({ problemId, answer }) {
 
       {submission.isError && tab === 'evaluation' && (
         <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-[13.5px] text-muted">
-          {isNotFound(submission) ? '답안을 찾을 수 없어요.' : '연락처 상태를 불러오지 못했어요.'}
+          {isNotFound(submission) ? '답안을 찾을 수 없어요.' : '이메일 상태를 불러오지 못했어요.'}
           {!isNotFound(submission) && (
             <Button variant="outline" size="sm" onClick={() => submission.refetch()}>
               다시 불러오기
