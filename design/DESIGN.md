@@ -112,6 +112,8 @@ design/
 
 문제 관리 화면의 상태 일러스트(임시 저장·모집 중·모집 마감)는 그라데이션과 토큰에 없는 색이 있는 그림이에요. 코드에 붙이지 않고 `src/assets/problem-status/`의 `.svg` 파일로 두고 `<img>`로 불러와요. 이 그림만 색 토큰 규칙의 예외예요.
 
+기업 홈의 우주 배경 위 글씨와 버튼은 `--color-space-*` 토큰을 써요. `space`(바탕), `space-ink`(제목), `space-eyebrow`·`space-desc`·`space-caption`(보조 글씨), `space-control`·`-bg`·`-line`·`-hover`(멈춤 버튼), `space-focus`(키보드 선택 테두리)예요. 별과 성운을 그리는 색은 그림 데이터라 `src/pages/corp/main/utils/spaceColors.js`에 모아 둬요.
+
 반응형 기준은 `md`(768px)와 `lg`(1024px)예요. 1024px 이상은 PC, 768~1023px은 태블릿, 그 아래는 모바일이에요. 구직자 화면, 기업 정보 화면, 기업 문제 관리·상세 화면은 세 가지를 모두 지원하고, 기업 출제 화면은 PC만 지원해요.
 
 ## 3. 레이아웃
@@ -124,6 +126,7 @@ design/
 | `UserLayout`      | `UserHeader` + 본문              | 실무 문제 목록·상세, 연습 문제, 마이페이지 |
 | `CorpLayout`      | `CorpHeader` + 본문              | 기업 문제 관리·상세, 기업 정보        |
 
+- 기업 홈(`/corp`)은 우주 배경을 화면 가득 채우려고 `CorpLayout` 대신 `CorpHeader`를 화면이 직접 둬요.
 - 헤더는 `UserHeader`(구직자), `CorpHeader`(기업) 두 가지예요. 화면을 내려도 위에 붙어 있고, 모바일에서는 메뉴를 숨겨요.
   - 둘 다 로고, 메뉴, 로그인·로그아웃 버튼(`LoginButton`, `LogoutButton`)으로 이루어져요. 로그인 여부에 따라 둘 중 하나만 보여요.
 
