@@ -297,6 +297,7 @@ export function useProblems(params) {
 - `login`, `reissue` 요청이 401이면 재발급하지 않는다. 비밀번호 오류도 401이다.
 - 재발급은 **한 번에 하나만** 보낸다. Refresh Token은 한 번 쓰면 무효가 되어, 동시에 보내면 하나가 실패한다.
 - 재시도는 한 번만 한다.
+- 재발급으로 **다른 계정**이 되면(다른 탭에서 로그인) 이전 계정이 보낸 요청은 다시 보내지 않는다. 요청을 보낼 때의 회원 번호(`sub`)를 `config.sentSubject`에 기억해 비교한다. 조회는 `authStore`가 이전 결과를 비우고 새 계정으로 다시 불러온다.
 
 **화면 접근 제한은 편의 기능이다.** 실제 보안은 백엔드가 401·403으로 지킨다.
 
@@ -376,6 +377,7 @@ export function useProblems(params) {
 | `PasswordFields`  | 새 비밀번호와 확인 입력칸         |
 | `ChangePasswordSection` | 로그인한 상태의 비밀번호 변경 칸 (`ui/account/`, 마이페이지·기업 정보의 '계정 설정') |
 | `WithdrawSection` | 회원 탈퇴 칸. 확인 창에서 비밀번호·사유 입력 (`ui/account/`) |
+| `WithdrawDoneDialog` | 탈퇴 완료 창. 화면이 아니라 `App.jsx`에 하나 둔다. 탈퇴한 계정의 로그인만 정리한다 (`ui/account/`) |
 
 앞으로 만들 것: `ui/`에 `Input`, `Field`, `layout/`에 `AuthSplitLayout`, `AppHeader`, `Footer`. **만들기 전에 팀에 알려** 같은 컴포넌트를 두 번 만들지 않는다.
 

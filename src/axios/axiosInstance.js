@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { getTokenSubject } from '../utils/jwt.js'
 
 // 모든 API 파일이 공유하는 axios 인스턴스.
 // 토큰 붙이기와 401 처리는 이곳에서만 한다.
@@ -67,6 +68,8 @@ axiosInstance.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
+  // 이 요청을 보낸 계정. 401 뒤 재전송할 때 같은 계정인지 확인하는 데 쓴다
+  config.sentSubject = token ? getTokenSubject(token) : null
   return config
 })
 
@@ -80,6 +83,11 @@ axiosInstance.interceptors.response.use(
     if (!needReissue) throw error
 
     await reissue()
+
+    // 재발급으로 다른 계정이 되었으면 다시 보내지 않는다. 비밀번호 변경·탈퇴처럼 이전 계정이 입력한 내용이
+    // 새 계정의 토큰으로 나가면 안 된다. 조회는 authStore가 이전 계정의 결과를 비우고 다시 불러온다
+    if (config.sentSubject && config.sentSubject !== getTokenSubject(getAccessToken())) throw error
+
     return axiosInstance({ ...config, isRetry: true })
   },
 )
