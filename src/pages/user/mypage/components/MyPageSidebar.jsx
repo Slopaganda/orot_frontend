@@ -1,11 +1,15 @@
 import { LogOut } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PATH } from '../../../../constants/paths.js'
 import { MENU_GROUPS } from '../utils/menus.js'
+import WithdrawDialog from './withdraw/WithdrawDialog.jsx'
 
 // 마이페이지 왼쪽 메뉴 바. 묶음마다 이름과 항목이 있고, 항목을 누르면 주소의 ?tab= 이 바뀐다
-// - currentTab: 지금 열려 있는 탭 값. 같은 값의 항목을 선택된 모양으로 보여 준다
 export default function MyPageSidebar({ currentTab }) {
+  // 회원 탈퇴 창이 열려 있는지
+  const [withdrawOpen, setWithdrawOpen] = useState(false)
+
   return (
     <aside
       aria-label="마이페이지 메뉴"
@@ -42,16 +46,20 @@ export default function MyPageSidebar({ currentTab }) {
         </div>
       ))}
 
-      {/* 메뉴 맨 아래의 회원 탈퇴. 눌렀을 때 동작은 아직 연결하지 않았다 */}
+      {/* 메뉴 맨 아래의 회원 탈퇴. 누르면 확인 창이 열린다 */}
       <div className="mt-2 flex justify-center border-t border-line pt-2.5">
         <button
           type="button"
+          onClick={() => setWithdrawOpen(true)}
           className="flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[10px] px-3.5 text-[13.5px] font-bold text-muted outline-ink hover:bg-canvas hover:text-ink focus-visible:outline-2"
         >
           <LogOut aria-hidden="true" size={15} />
           회원 탈퇴
         </button>
       </div>
+
+      {/* 회원 탈퇴 창. 닫으면 입력한 값도 함께 지워진다 */}
+      {withdrawOpen && <WithdrawDialog onClose={() => setWithdrawOpen(false)} />}
     </aside>
   )
 }

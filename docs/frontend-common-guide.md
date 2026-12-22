@@ -195,6 +195,7 @@ pages/user/mypage/
     ├── MyPageCard.jsx         # 탭 안의 흰 칸 (제목 + 내용)
     ├── account/               # 계정 관리: AccountTab + NicknameCard 등
     ├── solutions/             # 풀이 내역 목록: DraftTab, SubmittedTab, WaitingTab, EvaluatedTab + SolutionList·SolutionRow·SolutionToolbar
+    ├── withdraw/              # 회원 탈퇴 창: WithdrawDialog (왼쪽 메뉴의 '회원 탈퇴' 버튼이 연다)
     └── detail/                # 풀이 상세 (/submissions/:id): DetailTab, FeedbackCard(AI 피드백), detailStatus.js(상태별 문구·탭 값)
 ```
 
