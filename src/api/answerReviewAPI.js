@@ -1,4 +1,5 @@
 import axiosInstance from '../axios/axiosInstance.js'
+import { rethrowBlobError } from '../utils/download.js'
 
 // GET: 답안 검토 목록. { summary, counts, items, page, size, totalElements, totalPages }를 돌려준다
 export async function getAnswerReviews(params) {
@@ -21,6 +22,16 @@ export async function getReviewSubmission(problemId, submissionId) {
 // GET: 통과 답안 한 건의 AI 평가 상세
 export async function getReviewEvaluation(problemId, submissionId) {
   const { data } = await axiosInstance.get(`/api/problems/me/${problemId}/submissions/${submissionId}/evaluation`)
+  return data
+}
+
+// GET: 통과 답안의 첨부 파일 받기. 파일 내용(Blob)을 돌려준다
+export async function downloadReviewAttachment(problemId, submissionId, attachmentId) {
+  const { data } = await axiosInstance
+    .get(`/api/answer-reviews/${problemId}/submissions/${submissionId}/attachments/${attachmentId}`, {
+      responseType: 'blob',
+    })
+    .catch(rethrowBlobError)
   return data
 }
 
