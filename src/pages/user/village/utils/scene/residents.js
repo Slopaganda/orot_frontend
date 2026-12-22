@@ -75,9 +75,17 @@ export async function createResidents(items, fields, landSize, cache) {
     if (isNight && resident.isInside && (homes.includes(resident.place) || !homes.length)) return null
     const base = isNight || !isWork ? homes : companies
     const isResting = !isNight && (isWeekend || resident.isInside || !base.length)
-    const canWalk = (place) => place !== resident.place && place.steps.has(resident.node.join())
-    const places = (isResting || !base.length ? sights : base).filter(canWalk)
-    if (places.length) return { place: pickRandom(places), isInside: !isResting }
+    const canWalk = (place) => place.steps.has(resident.node.join())
+
+    // 쉴 때는 다른 구경거리로 간다. 갈 구경거리가 없으면 집이나 회사로 들어간다
+    const sightsToVisit = isResting ? sights.filter((place) => place !== resident.place && canWalk(place)) : []
+    if (sightsToVisit.length) return { place: pickRandom(sightsToVisit), isInside: false }
+
+    // 밤에는 지금 서 있는 곳으로도 들어간다
+    const places = (base.length ? base : sights).filter(
+      (place) => (place !== resident.place || isNight) && canWalk(place),
+    )
+    if (places.length) return { place: pickRandom(places), isInside: true }
     return null
   }
 
