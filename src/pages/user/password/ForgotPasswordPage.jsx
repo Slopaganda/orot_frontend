@@ -39,10 +39,11 @@ export default function ForgotPasswordPage() {
           type="email"
           autoComplete="email"
           required
+          disabled={request.isPending}
           value={email}
           onChange={(e) => {
-            // 실패한 뒤 이메일을 고치면 이전 오류를 지운다. 보내는 중에는 지우지 않는다
-            if (request.isError) request.reset()
+            // 요청이 끝난 뒤 이메일을 고치면 이전 결과(성공, 오류)를 지운다. 보내는 중에는 입력을 막는다
+            if (request.isError || request.isSuccess) request.reset()
             setEmail(e.target.value)
           }}
         />
