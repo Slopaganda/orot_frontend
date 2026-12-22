@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import { reissue } from './axios/axiosInstance.js'
+import WithdrawDoneDialog from './components/ui/account/WithdrawDoneDialog.jsx'
 import AppRoutes from './routes/index.jsx'
 import useAuthStore from './stores/authStore.js'
 
@@ -18,6 +19,7 @@ function App() {
   return (
     <BrowserRouter>
       <AppRoutes />
+      <WithdrawDoneDialog />
     </BrowserRouter>
   )
 }

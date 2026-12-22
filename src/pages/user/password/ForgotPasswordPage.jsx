@@ -57,7 +57,7 @@ export default function ForgotPasswordPage() {
         {/* 가입 여부와 상관없이 같은 안내를 보여 준다 (서버도 같은 응답을 준다) */}
         {request.isSuccess && (
           <p role="status" className="mt-2.5 text-[13px] font-bold text-success-ink">
-            가입된 이메일이라면 재설정 링크를 보냈어요. 메일함을 확인해 주세요.
+            이메일 재설정 링크를 보냈어요. 확인해 주세요.
           </p>
         )}
 
