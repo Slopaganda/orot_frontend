@@ -4,6 +4,8 @@ import { getPasswordError } from '../../../utils/password.js'
 import Button from '../Button.jsx'
 import Input from '../Input.jsx'
 import PasswordFields from '../auth/PasswordFields.jsx'
+import useAuthStore from '../../../stores/authStore.js'
+import { getTokenSubject } from '../../../utils/jwt.js'
 
 // 서버가 보낸 오류 코드에 맞는 안내 문구를 고른다
 function getErrorMessage(error) {
@@ -17,7 +19,7 @@ function getErrorMessage(error) {
 }
 
 // 로그인한 상태에서 비밀번호를 바꾸는 칸. 바꿔도 로그인은 유지된다
-export default function ChangePasswordSection() {
+function ChangePasswordForm() {
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [newPasswordConfirm, setNewPasswordConfirm] = useState('')
@@ -101,4 +103,11 @@ export default function ChangePasswordSection() {
       </form>
     </section>
   )
+}
+
+// 로그인한 계정이 바뀌면 입력하던 내용을 버리고 새로 만든다. 이전 계정의 비밀번호가 새 계정으로 나가지 않게 한다
+export default function ChangePasswordSection() {
+  const subject = useAuthStore((state) => getTokenSubject(state.accessToken))
+
+  return <ChangePasswordForm key={subject} />
 }
