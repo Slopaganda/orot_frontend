@@ -1,4 +1,5 @@
 import { ImageIcon, Lock } from 'lucide-react'
+import Badge from '../../../../components/ui/Badge.jsx'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
 import { toImageUrl } from '../../../../utils/imageUrl.js'
 
@@ -22,7 +23,7 @@ export default function ProblemDetailBody({ problem }) {
         ) : (
           <ImageIcon size={28} strokeWidth={1.5} aria-hidden="true" />
         )}
-        <span className="absolute top-3 left-3 rounded-full bg-surface/90 px-2.25 py-0.75 text-[11.5px] font-bold text-label">
+        <span className="absolute top-3 left-3 rounded-lg border border-line bg-surface/90 px-2.25 py-0.75 text-[11.5px] font-bold text-label">
           출제 기업
         </span>
       </div>
@@ -50,8 +51,8 @@ export default function ProblemDetailBody({ problem }) {
         {tags.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-1.5">
             {tags.map((tag) => (
-              <li key={tag} className="rounded-full bg-canvas px-2.75 py-1 text-xs font-bold text-label ring-1 ring-line">
-                #{tag}
+              <li key={tag}>
+                <Badge tone="neutral">#{tag}</Badge>
               </li>
             ))}
           </ul>

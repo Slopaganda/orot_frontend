@@ -1,4 +1,5 @@
 import { AppWindow, ChartColumn, Check, Cloud, Cpu, Server, Shield } from 'lucide-react'
+import Badge from '../../../../components/ui/Badge.jsx'
 
 // 고를 수 있는 분야. 이름은 서버의 분야 이름과 같아야 한다
 const FIELDS = [
@@ -19,7 +20,7 @@ export default function FieldPicker({ value, onChange, disabled }) {
     <>
       <div className="flex items-center justify-between">
         <b className="text-sm">직무 분야 선택</b>
-        <span className="rounded-full bg-blue-bg px-2.5 py-1 text-xs font-bold text-blue-ink">{value.length}개 선택됨</span>
+        <Badge tone="blue">{value.length}개 선택됨</Badge>
       </div>
 
       <div className="mt-4 grid flex-1 grid-cols-2 gap-2.5">

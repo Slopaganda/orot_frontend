@@ -1,4 +1,5 @@
 import { ChevronDown, Lock } from 'lucide-react'
+import Badge from '../../../../components/ui/Badge.jsx'
 import Markdown from './Markdown.jsx'
 
 // 문제 카드. 접으면 한 줄 안내, 펼치면 상황과 요구사항 (평가 기준은 없음)
@@ -16,7 +17,7 @@ export default function ProblemCard({ problem, isPrivate, folded, onToggle }) {
                 {name}
               </span>
             ))}
-            <span className="inline-flex items-center gap-1 rounded-full bg-canvas px-2.5 py-1 text-xs font-bold text-label ring-1 ring-line ring-inset">
+            <Badge tone="neutral">
               {isPrivate ? (
                 <>
                   <Lock aria-hidden="true" size={12} strokeWidth={2.2} />
@@ -25,7 +26,7 @@ export default function ProblemCard({ problem, isPrivate, folded, onToggle }) {
               ) : (
                 '공개 문제'
               )}
-            </span>
+            </Badge>
           </div>
 
           <p className="mt-3 text-[13.5px] font-bold text-muted">{problem.companyName}</p>
@@ -36,7 +37,7 @@ export default function ProblemCard({ problem, isPrivate, folded, onToggle }) {
           type="button"
           onClick={onToggle}
           aria-expanded={!folded}
-          className="inline-flex min-h-10 flex-none cursor-pointer items-center gap-1.5 rounded-[10px] px-2.5 text-[13.5px] font-bold text-muted hover:bg-canvas hover:text-ink"
+          className="inline-flex min-h-10 flex-none cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[13.5px] font-bold text-muted hover:bg-canvas hover:text-ink"
         >
           {folded ? '문제 펼치기' : '문제 접기'}
           <ChevronDown aria-hidden="true" size={16} strokeWidth={2.2} className={folded ? '' : 'rotate-180'} />

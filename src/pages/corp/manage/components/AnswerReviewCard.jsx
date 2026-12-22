@@ -1,5 +1,5 @@
 import { Sparkles } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import Button from '../../../../components/ui/Button.jsx'
 import { corpAnswerPath } from '../../../../constants/paths.js'
 import { useAnswerReview } from '../../../../hooks/useAnswerReviews.js'
@@ -9,6 +9,8 @@ const PLAIN = 'rounded-[20px] border border-corp-navy-soft bg-corp-canvas px-6 p
 
 // 모집 마감 문제 상세의 답안 검토 카드. 답안 검토 화면으로 가는 입구이고, 통과한 답안 수를 보여 준다
 export default function AnswerReviewCard({ problemId }) {
+  // 지금 문제 상세 주소. 답안 상세에서 돌아올 때 쓴다
+  const { pathname } = useLocation()
   const { data, error, isPending, isError, refetch } = useAnswerReview(problemId)
 
   if (isPending) {
@@ -58,7 +60,11 @@ export default function AnswerReviewCard({ problemId }) {
   }
 
   return (
-    <Link to={corpAnswerPath(problemId)} className="block rounded-[20px] bg-corp-navy px-6 py-5.5 text-surface">
+    <Link
+      to={corpAnswerPath(problemId)}
+      state={{ from: pathname }}
+      className="block rounded-[20px] bg-corp-navy px-6 py-5.5 text-surface"
+    >
       <p className="flex items-center gap-1.5 text-[13px] font-bold text-corp-navy-soft">
         <Sparkles aria-hidden="true" size={14} />
         {evaluating ? 'AI 1차 평가 중' : 'AI 1차 평가 완료'}

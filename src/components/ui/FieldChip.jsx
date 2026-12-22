@@ -10,7 +10,7 @@ export default function FieldChip({ name, className = '' }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-extrabold ${field?.color ?? 'border-line bg-canvas text-label'} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-extrabold ${field?.color ?? 'border-line bg-canvas text-label'} ${className}`}
     >
       {Icon && <Icon size={13} strokeWidth={1.8} aria-hidden="true" />}
       {name}

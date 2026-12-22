@@ -14,7 +14,6 @@ const TABS = [
 ]
 
 // 오른쪽 칸. '기업 정보'와 '기업 소개' 탭을 오간다
-// - company: 내 기업 정보 응답
 export default function CompanyTabs({ company }) {
   const { verificationStatus, updatedAt } = company
 
@@ -39,8 +38,8 @@ export default function CompanyTabs({ company }) {
   }
 
   return (
-    <section className="rounded-[22px] bg-surface p-2 shadow-sm ring-1 ring-ink/5 md:rounded-[26px] md:p-3">
-      <div className="flex flex-col gap-3.5 rounded-2xl bg-canvas px-3.5 py-4 md:rounded-[20px] md:p-6">
+    <section className="rounded-3xl border border-gray-line bg-surface p-2 md:p-3">
+      <div className="flex flex-col gap-3.5 rounded-2xl bg-canvas px-3.5 py-4 md:p-6">
         {/* 탭 줄. 마지막 저장 시각은 오른쪽에, 좁은 화면에서는 아랫줄에 놓는다 */}
         <div className="flex flex-wrap items-center justify-between gap-1.5">
           <div role="tablist" aria-label="기업 정보 보기" className="flex w-full gap-1 md:w-auto md:gap-1.5">
@@ -56,7 +55,7 @@ export default function CompanyTabs({ company }) {
                 onKeyDown={moveTab}
                 aria-selected={tab === id}
                 onClick={() => setTab(id)}
-                className={`min-h-12 flex-1 cursor-pointer rounded-[14px] px-2.5 text-[15px] font-extrabold tracking-[-0.02em] md:min-h-14 md:flex-none md:px-5.5 md:text-[17px] ${
+                className={`min-h-11 flex-1 cursor-pointer rounded-xl px-2.5 text-[15px] font-extrabold tracking-[-0.02em] md:flex-none md:px-4.5 ${
                   tab === id ? 'bg-ink text-surface' : 'text-muted hover:text-ink'
                 }`}
               >
@@ -84,7 +83,7 @@ export default function CompanyTabs({ company }) {
           role="tabpanel"
           aria-labelledby="company-tab-account"
           hidden={tab !== 'account'}
-          className="flex flex-col gap-10"
+          className="flex flex-col gap-3.5"
         >
           <ChangePasswordSection />
           <WithdrawSection />

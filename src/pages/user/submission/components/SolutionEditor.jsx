@@ -87,7 +87,7 @@ export default function SolutionEditor({ value, onChange, readOnly, tall, canCan
   }
 
   const height = tall ? 'h-[520px]' : 'h-[400px]'
-  const segment = 'cursor-pointer rounded-[9px] px-3 py-[7px] text-[13px] font-bold text-muted aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm'
+  const segment = 'cursor-pointer rounded-lg px-3 py-[7px] text-[13px] font-bold text-muted aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm'
 
   return (
     <section aria-label="풀이" className="flex flex-col overflow-hidden rounded-[18px] bg-surface ring-1 ring-line">
@@ -105,7 +105,7 @@ export default function SolutionEditor({ value, onChange, readOnly, tall, canCan
             title={label}
             onClick={() => applyTool(apply)}
             disabled={readOnly || preview}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[10px] text-muted hover:bg-canvas hover:text-ink disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-muted hover:bg-canvas hover:text-ink disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
           >
             <Icon aria-hidden="true" size={18} strokeWidth={2} />
           </button>
@@ -148,7 +148,7 @@ export default function SolutionEditor({ value, onChange, readOnly, tall, canCan
           type="button"
           onClick={onCancel}
           disabled={!canCancel}
-          className="ml-auto inline-flex min-h-10 cursor-pointer items-center rounded-[10px] px-2.5 text-[13.5px] font-bold text-error hover:bg-error/8 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
+          className="ml-auto inline-flex min-h-10 cursor-pointer items-center rounded-lg px-2.5 text-[13.5px] font-bold text-error hover:bg-error/8 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
         >
           풀이 취소
         </button>

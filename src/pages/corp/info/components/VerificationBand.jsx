@@ -3,10 +3,10 @@ import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 
 // 인증 상태마다 보여 줄 색, 아이콘, 문구
 const BANDS = {
-  NOT_REQUESTED: { tone: 'yellow', icon: CircleAlert, text: '필수 항목을 저장하면 인증이 신청됩니다' },
-  PENDING: { tone: 'yellow', icon: Clock, text: '심사 중입니다. 승인 후 출제할 수 있습니다' },
-  APPROVED: { tone: 'green', icon: CircleCheck, text: '인증된 기업입니다' },
-  REJECTED: { tone: 'error', icon: CircleX, text: '반려되었습니다. 수정하여 다시 저장해 주세요' },
+  NOT_REQUESTED: { tone: 'yellow', icon: CircleAlert, text: '필수 항목을 저장하면 인증이 신청돼요' },
+  PENDING: { tone: 'yellow', icon: Clock, text: '심사 중이에요. 승인 후 출제할 수 있어요' },
+  APPROVED: { tone: 'green', icon: CircleCheck, text: '인증된 기업이에요' },
+  REJECTED: { tone: 'error', icon: CircleX, text: '반려됐어요. 수정해서 다시 저장해 주세요' },
 }
 
 // 화면 위에 인증 상태를 알리는 띠

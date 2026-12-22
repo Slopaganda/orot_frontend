@@ -10,7 +10,7 @@ const ERROR_MESSAGES = {
   SUBMISSION_NOT_FOUND: '답안을 찾을 수 없어요.',
 }
 
-// 연락처 요청 확인 창. 성공하면 닫히고, 실패하면 창 안에 이유를 보여 준다
+// 이메일 요청 확인 창. 성공하면 닫히고, 실패하면 창 안에 이유를 보여 준다
 export default function ContactRequestDialog({ problemId, submissionId, anonymousNo, onClose }) {
   const request = useRequestContact()
 
@@ -18,7 +18,7 @@ export default function ContactRequestDialog({ problemId, submissionId, anonymou
     <ConfirmDialog
       id="contact-request-dialog"
       title={`${anonymousNo}에게 이메일을 요청할까요?`}
-      description="요청하면 바로 이메일을 볼 수 있어요. 이메일 제공 동의를 철회한 참여자의 이메일은 볼 수 없어요."
+      description={'요청하면 바로 이메일을 볼 수 있어요.\n이메일 제공 동의를 철회한 참여자의 이메일은 볼 수 없어요.'}
       dismissible={!request.isPending}
       onCancel={onClose}
     >

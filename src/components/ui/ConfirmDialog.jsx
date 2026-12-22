@@ -13,8 +13,6 @@ export default function ConfirmDialog({ id = 'confirm-dialog', title, descriptio
       // Esc를 누르면 닫는다. 닫으면 안 되는 상태면 닫지 않는다
       onCancel={(e) => !dismissible && e.preventDefault()}
       // 창이 닫힌 뒤에 실행된다
-      // - 닫아도 되면: 부모에게 알린다
-      // - 닫으면 안 되면: 창을 다시 연다
       onClose={(e) => {
         if (e.currentTarget.open) return
         if (dismissible) onCancel()

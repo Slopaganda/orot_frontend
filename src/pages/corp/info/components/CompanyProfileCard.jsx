@@ -16,10 +16,9 @@ const MAX_IMAGE_SIZE = 10 * 1024 * 1024
 
 // 되돌리기 버튼과 올리기 버튼이 같이 쓰는 모양
 const ICON_BUTTON =
-  'flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-label disabled:opacity-40'
+  'flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface text-label disabled:opacity-40'
 
 // 왼쪽의 기업 카드. 대표 이미지, 기업명, 사업자등록번호를 보여 준다
-// - company: 내 기업 정보 응답. 여기서는 companyName, businessNumber, imageUrl, verificationStatus를 쓴다
 export default function CompanyProfileCard({ company }) {
   const { companyName, businessNumber, imageUrl, verificationStatus } = company
 
@@ -91,7 +90,7 @@ export default function CompanyProfileCard({ company }) {
     fileError || (failed && errorMessage(failed, '대표 이미지를 바꾸지 못했어요. 잠시 후 다시 시도해 주세요.'))
 
   return (
-    <aside className="grid grid-cols-[92px_minmax(0,1fr)] gap-x-3.5 overflow-hidden rounded-[22px] bg-surface px-3.5 pt-3.5 shadow-sm ring-1 ring-ink/5 md:grid-cols-[132px_minmax(0,1fr)] md:gap-x-5 md:px-4.5 md:pt-4.5 lg:sticky lg:top-28 lg:block lg:px-0 lg:pt-0 lg:text-center">
+    <aside className="grid grid-cols-[92px_minmax(0,1fr)] gap-x-3.5 overflow-hidden rounded-3xl border border-gray-line bg-surface px-3.5 pt-3.5 md:grid-cols-[132px_minmax(0,1fr)] md:gap-x-5 md:px-4.5 md:pt-4.5 lg:sticky lg:top-28 lg:block lg:px-0 lg:pt-0 lg:text-center">
       {/* 대표 이미지. 없으면 건물 아이콘을 보여 준다 */}
       <div className="row-span-2 flex aspect-16/10 items-center justify-center self-center overflow-hidden rounded-xl bg-canvas text-muted lg:mx-5 lg:mt-5 lg:rounded-2xl">
         {imageUrl ? (

@@ -1,4 +1,5 @@
 import { Users } from 'lucide-react'
+import Badge from '../../../../components/ui/Badge.jsx'
 import JoinStatus from '../../../../components/ui/JoinStatus.jsx'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 import { toFullDateText } from '../../../../utils/date.js'
@@ -54,11 +55,9 @@ export default function ProblemStatusPanel({ problem, countdown }) {
             <dt className="font-medium text-muted">제한 시간</dt>
             <dd>
               {/* 제한 시간이 있으면 비공개 문제다 */}
-              <span
-                className={`inline-flex rounded-lg px-2.5 py-1 text-[12.5px] font-extrabold ${timeLimitMinutes != null ? 'bg-point-light text-point' : 'bg-canvas text-label'}`}
-              >
+              <Badge tone={timeLimitMinutes != null ? 'point' : 'neutral'}>
                 {timeLimitMinutes != null ? `참여 후 ${timeLimitMinutes}분` : '없음'}
-              </span>
+              </Badge>
             </dd>
           </div>
           <div className="flex items-center justify-between border-t border-line pt-3">

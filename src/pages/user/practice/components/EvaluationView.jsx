@@ -1,13 +1,14 @@
 import { Check, X } from 'lucide-react'
+import Badge from '../../../../components/ui/Badge.jsx'
 import { CRITERIA_TYPE_LABEL, VERDICT_LABEL } from '../../../../constants/practice.js'
 import { formatDateTime, sumMaxScore } from '../utils/practiceFormat.js'
 import StatusPill from './StatusPill.jsx'
 
 // 판정 알약 색
 const VERDICT_TONES = {
-  MET: 'bg-success/10 text-success',
-  PARTIAL: 'bg-notice text-notice-ink',
-  NONE: 'bg-line/70 text-muted',
+  MET: 'success',
+  PARTIAL: 'notice',
+  NONE: 'neutral',
 }
 
 // 채점이 끝난(DONE) 평가 결과. 총점과 통과 여부, 한 줄 평, 항목별 점수와 이유를 보여 준다
@@ -67,9 +68,9 @@ function ScoreItem({ item, index }) {
         </div>
         <div className="flex flex-none items-center gap-2">
           {item.verdict && (
-            <span className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${VERDICT_TONES[item.verdict] ?? VERDICT_TONES.NONE}`}>
+            <Badge tone={VERDICT_TONES[item.verdict] ?? VERDICT_TONES.NONE}>
               {VERDICT_LABEL[item.verdict] ?? item.verdict}
-            </span>
+            </Badge>
           )}
           <span className="text-[14px] font-extrabold">
             {item.score ?? 0}

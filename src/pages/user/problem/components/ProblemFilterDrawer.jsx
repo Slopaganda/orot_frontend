@@ -23,7 +23,7 @@ export default function ProblemFilterDrawer({ onClose, children }) {
             type="button"
             onClick={onClose}
             aria-label="닫기"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[10px] bg-canvas text-label"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-canvas text-label"
           >
             <X size={18} aria-hidden="true" />
           </button>

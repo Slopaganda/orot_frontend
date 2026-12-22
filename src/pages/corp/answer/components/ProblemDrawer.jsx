@@ -26,7 +26,7 @@ export default function ProblemDrawer({ problem, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="닫기"
-            className="flex size-9 cursor-pointer items-center justify-center rounded-[10px] bg-canvas text-label"
+            className="flex size-9 cursor-pointer items-center justify-center rounded-lg bg-canvas text-label"
           >
             <X aria-hidden="true" size={18} />
           </button>

@@ -33,7 +33,7 @@ export default function SolutionRow({ to, title, companyName, meta, fieldNames =
         <div className="text-[14px] font-extrabold break-keep tabular-nums">{children}</div>
 
         {/* 이동 버튼 모양. 줄이 링크라서 버튼을 쓰지 않는다 */}
-        <span className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-[10px] border border-line bg-surface px-4 text-[13px] font-extrabold whitespace-nowrap group-hover:text-blue-ink lg:justify-self-end">
+        <span className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-lg border border-line bg-surface px-4 text-[13px] font-extrabold whitespace-nowrap group-hover:text-blue-ink lg:justify-self-end">
           {actionText}
           <ArrowRight aria-hidden="true" size={15} />
         </span>

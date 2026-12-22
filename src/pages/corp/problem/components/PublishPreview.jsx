@@ -1,4 +1,5 @@
 import { ImageIcon, Lock } from 'lucide-react'
+import Badge from '../../../../components/ui/Badge.jsx'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
 
 // 3단계 ③: 참여자의 문제 목록에서 어떻게 보이는지 미리 보여 준다
@@ -15,10 +16,10 @@ export default function PublishPreview({ form }) {
         <div className="relative flex aspect-[16/7.7] items-center justify-center bg-line text-muted">
           <ImageIcon size={40} strokeWidth={1.5} aria-hidden="true" />
           {visibility === 'private' && (
-            <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-surface px-2.5 py-1 text-xs font-bold">
+            <Badge tone="plain" className="absolute top-3 right-3">
               <Lock size={12} aria-hidden="true" />
               비공개
-            </span>
+            </Badge>
           )}
           {fieldNames.length > 0 && (
             <div className="absolute right-3 bottom-3 left-3 flex flex-wrap gap-1.5">
@@ -35,7 +36,10 @@ export default function PublishPreview({ form }) {
           <h3 className="mt-1 line-clamp-2 text-sm font-extrabold">{title}</h3>
           <ul className="mt-3 flex gap-1.5 overflow-hidden py-px">
             {tags.slice(0, 3).map((tag) => (
-              <li key={tag} className="shrink-0 rounded-full bg-canvas px-2.75 py-1 text-xs font-bold text-label ring-1 ring-line">
+              <li
+                key={tag}
+                className="shrink-0 rounded-lg border border-line bg-canvas px-2.75 py-1 text-xs font-bold text-label"
+              >
                 #{tag}
               </li>
             ))}

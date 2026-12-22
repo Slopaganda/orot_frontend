@@ -46,9 +46,16 @@ export default function UserMainPage() {
             <Link to={primary.to} className={`${BUTTON} border-ink bg-ink text-surface`}>
               {primary.label}
             </Link>
-            <Link to={secondary.to} className={`${BUTTON} border-ink/20`}>
-              {secondary.label}
-            </Link>
+            {/* to가 없으면 이동하지 않는 버튼으로 그린다 */}
+            {secondary.to ? (
+              <Link to={secondary.to} className={`${BUTTON} border-ink/20`}>
+                {secondary.label}
+              </Link>
+            ) : (
+              <button type="button" className={`${BUTTON} cursor-pointer border-ink/20`}>
+                {secondary.label}
+              </button>
+            )}
           </div>
         </div>
       </section>

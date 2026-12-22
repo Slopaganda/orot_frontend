@@ -1,14 +1,11 @@
 import { Clock, Target } from 'lucide-react'
+import Badge from '../../../../components/ui/Badge.jsx'
 import { CRITERIA_TYPE_LABEL, DIFFICULTY_LABEL } from '../../../../constants/practice.js'
 import { sumMaxScore } from '../utils/practiceFormat.js'
 
 // 분야·난이도 같은 짧은 표시
 export function MetaTag({ children }) {
-  return (
-    <span className="inline-flex items-center gap-1 rounded-md bg-line/60 px-[9px] py-[3px] text-xs font-semibold text-label">
-      {children}
-    </span>
-  )
+  return <Badge tone="neutral">{children}</Badge>
 }
 
 // 연습 문제 본문. 제목, 분야·난이도·예상 시간·통과 점수, 문제 상황, 요구사항, 평가 기준을 보여 준다
@@ -55,7 +52,9 @@ export default function ProblemView({ problem, headingLevel = 1 }) {
                 <span className="mt-0.5 text-[13px] font-extrabold text-muted">{index + 1}</span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[14px] leading-6">{criteria.item}</p>
-                  <p className="mt-0.5 text-xs text-muted">{CRITERIA_TYPE_LABEL[criteria.itemType] ?? criteria.itemType}</p>
+                  <p className="mt-0.5 text-xs text-muted">
+                    {CRITERIA_TYPE_LABEL[criteria.itemType] ?? criteria.itemType}
+                  </p>
                 </div>
                 <span className="flex-none text-[13px] font-bold text-label">{criteria.maxScore}점</span>
               </li>

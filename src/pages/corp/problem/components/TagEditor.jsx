@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Search, X } from 'lucide-react'
+import Badge from '../../../../components/ui/Badge.jsx'
 import Button from '../../../../components/ui/Button.jsx'
 
 // 태그 제한(서버와 같다): 개수, 글자 수
@@ -30,9 +31,9 @@ export default function TagEditor({ value, onChange, disabled }) {
         <label htmlFor="problem-tag" className="text-sm font-extrabold">
           기술 태그
         </label>
-        <span className="rounded-full bg-blue-bg px-2.5 py-1 text-xs font-bold text-blue-ink">
+        <Badge tone="blue">
           {value.length} / {TAG_MAX}
-        </span>
+        </Badge>
       </div>
 
       {/* 입력칸: Enter나 [+ 추가]로 넣는다 */}

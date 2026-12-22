@@ -1,8 +1,8 @@
 // 알약 색 목록. 색을 늘리려면 한 줄 추가한다
 const TONES = {
-  green: 'bg-green-bg text-green-ink',
-  gray: 'bg-gray-bg text-gray-ink',
-  orange: 'bg-orange-bg text-orange-ink',
+  green: 'border-green-line bg-green-bg text-green-ink',
+  gray: 'border-gray-line bg-gray-bg text-gray-ink',
+  orange: 'border-orange-line bg-orange-bg text-orange-ink',
 }
 
 // 항목 이름 줄. id는 연결할 입력칸의 id(없으면 생략), title은 이름, text는 알약 문구, tone은 알약 색
@@ -11,14 +11,16 @@ export default function FieldLabel({ id, title, text, tone = 'gray' }) {
     <div className="mb-2.5 flex items-center gap-2">
       {/* 이름. 누르면 id가 같은 입력칸에 커서가 간다 */}
       {id ? (
-        <label htmlFor={id} className="text-base font-bold">{title}</label>
+        <label htmlFor={id} className="text-base font-bold">
+          {title}
+        </label>
       ) : (
         <p className="text-base font-bold">{title}</p>
       )}
 
       {/* 알약. text가 있을 때만 그린다 */}
       {text && (
-        <span className={`rounded-full px-[9px] py-[3px] text-[11.5px] font-extrabold ${TONES[tone]}`}>{text}</span>
+        <span className={`rounded-lg border px-2 py-0.5 text-[11.5px] font-extrabold ${TONES[tone]}`}>{text}</span>
       )}
     </div>
   )

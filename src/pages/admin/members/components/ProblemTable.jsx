@@ -56,7 +56,7 @@ export default function ProblemTable({ keyword, state }) {
             </thead>
             <tbody>
               {problems.map((problem) => {
-                const { label, style } = PROBLEM_STATUS[problem.status]
+                const { label, tone } = PROBLEM_STATUS[problem.status]
                 const isHidden = problem.status === 'HIDDEN'
                 const action = isHidden ? '숨김 해제' : '숨김'
 
@@ -66,7 +66,7 @@ export default function ProblemTable({ keyword, state }) {
                     <td className="min-w-48 px-3 py-3 whitespace-normal">{problem.title}</td>
                     <td className="px-3 py-3">{problem.companyName}</td>
                     <td className="px-3 py-3">
-                      <Badge className={style}>{label}</Badge>
+                      <Badge tone={tone}>{label}</Badge>
                     </td>
                     <td className="px-3 py-3 tabular-nums">{problem.deadlineAt.slice(5, 10)}</td>
                     <td className="h-15 px-3 py-3 text-right">

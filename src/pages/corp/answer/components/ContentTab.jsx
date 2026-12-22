@@ -1,8 +1,12 @@
+import { getEvidences } from '../utils/getEvidences.js'
 import { splitByQuotes } from '../utils/splitByQuotes.js'
 
 // 전체 답안 탭. AI가 근거로 인용한 문장은 초록 배경으로 칠한다
 export default function ContentTab({ content, evaluation }) {
-  const quotes = [evaluation?.required?.quote, evaluation?.disqualifying?.quote]
+  // 필수 기준의 조건별 근거와 탈락 기준의 근거를 모두 칠한다
+  const quotes = [...getEvidences(evaluation?.required), ...getEvidences(evaluation?.disqualifying)].map(
+    ({ quote }) => quote,
+  )
   const parts = splitByQuotes(content ?? '', quotes)
 
   return (

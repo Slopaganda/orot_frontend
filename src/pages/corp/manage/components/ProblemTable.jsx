@@ -95,7 +95,7 @@ function ProblemRow({ problem, isDraft, columns }) {
         </span>
       )}
 
-      <span className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-[10px] border border-gray-line bg-surface px-4 text-[13px] font-extrabold whitespace-nowrap group-hover:text-corp-navy-hover lg:justify-self-start">
+      <span className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-lg border border-gray-line bg-surface px-4 text-[13px] font-extrabold whitespace-nowrap group-hover:text-corp-navy-hover lg:justify-self-start">
         {isDraft ? '이어 쓰기' : '문제 상세'}
         <ArrowRight aria-hidden="true" size={15} />
       </span>

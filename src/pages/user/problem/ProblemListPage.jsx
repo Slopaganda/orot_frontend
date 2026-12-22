@@ -1,5 +1,6 @@
 import { SlidersHorizontal } from 'lucide-react'
 import { useState } from 'react'
+import Badge from '../../../components/ui/Badge.jsx'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
 import Pagination from '../../../components/ui/Pagination.jsx'
@@ -70,9 +71,7 @@ export default function ProblemListPage() {
             <SlidersHorizontal size={18} aria-hidden="true" />
             필터
             {activeCount > 0 && (
-              <em className="rounded-full bg-point-light px-2 py-0.5 text-[12.5px] font-extrabold text-point not-italic ring-1 ring-point-line">
-                {activeCount}
-              </em>
+              <Badge tone="point">{activeCount}</Badge>
             )}
           </button>
           <ProblemSortTabs value={sort} onChange={changeSort} />

@@ -51,7 +51,7 @@ export default function MyPageSidebar({ currentTab }) {
         <button
           type="button"
           onClick={() => setWithdrawOpen(true)}
-          className="flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[10px] px-3.5 text-[13.5px] font-bold text-muted outline-ink hover:bg-canvas hover:text-ink focus-visible:outline-2"
+          className="flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 text-[13.5px] font-bold text-muted outline-ink hover:bg-canvas hover:text-ink focus-visible:outline-2"
         >
           <LogOut aria-hidden="true" size={15} />
           회원 탈퇴
