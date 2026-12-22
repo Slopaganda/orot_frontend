@@ -4,8 +4,9 @@
 
 // 화면 맨 바깥에 style로 넣으면 안쪽에서 bg-(--paper)처럼 쓴다
 // - paper: 카드와 버튼 바탕, sand: 카드 안의 선과 막대 바탕, sand-light: 버튼에 마우스를 올렸을 때
-// - text: 기본 글씨, text-soft: 보조 글씨, gold: 칭호, leaf: 레벨 막대, focus: 키보드로 골랐을 때 테두리
-// - shadow: 떠 있는 판의 그림자
+// - text: 기본 글씨, text-soft: 보조 글씨, gold: 칭호, leaf: 레벨 막대와 받은 포인트, focus: 키보드로 골랐을 때 테두리
+// - card: 상점 아이템 칸 바탕, card-text: 아이템 설명, warn: 빈칸이 없다는 안내
+// - disabled, disabled-text: 누를 수 없는 버튼, shadow: 떠 있는 판의 그림자
 export const VILLAGE_COLORS = {
   '--paper': '#FFFDF8',
   '--sand': '#E6DFD0',
@@ -15,6 +16,11 @@ export const VILLAGE_COLORS = {
   '--gold': '#FFC928',
   '--leaf': '#1F7A4A',
   '--focus': '#2F5597',
+  '--card': '#F3EEE3',
+  '--card-text': '#55606B',
+  '--warn': '#9A3412',
+  '--disabled': '#E2DCCF',
+  '--disabled-text': '#5D5A52',
   '--shadow': 'rgba(70, 50, 20, 0.28)',
 }
 
@@ -50,3 +56,6 @@ export const FLOWER_COLORS = [
   ['#F49AB4', '#FFE08A'],
 ]
 export const STEM_COLOR = '#7FA650'
+
+// 아이템을 놓을 수 있는 칸에 까는 노란 판
+export const MARK_COLOR = '#FFD84D'

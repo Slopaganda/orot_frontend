@@ -1,14 +1,18 @@
 import { lazy, Suspense, useState } from 'react'
-import { LogOut } from 'lucide-react'
+import { LogOut, ShoppingBag } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PATH } from '../../../constants/paths.js'
 import { useMyVillage } from '../../../hooks/useVillage.js'
 import EmptyVillageGuide from './components/EmptyVillageGuide.jsx'
+import PointHistoryPanel from './components/PointHistoryPanel.jsx'
+import PlaceBar from './components/PlaceBar.jsx'
+import ShopPanel from './components/ShopPanel.jsx'
 import SceneBoundary from './components/SceneBoundary.jsx'
 import VillageStatusCard from './components/VillageStatusCard.jsx'
+import usePlacing from './hooks/usePlacing.js'
 import { getDaylight } from './utils/daylight.js'
 import { VILLAGE_BACKDROP, VILLAGE_COLORS, VILLAGE_NIGHT_BACKDROP, VILLAGE_NIGHT_TEXT } from './utils/colors.js'
-import { DARK_BUTTON, ICON_BUTTON, PANEL } from './utils/villageStyle.js'
+import { DARK_BUTTON, ICON_BUTTON, LIGHT_BUTTON, PANEL } from './utils/villageStyle.js'
 
 // 3D 라이브러리가 커서 마을에 들어올 때만 내려받는다
 const VillageScene = lazy(() => import('./components/VillageScene.jsx'))
@@ -20,6 +24,16 @@ export default function VillagePage() {
 
   // 들어왔을 때 밤인지. 3D를 불러오는 동안의 배경을 3D 하늘과 맞춘다
   const [isNight] = useState(() => getDaylight(new Date()).night > 0.66)
+
+  // 상점이 열려 있는지와 열어 둔 탭
+  const [isShopOpen, setIsShopOpen] = useState(false)
+  const [shopTab, setShopTab] = useState('BUILDING')
+
+  // 포인트 내역이 열려 있는지
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false)
+
+  // 상점에서 고른 아이템을 놓을 칸 고르기
+  const { placing, bar, picking, isFull, start, pick } = usePlacing(village, refetch, () => setIsShopOpen(true))
 
   return (
     <main
@@ -52,6 +66,8 @@ export default function VillagePage() {
               level={village.level}
               items={village.items}
               fields={village.fields}
+              picking={picking}
+              onPickCell={pick}
             />
           </Suspense>
         </SceneBoundary>
@@ -61,10 +77,52 @@ export default function VillagePage() {
       {village?.totalPoint === 0 && <EmptyVillageGuide />}
 
       {/* 왼쪽 위: 내 상태. 누르면 펼쳐진다 */}
-      {village && <VillageStatusCard village={village} />}
+      {village && (
+        <VillageStatusCard
+          village={village}
+          onHistoryOpen={() => {
+            setIsShopOpen(false)
+            setIsHistoryOpen(true)
+          }}
+        />
+      )}
 
-      {/* 오른쪽 위: 나가기. 글자 없이 그림만 보여 준다 */}
+      {/* 아래 가운데: 상점 열기. 상점이나 칸 고르기가 떠 있으면 감춘다 */}
+      {village && !isShopOpen && !isHistoryOpen && !placing && (
+        <div
+          className={`absolute bottom-[max(24px,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 rounded-full p-1.25 ${PANEL}`}
+        >
+          <button type="button" aria-expanded={false} onClick={() => setIsShopOpen(true)} className={LIGHT_BUTTON}>
+            <ShoppingBag aria-hidden="true" size={20} />
+            상점
+          </button>
+        </div>
+      )}
+
+      {/* 포인트 상점. 짓기를 누르면 닫고 칸을 고르러 간다 */}
+      {village && isShopOpen && (
+        <ShopPanel
+          tab={shopTab}
+          onTabChange={setShopTab}
+          balance={village.balance}
+          isFull={isFull}
+          onBuy={(item) => {
+            setIsShopOpen(false)
+            start(item)
+          }}
+          onClose={() => setIsShopOpen(false)}
+        />
+      )}
+
+      {/* 포인트 내역 */}
+      {isHistoryOpen && <PointHistoryPanel onClose={() => setIsHistoryOpen(false)} />}
+
+      {/* 칸 고르기와 짓기 안내 */}
+      {bar && <PlaceBar {...bar} />}
+
+      {/* 오른쪽 위: 나가기. 글자 없이 그림만 보여 준다. 상점이나 포인트 내역이 같은 자리에 열리면 감춘다 */}
       <div
+        hidden={isShopOpen || isHistoryOpen}
         className={`absolute top-5 right-4 rounded-full p-1.25 md:top-[clamp(20px,4vh,44px)] md:right-[4vw] ${PANEL}`}
       >
         <Link to={PATH.HOME} aria-label="마을에서 나가기" title="나가기" className={ICON_BUTTON}>

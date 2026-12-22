@@ -1,5 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
-import { getMyVillage } from '../api/villageAPI.js'
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { buyVillageItem, getMyVillage, getPointHistory, getShopItems } from '../api/villageAPI.js'
+
+// 포인트 내역 한 쪽에 불러오는 개수
+const HISTORY_SIZE = 20
 
 // 내 마을 불러오기. useMyVillage()로 부른다
 export function useMyVillage() {
@@ -7,5 +10,40 @@ export function useMyVillage() {
     queryKey: ['my-village'],
     queryFn: getMyVillage,
     retry: 1,
+  })
+}
+
+// 상점의 탭과 아이템 불러오기. 상점을 열 때만 부르도록 enabled로 정한다
+export function useShopItems(enabled) {
+  return useQuery({
+    queryKey: ['shop-items'],
+    queryFn: getShopItems,
+    enabled,
+    // 아이템 목록은 거의 바뀌지 않아서 한 번 불러오면 계속 쓴다
+    staleTime: Infinity,
+  })
+}
+
+// 아이템 사기. mutate({ version, itemId, x, y })로 부른다
+export function useBuyVillageItem() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: buyVillageItem,
+    // 서버가 바뀐 마을을 돌려줘서 다시 조회하지 않고 바로 넣는다. 포인트 내역은 다시 불러오게 한다
+    onSuccess: (village) => {
+      queryClient.setQueryData(['my-village'], village)
+      void queryClient.invalidateQueries({ queryKey: ['point-history'] })
+    },
+  })
+}
+
+// 포인트 내역 불러오기. 더 보기를 누르면 fetchNextPage()로 다음 쪽을 붙인다
+export function usePointHistory(enabled) {
+  return useInfiniteQuery({
+    queryKey: ['point-history'],
+    queryFn: ({ pageParam }) => getPointHistory({ page: pageParam, size: HISTORY_SIZE }),
+    initialPageParam: 0,
+    getNextPageParam: ({ page, totalPages }) => (page + 1 < totalPages ? page + 1 : undefined),
+    enabled,
   })
 }

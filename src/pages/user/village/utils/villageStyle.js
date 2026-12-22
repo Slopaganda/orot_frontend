@@ -14,3 +14,6 @@ const BUTTON =
 // 그림만 있는 버튼과 글자가 있는 진한 버튼
 export const ICON_BUTTON = `${BUTTON} w-11 hover:bg-(--sand-light)`
 export const DARK_BUTTON = `${BUTTON} bg-(--text) px-4.5 text-(--paper)`
+
+// 밝은 바탕의 버튼. 진한 버튼 옆에 둔다
+export const LIGHT_BUTTON = `${BUTTON} bg-(--sand-light) px-4.5 hover:bg-(--sand)`

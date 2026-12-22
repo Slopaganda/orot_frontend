@@ -11,6 +11,7 @@ import {
 import EvaluationView from './components/EvaluationView.jsx'
 import PracticeLayout from './components/PracticeLayout.jsx'
 import ProblemView from './components/ProblemView.jsx'
+import RewardNotice from './components/RewardNotice.jsx'
 import { ErrorView, LoadingView } from './components/StatusView.jsx'
 import { formatDateTime, getErrorMessage } from './utils/practiceFormat.js'
 import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './utils/practiceStyle.js'
@@ -120,7 +121,15 @@ function EvaluationSection({ practiceSubmissionId, evaluation, query }) {
   const regrade = useRegradePracticeSubmission(practiceSubmissionId)
   const status = evaluation?.status
 
-  if (status === SUBMISSION_STATUS.DONE) return <EvaluationView evaluation={evaluation} />
+  // 처음 통과했으면 받은 포인트와 레벨업을 결과 아래에 같이 알린다
+  if (status === SUBMISSION_STATUS.DONE) {
+    return (
+      <>
+        <EvaluationView evaluation={evaluation} />
+        {evaluation.reward && <RewardNotice reward={evaluation.reward} />}
+      </>
+    )
+  }
 
   if (status === SUBMISSION_STATUS.FAILED) {
     return (
