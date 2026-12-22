@@ -4,6 +4,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { ABOVE_COLOR, BELOW_COLOR, SKY_COLOR, SUN_COLOR } from '../colors.js'
 import { createGrass } from './grass.js'
 import { CELL, createGround } from './ground.js'
+import { createItems, createRoadFinder } from './items.js'
+import { createTown } from './town.js'
+import { createWaterMaterial } from './water.js'
 
 // 처음에 마을을 바라보는 방향(좌우)과 높이(위아래). 단위는 라디안이다
 const VIEW_TURN = 0.74
@@ -12,7 +15,8 @@ const VIEW_TILT = 0.5
 // 만지지 않을 때 그리는 간격(ms). 1초에 30번만 그려 발열과 배터리를 아낀다
 const IDLE_INTERVAL = 30
 
-// 마을 3D 화면을 만들어 container 안에 넣는다. 화면을 나갈 때 돌려받은 함수를 부르면 모두 정리한다
+// 마을 3D 화면을 만들어 container 안에 넣는다
+// 돌려받은 setItems로 아이템을 놓고, 화면을 나갈 때 dispose로 모두 정리한다
 // - container: 3D 화면이 들어갈 요소
 // - landSize: 내 땅 한 변의 칸 수 (5, 7, 10, 14)
 export function createVillageScene(container, landSize) {
@@ -24,6 +28,11 @@ export function createVillageScene(container, landSize) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
   renderer.toneMapping = THREE.NeutralToneMapping
+
+  // 그림자. 아이템이 바뀔 때만 다시 그려 느려지지 않게 한다
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.shadowMap.autoUpdate = false
   container.append(renderer.domElement)
 
   // 하늘과 안개
@@ -34,6 +43,15 @@ export function createVillageScene(container, landSize) {
   // 빛. 햇빛, 하늘에서 내려오는 빛, 주변에서 반사되는 빛
   const sun = new THREE.DirectionalLight(SUN_COLOR, 3.1)
   sun.position.set(0, 21, 15)
+  sun.castShadow = true
+  sun.shadow.mapSize.setScalar(isSmall ? 2048 : 4096)
+  sun.shadow.radius = 5
+  sun.shadow.bias = -0.0003
+  sun.shadow.normalBias = 0.035
+
+  // 그림자를 그리는 범위. 내 땅과 가까운 이웃집까지 들어오게 넉넉히 잡는다
+  const reach = half + 18
+  Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: -60, far: 110 })
   scene.add(sun, new THREE.HemisphereLight(ABOVE_COLOR, BELOW_COLOR, 0.95))
   const pmrem = new THREE.PMREMGenerator(renderer)
   // 빛을 계산할 때만 쓰는 방 모양이라 다 만든 뒤 바로 정리한다
@@ -44,9 +62,20 @@ export function createVillageScene(container, landSize) {
   scene.environment = environment.texture
   scene.environmentIntensity = 0.42
 
-  // 땅과 풀
+  scene.add(createGround(landSize))
+
+  // 흐른 시간(초). 풀과 물결을 움직일 때 쓴다
   const time = { value: 0 }
-  scene.add(createGround(landSize), createGrass(landSize, time, isSmall))
+  const waterMaterial = createWaterMaterial(time)
+
+  // 땅 위에 놓인 것, 거기 심은 풀, 이웃 동네. setItems가 채운다
+  let itemGroup = new THREE.Group()
+  let grass = new THREE.Group()
+  let town = new THREE.Group()
+
+  // 한 번 불러온 모델과 스스로 움직이는 부품
+  const models = new Map()
+  let movers = []
 
   // 카메라. 끌면 돌아가고, 휠이나 두 손가락으로 확대한다
   const camera = new THREE.PerspectiveCamera(24, 1, 1, 520)
@@ -75,7 +104,7 @@ export function createVillageScene(container, landSize) {
     camera.updateProjectionMatrix()
 
     const zoom = camera.position.distanceTo(controls.target) / fitDistance
-    fitDistance = getFitDistance(half, camera.aspect, camera.fov)
+    fitDistance = getFitDistance(half, itemGroup.children, camera.aspect, camera.fov)
     controls.minDistance = fitDistance * 0.35
     controls.maxDistance = fitDistance * 1.5
     camera.position
@@ -107,12 +136,50 @@ export function createVillageScene(container, landSize) {
     renderer.domElement.addEventListener(name, touch, { passive: true })
   }
 
+  // 아이템을 땅에 놓는다. 모델을 다 불러온 뒤에 전에 놓은 것과 바꾼다
+  // - items: 서버에서 받은 아이템 목록, level: 내 레벨
+  let lastRequest = 0
+  const setItems = async (items, level) => {
+    const request = ++lastRequest
+    const isRoad = createRoadFinder(items, landSize)
+    const [nextGroup, nextTown] = await Promise.all([
+      createItems(items, landSize, level, isRoad, models),
+      createTown(landSize, isRoad, isSmall, models),
+    ])
+
+    // 불러오는 동안 아이템이 또 바뀌었거나 화면을 나갔으면 그만둔다
+    if (request !== lastRequest) return
+
+    scene.remove(itemGroup, grass, town)
+    disposeAll(grass)
+    town.children.forEach((mesh) => mesh.dispose())
+    itemGroup = nextGroup
+    town = nextTown
+    grass = createGrass(landSize, time, isSmall, items)
+    scene.add(itemGroup, grass, town)
+
+    movers = []
+    itemGroup.traverse((object) => {
+      if (MOVES.some((name) => name in object.userData)) movers.push(object)
+
+      // 그림자는 늘 다시 그리지 않아서, 헤엄치는 오리에게는 넣지 않는다
+      if ('swim' in object.userData) object.traverse((part) => (part.castShadow = false))
+      if (object.material?.name === 'water') object.material = waterMaterial
+    })
+    renderer.shadowMap.needsUpdate = true
+    resize()
+  }
+
   // 화면을 계속 다시 그린다
   let drawnAt = 0
   renderer.setAnimationLoop((now) => {
     if (now - touchedAt > 1200 && now - drawnAt < IDLE_INTERVAL) return
+    const seconds = Math.min(0.05, (now - drawnAt) / 1000)
     drawnAt = now
-    if (!isStill) time.value = now / 1000
+    if (!isStill) {
+      time.value = now / 1000
+      movers.forEach((object) => move(object, time.value, seconds))
+    }
     controls.update()
 
     // 멀리서 볼수록 안개도 멀어진다
@@ -123,24 +190,66 @@ export function createVillageScene(container, landSize) {
   })
 
   // 정리. 그래픽 메모리는 저절로 비워지지 않아 직접 지운다
-  return () => {
+  const dispose = () => {
+    lastRequest++
     renderer.setAnimationLoop(null)
     observer.disconnect()
     controls.dispose()
-    scene.traverse((object) => {
-      object.geometry?.dispose()
-      object.material?.dispose()
-      if (object.isInstancedMesh) object.dispose()
-    })
+    disposeAll(scene)
+    models.forEach((loading) => loading.then((model) => model && disposeAll(model)))
+    waterMaterial.dispose()
+    sun.dispose()
     environment.dispose()
     renderer.dispose()
     renderer.domElement.remove()
   }
+
+  return { setItems, dispose }
+}
+
+// 모델 파일에 적혀 있는 움직임의 이름
+const MOVES = ['spin', 'sway', 'wheel', 'bob', 'swim', 'ripple']
+
+// 스스로 움직이는 부품을 조금 움직인다. 움직임은 모델 파일에 적혀 있다
+// - spin: 옆으로 돈다, sway: 바람에 흔들린다, wheel: 바퀴처럼 돈다, bob: 위아래로 떠 있다
+// - swim: 둥글게 헤엄친다, ripple: 물결 고리가 퍼지며 사라진다
+function move(object, time, seconds) {
+  const { spin, sway, wheel, bob, swim, ripple } = object.userData
+  if (spin) object.rotation.y -= seconds * spin
+  if (sway) object.rotation.z = Math.sin(time * 1.1 + object.id) * 0.014
+  if (bob) object.position.y = Math.sin(time * 0.9) * bob
+  if (swim) {
+    const angle = time * 0.22
+    object.position.set(Math.cos(angle) * swim, 0, Math.sin(angle) * swim)
+    object.rotation.y = 0.62 + Math.sin(angle) * 0.35
+  }
+  if (ripple !== undefined) {
+    const spread = (time * 0.3 + ripple) % 1
+    object.scale.setScalar(0.75 + spread * 0.75)
+    object.material.opacity = (1 - spread) * 0.45
+  }
+  if (!wheel) return
+  object.rotation.z -= seconds * wheel
+
+  // 대관람차의 칸은 바퀴가 돌아도 똑바로 매달려 있다
+  object.children.forEach((child) => {
+    if (child.userData.hang) child.rotation.z = -object.rotation.z
+  })
+}
+
+// 안에 든 모양과 재질을 그래픽 메모리에서 지운다
+function disposeAll(root) {
+  root.traverse((object) => {
+    object.geometry?.dispose()
+    object.material?.dispose()
+    if (object.isInstancedMesh) object.dispose()
+  })
 }
 
 // 내 땅이 화면을 채우는 거리. 양옆과 아래 모서리는 조금 잘려도 된다
-// - half: 내 땅 한 변의 절반, aspect: 화면 가로÷세로, fov: 카메라가 보는 위아래 각도
-function getFitDistance(half, aspect, fov) {
+// - half: 내 땅 한 변의 절반, items: 놓인 아이템. 꼭대기가 잘리지 않게 한다
+// - aspect: 화면 가로÷세로, fov: 카메라가 보는 위아래 각도
+function getFitDistance(half, items, aspect, fov) {
   const camera = new THREE.PerspectiveCamera(fov, aspect, 1, 1000)
 
   // 세로로 긴 화면일수록 양옆을 더 자른다. 다 넣으면 땅이 너무 작아진다
@@ -156,7 +265,11 @@ function getFitDistance(half, aspect, fov) {
         return corner.z < 1 && Math.abs(corner.x) < limitX && corner.y > -1.42 && corner.y < 0.8
       }),
     )
-    if (isInside) return distance
+    const isTopInside = items.every(({ position, userData }) => {
+      const top = new THREE.Vector3(position.x, userData.height, position.z).project(camera)
+      return top.y < 0.97
+    })
+    if (isInside && isTopInside) return distance
   }
   return 500
 }
