@@ -155,7 +155,7 @@ src/
 │       ├── signup/            # 1단계 회사 이메일 인증, 2단계 정보 입력
 │       ├── info/              # 기업 정보, 대표 이미지
 │       ├── problem/           # 문제 출제
-│       └── answer/            # 답안 검토, 이메일 요청
+│       └── answer/            # 답안 검토 목록·상세, 이메일 요청 (통과 답안이 없을 때 `NoPassedNotice`)
 │
 ├── components/                # 여러 페이지가 같이 쓰는 것만
 │   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, Badge, FilterSelect,
@@ -290,7 +290,7 @@ export function useProblems(params) {
 | Refresh Token | `HttpOnly` 쿠키라 프론트 코드로 읽을 수 없다. 브라우저가 알아서 보낸다          |
 | 쿠키 전송     | `axiosInstance`에 `withCredentials: true` (예정)                                |
 | 새로고침      | Access Token이 사라지므로 앱을 켤 때 `POST /api/auth/reissue`로 되찾는다. 끝날 때까지 `RequireRole`이 기다린다(`initialized`) |
-| 로그아웃      | `POST /api/auth/logout` 응답을 받은 뒤 랜딩(`/landing`)으로 이동한다            |
+| 로그아웃      | `POST /api/auth/logout` 응답을 받은 뒤 역할과 상관없이 구직자 메인(`/`)으로 이동한다 |
 
 **재발급에서 꼭 지킬 것 (예정)**
 
@@ -307,7 +307,8 @@ export function useProblems(params) {
 
 | 주소                             | 화면                                         | 접근   | 상태   |
 | -------------------------------- | -------------------------------------------- | ------ | ------ |
-| `/`                              | 랜딩                                         | 누구나 | 있음   |
+| `/`                              | 구직자 메인                                  | 누구나 | 있음   |
+| `/landing`                       | 랜딩 (다른 화면에서 연결하지 않음)           | 누구나 | 있음   |
 | `/corp/problem/new`              | 문제 출제 (새로 만들기)                      | 기업   | 있음   |
 | `/corp/problem/:problemId?step=` | 문제 출제 (`write`, `rubric`, `review`)      | 기업   | 있음   |
 | `/corp/problem`                  | 문제 관리 (상태별 3열: 임시 저장·모집 중·모집 마감) | 기업   | 있음   |
@@ -346,6 +347,7 @@ export function useProblems(params) {
 
 - **색은 토큰으로 쓴다.** `text-[#5F6B78]` 대신 `text-muted`로 쓴다. 토큰에 없는 색이 필요하면 `src/index.css`에 추가하고 `DESIGN.md` 표에도 적는다.
 - 자주 쓰는 토큰: `ink`(글씨·주 버튼), `muted`(보조 글씨), `canvas`(배경), `surface`(카드), `line`(테두리), `rust`(포인트)
+- **알약은 테두리가 있다.** 모서리는 `rounded-lg`이고, 배경·글자·테두리(`-bg`·`-ink`·`-line`)를 한 묶음으로 쓴다. 직접 만들지 말고 `Badge`, `FieldChip`, `JoinStatus`를 쓴다.
 - 한국어 문장은 단어 중간에서 줄이 바뀌지 않게 `break-keep`을 붙인다.
 - 아이콘은 `lucide-react`에서 고른다. SVG를 직접 붙여 넣지 않는다.
 - 화면 문구는 `~해요`로 쓴다. (예: "아직 작성한 문제 상황이 없어요.") **(제안)**
@@ -364,11 +366,12 @@ export function useProblems(params) {
 | `FieldLabel`    | 입력칸 위의 이름 줄               |
 | `EditorFrame`   | 여러 줄 글 입력칸의 틀            |
 | `ConfirmDialog` | 확인 창                           |
-| `Badge`         | 상태 알약 (색은 `className`으로 넘김) |
+| `Badge`         | 상태 알약 (테두리 있음. `tone`: `gray`, `neutral`, `plain`, `point`, `blue`, `violet`, `success`, `error`, `rust`, `notice`, `orange`로 색을 고름) |
 | `FilterSelect`  | 목록 위의 걸러 보기 드롭다운      |
-| `Button`        | 버튼 (`variant`: `primary`, `outline`, `text`, `danger`, `dangerOutline` / `size`: `sm`, `md`, `lg`) |
+| `Input`         | 입력칸 (한 줄. 여러 줄은 `as="textarea"`로 같은 모양을 씀) |
+| `Button`        | 버튼 (`variant`: `primary`, `outline`, `text`, `danger`, `dangerOutline` / `size`: `sm`, `md`, `lg`. 크기별 모서리는 8px, 10px, 12px. 이동하는 버튼은 `as={Link}`로 링크를 버튼 모양으로 그림) |
 | `Pagination`    | 목록 아래 페이지 번호 (3개씩 묶음) |
-| `JoinStatus`    | 접수·모집 상태 알약 (진행 중 파랑·깜빡임, 마감 회색. `tone`: `blue`, `violet`로 색을 직접 고름) |
+| `JoinStatus`    | 접수·모집 상태 알약 (진행 중 파랑·깜빡임, 마감 회색. 테두리 있음. `tone`: `blue`, `violet`로 색을 직접 고름) |
 | `Message`       | 로딩·에러·빈 목록 안내 칸         |
 | `FieldChip`     | 직무 분야 알약 (분야별 색·아이콘) |
 | `NoticeBox`     | 아이콘이 붙은 안내 상자 (`notice`, `success`, `error`) |
@@ -379,7 +382,7 @@ export function useProblems(params) {
 | `WithdrawSection` | 회원 탈퇴 칸. 확인 창에서 비밀번호·사유 입력 (`ui/account/`) |
 | `WithdrawDoneDialog` | 탈퇴 완료 창. 화면이 아니라 `App.jsx`에 하나 둔다. 탈퇴한 계정의 로그인만 정리한다 (`ui/account/`) |
 
-앞으로 만들 것: `ui/`에 `Input`, `Field`, `layout/`에 `AuthSplitLayout`, `AppHeader`, `Footer`. **만들기 전에 팀에 알려** 같은 컴포넌트를 두 번 만들지 않는다.
+앞으로 만들 것: `ui/`에 `Field`, `layout/`에 `AuthSplitLayout`, `AppHeader`, `Footer`. **만들기 전에 팀에 알려** 같은 컴포넌트를 두 번 만들지 않는다.
 
 ### 접근성 기본
 
