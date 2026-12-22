@@ -32,7 +32,12 @@ export default function AnswerPanel({ problemId, answer }) {
   ].filter(Boolean)
 
   return (
-    <section aria-label="선택한 답안" className="min-w-0 rounded-3xl border border-gray-line bg-surface p-5 sm:p-6">
+    // 답안을 바꾸면 맨 위부터 보이도록 key를 준다
+    <section
+      key={answer.submissionId}
+      aria-label="선택한 답안"
+      className="rounded-3xl border border-gray-line bg-surface p-5 sm:p-6 lg:h-full lg:overflow-y-auto"
+    >
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h2 className="text-xl font-extrabold tabular-nums">{answer.anonymousNo}</h2>
         <span className="text-[13px] font-extrabold text-green-ink">AI 1차 평가 통과</span>
@@ -50,7 +55,7 @@ export default function AnswerPanel({ problemId, answer }) {
 
       {submission.isError && tab === 'evaluation' && (
         <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-[13.5px] text-muted">
-          {isNotFound(submission) ? '답안을 찾을 수 없어요.' : '연락처 상태를 불러오지 못했어요.'}
+          {isNotFound(submission) ? '답안을 찾을 수 없어요.' : '이메일 상태를 불러오지 못했어요.'}
           {!isNotFound(submission) && (
             <Button variant="outline" size="sm" onClick={() => submission.refetch()}>
               다시 불러오기
@@ -78,7 +83,14 @@ export default function AnswerPanel({ problemId, answer }) {
         {query.isError && <LoadError query={query} />}
         {data && tab === 'evaluation' && <EvaluationTab evaluation={data} />}
         {data && tab === 'content' && <ContentTab content={data.content} evaluation={evaluation.data} />}
-        {data && tab === 'materials' && <MaterialsTab aiUsage={data.aiUsage} attachments={data.attachments} />}
+        {data && tab === 'materials' && (
+          <MaterialsTab
+            problemId={problemId}
+            submissionId={answer.submissionId}
+            aiUsage={data.aiUsage}
+            attachments={data.attachments}
+          />
+        )}
       </div>
     </section>
   )

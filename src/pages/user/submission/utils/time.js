@@ -21,11 +21,18 @@ export const formatClock = (ms) => clockFormat.format(ms)
 
 const dayFormat = new Intl.DateTimeFormat('ko-KR', { timeZone: KST, month: 'long', day: 'numeric' })
 const weekdayFormat = new Intl.DateTimeFormat('ko-KR', { timeZone: KST, weekday: 'short' })
-const hourFormat = new Intl.DateTimeFormat('ko-KR', { timeZone: KST, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+const hourFormat = new Intl.DateTimeFormat('ko-KR', {
+  timeZone: KST,
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
 export const formatDeadline = (ms) => `${dayFormat.format(ms)} (${weekdayFormat.format(ms)}) ${hourFormat.format(ms)}`
 
 const dateKeyFormat = new Intl.DateTimeFormat('en-CA', { timeZone: KST })
 export function formatDday(deadlineMs, nowMs) {
-  const days = Math.round((Date.parse(dateKeyFormat.format(deadlineMs)) - Date.parse(dateKeyFormat.format(nowMs))) / 86_400_000)
-  return days > 0 ? `D-${days}` : 'D-day'
+  const days = Math.round(
+    (Date.parse(dateKeyFormat.format(deadlineMs)) - Date.parse(dateKeyFormat.format(nowMs))) / 86_400_000,
+  )
+  return days > 0 ? `D-${days}` : 'D-day '
 }

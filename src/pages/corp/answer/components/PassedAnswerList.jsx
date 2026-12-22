@@ -2,16 +2,19 @@ import Badge from '../../../../components/ui/Badge.jsx'
 import { toShortDateText } from '../../../../utils/date.js'
 
 const CONTACT_TAGS = {
-  PROVIDED: { label: '연락처 받음', className: 'bg-green-bg text-green-ink' },
+  PROVIDED: { label: '이메일 받음', className: 'bg-green-bg text-green-ink' },
   DENIED: { label: '비공개', className: 'bg-gray-bg text-gray-ink' },
 }
 
 // 왼쪽의 통과 답안 목록. 참여자는 익명 번호로만 보여 준다
 export default function PassedAnswerList({ answers, selectedId, onSelect }) {
   return (
-    <nav aria-label="통과 답안" className="rounded-3xl border border-gray-line bg-surface p-3">
+    <nav
+      aria-label="통과 답안"
+      className="rounded-3xl border border-gray-line bg-surface p-3 lg:flex lg:min-h-0 lg:flex-col"
+    >
       <h2 className="px-2 pt-1 pb-2 text-sm font-extrabold">통과 답안 {answers.length}</h2>
-      <ul className="flex flex-col gap-1 lg:max-h-[70vh] lg:overflow-y-auto">
+      <ul className="flex flex-col gap-1 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
         {answers.map((answer) => {
           const tag = CONTACT_TAGS[answer.contactStatus]
           return (

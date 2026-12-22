@@ -4,7 +4,7 @@ import { SUBMISSION_STATUS } from '../../../../constants/practice.js'
 const TONES = {
   success: 'bg-success/10 text-success',
   fail: 'bg-rust/10 text-rust',
-  wait: 'bg-duck text-ink',
+  wait: 'bg-point-bg text-point-ink',
   error: 'bg-error/10 text-error',
 }
 

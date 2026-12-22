@@ -3,6 +3,7 @@ import {
   cancelSubmission,
   checkPrivacy,
   deleteAttachment,
+  downloadAttachment,
   getMySubmissions,
   getSubmission,
   getSubmissionDetail,
@@ -13,6 +14,7 @@ import {
   uploadAttachment,
 } from '../api/submissionAPI.js'
 import useAuthStore from '../stores/authStore.js'
+import { saveBlob } from '../utils/download.js'
 import { currentMemberId, memberIdFromToken } from '../utils/practiceDraft.js'
 
 // 풀이 API의 react-query 훅. 첨부를 올리거나 지우면 캐시의 첨부 목록을 바로 고친다
@@ -40,6 +42,7 @@ export function useSubmissionDetail(submissionId) {
   return useQuery({
     queryKey: ['submission-detail', String(submissionId)],
     queryFn: () => getSubmissionDetail(submissionId),
+    enabled: submissionId !== undefined, // 풀이 번호가 없는 마이페이지 목록에서는 부르지 않는다
     retry: retryUnlessNotFound,
     refetchInterval: ({ state }) =>
       state.data?.status === 'EVALUATING' && state.error?.response?.status !== 404 ? EVALUATION_POLL_MS : false,
@@ -125,7 +128,15 @@ export function useCancelSubmission() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: cancelSubmission,
-    onSuccess: (_, submissionId) => queryClient.removeQueries({ queryKey: submissionKey(submissionId) }),
+    onSuccess: async (_, submissionId) => {
+      // 취소 전에 시작한 조회가 늦게 끝나 취소 상태를 덮어쓰지 않게 한다
+      await queryClient.cancelQueries({ queryKey: submissionKey(submissionId) })
+      queryClient.setQueryData(submissionKey(submissionId), (old) =>
+        old && { ...old, submission: { ...old.submission, status: 'CANCELED' } },
+      )
+      queryClient.invalidateQueries({ queryKey: ['submission-detail', String(submissionId)] })
+      queryClient.invalidateQueries({ queryKey: ['submissions'] })
+    },
   })
 }
 
@@ -150,6 +161,14 @@ export function useUploadAttachment() {
           },
         },
       ),
+  })
+}
+
+// 내 풀이의 첨부 파일 받기. mutate({ submissionId, attachmentId, fileName })로 부른다
+export function useDownloadAttachment() {
+  return useMutation({
+    mutationFn: async ({ submissionId, attachmentId, fileName }) =>
+      saveBlob(await downloadAttachment(submissionId, attachmentId), fileName),
   })
 }
 

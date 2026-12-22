@@ -13,7 +13,7 @@ export default function ProblemSummary({ problem }) {
   const meta = [
     toDeadlineText(new Date(problem.deadlineAt)),
     `제출된 답안 ${problem.submissionCount}`,
-    ...(reviewable ? [`AI 1차 평가 통과 ${problem.passCount}`, `연락처 요청 ${problem.contactCount}`] : []),
+    ...(reviewable ? [`AI 1차 평가 통과 ${problem.passCount}`, `이메일 요청 ${problem.contactCount}`] : []),
   ]
 
   return (

@@ -1,0 +1,26 @@
+## 비밀 정보, 로컬 설정
+**/.env
+**/.env.*
+
+## 설치한 라이브러리, 빌드 결과
+node_modules/
+dist/
+
+## 로그
+**/*.log
+
+## 실행에 필요 없는 파일
+**/.DS_Store
+.git/
+.idea/
+.vscode/
+.claude/
+design/
+docs/
+CLAUDE.md
+README.md
+.coderabbit.yaml
+.mcp.json
+.prettierrc
+.prettierignore
+orot_frontend.iml

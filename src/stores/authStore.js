@@ -22,6 +22,12 @@ const useAuthStore = create((set) => ({
 
   // 로그아웃시 삭제
   clearAuth: () => set({ accessToken: null, role: null, initialized: true }),
+
+  // 탈퇴가 끝났지만 완료 창을 아직 확인하지 않았을 때 { subject: 탈퇴한 회원 번호 }, 아니면 null
+  // 화면이 사라져도 남도록 화면이 아니라 여기에 둔다
+  withdrawn: null,
+  setWithdrawn: (subject) => set({ withdrawn: { subject } }),
+  clearWithdrawn: () => set({ withdrawn: null }),
 }))
 
 // axios가 요청을 보낼 때마다 여기서 토큰을 꺼내 씀

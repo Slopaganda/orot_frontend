@@ -45,9 +45,8 @@ export default function AnswerListPage() {
 
       {data && (
         <>
-          <dl className="mt-5 grid gap-3 sm:grid-cols-3">
+          <dl className="mt-5 grid gap-3 sm:grid-cols-2">
             <SummaryCard label="통과 답안" value={data.summary.passTotal} unit="개" />
-            <SummaryCard label="아직 연락 안 한 통과 답안" value={data.summary.uncontactedTotal} unit="개" />
             <SummaryCard label="AI 평가 중인 문제" value={data.summary.evaluatingCount} unit="개" />
           </dl>
 

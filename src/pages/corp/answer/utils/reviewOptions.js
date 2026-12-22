@@ -9,5 +9,4 @@ export const SORT_OPTIONS = [
   { value: 'new', label: '최근 마감순' },
   { value: 'old', label: '오래된 마감순' },
   { value: 'pass', label: '통과 답안 많은 순' },
-  { value: 'left', label: '연락 안 한 답안 많은 순' },
 ]
