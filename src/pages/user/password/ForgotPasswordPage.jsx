@@ -40,7 +40,11 @@ export default function ForgotPasswordPage() {
           autoComplete="email"
           required
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            // 실패한 뒤 이메일을 고치면 이전 오류를 지운다. 보내는 중에는 지우지 않는다
+            if (request.isError) request.reset()
+            setEmail(e.target.value)
+          }}
         />
 
         {request.isError && (

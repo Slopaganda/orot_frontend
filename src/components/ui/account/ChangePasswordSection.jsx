@@ -52,33 +52,36 @@ export default function ChangePasswordSection() {
       </h2>
 
       <form onSubmit={handleSubmit} className="mt-4 max-w-[480px]">
-        <label htmlFor="current-password" className="mb-2 block text-[13px] font-bold text-label">
-          현재 비밀번호
-        </label>
-        <Input
-          id="current-password"
-          type="password"
-          autoComplete="current-password"
-          value={currentPassword}
-          onChange={(e) => {
-            clearResult()
-            setCurrentPassword(e.target.value)
-          }}
-        />
+        {/* 보내는 동안 입력칸을 잠가, 응답을 기다리며 쓴 내용이 성공 뒤 비워질 때 같이 사라지지 않게 한다 */}
+        <fieldset disabled={change.isPending} className="min-w-0">
+          <label htmlFor="current-password" className="mb-2 block text-[13px] font-bold text-label">
+            현재 비밀번호
+          </label>
+          <Input
+            id="current-password"
+            type="password"
+            autoComplete="current-password"
+            value={currentPassword}
+            onChange={(e) => {
+              clearResult()
+              setCurrentPassword(e.target.value)
+            }}
+          />
 
-        <p className="mb-2 mt-4 text-[13px] font-bold text-label">새 비밀번호</p>
-        <PasswordFields
-          password={newPassword}
-          passwordConfirm={newPasswordConfirm}
-          onPasswordChange={(value) => {
-            clearResult()
-            setNewPassword(value)
-          }}
-          onPasswordConfirmChange={(value) => {
-            clearResult()
-            setNewPasswordConfirm(value)
-          }}
-        />
+          <p className="mb-2 mt-4 text-[13px] font-bold text-label">새 비밀번호</p>
+          <PasswordFields
+            password={newPassword}
+            passwordConfirm={newPasswordConfirm}
+            onPasswordChange={(value) => {
+              clearResult()
+              setNewPassword(value)
+            }}
+            onPasswordConfirmChange={(value) => {
+              clearResult()
+              setNewPasswordConfirm(value)
+            }}
+          />
+        </fieldset>
 
         {change.isError && (
           <p role="alert" className="mt-2.5 text-[13px] text-error-ink">

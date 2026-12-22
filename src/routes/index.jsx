@@ -49,8 +49,8 @@ export default function AppRoutes() {
       <Route path="/login" element={<UserLoginPage />} />
       <Route path="/signup" element={<UserSignupPage />} />
       {/* 개인·기업 회원이 함께 쓰는 비밀번호 재설정 */}
-      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-      <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route path={PATH.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
+      <Route path={PATH.RESET_PASSWORD} element={<ResetPasswordPage />} />
 
       {/* 새 헤더가 있는 구직자 화면. 로그인하지 않아도 들어올 수 있다 */}
       <Route element={<UserLayoutV2 />}>

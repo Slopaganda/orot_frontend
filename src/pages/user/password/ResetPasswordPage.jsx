@@ -28,6 +28,11 @@ export default function ResetPasswordPage() {
   const isLinkInvalid = !token || reset.error?.response?.data?.code === 'INVALID_RESET_TOKEN'
   const canSubmit = !getPasswordError(password) && password === passwordConfirm
 
+  // 실패한 뒤 비밀번호를 고치면 이전 오류를 지운다. 보내는 중에는 지우지 않는다
+  const clearError = () => {
+    if (reset.isError) reset.reset()
+  }
+
   const handleSubmit = (e) => {
     e.preventDefault()
     reset.mutate({ token, newPassword: password, newPasswordConfirm: passwordConfirm })
@@ -71,8 +76,14 @@ export default function ResetPasswordPage() {
             <PasswordFields
               password={password}
               passwordConfirm={passwordConfirm}
-              onPasswordChange={setPassword}
-              onPasswordConfirmChange={setPasswordConfirm}
+              onPasswordChange={(value) => {
+                clearError()
+                setPassword(value)
+              }}
+              onPasswordConfirmChange={(value) => {
+                clearError()
+                setPasswordConfirm(value)
+              }}
             />
 
             {reset.isError && (
