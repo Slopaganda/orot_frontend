@@ -425,7 +425,7 @@ export function useProblems(params) {
 | `AuthSplitLayout`                        | 로그인·회원가입 화면이 각자 틀을 만든다      | 인석 (`feat/login`) |
 | `Input`                                  | 화면마다 버튼 크기와 색이 달라진다           | 미정                |
 | `AppHeader`, `Footer`                    | 메뉴와 로그아웃 버튼 자리가 없다             | 미정                |
-| 배포 환경의 `VITE_API_BASE_URL`과 도메인 | 배포 후 API 호출이나 로그인 유지가 안 된다   | 미정                |
+| 배포 환경의 `VITE_API_BASE_URL`과 도메인 | 배포 후 API 호출이나 로그인 유지가 안 된다   | 비움 (같은 도메인 /api)                |
 
 ---
 
