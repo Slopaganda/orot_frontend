@@ -35,7 +35,7 @@ export default function CorpMainPage() {
           </div>
         </section>
 
-        <p className="pointer-events-none absolute bottom-[4vh] left-1/2 z-10 -translate-x-1/2 text-[8px] tracking-[0.3em] whitespace-nowrap text-space-caption sm:bottom-[5.1%] sm:text-[clamp(9px,0.93vw,15px)] sm:tracking-[0.44em]">
+        <p className="pointer-events-none absolute bottom-[calc(2.5vh+52px)] left-1/2 z-10 -translate-x-1/2 text-[8px] tracking-[0.3em] whitespace-nowrap text-space-caption sm:bottom-[5.1%] sm:text-[clamp(9px,0.93vw,15px)] sm:tracking-[0.44em]">
           EVERY TALENT IS A STAR.
         </p>
       </main>
