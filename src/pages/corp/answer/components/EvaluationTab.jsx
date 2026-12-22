@@ -5,72 +5,96 @@ import { useLayoutEffect, useRef, useState } from 'react'
 const plain = (text) => text?.replaceAll('**', '')
 
 // 구역 제목 모양. AI 요약과 두 기준이 같은 모양을 쓴다
-const HEADING = 'flex items-center gap-1.5 text-[13.5px] font-extrabold text-muted'
+const HEADING = 'flex items-center gap-1.5 text-[15px] font-extrabold'
 
-// AI 평가 탭. AI 요약을 먼저, 그 아래에 필수·탈락 기준 판정을 구역마다 제목을 바깥에 두고 보여 준다
+// AI 평가 탭. AI 요약을 먼저, 그 아래에서 필수·탈락 기준을 탭으로 하나씩 본다
 export default function EvaluationTab({ evaluation }) {
   const { companySummary, required, disqualifying } = evaluation
 
+  // 있는 기준만 모은다. good은 판정이 좋은 쪽인지, badIcon은 나쁜 판정의 아이콘이다
+  const criteria = [
+    required && {
+      id: 'required',
+      title: '필수 기준',
+      good: required.met,
+      badIcon: CircleX,
+      verdict: required.met ? '충족' : '미충족',
+      quote: required.quote,
+      reason: required.reason,
+    },
+    disqualifying && {
+      id: 'disqualifying',
+      title: '탈락 기준',
+      good: !disqualifying.triggered,
+      badIcon: TriangleAlert,
+      verdict: disqualifying.triggered ? '해당' : '해당 없음',
+      quote: disqualifying.quote,
+      reason: disqualifying.reason,
+    },
+  ].filter(Boolean)
+
+  const [selectedId, setSelectedId] = useState(criteria[0]?.id)
+  const selected = criteria.find((item) => item.id === selectedId) ?? criteria[0]
+
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-1 flex-col gap-6">
       {/* AI 요약 */}
       {companySummary && <SummaryBox text={plain(companySummary)} />}
 
-      {/* 필수 기준 */}
-      {required && (
-        <VerdictSection
-          title="필수 기준"
-          good={required.met}
-          badIcon={CircleX}
-          verdict={required.met ? '충족' : '미충족'}
-          quote={required.quote}
-          reason={required.reason}
-        />
+      {/* 필수·탈락 기준. 탭으로 하나씩 본다 */}
+      {selected && (
+        <section>
+          <div role="tablist" aria-label="평가 기준" className="flex gap-5 border-b border-line">
+            {criteria.map(({ id, title }) => (
+              <button
+                key={id}
+                id={`criteria-tab-${id}`}
+                type="button"
+                role="tab"
+                aria-selected={selected.id === id}
+                aria-controls="criteria-panel"
+                onClick={() => setSelectedId(id)}
+                className="-mb-px cursor-pointer border-b-2 border-transparent pb-2.5 text-[15px] font-extrabold text-muted hover:text-ink aria-selected:border-ink aria-selected:text-ink"
+              >
+                {title}
+              </button>
+            ))}
+          </div>
+          <div id="criteria-panel" role="tabpanel" aria-labelledby={`criteria-tab-${selected.id}`}>
+            <VerdictBox {...selected} />
+          </div>
+        </section>
       )}
 
-      {/* 탈락 기준 */}
-      {disqualifying && (
-        <VerdictSection
-          title="탈락 기준"
-          good={!disqualifying.triggered}
-          badIcon={TriangleAlert}
-          verdict={disqualifying.triggered ? '해당' : '해당 없음'}
-          quote={disqualifying.quote}
-          reason={disqualifying.reason}
-        />
-      )}
-
-      <p className="text-[12.5px] text-muted">AI가 1차로 평가한 결과예요. 최종 판단은 직접 확인해 주세요.</p>
+      {/* 안내 문구. 패널 아래쪽 여백의 왼쪽에 놓는다 */}
+      <p className="-mb-3.5 mt-auto text-[12.5px] text-muted">
+        AI가 1차로 평가한 결과예요. 최종 판단은 직접 확인해 주세요.
+      </p>
     </div>
   )
 }
 
-// 기준 하나의 판정 구역. 제목은 박스 바깥에 두고, 박스 안에는 판정과 설명을 둔다
+// 기준 하나의 판정 박스. 박스 안에 판정과 설명을 둔다
 // 판정은 아이콘과 글자만 색으로 보여 준다. 좋은 결과는 초록, 아닌 결과는 빨강이다
-function VerdictSection({ title, good, badIcon, verdict, quote, reason }) {
+function VerdictBox({ good, badIcon, verdict, quote, reason }) {
   const Icon = good ? CircleCheck : badIcon
 
   return (
-    <section>
-      <h3 className={HEADING}>{title}</h3>
-      <div className="mt-2 rounded-2xl border border-line px-4 py-3.5">
-        <p className={`flex items-center gap-1.5 text-sm font-extrabold ${good ? 'text-green-ink' : 'text-red-ink'}`}>
-          <Icon aria-hidden="true" size={17} />
-          {verdict}
-        </p>
-        {/* 근거와 이유는 있을 때만 보여 준다 */}
-        {quote && (
-          <blockquote
-            className={`mt-2.5 border-l-2 pl-3 text-[13px] leading-6 whitespace-pre-line wrap-anywhere text-label ${good ? 'border-green-line' : 'border-red-line'}`}
-          >
-            {plain(quote)}
-          </blockquote>
-        )}
-        {reason && (
-          <p className="mt-2 text-sm leading-6 whitespace-pre-line wrap-anywhere text-label">{plain(reason)}</p>
-        )}
-      </div>
-    </section>
+    <div className="mt-4 rounded-2xl border border-line px-4 py-3.5">
+      <p className={`flex items-center gap-1.5 text-sm font-extrabold ${good ? 'text-green-ink' : 'text-red-ink'}`}>
+        <Icon aria-hidden="true" size={17} />
+        {verdict}
+      </p>
+      {/* 근거와 이유는 있을 때만 보여 준다 */}
+      {quote && (
+        <blockquote
+          className={`mt-2.5 border-l-2 pl-3 text-[13px] leading-6 whitespace-pre-line wrap-anywhere text-label ${good ? 'border-green-line' : 'border-red-line'}`}
+        >
+          {plain(quote)}
+        </blockquote>
+      )}
+      {reason && <p className="mt-2 text-sm leading-6 whitespace-pre-line wrap-anywhere text-label">{plain(reason)}</p>}
+    </div>
   )
 }
 
@@ -89,7 +113,7 @@ function SummaryBox({ text }) {
   return (
     <section>
       <h3 className={HEADING}>
-        <Sparkles aria-hidden="true" size={15} />
+        <Sparkles aria-hidden="true" size={16} />
         AI 요약
       </h3>
       <div className="mt-2 rounded-2xl bg-canvas px-4 py-3.5">
