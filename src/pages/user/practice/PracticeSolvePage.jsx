@@ -131,7 +131,7 @@ function SolveForm({ problem }) {
   }
 
   return (
-    <div className="flex flex-col gap-4 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-2 lg:gap-10">
+    <div className="flex flex-col gap-4 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-2 lg:gap-8">
       {/* 좁은 화면에서는 공통 헤더 메뉴가 숨겨져서, 다른 문제를 고르러 돌아갈 길을 따로 둔다 */}
       <Link to={PATH.PRACTICE} className="inline-flex items-center gap-0.5 self-start text-[13px] font-semibold text-muted hover:text-ink lg:hidden">
         <ChevronLeft aria-hidden="true" size={16} />
@@ -139,7 +139,7 @@ function SolveForm({ problem }) {
       </Link>
 
       {/* 좁은 화면에서만 보이는 탭. 숨긴 쪽도 화면에서 빼지 않아서 쓰던 답안이 그대로 남는다 */}
-      <div role="tablist" aria-label="문제와 답안" className="flex rounded-full bg-ink/7 p-1 lg:hidden">
+      <div role="tablist" aria-label="문제와 답안" className="flex rounded-xl bg-line/60 p-1 lg:hidden">
         {SOLVE_TABS.map(({ value, label }) => (
           <button
             key={value}
@@ -147,7 +147,7 @@ function SolveForm({ problem }) {
             role="tab"
             aria-selected={tab === value}
             onClick={() => setTab(value)}
-            className={`min-h-10 flex-1 rounded-full text-[14px] font-bold ${
+            className={`min-h-9 flex-1 rounded-lg text-[14px] font-bold ${
               tab === value ? 'bg-surface text-ink shadow-sm' : 'text-muted'
             }`}
           >
@@ -198,7 +198,7 @@ function SolveForm({ problem }) {
           </p>
         )}
 
-        <div className="mt-4 flex flex-none flex-wrap items-center justify-between gap-3">
+        <div className="mt-4 flex flex-none items-center justify-between gap-3">
           <p className="text-[12.5px] text-muted">쓰던 답안은 이 탭을 닫기 전까지 남아 있어요.</p>
           <button type="button" disabled={!canSubmit} onClick={() => setConfirming(true)} className={PRIMARY_BUTTON}>
             <Send aria-hidden="true" size={16} />

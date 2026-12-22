@@ -5,7 +5,7 @@ import { sumMaxScore } from '../utils/practiceFormat.js'
 // 분야·난이도 같은 짧은 표시
 export function MetaTag({ children }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-ink/7 px-3 py-1 text-[13px] font-semibold text-label">
+    <span className="inline-flex items-center gap-1 rounded-md bg-line/60 px-[9px] py-[3px] text-xs font-semibold text-label">
       {children}
     </span>
   )
@@ -38,7 +38,7 @@ export default function ProblemView({ problem, headingLevel = 1 }) {
         )}
       </div>
 
-      <Heading className="mt-3 text-[28px] leading-[1.2] font-extrabold tracking-[-0.035em] text-balance">{problem.title}</Heading>
+      <Heading className="mt-3 text-[22px] font-extrabold leading-snug tracking-tight">{problem.title}</Heading>
 
       <Section title="문제 상황">{problem.situation}</Section>
       <Section title="요구사항">{problem.requirement}</Section>
@@ -50,7 +50,7 @@ export default function ProblemView({ problem, headingLevel = 1 }) {
             {problem.criteria.map((criteria, index) => (
               <li
                 key={criteria.practiceCriteriaId}
-                className="flex items-start gap-3 rounded-2xl bg-surface px-4 py-3.5"
+                className="flex items-start gap-3 rounded-xl border border-line bg-surface px-4 py-3"
               >
                 <span className="mt-0.5 text-[13px] font-extrabold text-muted">{index + 1}</span>
                 <div className="min-w-0 flex-1">
