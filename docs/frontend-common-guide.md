@@ -114,7 +114,8 @@ src/
 │
 ├── api/                       # 서버 호출. 백엔드 domain 이름과 맞춘다
 │   ├── adminAPI.js            # 관리자 기능 (지금은 임시 데이터)
-│   ├── authAPI.js             # 로그인, 토큰 재발급, 로그아웃
+│   ├── authAPI.js             # 로그인, 토큰 재발급, 로그아웃, 비밀번호 재설정 메일 요청·재설정
+│   ├── accountAPI.js          # 로그인한 회원의 비밀번호 변경, 탈퇴 (/api/members/me)
 │   ├── memberAPI.js           # 회원가입, 중복 확인, 이메일 인증
 │   ├── userAPI.js             # 내 프로필, 닉네임 확인·수정
 │   ├── companyAPI.js          # 기업 정보, 대표 이미지
@@ -171,7 +172,7 @@ src/
 │   └── authStore.js           # 토큰, 역할, 로그인 확인이 끝났는지(initialized)
 │
 ├── hooks/                     # react-query 훅. 도메인별로 묶는다
-│                              # (useAdmin, useAuth, useSignup, useUser, useCompany, useProblems, useSubmission, usePractice, useAnswerReviews)
+│                              # (useAdmin, useAuth, useAccount, useSignup, useUser, useCompany, useProblems, useSubmission, usePractice, useAnswerReviews)
 ├── constants/                 # 주소(paths), 역할(role), 분야, 연습 문제 같은 고정값
 ├── assets/                    # 이미지
 └── utils/                     # 날짜, 문자열, 오류 판별 등 작은 함수 (남은 시간 계산 `getCountdown`은 date.js)
@@ -351,6 +352,8 @@ export function useProblems(params) {
 | `SignupProgress`  | 회원가입 진행 표시 (막대형)       |
 | `EmailVerifyStep` | 가입의 이메일 인증 단계           |
 | `PasswordFields`  | 새 비밀번호와 확인 입력칸         |
+| `ChangePasswordSection` | 로그인한 상태의 비밀번호 변경 칸 (`ui/account/`, 마이페이지·기업 정보의 '계정 설정') |
+| `WithdrawSection` | 회원 탈퇴 칸. 확인 창에서 비밀번호·사유 입력 (`ui/account/`) |
 
 앞으로 만들 것: `ui/`에 `Input`, `Field`, `layout/`에 `AuthSplitLayout`, `AppHeader`, `Footer`. **만들기 전에 팀에 알려** 같은 컴포넌트를 두 번 만들지 않는다.
 
@@ -446,7 +449,8 @@ export function useProblems(params) {
 | 화면                                     | 담당                     | 차수  |
 | ---------------------------------------- | ------------------------ | ----- |
 | 로그인·재발급·로그아웃                   | 인석                     | 1차   |
-| 회원가입·탈퇴                            | 미정                     | 1차   |
+| 회원가입                                 | 미정                     | 1차   |
+| 탈퇴·비밀번호 변경·재설정                | 인석                     | 1차   |
 | 문제 출제 (기업)                         | 미정 (화면 작업 진행 중) | 1차   |
 | 풀이 결과 확인                           | 미정                     | 1차   |
 | 문제 목록·상세·풀이 작성                 | 미정                     | 2차   |
