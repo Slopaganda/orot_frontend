@@ -20,12 +20,12 @@ export default function EvaluatingNotice({ submissionCount }) {
   return (
     <section className="mt-4 flex flex-col items-center rounded-3xl border border-gray-line bg-surface px-6 py-14 text-center">
       <h2 className="text-lg font-extrabold tracking-tight">AI가 제출된 답안 {submissionCount}개를 평가하고 있어요</h2>
-      <p className="mt-1.5 text-sm text-muted">평가가 모두 끝나면 통과한 답안을 볼 수 있어요.</p>
+      <p className="mt-1.5 text-sm text-muted">평가가 모두 끝나면 통과한 답안을 익명 번호로 볼 수 있어요.</p>
       <ol className="mt-6 flex flex-wrap justify-center gap-2">
         {STEPS.map(({ label, state }) => (
           <li
             key={label}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-extrabold ${STEP_STYLES[state]}`}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-extrabold ${STEP_STYLES[state]}`}
           >
             {state === 'done' && <Check aria-hidden="true" size={14} strokeWidth={2.5} />}
             {state === 'active' && <LoaderCircle aria-hidden="true" size={14} className="animate-spin" />}
@@ -35,7 +35,7 @@ export default function EvaluatingNotice({ submissionCount }) {
       </ol>
       <Link
         to={PATH.CORP_ANSWER}
-        className="mt-7 inline-flex min-h-11 items-center rounded-[10px] border border-line px-4 text-[14.5px] font-bold"
+        className="mt-7 inline-flex min-h-11 items-center rounded-lg border border-line px-4 text-[14.5px] font-bold"
       >
         답안 검토 목록으로
       </Link>

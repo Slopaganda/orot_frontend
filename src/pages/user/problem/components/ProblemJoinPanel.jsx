@@ -1,3 +1,4 @@
+import Badge from '../../../../components/ui/Badge.jsx'
 import Button from '../../../../components/ui/Button.jsx'
 import JoinStatus from '../../../../components/ui/JoinStatus.jsx'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
@@ -49,11 +50,9 @@ export default function ProblemJoinPanel({ problem, countdown, onJoin, joining }
           <div className="flex items-center justify-between border-t border-line pt-3">
             <dt className="font-medium text-muted">제한 시간</dt>
             <dd>
-              <span
-                className={`inline-flex rounded-lg px-2.5 py-1 text-[12.5px] font-extrabold ${isPrivate ? 'bg-point-light text-point' : 'bg-canvas text-label'}`}
-              >
+              <Badge className={isPrivate ? 'bg-point-light text-point' : 'bg-canvas text-label'}>
                 {isPrivate ? `참여 후 ${timeLimitMinutes}분` : '없음'}
-              </span>
+              </Badge>
             </dd>
           </div>
         </dl>

@@ -18,7 +18,7 @@ export default function FieldLabel({ id, title, text, tone = 'gray' }) {
 
       {/* 알약. text가 있을 때만 그린다 */}
       {text && (
-        <span className={`rounded-full px-[9px] py-[3px] text-[11.5px] font-extrabold ${TONES[tone]}`}>{text}</span>
+        <span className={`rounded-lg px-[9px] py-[3px] text-[11.5px] font-extrabold ${TONES[tone]}`}>{text}</span>
       )}
     </div>
   )

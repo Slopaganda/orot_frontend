@@ -2,7 +2,7 @@
 export default function Badge({ className = '', ...props }) {
   return (
     <span
-      className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-extrabold ${className}`}
+      className={`inline-flex whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-extrabold ${className}`}
       {...props}
     />
   )

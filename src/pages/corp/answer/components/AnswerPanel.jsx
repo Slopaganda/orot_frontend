@@ -2,7 +2,6 @@ import { useState } from 'react'
 import Button from '../../../../components/ui/Button.jsx'
 import Message from '../../../../components/ui/Message.jsx'
 import { useReviewEvaluation, useReviewSubmission } from '../../../../hooks/useAnswerReviews.js'
-import { toShortDateText } from '../../../../utils/date.js'
 import ContactBox from './ContactBox.jsx'
 import ContentTab from './ContentTab.jsx'
 import EvaluationTab from './EvaluationTab.jsx'
@@ -26,11 +25,6 @@ export default function AnswerPanel({ problemId, answer }) {
   // 다시 조회가 404면 받아 둔 이전 답안과 연락처도 쓰지 않는다
   const data = isNotFound(query) ? null : query.data
 
-  const times = [
-    `${toShortDateText(new Date(answer.submittedAt))} 제출`,
-    answer.evaluatedAt && `${toShortDateText(new Date(answer.evaluatedAt))} 평가`,
-  ].filter(Boolean)
-
   return (
     // 답안을 바꾸면 맨 위부터 보이도록 key를 준다
     <section
@@ -38,24 +32,22 @@ export default function AnswerPanel({ problemId, answer }) {
       aria-label="선택한 답안"
       className="rounded-3xl border border-gray-line bg-surface p-5 sm:p-6 lg:h-full lg:overflow-y-auto"
     >
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      {/* 위쪽 줄: 익명 번호는 왼쪽, 연락처 상태는 오른쪽 끝 */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <h2 className="text-xl font-extrabold tabular-nums">{answer.anonymousNo}</h2>
-        <span className="text-[13px] font-extrabold text-green-ink">AI 1차 평가 통과</span>
-        <span className="text-[13px] text-muted tabular-nums">{times.join(' · ')}</span>
+        {submission.data && !isNotFound(submission) && (
+          <ContactBox
+            key={answer.submissionId}
+            problemId={problemId}
+            answer={answer}
+            contact={submission.data.contact}
+          />
+        )}
       </div>
-
-      {submission.data && !isNotFound(submission) && (
-        <ContactBox
-          key={answer.submissionId}
-          problemId={problemId}
-          answer={answer}
-          contact={submission.data.contact}
-        />
-      )}
 
       {submission.isError && tab === 'evaluation' && (
         <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-[13.5px] text-muted">
-          {isNotFound(submission) ? '답안을 찾을 수 없어요.' : '연락처 상태를 불러오지 못했어요.'}
+          {isNotFound(submission) ? '답안을 찾을 수 없어요.' : '이메일 상태를 불러오지 못했어요.'}
           {!isNotFound(submission) && (
             <Button variant="outline" size="sm" onClick={() => submission.refetch()}>
               다시 불러오기

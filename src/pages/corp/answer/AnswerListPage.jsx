@@ -32,7 +32,7 @@ export default function AnswerListPage() {
   return (
     <>
       <h1 className="mt-3 text-2xl font-extrabold tracking-[-0.03em]">답안 검토</h1>
-      <p className="mt-1 text-sm text-muted">참여자는 익명 번호로만 보여요</p>
+      <p className="mt-1 text-sm text-muted">AI 1차 평가를 통과한 답안을 검토해 보세요</p>
 
       {isPending && <Message>답안 검토 목록을 불러오는 중이에요.</Message>}
 
@@ -58,7 +58,7 @@ export default function AnswerListPage() {
                   type="button"
                   aria-pressed={review === value}
                   onClick={() => changeParams({ review: value })}
-                  className="min-h-9 cursor-pointer rounded-full border border-gray-line bg-surface px-3.5 text-[13px] font-extrabold text-muted hover:text-ink aria-pressed:border-corp-navy aria-pressed:bg-corp-navy aria-pressed:text-surface"
+                  className="min-h-9 cursor-pointer rounded-lg border border-gray-line bg-surface px-3.5 text-[13px] font-extrabold text-muted hover:text-ink aria-pressed:border-corp-navy aria-pressed:bg-corp-navy aria-pressed:text-surface"
                 >
                   {label} {data.counts[countKey]}
                 </button>

@@ -30,7 +30,7 @@ export default function ProblemBanner() {
           {/* 출제 화면(새 문제 작성)으로 이동 */}
           <Link
             to={PATH.CORP_PROBLEM_NEW}
-            className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-surface px-6 text-base font-extrabold whitespace-nowrap text-corp-navy hover:bg-surface/90"
+            className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-surface px-6 text-base font-extrabold whitespace-nowrap text-corp-navy hover:bg-surface/90"
           >
             새 문제 작성하기
             <ArrowRight aria-hidden="true" size={18} />

@@ -20,10 +20,7 @@ export default function ProblemDetailHeader({ problem }) {
       {tags.length > 0 && (
         <ul className="mt-2.5 flex flex-wrap gap-1.5">
           {tags.map((tag) => (
-            <li
-              key={tag}
-              className="rounded-full bg-surface px-2.75 py-1 text-xs font-bold text-label ring-1 ring-line"
-            >
+            <li key={tag} className="rounded-lg bg-surface px-2.75 py-1 text-xs font-bold text-label ring-1 ring-line">
               #{tag}
             </li>
           ))}
