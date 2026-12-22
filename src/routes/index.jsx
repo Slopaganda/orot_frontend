@@ -106,9 +106,18 @@ export default function AppRoutes() {
 
         {/* 로그인한 기업만 들어올 수 있는 화면 */}
         <Route element={<RequireRole role="COMPANY" />}>
+          {/* 기업 홈. 우주 배경을 화면 가득 채우려고 공통 헤더를 화면이 직접 둔다 */}
+          <Route
+            index
+            element={
+              <ForbiddenBoundary fullScreen>
+                <CorpMainPage />
+              </ForbiddenBoundary>
+            }
+          />
+
           {/* 헤더가 있는 기업 화면 */}
           <Route element={<CorpLayout />}>
-            <Route index element={<CorpMainPage />} />
             <Route path="info" element={<CompanyInfoPage />} />
             <Route path="problem" element={<CorpProblemListPage />} />
             <Route path="problem/list/:status" element={<CorpProblemStatusPage />} />
