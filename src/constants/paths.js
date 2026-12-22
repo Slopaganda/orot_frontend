@@ -15,8 +15,6 @@ export const PATH = {
   RESET_PASSWORD: '/reset-password',
   // 마이페이지
   MYPAGE: '/mypage',
-  // 마이페이지의 풀이 내역 메뉴
-  MYPAGE_SOLUTIONS: '/mypage?tab=solutions',
   // 실무 문제 목록
   PROBLEMS: '/problems',
   // 연습 문제 시작

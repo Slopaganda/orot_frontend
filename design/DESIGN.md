@@ -25,7 +25,16 @@ design/
    │  ├─ 07-problem-detail-mobile.html         ← 상세 · 공개 · 모바일 (한 단, 위 헤더는 뒤로 가기만)
    │  ├─ 07-problem-detail-private.html        ← 상세 · 비공개 문제 (본문 대신 비공개 안내, 제한 시간 "참여 후 N분")
    │  ├─ 07-problem-detail-private-tablet.html ← 상세 · 비공개 · 태블릿
-   │  └─ 07-problem-detail-private-mobile.html ← 상세 · 비공개 · 모바일
+   │  ├─ 07-problem-detail-private-mobile.html ← 상세 · 비공개 · 모바일
+   │  ├─ 08-mypage-account.html                ← 마이페이지 · 계정 관리 (가입 정보, 닉네임 변경, 이메일 제공 동의)
+   │  ├─ 08-mypage-draft.html                  ← 마이페이지 · 실무 풀이 내역 · 임시 저장 (분야 필터, 표: 문제 · 기업 · 마감까지 · 마지막 저장, 이어 쓰기, 페이지 이동)
+   │  ├─ 08-mypage-submitted.html              ← 실무 풀이 내역 · 제출 완료 (표: 문제 · 기업 · 제출일 · 마감일, 상세 보기)
+   │  ├─ 08-mypage-waiting.html                ← 실무 풀이 내역 · 평가 대기 (마감 뒤 기업이 평가하는 풀이, 평가 시작 시각)
+   │  ├─ 08-mypage-evaluated.html              ← 실무 풀이 내역 · 평가 완료 (결과: 기업 전달 · 1차 탈락, 결과 보기)
+   │  ├─ 08-mypage-draft-empty.html            ← 풀이 내역 · 임시 저장 (비어 있음, 실무 문제 보러 가기)
+   │  ├─ 08-mypage-submitted-empty.html        ← 풀이 내역 · 제출 완료 (비어 있음)
+   │  ├─ 08-mypage-waiting-empty.html          ← 풀이 내역 · 평가 대기 (비어 있음)
+   │  └─ 08-mypage-evaluated-empty.html        ← 풀이 내역 · 평가 완료 (비어 있음)
    └─ corp/                        ← 기업
       ├─ 01-login.html             ← 로그인
       ├─ 02-signup-1-email.html    ← 회원가입 1/2 · 회사 이메일 인증
