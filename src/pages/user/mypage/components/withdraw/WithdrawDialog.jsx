@@ -2,9 +2,7 @@ import { useState } from 'react'
 import Button from '../../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../../components/ui/ConfirmDialog.jsx'
 import Input from '../../../../../components/ui/Input.jsx'
-import { PATH } from '../../../../../constants/paths.js'
 import { useWithdraw } from '../../../../../hooks/useAccount.js'
-import useAuthStore from '../../../../../stores/authStore.js'
 
 // 탈퇴 사유 최대 글자 수 (서버 규칙과 같다)
 const MAX_REASON_LENGTH = 200
@@ -19,7 +17,7 @@ function getErrorMessage(error) {
   return '잠시 후 다시 시도해 주세요.'
 }
 
-// 회원 탈퇴 창. 비밀번호를 한 번 더 입력해야 탈퇴되고, 끝나면 완료 창으로 바뀐다
+// 회원 탈퇴 창. 비밀번호를 한 번 더 입력해야 탈퇴된다. 끝난 뒤의 완료 창은 앱 전체의 WithdrawDoneDialog가 맡는다
 export default function WithdrawDialog({ onClose }) {
   // 입력한 비밀번호
   const [password, setPassword] = useState('')
@@ -41,32 +39,14 @@ export default function WithdrawDialog({ onClose }) {
     onClose()
   }
 
-  // 완료 창을 닫을 때: 로그인 정보를 비우고, 화면을 새로 열어 이전 회원의 데이터까지 지운다
-  const finish = () => {
-    useAuthStore.getState().clearAuth()
-    window.location.replace(PATH.HOME)
-  }
-
   const handleSubmit = (event) => {
     event.preventDefault()
     // 사유는 선택이라 비어 있으면 보내지 않는다
     withdraw.mutate({ password, reason: reason.trim() || undefined })
   }
 
-  // 탈퇴가 끝나면 완료 창
-  if (withdraw.isSuccess) {
-    return (
-      <ConfirmDialog
-        id="withdraw-done"
-        title="탈퇴가 완료됐어요"
-        description="그동안 이용해 주셔서 감사합니다."
-        onCancel={finish}
-        dismissible={false}
-      >
-        <Button onClick={finish}>확인</Button>
-      </ConfirmDialog>
-    )
-  }
+  // 탈퇴가 끝나면 이 창은 지우고, 전역 완료 창이 이어서 뜬다
+  if (withdraw.isSuccess) return null
 
   return (
     <ConfirmDialog
