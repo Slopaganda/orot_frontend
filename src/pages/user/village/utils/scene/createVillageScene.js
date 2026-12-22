@@ -1,9 +1,12 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { CURSOR_COLOR } from '../colors.js'
 import { createBorder } from './border.js'
 import { createCars } from './cars.js'
+import { createEditor } from './editor.js'
 import { createRoadFinder, getExits } from './exits.js'
+import { createFrame } from './frame.js'
 import { createGrass } from './grass.js'
 import { CELL, createGround } from './ground.js'
 import { createItems } from './items.js'
@@ -24,7 +27,8 @@ const IDLE_INTERVAL = 30
 const LIGHT_INTERVAL = 20000
 
 // 마을 3D 화면을 만들어 container 안에 넣는다
-// 돌려받은 setItems로 아이템을 놓고, setPicking으로 놓을 칸을 고르게 하고, 화면을 나갈 때 dispose로 모두 정리한다
+// 돌려받은 setItems로 아이템을 놓고, setPicking으로 놓을 칸을 고르게 하고, setEditing으로 꾸미기를 켜고,
+// setCursor와 getStep으로 키보드로 칸을 옮겨 다니게 하고, 화면을 나갈 때 dispose로 모두 정리한다
 // - container: 3D 화면이 들어갈 요소
 // - landSize: 내 땅 한 변의 칸 수 (5, 7, 10, 14)
 export function createVillageScene(container, landSize) {
@@ -134,6 +138,19 @@ export function createVillageScene(container, landSize) {
   // 아이템을 놓을 칸 고르기
   const picker = createPicker(scene, camera, renderer.domElement, landSize, models)
 
+  // 꾸미기. 꾸미는 동안에는 차와 주민을 감춘다
+  // 아이템을 새로 놓는 동안에는 전에 놓은 것을 만지지 못하게 한다
+  let isPlacing = false
+  const editor = createEditor(scene, camera, renderer.domElement, controls, landSize, () =>
+    isPlacing ? null : itemGroup.children,
+  )
+  let isEditing = false
+  const setEditing = (editing) => {
+    isEditing = Boolean(editing)
+    editor.setEditing(editing)
+    if (cars) cars.group.visible = residents.group.visible = !isEditing
+  }
+
   // 화면을 옮겨도 내 땅 밖으로 나가지 않게 한다
   const keepInside = () => {
     const { target } = controls
@@ -154,6 +171,22 @@ export function createVillageScene(container, landSize) {
     renderer.domElement.addEventListener(name, touch, { passive: true })
   }
 
+  // 키보드로 보고 있는 칸의 테두리. cell이 null이면 감춘다
+  const cursor = createFrame(scene, landSize, CURSOR_COLOR, 0.45)
+  const setCursor = (cell) => {
+    cursor.show(cell)
+    touch()
+  }
+
+  // 화면에서 본 방향을 칸의 방향 [x, y]로 바꾼다. 마을을 돌려 보아도 화살표 키가 보이는 대로 움직인다
+  // - right: 오른쪽 1, 왼쪽 -1, down: 아래 1, 위 -1
+  const getStep = (right, down) => {
+    const turn = Math.round(controls.getAzimuthalAngle() / (Math.PI / 2)) * (Math.PI / 2)
+    const cos = Math.round(Math.cos(turn))
+    const sin = Math.round(Math.sin(turn))
+    return [right * cos + down * sin, down * cos - right * sin]
+  }
+
   // 밝기를 마지막으로 맞춘 시각
   let litAt = -Infinity
 
@@ -162,6 +195,8 @@ export function createVillageScene(container, landSize) {
   let lastRequest = 0
   const setItems = async (items, level, fields) => {
     const request = ++lastRequest
+    isPlacing = true
+    editor.release()
     const isRoad = createRoadFinder(items, landSize)
     const exits = getExits(items, landSize)
     setLand(exits)
@@ -174,6 +209,7 @@ export function createVillageScene(container, landSize) {
 
     // 불러오는 동안 아이템이 또 바뀌었거나 화면을 나갔으면 그만둔다
     if (request !== lastRequest) return
+    isPlacing = false
 
     scene.remove(itemGroup, border, grass)
     if (cars) scene.remove(cars.group, residents.group)
@@ -185,6 +221,7 @@ export function createVillageScene(container, landSize) {
     residents = nextResidents
     grass = createGrass(landSize, time, isSmall, items)
     scene.add(itemGroup, border, grass, cars.group, residents.group)
+    cars.group.visible = residents.group.visible = !isEditing
 
     movers = []
     itemGroup.traverse((object) => {
@@ -238,6 +275,8 @@ export function createVillageScene(container, landSize) {
     observer.disconnect()
     controls.dispose()
     picker.dispose()
+    editor.dispose()
+    cursor.dispose()
     disposeAll(scene)
     models.forEach((loading) => loading.then((model) => model && disposeAll(model)))
     waterMaterial.dispose()
@@ -247,7 +286,7 @@ export function createVillageScene(container, landSize) {
     renderer.domElement.remove()
   }
 
-  return { setItems, setPicking: picker.setPicking, dispose }
+  return { setItems, setPicking: picker.setPicking, setEditing, setCursor, getStep, dispose }
 }
 
 // 모델 파일에 적혀 있는 움직임의 이름
