@@ -115,7 +115,7 @@ export default function NicknameCard({ profile }) {
               aria-hidden="true"
               className="pointer-events-none absolute top-1/2 right-4.5 -translate-y-1/2 text-[12.5px] text-muted tabular-nums"
             >
-              <b className={`font-extrabold ${isValidLength ? 'text-ink' : 'text-error'}`}>{nickname.length}</b> /{' '}
+              <b className={`font-extrabold ${isValidLength ? 'text-ink' : 'text-error-ink'}`}>{nickname.length}</b> /{' '}
               {MAX_LENGTH}
             </p>
           </div>
@@ -128,22 +128,22 @@ export default function NicknameCard({ profile }) {
         {/* 입력칸 아래 안내. 저장 결과 > 확인 결과 > 확인 실패 > 길이 안내 순서로 하나만 보이고, 알릴 것이 없으면 아무것도 그리지 않는다 */}
         <div id="nickname-help" className="empty:hidden">
           {update.isSuccess && !isChanged ? (
-            <p role="status" className="mt-2 px-0.5 text-[12.5px] font-semibold text-success">
+            <p role="status" className="mt-2 px-0.5 text-[12.5px] font-semibold text-success-ink">
               닉네임을 변경하였습니다.
             </p>
           ) : isChecked ? (
             <p
               role="status"
-              className={`mt-2 px-0.5 text-[12.5px] font-semibold ${isAvailable ? 'text-success' : 'text-error'}`}
+              className={`mt-2 px-0.5 text-[12.5px] font-semibold ${isAvailable ? 'text-success-ink' : 'text-error-ink'}`}
             >
               {isAvailable ? '사용할 수 있는 닉네임이에요. 닉네임 변경을 눌러 주세요.' : '이미 사용 중인 닉네임이에요.'}
             </p>
           ) : check.isError ? (
-            <p role="alert" className="mt-2 px-0.5 text-[12.5px] font-semibold text-error">
+            <p role="alert" className="mt-2 px-0.5 text-[12.5px] font-semibold text-error-ink">
               {getErrorMessage(check.error)}
             </p>
           ) : isChanged && !isValidLength ? (
-            <p role="status" className="mt-2 px-0.5 text-[12.5px] font-semibold text-error">
+            <p role="status" className="mt-2 px-0.5 text-[12.5px] font-semibold text-error-ink">
               {MIN_LENGTH}~{MAX_LENGTH}자로 적어 주세요.
             </p>
           ) : null}

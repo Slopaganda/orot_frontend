@@ -87,7 +87,7 @@ export default function EmailConsentCard({ email }) {
       {/* 불러오지 못했을 때. 이미 받아 둔 상태가 있으면 그대로 보여 주고, 처음부터 없을 때만 안내한다 */}
       {isError && !consent && (
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <p role="alert" className="text-sm font-semibold text-error">
+          <p role="alert" className="text-sm font-semibold text-error-ink">
             동의 상태를 불러오지 못했어요.
           </p>
           <Button variant="outline" size="sm" onClick={() => refetch()}>
@@ -105,7 +105,7 @@ export default function EmailConsentCard({ email }) {
 
       {/* 동의 상태 안내. 동의 중일 때만 보이고, 새로고침해도 언제 동의했는지 같은 문구가 남는다. 철회한 상태에는 안내가 없다 */}
       {consent?.agreed && (
-        <p role="status" className="mt-3 text-[13.5px] font-semibold text-success">
+        <p role="status" className="mt-3 text-[13.5px] font-semibold text-success-ink">
           {agreedDate ? `${agreedDate}에 ` : ''}이메일 제공에 동의했어요.
         </p>
       )}
@@ -119,7 +119,7 @@ export default function EmailConsentCard({ email }) {
           dismissible={!update.isPending}
         >
           {update.isError && (
-            <p role="alert" className="text-[13px] font-semibold break-keep text-error">
+            <p role="alert" className="text-[13px] font-semibold break-keep text-error-ink">
               철회하지 못했어요. 잠시 후 다시 시도해 주세요.
             </p>
           )}
