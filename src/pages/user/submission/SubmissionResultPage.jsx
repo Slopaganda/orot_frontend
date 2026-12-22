@@ -1,14 +1,19 @@
+import { useState } from 'react'
 import { ArrowLeft, Lock } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import Badge from '../../../components/ui/Badge.jsx'
 import Button from '../../../components/ui/Button.jsx'
 import FieldChip from '../../../components/ui/FieldChip.jsx'
 import Message from '../../../components/ui/Message.jsx'
 import { PATH, submissionSolvePath } from '../../../constants/paths.js'
-import { useSubmissionDetail } from '../../../hooks/useSubmission.js'
+import { useCancelSubmission, useSubmissionDetail } from '../../../hooks/useSubmission.js'
+import { errorMessage } from '../../../utils/apiError.js'
 import { toDeadlineText, toFullDateText } from '../../../utils/date.js'
 import EvaluationResult from './components/EvaluationResult.jsx'
 import Markdown from './components/Markdown.jsx'
+import MyAttachments from './components/MyAttachments.jsx'
+import CancelDialog from './dialogs/CancelDialog.jsx'
+import CanceledDialog from './dialogs/CanceledDialog.jsx'
 import { RESULT_STATUS, isEvaluated } from './utils/resultStatus.js'
 
 const CARD = 'rounded-[20px] bg-surface p-5 shadow-sm ring-1 ring-ink/5 md:p-7'
@@ -50,6 +55,7 @@ export default function SubmissionResultPage() {
               <TextCard title="문제 상황" text={data.situation} />
               <TextCard title="문제 요구사항" text={data.requirement} />
               <TextCard title="내 답안" text={data.content} emptyText="작성한 답안이 없어요." />
+              {data.status !== 'CANCELED' && <MyAttachments submissionId={data.submissionId} />}
             </>
           ) : (
             <section className={`${CARD} flex items-center gap-3 text-sm text-muted`}>
@@ -95,9 +101,52 @@ function ResultCard({ detail }) {
             이어서 풀기
           </Link>
         )}
+        <CancelButton detail={detail} />
       </div>
       {isEvaluated(detail.status) && <EvaluationResult submissionId={detail.submissionId} />}
     </section>
+  )
+}
+
+// 작성 중이거나 제출한 풀이는 마감 전까지 취소할 수 있다
+const cancelable = (detail) =>
+  (detail.status === 'DRAFT' || detail.status === 'SUBMITTED') && new Date(detail.deadlineAt) > new Date()
+
+// 제출 취소 버튼과 확인 창. 취소하면 완료 창을 띄우고, 닫으면 문제 목록으로 간다
+// 취소 뒤 상태가 바뀌어 버튼이 사라져도 완료 창은 남도록 창은 늘 그린다
+function CancelButton({ detail }) {
+  const navigate = useNavigate()
+  const cancel = useCancelSubmission()
+  const [dialog, setDialog] = useState(null)
+  const isPrivate = !detail.isPublic
+
+  return (
+    <>
+      {cancelable(detail) && (
+        <Button
+          variant="dangerOutline"
+          size="sm"
+          className="mt-3 block"
+          onClick={() => {
+            cancel.reset()
+            setDialog('confirm')
+          }}
+        >
+          {detail.status === 'DRAFT' ? '풀이 취소' : '제출 취소'}
+        </Button>
+      )}
+      {dialog === 'confirm' && (
+        <CancelDialog
+          isPrivate={isPrivate}
+          keepLabel="닫기"
+          canceling={cancel.isPending}
+          error={cancel.error ? errorMessage(cancel.error, '취소하지 못했어요. 잠시 후 다시 시도해 주세요.') : ''}
+          onConfirm={() => cancel.mutate(detail.submissionId, { onSuccess: () => setDialog('done') })}
+          onCancel={() => !cancel.isPending && setDialog(null)}
+        />
+      )}
+      {dialog === 'done' && <CanceledDialog isPrivate={isPrivate} onClose={() => navigate(PATH.PROBLEMS)} />}
+    </>
   )
 }
 

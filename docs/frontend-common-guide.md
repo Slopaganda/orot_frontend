@@ -120,8 +120,8 @@ src/
 │   ├── userAPI.js             # 내 프로필, 닉네임 확인·수정
 │   ├── companyAPI.js          # 기업 정보, 대표 이미지
 │   ├── problemAPI.js          # 문제 출제·목록·상세, 분야/태그
-│   ├── submissionAPI.js       # 풀이 시작·임시저장·제출, 첨부, 결과
-│   ├── answerReviewAPI.js     # 기업 답안 검토, 연락처 요청
+│   ├── submissionAPI.js       # 풀이 시작·임시저장·제출·취소, 첨부 올리기·받기, 결과
+│   ├── answerReviewAPI.js     # 기업 답안 검토, 첨부 받기, 연락처 요청
 │   ├── practiceAPI.js         # AI 연습 문제
 │   ├── evaluationAPI.js       # AI 평가 결과 (예정)
 │   ├── contactAPI.js          # 기업 연락 요청, 수락/보류 (예정)
@@ -294,7 +294,7 @@ export function useProblems(params) {
 | `/corp/problem/:problemId/view`  | 문제 상세 (모집 중·마감). 상황·요구사항·평가 기준 탭, 모집 현황(D-day, 제한 시간, 게시일, 마감일, 제출된 답안). 마감이면 답안 검토 카드(통과 답안 수, `/corp/answer/:problemId`로 이동). 임시 저장 문제는 막음 | 기업   | 있음 |
 | `/corp/answer?review=&sort=&page=` | 답안 검토 목록                              | 기업   | 있음   |
 | `/corp/answer/:problemId?submission=` | 답안 검토 상세 (통과 답안, 연락처 요청). 뒤로는 들어온 화면으로 감 | 기업   | 있음   |
-| `/submissions/:submissionId`     | 실무 풀이 결과                               | 참여자 | 있음   |
+| `/submissions/:submissionId`     | 실무 풀이 결과. 마감 전이면 제출 취소, 공개 문제면 내 첨부 받기 | 참여자 | 있음   |
 | `/login`                         | 참여자 로그인                                | 누구나 | (제안) |
 | `/corp/login`                    | 기업 로그인                                  | 누구나 | (제안) |
 | `/signup`                        | 참여자 회원가입                              | 누구나 | 있음 |
