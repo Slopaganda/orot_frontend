@@ -75,7 +75,14 @@ export default function AnswerPanel({ problemId, answer }) {
         {query.isError && <LoadError query={query} />}
         {data && tab === 'evaluation' && <EvaluationTab evaluation={data} />}
         {data && tab === 'content' && <ContentTab content={data.content} evaluation={evaluation.data} />}
-        {data && tab === 'materials' && <MaterialsTab aiUsage={data.aiUsage} attachments={data.attachments} />}
+        {data && tab === 'materials' && (
+          <MaterialsTab
+            problemId={problemId}
+            submissionId={answer.submissionId}
+            aiUsage={data.aiUsage}
+            attachments={data.attachments}
+          />
+        )}
       </div>
     </section>
   )

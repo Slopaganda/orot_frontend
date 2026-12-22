@@ -1,4 +1,5 @@
 import axiosInstance from '../axios/axiosInstance.js'
+import { rethrowBlobError } from '../utils/download.js'
 
 // 풀이 API. 조회·저장은 Date 헤더로 잰 서버 시각 차이(serverOffset, 헤더가 없으면 null)도 함께 돌려준다
 function toServerOffset(response) {
@@ -48,9 +49,12 @@ export async function getSubmissionEvaluation(submissionId) {
   return data
 }
 
-// GET: 내 풀이 목록 불러오기. status를 주면 그 상태만, 없으면 전부. 최근에 만든 순서로 { items, page, size, totalElements, totalPages, serverOffset }을 돌려준다
-export async function getMySubmissions({ problemId, status, page = 0, size = 20 } = {}) {
-  const response = await axiosInstance.get('/api/submissions', { params: { problemId, status, page, size } })
+// GET: 내 풀이 목록 불러오기. status를 주면 그 상태만, 없으면 전부. keyword(문제 제목·기업 이름)와 field(분야 이름)로도 거른다.
+// 최근에 만든 순서로 { items, page, size, totalElements, totalPages, serverOffset }을 돌려준다
+export async function getMySubmissions({ problemId, status, keyword, field, page = 0, size = 20 } = {}) {
+  const response = await axiosInstance.get('/api/submissions', {
+    params: { problemId, status, keyword, field, page, size },
+  })
   return { ...response.data, serverOffset: toServerOffset(response) }
 }
 
@@ -91,6 +95,14 @@ export async function uploadAttachment(submissionId, file, { onProgress, signal 
       if (event.total) onProgress?.(Math.round((event.loaded / event.total) * 100))
     },
   })
+  return data
+}
+
+// GET: 내 풀이의 첨부 파일 받기. 파일 내용(Blob)을 돌려준다
+export async function downloadAttachment(submissionId, attachmentId) {
+  const { data } = await axiosInstance
+    .get(`/api/submissions/${submissionId}/attachments/${attachmentId}`, { responseType: 'blob' })
+    .catch(rethrowBlobError)
   return data
 }
 

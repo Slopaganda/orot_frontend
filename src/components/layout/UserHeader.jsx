@@ -7,8 +7,8 @@ import { PATH } from '../../constants/paths.js'
 const MENUS = [
   { label: '실무 문제', to: PATH.PROBLEMS },
   { label: '연습 문제', to: PATH.PRACTICE },
-  { label: '육각형', to: PATH.HOME },
   { label: '내 공간', to: PATH.HOME },
+  { label: '마이페이지', to: PATH.MYPAGE },
 ]
 
 

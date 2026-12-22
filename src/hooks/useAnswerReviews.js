@@ -1,11 +1,13 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
+  downloadReviewAttachment,
   getAnswerReview,
   getAnswerReviews,
   getReviewEvaluation,
   getReviewSubmission,
   requestContact,
 } from '../api/answerReviewAPI.js'
+import { saveBlob } from '../utils/download.js'
 
 const answerReviewKeys = {
   lists: ['answer-reviews', 'list'],
@@ -60,6 +62,14 @@ export function useRequestContact() {
       queryClient.invalidateQueries({ queryKey: answerReviewKeys.detail(problemId) })
       queryClient.invalidateQueries({ queryKey: answerReviewKeys.lists })
     },
+  })
+}
+
+// 통과 답안의 첨부 파일 받기. mutate({ problemId, submissionId, attachmentId, fileName })로 부른다
+export function useDownloadReviewAttachment() {
+  return useMutation({
+    mutationFn: async ({ problemId, submissionId, attachmentId, fileName }) =>
+      saveBlob(await downloadReviewAttachment(problemId, submissionId, attachmentId), fileName),
   })
 }
 

@@ -43,7 +43,7 @@ export default function ProblemListPage() {
   )
 
   return (
-    <div className="lg:grid lg:grid-cols-[2fr_8fr] lg:gap-8">
+    <div className="lg:grid lg:grid-cols-[2.2fr_7.8fr] lg:gap-8">
       {/* PC: 왼쪽에 고정 */}
       <aside className="hidden flex-col rounded-[22px] bg-surface p-3.5 shadow-md ring-1 ring-ink/5 lg:flex">{panel}</aside>
 

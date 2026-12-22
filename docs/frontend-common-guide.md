@@ -120,8 +120,8 @@ src/
 │   ├── userAPI.js             # 내 프로필, 닉네임 확인·수정
 │   ├── companyAPI.js          # 기업 정보, 대표 이미지
 │   ├── problemAPI.js          # 문제 출제·목록·상세, 분야/태그
-│   ├── submissionAPI.js       # 풀이 시작·임시저장·제출, 첨부, 결과
-│   ├── answerReviewAPI.js     # 기업 답안 검토, 연락처 요청
+│   ├── submissionAPI.js       # 풀이 시작·임시저장·제출·취소, 첨부 올리기·받기, 결과
+│   ├── answerReviewAPI.js     # 기업 답안 검토, 첨부 받기, 연락처 요청
 │   ├── practiceAPI.js         # AI 연습 문제
 │   ├── evaluationAPI.js       # AI 평가 결과 (예정)
 │   ├── contactAPI.js          # 기업 연락 요청, 수락/보류 (예정)
@@ -143,9 +143,9 @@ src/
 │   │   ├── login/             # 로그인
 │   │   ├── signup/            # 1단계 이메일 인증, 2단계 정보 입력
 │   │   ├── problem/           # 문제 목록(로그인 없이 열림)·상세
-│   │   ├── submission/        # 실무 풀이 작성·제출, 결과
+│   │   ├── submission/        # 실무 풀이 작성·제출
 │   │   ├── practice/          # AI 연습 문제 풀이·결과·이력
-│   │   ├── mypage/            # 내 정보
+│   │   ├── mypage/            # 마이페이지. 왼쪽 메뉴 + 오른쪽 탭 (아래 '마이페이지 구조')
 │   │   ├── bookmark/          # 북마크한 문제 (예정)
 │   │   ├── contact/           # 받은 연락 요청 수락·보류 (예정)
 │   │   └── notification/      # 알림 목록, 읽음 처리 (예정)
@@ -155,7 +155,7 @@ src/
 │       ├── signup/            # 1단계 회사 이메일 인증, 2단계 정보 입력
 │       ├── info/              # 기업 정보, 대표 이미지
 │       ├── problem/           # 문제 출제
-│       └── answer/            # 답안 검토, 연락처 요청
+│       └── answer/            # 답안 검토, 이메일 요청
 │
 ├── components/                # 여러 페이지가 같이 쓰는 것만
 │   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, Badge, FilterSelect,
@@ -181,6 +181,27 @@ src/
 - 이 트리는 **앞으로 완성할 모습**이다. 아직 없는 폴더와 파일은 필요해질 때 만든다.
 - 백엔드는 풀이를 `submission`이라고 부른다. 프론트의 `solution`과 같은 것이다.
 - 회원가입 함수는 `memberAPI.js`에 두지만, 실제 주소는 `/api/auth/signup/...`이다.
+
+### 마이페이지 구조
+
+왼쪽 메뉴는 `MyPageSidebar`, 오른쪽은 `MyPage.jsx`가 주소를 보고 탭 하나를 고른다. 메뉴 항목은 `utils/menus.js`에 모여 있다.
+
+```
+pages/user/mypage/
+├── MyPage.jsx                 # 주소(?tab=, /submissions/:id)로 오른쪽 탭을 고른다
+├── utils/menus.js             # 왼쪽 메뉴 묶음·항목, 기본 탭
+└── components/
+    ├── MyPageSidebar.jsx      # 왼쪽 메뉴
+    ├── MyPageCard.jsx         # 탭 안의 흰 칸 (제목 + 내용)
+    ├── account/               # 계정 관리: AccountTab + NicknameCard 등
+    ├── solutions/             # 풀이 내역 목록: DraftTab, SubmittedTab, WaitingTab, EvaluatedTab + SolutionList·SolutionRow·SolutionToolbar
+    ├── withdraw/              # 회원 탈퇴 창: WithdrawDialog (왼쪽 메뉴의 '회원 탈퇴' 버튼이 연다)
+    └── detail/                # 풀이 상세 (/submissions/:id): DetailTab, FeedbackCard(AI 피드백), detailStatus.js(상태별 문구·탭 값)
+```
+
+- 오른쪽에 들어가는 한 화면은 `○○Tab`, 그 안의 칸은 `○○Card`, 창은 `○○Dialog`로 쓴다. 메뉴나 틀은 `MyPage○○`로 쓴다.
+- 풀이 상세(`/submissions/:submissionId`)도 `MyPage`가 보여 주는 탭이다. 풀이 상태(`detailStatus.js`의 `tab`)에 맞는 왼쪽 메뉴가 선택된다.
+- 목록 탭 네 개는 `SolutionList`가 검색·분야·페이지를 맡고, 탭은 불러올 상태와 한 줄의 모양만 정한다.
 
 ### 새 파일을 어디에 둘까
 
@@ -293,8 +314,9 @@ export function useProblems(params) {
 | `/corp/problem/list/:status`     | 문제 관리 상태별 전체 목록 (`draft`, `open`, `closed`). 표, 제목 검색, 모집 중·마감은 분야 칩, 10개씩 | 기업   | (제안) |
 | `/corp/problem/:problemId/view`  | 문제 상세 (모집 중·마감). 상황·요구사항·평가 기준 탭, 모집 현황(D-day, 제한 시간, 게시일, 마감일, 제출된 답안). 마감이면 답안 검토 카드(통과 답안 수, `/corp/answer/:problemId`로 이동). 임시 저장 문제는 막음 | 기업   | 있음 |
 | `/corp/answer?review=&sort=&page=` | 답안 검토 목록                              | 기업   | 있음   |
-| `/corp/answer/:problemId?submission=` | 답안 검토 상세 (통과 답안, 연락처 요청). 뒤로는 들어온 화면으로 감 | 기업   | 있음   |
-| `/submissions/:submissionId`     | 실무 풀이 결과                               | 참여자 | 있음   |
+| `/corp/answer/:problemId?submission=` | 답안 검토 상세 (통과 답안, 이메일 요청). 뒤로는 들어온 화면으로 감 | 기업   | 있음   |
+| `/submissions/:submissionId`     | 실무 풀이 상세. 마이페이지 안의 탭으로 열리고 풀이 상태에 맞는 왼쪽 메뉴가 선택됨 | 참여자 | 있음   |
+| `/mypage?tab=`                   | 마이페이지 (`account`, `contact`, `draft`, `submitted`, `waiting`, `evaluated`, `practice`, `hexagon`). 없는 값은 `account` | 참여자 | 있음   |
 | `/login`                         | 참여자 로그인                                | 누구나 | (제안) |
 | `/corp/login`                    | 기업 로그인                                  | 누구나 | (제안) |
 | `/signup`                        | 참여자 회원가입                              | 누구나 | 있음 |
@@ -403,7 +425,7 @@ export function useProblems(params) {
 | `AuthSplitLayout`                        | 로그인·회원가입 화면이 각자 틀을 만든다      | 인석 (`feat/login`) |
 | `Input`                                  | 화면마다 버튼 크기와 색이 달라진다           | 미정                |
 | `AppHeader`, `Footer`                    | 메뉴와 로그아웃 버튼 자리가 없다             | 미정                |
-| 배포 환경의 `VITE_API_BASE_URL`과 도메인 | 배포 후 API 호출이나 로그인 유지가 안 된다   | 미정                |
+| 배포 환경의 `VITE_API_BASE_URL`과 도메인 | 배포 후 API 호출이나 로그인 유지가 안 된다   | 비움 (같은 도메인 /api)                |
 
 ---
 
