@@ -1,8 +1,12 @@
 import { ChevronDown, CircleCheck, CircleX, Sparkles, TriangleAlert } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
+import { getEvidences } from '../utils/getEvidences.js'
 
 // AI가 글에 섞어 보낸 마크다운 굵게 표시(**)를 지운다
 const plain = (text) => text?.replaceAll('**', '')
+
+// 기준 박스에서 접지 않고 보여 줄 근거 개수
+const SHOWN_COUNT = 3
 
 // 구역 제목 모양. AI 요약과 두 기준이 같은 모양을 쓴다
 const HEADING = 'flex items-center gap-1.5 text-[15px] font-extrabold'
@@ -19,7 +23,7 @@ export default function EvaluationTab({ evaluation }) {
       good: required.met,
       badIcon: CircleX,
       verdict: required.met ? '충족' : '미충족',
-      quote: required.quote,
+      evidences: getEvidences(required),
       reason: required.reason,
     },
     disqualifying && {
@@ -28,7 +32,7 @@ export default function EvaluationTab({ evaluation }) {
       good: !disqualifying.triggered,
       badIcon: TriangleAlert,
       verdict: disqualifying.triggered ? '해당' : '해당 없음',
-      quote: disqualifying.quote,
+      evidences: getEvidences(disqualifying),
       reason: disqualifying.reason,
     },
   ].filter(Boolean)
@@ -75,7 +79,8 @@ export default function EvaluationTab({ evaluation }) {
             ))}
           </div>
           <div id="criteria-panel" role="tabpanel" tabIndex={0} aria-labelledby={`criteria-tab-${selected.id}`}>
-            <VerdictBox {...selected} />
+            {/* key: 탭을 옮기면 펼침 상태를 처음으로 되돌린다 */}
+            <VerdictBox key={selected.id} {...selected} />
           </div>
         </section>
       )}
@@ -90,7 +95,10 @@ export default function EvaluationTab({ evaluation }) {
 
 // 기준 하나의 판정 박스. 박스 안에 판정과 설명을 둔다
 // 판정은 아이콘과 글자만 색으로 보여 준다. 좋은 결과는 초록, 아닌 결과는 빨강이다
-function VerdictBox({ good, badIcon, verdict, quote, reason }) {
+function VerdictBox({ good, badIcon, verdict, evidences, reason }) {
+  const [expanded, setExpanded] = useState(false)
+  const shown = expanded ? evidences : evidences.slice(0, SHOWN_COUNT)
+
   const Icon = good ? CircleCheck : badIcon
 
   return (
@@ -99,13 +107,34 @@ function VerdictBox({ good, badIcon, verdict, quote, reason }) {
         <Icon aria-hidden="true" size={17} />
         {verdict}
       </p>
-      {/* 근거와 이유는 있을 때만 보여 준다 */}
-      {quote && (
-        <blockquote
-          className={`mt-2.5 border-l-2 pl-3 text-[13px] leading-6 whitespace-pre-line wrap-anywhere text-label ${good ? 'border-green-line' : 'border-red-line'}`}
+      {/* 근거는 3개까지 보여 주고, 더 있으면 [더 보기]로 펼친다 */}
+      {shown.map(({ point, quote }, index) => (
+        <div key={index} className={`mt-2.5 border-l-2 pl-3 ${good ? 'border-green-line' : 'border-red-line'}`}>
+          {/* 조건 이름. 있을 때만 보여 준다 */}
+          {point && (
+            <p className={`text-[12.5px] font-extrabold ${good ? 'text-green-ink' : 'text-red-ink'}`}>{plain(point)}</p>
+          )}
+          {quote && (
+            <blockquote className="text-[13px] leading-6 whitespace-pre-line wrap-anywhere text-label">
+              {plain(quote)}
+            </blockquote>
+          )}
+        </div>
+      ))}
+      {evidences.length > SHOWN_COUNT && (
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+          className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-1 rounded-lg border border-line py-1.5 text-[13px] font-bold text-muted hover:text-ink"
         >
-          {plain(quote)}
-        </blockquote>
+          {expanded ? '접기' : `조건 ${evidences.length - SHOWN_COUNT}개 더 보기`}
+          <ChevronDown
+            aria-hidden="true"
+            size={14}
+            className={`transition-transform ${expanded ? 'rotate-180' : ''}`}
+          />
+        </button>
       )}
       {reason && <p className="mt-2 text-sm leading-6 whitespace-pre-line wrap-anywhere text-label">{plain(reason)}</p>}
     </div>
