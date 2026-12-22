@@ -19,7 +19,7 @@ export default function EvaluationView({ evaluation }) {
 
   return (
     <section aria-labelledby="evaluation-title">
-      <div className="rounded-2xl border border-line bg-surface p-6">
+      <div className="rounded-3xl bg-surface p-6 sm:p-7">
         <div className="flex flex-wrap items-center gap-2">
           <h2 id="evaluation-title" className="text-lg font-extrabold tracking-tight">
             채점 결과
@@ -31,8 +31,8 @@ export default function EvaluationView({ evaluation }) {
         </div>
 
         <p className="mt-4 flex items-baseline gap-1.5">
-          <span className="text-[40px] font-extrabold leading-none tracking-tight">{evaluation.totalScore ?? 0}</span>
-          <span className="text-[15px] font-bold text-muted">/ {maxScore}점</span>
+          <span className="text-[72px] leading-none font-extrabold tracking-[-0.04em]">{evaluation.totalScore ?? 0}</span>
+          <span className="text-[18px] font-bold text-muted">/ {maxScore}점</span>
         </p>
         <p className="mt-2 text-[13.5px] text-muted">
           {evaluation.passed
@@ -59,7 +59,7 @@ export default function EvaluationView({ evaluation }) {
 // 평가 기준 항목 하나의 결과
 function ScoreItem({ item, index }) {
   return (
-    <li className="rounded-2xl border border-line bg-surface p-5">
+    <li className="rounded-3xl bg-surface p-5 sm:px-7">
       <div className="flex items-start gap-3">
         <span className="mt-0.5 text-[13px] font-extrabold text-muted">{index + 1}</span>
         <div className="min-w-0 flex-1">
