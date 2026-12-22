@@ -3,7 +3,7 @@ const TONES = {
   gray: 'border-gray-line bg-gray-bg text-gray-ink',
   neutral: 'border-line bg-canvas text-label',
   plain: 'border-gray-line bg-surface text-gray-ink',
-  point: 'border-point-line bg-point-light text-point',
+  point: 'border-point-line bg-point-bg text-point-ink',
   blue: 'border-blue-line bg-blue-bg text-blue-ink',
   violet: 'border-violet-line bg-violet-bg text-violet-ink',
   success: 'border-success-line bg-success-bg text-success-ink',

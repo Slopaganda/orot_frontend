@@ -36,6 +36,17 @@ export default function EvaluationTab({ evaluation }) {
   const [selectedId, setSelectedId] = useState(criteria[0]?.id)
   const selected = criteria.find((item) => item.id === selectedId) ?? criteria[0]
 
+  // 좌우 방향키로 옆 탭을 고르고 커서도 옮긴다. 끝에서는 반대쪽 끝으로 간다
+  const moveTab = (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]
+    if (!step) return
+    e.preventDefault()
+    const index = criteria.findIndex(({ id }) => id === selected.id)
+    const next = criteria[(index + step + criteria.length) % criteria.length].id
+    setSelectedId(next)
+    document.getElementById(`criteria-tab-${next}`).focus()
+  }
+
   return (
     <div className="flex flex-1 flex-col gap-6">
       {/* AI 요약 */}
@@ -53,6 +64,9 @@ export default function EvaluationTab({ evaluation }) {
                 role="tab"
                 aria-selected={selected.id === id}
                 aria-controls="criteria-panel"
+                // 고른 탭만 Tab 키 순서에 넣는다. 옆 탭은 방향키로 옮긴다
+                tabIndex={selected.id === id ? 0 : -1}
+                onKeyDown={moveTab}
                 onClick={() => setSelectedId(id)}
                 className="-mb-px cursor-pointer border-b-2 border-transparent pb-2.5 text-[15px] font-extrabold text-muted hover:text-ink aria-selected:border-ink aria-selected:text-ink"
               >
@@ -60,7 +74,7 @@ export default function EvaluationTab({ evaluation }) {
               </button>
             ))}
           </div>
-          <div id="criteria-panel" role="tabpanel" aria-labelledby={`criteria-tab-${selected.id}`}>
+          <div id="criteria-panel" role="tabpanel" tabIndex={0} aria-labelledby={`criteria-tab-${selected.id}`}>
             <VerdictBox {...selected} />
           </div>
         </section>
@@ -104,10 +118,17 @@ function SummaryBox({ text }) {
   const [overflowing, setOverflowing] = useState(false)
   const textRef = useRef(null)
 
-  // 접힌 상태에서 글이 3줄을 넘는지 잰다
+  // 접힌 상태에서 글이 3줄을 넘는지 잰다. 화면 너비가 바뀌어 줄 수가 달라질 때도 다시 잰다
   useLayoutEffect(() => {
     const el = textRef.current
-    if (el && !expanded) setOverflowing(el.scrollHeight > el.clientHeight + 1)
+    if (!el || expanded) return
+
+    const measure = () => setOverflowing(el.scrollHeight > el.clientHeight + 1)
+    measure()
+
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
   }, [text, expanded])
 
   return (
