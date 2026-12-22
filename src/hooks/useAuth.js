@@ -13,7 +13,7 @@ export function useLogin() {
   })
 }
 
-// 로그아웃 요청을 보내고, 성공하면 랜딩 페이지로 이동한다
+// 로그아웃 요청을 보내고, 성공하면 역할과 상관없이 구직자 메인으로 이동한다
 export function useLogout() {
   return useMutation({
     mutationFn: logout,
@@ -22,7 +22,7 @@ export function useLogout() {
       clearAuth()
 
       // 화면을 새로 열어 메모리에 남은 이전 회원의 데이터 까지 지운다
-      window.location.replace(PATH.LANDING)
+      window.location.replace(PATH.HOME)
     },
   })
 }

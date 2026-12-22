@@ -39,7 +39,7 @@ export default function UserHeaderV2() {
   // 모바일에서 메뉴가 펼쳐져 있는지
   const [menuOpen, setMenuOpen] = useState(false)
 
-  // 로그아웃 요청. 성공하면 useLogout이 랜딩으로 새로 열어 준다
+  // 로그아웃 요청. 성공하면 useLogout이 메인으로 새로 열어 준다
   const logout = useLogout()
 
   return (

@@ -10,7 +10,8 @@ export const GUEST_HERO = {
   title: ['이름 대신,', '풀이로 보여 주세요.'],
   description: '학교·나이·사진 없이, 기업은 익명 번호와 풀이만 봐요.',
   primary: { label: '문제 둘러보기', to: PATH.PROBLEMS },
-  secondary: { label: '어떻게 평가하나요?', to: PATH.LANDING },
+  // 아직 이동할 곳이 없어 to를 두지 않는다. 버튼만 보여 준다
+  secondary: { label: '어떻게 평가하나요?' },
 }
 
 // 남은 시간을 가장 큰 단위 하나로 바꾼다. 예) '3일', '5시간', '20분'
