@@ -16,7 +16,7 @@ const LINES = [
 // 말풍선이 떠 있는 시간(ms)
 const BUBBLE_TIME = 2600
 
-// 물 위에서 커서를 따라 헤엄치는 고무 오리. 부모(relative)의 전체를 채운다
+// 물 위에서 커서를 따라 헤엄치는 고무 오리. UserLayout 전체를 채운다
 // 3D 모델을 불러오기 전이나 WebGL을 쓸 수 없을 때는 오리 그림이 대신 보인다
 export default function SwimmingDuck() {
   const stageRef = useRef(null)

@@ -7,9 +7,7 @@ import { SUBMISSION_STATUS } from '../../../../constants/practice.js'
 export default function StatusPill({ status, passed }) {
   const { text, tone } = getStatus(status, passed)
 
-  return (
-    <Badge tone={tone}>{text}</Badge>
-  )
+  return <Badge tone={tone}>{text}</Badge>
 }
 
 function getStatus(status, passed) {
