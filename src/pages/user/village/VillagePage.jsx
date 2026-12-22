@@ -69,6 +69,9 @@ export default function VillagePage() {
     wasEditing.current = edit.isEditing
   }, [edit.isEditing])
 
+  // 상점, 포인트 내역, 칸 고르기, 꾸미기가 떠 있지 않을 때만 아래 버튼과 빈 마을 안내를 보여 준다
+  const isIdle = !isShopOpen && !isHistoryOpen && !placing && !edit.isEditing
+
   return (
     <main
       className="relative h-svh overflow-hidden font-sans text-[15px] font-medium break-keep text-(--text)"
@@ -108,8 +111,8 @@ export default function VillagePage() {
         </SceneBoundary>
       )}
 
-      {/* 아래: 아직 받은 포인트가 없으면 연습 문제를 안내한다 */}
-      {village?.totalPoint === 0 && <EmptyVillageGuide />}
+      {/* 아래 버튼 위: 아직 받은 포인트가 없으면 연습 문제를 안내한다 */}
+      {village?.totalPoint === 0 && isIdle && <EmptyVillageGuide />}
 
       {/* 왼쪽 위: 내 상태. 누르면 펼쳐진다. 칸을 고르거나 꾸미는 동안에는 포인트 내역을 열지 않는다 */}
       {village && (
@@ -127,8 +130,8 @@ export default function VillagePage() {
         />
       )}
 
-      {/* 아래 가운데: 상점 열기와 꾸미기. 상점, 칸 고르기, 꾸미기가 떠 있으면 감춘다 */}
-      {village && !isShopOpen && !isHistoryOpen && !placing && !edit.isEditing && (
+      {/* 아래 가운데: 상점 열기와 꾸미기 */}
+      {village && isIdle && (
         <div
           className={`absolute bottom-[max(24px,env(safe-area-inset-bottom))] left-1/2 flex -translate-x-1/2 gap-1 rounded-full p-1.25 ${PANEL}`}
         >

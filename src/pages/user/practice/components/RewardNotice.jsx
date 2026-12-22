@@ -10,6 +10,9 @@ import { SECONDARY_BUTTON } from '../utils/practiceStyle.js'
 export default function RewardNotice({ reward }) {
   const { point, levelUp } = reward
 
+  // 레벨 1은 레벨 0과 땅 크기가 같아서 넓어졌다고 알리지 않는다
+  const landText = levelUp?.level > 1 ? ` 마을 땅이 ${levelUp.landSize}×${levelUp.landSize}칸으로 넓어졌어요.` : ''
+
   return (
     <section
       aria-labelledby="reward-title"
@@ -22,7 +25,7 @@ export default function RewardNotice({ reward }) {
         </h2>
         <p className="mt-1 text-[13.5px] text-muted break-keep">
           {levelUp
-            ? `레벨 ${levelUp.level} ${withJosa(levelUp.title, '이', '가')} 됐어요. 마을 땅이 ${levelUp.landSize}×${levelUp.landSize}칸으로 넓어졌어요.`
+            ? `레벨 ${levelUp.level} ${withJosa(levelUp.title, '이', '가')} 됐어요.${landText}`
             : '마을 상점에서 포인트로 건물을 지을 수 있어요.'}
         </p>
       </div>
