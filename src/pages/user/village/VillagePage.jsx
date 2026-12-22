@@ -42,7 +42,7 @@ export default function VillagePage() {
       {village && (
         <SceneBoundary>
           <Suspense fallback={<VillageLoading />}>
-            <VillageScene landSize={village.landSize} />
+            <VillageScene landSize={village.landSize} level={village.level} items={village.items} />
           </Suspense>
         </SceneBoundary>
       )}

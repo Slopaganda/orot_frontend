@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { FLOWER_COLORS, STEM_COLOR, TUFT_COLORS } from '../colors.js'
 import { CELL } from './ground.js'
+import { GRASSY_MODELS } from './items.js'
 
 // 늘 같은 순서로 나오는 0~1 난수. 다시 들어와도 풀과 꽃이 같은 자리에 있다
 function createRandom(seed) {
@@ -114,6 +115,7 @@ function createInstances(geometry, material, spots) {
     mesh.setMatrixAt(i, dummy.matrix)
     if (color) mesh.setColorAt(i, tint.set(color))
   })
+  mesh.receiveShadow = true
   return mesh
 }
 
@@ -121,12 +123,20 @@ function createInstances(geometry, material, spots) {
 // - landSize: 내 땅 한 변의 칸 수
 // - time: 흐른 시간(초)
 // - isSmall: 휴대폰처럼 작은 화면인지. 작으면 풀을 덜 심는다
-export function createGrass(landSize, time, isSmall) {
+// - items: 내 아이템 목록. 바닥이 있는 것이 놓인 칸에는 심지 않는다
+export function createGrass(landSize, time, isSmall, items) {
   const random = createRandom(31)
   const size = landSize * CELL
   const cells = landSize * landSize
   const group = new THREE.Group()
   const material = createSwayMaterial(time)
+
+  // 풀을 심지 않는 칸
+  const occupied = new Set(
+    items.filter(({ modelName }) => !GRASSY_MODELS.includes(modelName)).map(({ x, y }) => `${x},${y}`),
+  )
+  const isFree = ({ x, z }) =>
+    !occupied.has(`${Math.floor(x / CELL + landSize / 2)},${Math.floor(z / CELL + landSize / 2)}`)
 
   // 풀포기. 군데군데 비워서 뭉쳐 자란 것처럼 보이게 한다
   const tufts = []
@@ -144,7 +154,7 @@ export function createGrass(landSize, time, isSmall) {
       color: TUFT_COLORS[i % TUFT_COLORS.length],
     })
   }
-  group.add(createInstances(createTuftGeometry(), material, tufts))
+  group.add(createInstances(createTuftGeometry(), material, tufts.filter(isFree)))
 
   // 들꽃. 같은 꽃끼리 몇 송이씩 모여 핀다
   const flowers = FLOWER_COLORS.map(() => [])
@@ -164,7 +174,7 @@ export function createGrass(landSize, time, isSmall) {
     }
   }
   flowers.forEach((spots, kind) => {
-    group.add(createInstances(createFlowerGeometry(FLOWER_COLORS[kind]), material, spots))
+    group.add(createInstances(createFlowerGeometry(FLOWER_COLORS[kind]), material, spots.filter(isFree)))
   })
 
   return group
