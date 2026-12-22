@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { login, logout } from '../api/authAPI.js'
+import { login, logout, requestPasswordReset, resetPassword } from '../api/authAPI.js'
 import { PATH } from '../constants/paths.js'
 import useAuthStore from '../stores/authStore.js'
 
@@ -25,4 +25,14 @@ export function useLogout() {
       window.location.replace(PATH.LANDING)
     },
   })
+}
+
+// 비밀번호 재설정 메일 요청
+export function useRequestPasswordReset() {
+  return useMutation({ mutationFn: requestPasswordReset })
+}
+
+// 메일 링크의 token으로 새 비밀번호 설정
+export function useResetPassword() {
+  return useMutation({ mutationFn: resetPassword })
 }
