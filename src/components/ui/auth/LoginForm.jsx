@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, NavLink } from 'react-router-dom'
+import Button from '../Button.jsx'
 import Input from '../Input.jsx'
 import { PATH } from '../../../constants/paths.js'
 import { HOME_PATH } from '../../../constants/role.js'
@@ -99,13 +100,9 @@ export default function LoginForm({ description, emailLabel, memberRole }) {
       )}
 
       {/* 요청하는 동안에는 두 번 누르지 못하게 막는다 */}
-      <button
-        type="submit"
-        disabled={login.isPending}
-        className="mt-5 min-h-[50px] w-full cursor-pointer rounded-[10px] bg-ink text-[14.5px] font-bold text-surface hover:bg-ink/90 disabled:cursor-default disabled:opacity-40"
-      >
+      <Button type="submit" size="lg" disabled={login.isPending} className="mt-5 w-full">
         {login.isPending ? '로그인 중...' : '로그인'}
-      </button>
+      </Button>
 
       <p className="mt-3.5 flex justify-between text-[13px]">
         <Link to={PATH.FORGOT_PASSWORD} className="font-bold text-muted">

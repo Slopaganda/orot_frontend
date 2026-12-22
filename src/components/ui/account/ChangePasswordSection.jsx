@@ -48,12 +48,15 @@ function ChangePasswordForm() {
   }
 
   return (
-    <section aria-labelledby="change-password-title">
-      <h2 id="change-password-title" className="text-lg font-extrabold tracking-tight">
+    <section
+      aria-labelledby="change-password-title"
+      className="rounded-2xl border border-line bg-surface p-4 md:px-5.5 md:py-5"
+    >
+      <h2 id="change-password-title" className="text-base font-extrabold">
         비밀번호 변경
       </h2>
 
-      <form onSubmit={handleSubmit} className="mt-4 max-w-[480px]">
+      <form onSubmit={handleSubmit} className="mt-3.5">
         {/* 보내는 동안 입력칸을 잠가, 응답을 기다리며 쓴 내용이 성공 뒤 비워질 때 같이 사라지지 않게 한다 */}
         <fieldset disabled={change.isPending} className="min-w-0">
           <label htmlFor="current-password" className="mb-2 block text-[13px] font-bold text-label">
@@ -70,36 +73,41 @@ function ChangePasswordForm() {
             }}
           />
 
-          <p className="mb-2 mt-4 text-[13px] font-bold text-label">새 비밀번호</p>
-          <PasswordFields
-            password={newPassword}
-            passwordConfirm={newPasswordConfirm}
-            onPasswordChange={(value) => {
-              clearResult()
-              setNewPassword(value)
-            }}
-            onPasswordConfirmChange={(value) => {
-              clearResult()
-              setNewPasswordConfirm(value)
-            }}
-          />
+          <div className="mt-4">
+            <PasswordFields
+              labels={{ password: '새 비밀번호', confirm: '새 비밀번호 확인' }}
+              password={newPassword}
+              passwordConfirm={newPasswordConfirm}
+              onPasswordChange={(value) => {
+                clearResult()
+                setNewPassword(value)
+              }}
+              onPasswordConfirmChange={(value) => {
+                clearResult()
+                setNewPasswordConfirm(value)
+              }}
+            />
+          </div>
         </fieldset>
 
-        {change.isError && (
-          <p role="alert" className="mt-2.5 text-[13px] text-error-ink">
-            {getErrorMessage(change.error)}
-          </p>
-        )}
-
-        {change.isSuccess && (
-          <p role="status" className="mt-2.5 text-[13px] font-bold text-success-ink">
-            비밀번호를 바꿨어요.
-          </p>
-        )}
-
-        <Button type="submit" disabled={!canSubmit || change.isPending} className="mt-4">
-          {change.isPending ? '바꾸는 중...' : '비밀번호 바꾸기'}
-        </Button>
+        {/* 결과 안내는 왼쪽, 버튼은 오른쪽 끝에 둔다 */}
+        <div className="mt-4 flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-4">
+          <div className="text-[13px]">
+            {change.isError && (
+              <p role="alert" className="text-error-ink">
+                {getErrorMessage(change.error)}
+              </p>
+            )}
+            {change.isSuccess && (
+              <p role="status" className="font-bold text-success-ink">
+                비밀번호를 바꿨어요.
+              </p>
+            )}
+          </div>
+          <Button type="submit" disabled={!canSubmit || change.isPending} className="w-full md:w-40">
+            {change.isPending ? '바꾸는 중...' : '비밀번호 바꾸기'}
+          </Button>
+        </div>
       </form>
     </section>
   )

@@ -5,9 +5,5 @@ import Badge from '../../../../components/ui/Badge.jsx'
 export default function ReviewStateBadge({ state }) {
   const reviewable = state === 'REVIEWABLE'
 
-  return (
-    <Badge className={reviewable ? 'bg-violet-bg text-violet-ink' : 'bg-blue-bg text-blue-ink'}>
-      {reviewable ? '검토 가능' : 'AI 평가 중'}
-    </Badge>
-  )
+  return <Badge tone={reviewable ? 'violet' : 'blue'}>{reviewable ? '검토 가능' : 'AI 평가 중'}</Badge>
 }

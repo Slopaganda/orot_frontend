@@ -2,9 +2,14 @@ import { getPasswordError } from '../../../utils/password.js'
 import Input from '../Input.jsx'
 
 // 비밀번호와 비밀번호 확인 입력칸, 규칙과 일치 여부 안내까지 보여 준다
-// - password, passwordConfirm: 입력값 (부모가 들고 있다)
-// - onPasswordChange, onPasswordConfirmChange: 값이 바뀔 때 부르는 함수
-export default function PasswordFields({ password, passwordConfirm, onPasswordChange, onPasswordConfirmChange }) {
+// labels로 입력칸 이름을 바꿀 수 있다. (예: 비밀번호 변경에서는 '새 비밀번호', '새 비밀번호 확인')
+export default function PasswordFields({
+  password,
+  passwordConfirm,
+  onPasswordChange,
+  onPasswordConfirmChange,
+  labels = { password: '비밀번호', confirm: '비밀번호 확인' },
+}) {
   const passwordError = password ? getPasswordError(password) : null
   const isMatch = passwordConfirm !== '' && password === passwordConfirm
 
@@ -13,7 +18,7 @@ export default function PasswordFields({ password, passwordConfirm, onPasswordCh
       <div className="grid grid-cols-2 gap-2.5">
         <div>
           <label htmlFor="signup-password" className="mb-2 block text-[13px] font-bold text-label">
-            비밀번호
+            {labels.password}
           </label>
           <Input
             id="signup-password"
@@ -26,7 +31,7 @@ export default function PasswordFields({ password, passwordConfirm, onPasswordCh
         </div>
         <div>
           <label htmlFor="signup-password-confirm" className="mb-2 block text-[13px] font-bold text-label">
-            비밀번호 확인
+            {labels.confirm}
           </label>
           <Input
             id="signup-password-confirm"

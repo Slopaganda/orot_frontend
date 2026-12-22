@@ -17,7 +17,7 @@ export default function ProblemSortTabs({ value, onChange }) {
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(sort.value)}
-            className={`cursor-pointer rounded-[9px] px-2.25 py-1.75 text-[12.5px] font-bold md:px-3 md:text-[13px] ${
+            className={`cursor-pointer rounded-lg px-2.25 py-1.75 text-[12.5px] font-bold md:px-3 md:text-[13px] ${
               selected ? 'bg-canvas text-ink' : 'text-muted'
             }`}
           >

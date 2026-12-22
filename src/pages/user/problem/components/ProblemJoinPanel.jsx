@@ -50,7 +50,7 @@ export default function ProblemJoinPanel({ problem, countdown, onJoin, joining }
           <div className="flex items-center justify-between border-t border-line pt-3">
             <dt className="font-medium text-muted">제한 시간</dt>
             <dd>
-              <Badge className={isPrivate ? 'bg-point-light text-point' : 'bg-canvas text-label'}>
+              <Badge tone={isPrivate ? 'point' : 'neutral'}>
                 {isPrivate ? `참여 후 ${timeLimitMinutes}분` : '없음'}
               </Badge>
             </dd>

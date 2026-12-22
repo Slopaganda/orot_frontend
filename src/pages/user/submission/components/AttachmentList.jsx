@@ -89,7 +89,7 @@ export default function AttachmentList({ submissionId, attachments, disabled }) 
 
   const row = 'flex items-center gap-2.5 rounded-[14px] py-2.5 pl-3 pr-1 ring-1 ring-inset'
   const iconBox = 'flex h-[34px] w-[34px] flex-none items-center justify-center rounded-[10px] bg-surface ring-1 ring-line ring-inset'
-  const closeButton = 'flex h-9 w-9 flex-none cursor-pointer items-center justify-center rounded-[10px] text-muted hover:bg-canvas hover:text-ink disabled:cursor-default disabled:opacity-40'
+  const closeButton = 'flex h-9 w-9 flex-none cursor-pointer items-center justify-center rounded-lg text-muted hover:bg-canvas hover:text-ink disabled:cursor-default disabled:opacity-40'
 
   return (
     <section className="border-t border-line pt-5">

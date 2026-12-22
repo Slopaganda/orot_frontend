@@ -89,7 +89,7 @@ export default function ProblemFilterPanel({ filters, canBookmark, onChange, onS
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[10px] px-3.5 text-[13.5px] font-bold text-muted hover:bg-canvas"
+          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 text-[13.5px] font-bold text-muted hover:bg-canvas"
         >
           <RotateCcw size={14} aria-hidden="true" />
           필터 초기화

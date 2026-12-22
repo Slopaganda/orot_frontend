@@ -56,7 +56,7 @@ export default function MemberTable({ keyword, role, state }) {
             <tbody>
               {members.map((member) => {
                 const memberState = toMemberState(member)
-                const { label, style } = MEMBER_STATE[memberState]
+                const { label, tone } = MEMBER_STATE[memberState]
                 const action = memberState === 'ACTIVE' ? '비활성화' : '활성화'
 
                 return (
@@ -64,7 +64,7 @@ export default function MemberTable({ keyword, role, state }) {
                     <td className="px-3 py-3 font-bold tabular-nums">#{member.memberId}</td>
                     <td className="px-3 py-3">{ROLE_LABEL[member.role]}</td>
                     <td className="px-3 py-3">
-                      <Badge className={style}>{label}</Badge>
+                      <Badge tone={tone}>{label}</Badge>
                     </td>
                     <td className="px-3 py-3 tabular-nums">{member.createdAt.slice(5, 10)}</td>
                     <td className="h-15 px-3 py-3 text-right">

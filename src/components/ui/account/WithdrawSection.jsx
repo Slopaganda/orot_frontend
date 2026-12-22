@@ -53,16 +53,24 @@ function WithdrawForm() {
   }
 
   return (
-    <section aria-labelledby="withdraw-title">
-      <h2 id="withdraw-title" className="text-lg font-extrabold tracking-tight">
-        회원 탈퇴
-      </h2>
-      <p className="mt-2 max-w-[480px] break-keep text-[13.5px] leading-6 text-muted">
-        탈퇴하면 이 계정으로 더 이상 로그인할 수 없어요.
-      </p>
-      <Button variant="dangerOutline" onClick={open} className="mt-4">
-        탈퇴하기
-      </Button>
+    <section
+      aria-labelledby="withdraw-title"
+      className="rounded-2xl border border-line bg-surface p-4 md:px-5.5 md:py-5"
+    >
+      {/* 설명은 왼쪽, 버튼은 오른쪽 끝에 둔다. 좁은 화면에서는 위아래로 쌓인다 */}
+      <div className="flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between md:gap-4">
+        <div>
+          <h2 id="withdraw-title" className="text-base font-extrabold">
+            회원 탈퇴
+          </h2>
+          <p className="mt-1.5 break-keep text-[13.5px] leading-6 text-muted">
+            탈퇴하면 이 계정으로 더 이상 로그인할 수 없어요.
+          </p>
+        </div>
+        <Button variant="dangerOutline" onClick={open} className="w-full flex-none md:w-40">
+          탈퇴하기
+        </Button>
+      </div>
 
       {/* createPortal: 계정 설정 칸이 숨겨져도 창은 보이게 화면 맨 바깥에 그린다 */}
       {isOpen &&

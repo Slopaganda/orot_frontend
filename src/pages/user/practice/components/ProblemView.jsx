@@ -1,13 +1,12 @@
 import { Clock, Target } from 'lucide-react'
+import Badge from '../../../../components/ui/Badge.jsx'
 import { CRITERIA_TYPE_LABEL, DIFFICULTY_LABEL } from '../../../../constants/practice.js'
 import { sumMaxScore } from '../utils/practiceFormat.js'
 
 // 분야·난이도 같은 짧은 표시
 export function MetaTag({ children }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-ink/7 px-3 py-1 text-[13px] font-semibold text-label">
-      {children}
-    </span>
+    <Badge tone="neutral">{children}</Badge>
   )
 }
 

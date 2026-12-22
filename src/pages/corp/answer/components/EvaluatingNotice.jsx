@@ -1,5 +1,6 @@
 import { Check, LoaderCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import Button from '../../../../components/ui/Button.jsx'
 import { PATH } from '../../../../constants/paths.js'
 
 const STEPS = [
@@ -10,9 +11,9 @@ const STEPS = [
 ]
 
 const STEP_STYLES = {
-  done: 'bg-green-bg text-green-ink',
-  active: 'bg-blue-bg text-blue-ink',
-  waiting: 'bg-gray-bg text-gray-ink',
+  done: 'border-green-line bg-green-bg text-green-ink',
+  active: 'border-blue-line bg-blue-bg text-blue-ink',
+  waiting: 'border-gray-line bg-gray-bg text-gray-ink',
 }
 
 // AI 평가가 끝나지 않은 문제에서 답안 목록 대신 보여 주는 안내
@@ -25,7 +26,7 @@ export default function EvaluatingNotice({ submissionCount }) {
         {STEPS.map(({ label, state }) => (
           <li
             key={label}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-extrabold ${STEP_STYLES[state]}`}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-[13px] font-extrabold ${STEP_STYLES[state]}`}
           >
             {state === 'done' && <Check aria-hidden="true" size={14} strokeWidth={2.5} />}
             {state === 'active' && <LoaderCircle aria-hidden="true" size={14} className="animate-spin" />}
@@ -33,12 +34,9 @@ export default function EvaluatingNotice({ submissionCount }) {
           </li>
         ))}
       </ol>
-      <Link
-        to={PATH.CORP_ANSWER}
-        className="mt-7 inline-flex min-h-11 items-center rounded-lg border border-line px-4 text-[14.5px] font-bold"
-      >
+      <Button as={Link} to={PATH.CORP_ANSWER} variant="outline" className="mt-7">
         답안 검토 목록으로
-      </Link>
+      </Button>
     </section>
   )
 }

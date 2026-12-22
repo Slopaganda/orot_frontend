@@ -99,7 +99,7 @@ function StatusList({ column }) {
                 key={item.param}
                 to={corpProblemStatusPath(item.param)}
                 aria-current={selected ? 'page' : undefined}
-                className={`inline-flex min-h-9 items-center gap-2 rounded-[10px] border px-3.5 text-[13.5px] font-extrabold whitespace-nowrap ${
+                className={`inline-flex min-h-9 items-center gap-2 rounded-lg border px-3.5 text-[13.5px] font-extrabold whitespace-nowrap ${
                   selected ? item.tabClass : 'border-transparent text-muted hover:text-ink'
                 }`}
               >

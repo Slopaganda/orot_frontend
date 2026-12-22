@@ -102,7 +102,7 @@ export default function CriteriaFlow() {
           <div className="animate-blue-pulse rounded-[14px] border-[1.5px] border-dashed border-blue-line bg-blue-bg px-[13px] pb-3 pt-[11px]">
             <div className="flex items-center gap-1.5">
               <b className="text-[14.5px]">AI 1차 평가</b>
-              <span className="ml-auto rounded-full bg-surface px-2 py-[3px] text-[11px] font-extrabold text-blue-ink">
+              <span className="ml-auto rounded-lg border border-blue-line bg-surface px-2 py-[3px] text-[11px] font-extrabold text-blue-ink">
                 이 기준이 쓰여요
               </span>
             </div>

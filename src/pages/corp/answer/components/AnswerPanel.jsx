@@ -22,7 +22,7 @@ export default function AnswerPanel({ problemId, answer }) {
   const evaluation = useReviewEvaluation(problemId, answer.submissionId)
   const query = tab === 'evaluation' ? evaluation : submission
 
-  // 다시 조회가 404면 받아 둔 이전 답안과 연락처도 쓰지 않는다
+  // 다시 조회가 404면 받아 둔 이전 답안과 이메일도 쓰지 않는다
   const data = isNotFound(query) ? null : query.data
 
   return (
@@ -30,9 +30,9 @@ export default function AnswerPanel({ problemId, answer }) {
     <section
       key={answer.submissionId}
       aria-label="선택한 답안"
-      className="rounded-3xl border border-gray-line bg-surface p-5 sm:p-6 lg:h-full lg:overflow-y-auto"
+      className="flex flex-col rounded-3xl border border-gray-line bg-surface p-5 sm:p-6 lg:h-full lg:overflow-y-auto"
     >
-      {/* 위쪽 줄: 익명 번호는 왼쪽, 연락처 상태는 오른쪽 끝 */}
+      {/* 위쪽 줄: 익명 번호는 왼쪽, 이메일 상태는 오른쪽 끝 */}
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <h2 className="text-xl font-extrabold tabular-nums">{answer.anonymousNo}</h2>
         {submission.data && !isNotFound(submission) && (
@@ -70,7 +70,7 @@ export default function AnswerPanel({ problemId, answer }) {
         ))}
       </div>
 
-      <div className="mt-5">
+      <div className="mt-5 flex flex-1 flex-col">
         {query.isPending && <Message>불러오는 중이에요.</Message>}
         {query.isError && <LoadError query={query} />}
         {data && tab === 'evaluation' && <EvaluationTab evaluation={data} />}

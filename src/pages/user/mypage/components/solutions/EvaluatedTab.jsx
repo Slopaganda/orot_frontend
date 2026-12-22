@@ -18,8 +18,8 @@ const EMPTY = {
 
 // 평가 결과별 배지 모양
 const RESULT = {
-  PASSED: { label: '기업에 풀이 전달', icon: Check, className: 'bg-success-bg text-success-ink' },
-  FAILED: { label: 'AI 1차 평가 탈락', icon: X, className: 'bg-error-bg text-error-ink' },
+  PASSED: { label: '기업에 풀이 전달', icon: Check, tone: 'success' },
+  FAILED: { label: 'AI 1차 평가 탈락', icon: X, tone: 'error' },
 }
 
 // 마이페이지 '평가 완료' 탭
@@ -51,7 +51,7 @@ function renderEvaluatedRow({ submissionId, problemTitle, companyName, fieldName
     >
       {/* 평가 결과 */}
       {result && (
-        <Badge className={`items-center gap-1 ${result.className}`}>
+        <Badge tone={result.tone}>
           <result.icon aria-hidden="true" size={12} strokeWidth={3} />
           {result.label}
         </Badge>

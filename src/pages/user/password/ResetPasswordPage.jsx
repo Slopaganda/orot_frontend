@@ -48,12 +48,9 @@ export default function ResetPasswordPage() {
             <p role="status" className="mt-6 text-[13px] font-bold text-success-ink">
               비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.
             </p>
-            <Link
-              to={PATH.LOGIN}
-              className="mt-5 flex min-h-11 w-full items-center justify-center rounded-[10px] border border-ink bg-ink text-[14.5px] font-bold text-surface"
-            >
+            <Button as={Link} to={PATH.LOGIN} className="mt-5 w-full">
               로그인하러 가기
-            </Link>
+            </Button>
           </>
         )}
 
@@ -62,12 +59,9 @@ export default function ResetPasswordPage() {
             <p role="alert" className="mt-6 text-[13px] text-error-ink">
               재설정 링크가 만료됐거나 올바르지 않아요. 새 링크를 받아 주세요.
             </p>
-            <Link
-              to={PATH.FORGOT_PASSWORD}
-              className="mt-5 flex min-h-11 w-full items-center justify-center rounded-[10px] border border-ink bg-ink text-[14.5px] font-bold text-surface"
-            >
+            <Button as={Link} to={PATH.FORGOT_PASSWORD} className="mt-5 w-full">
               재설정 메일 다시 받기
-            </Link>
+            </Button>
           </>
         )}
 

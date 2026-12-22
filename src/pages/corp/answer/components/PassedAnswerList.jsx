@@ -5,10 +5,10 @@ import { toFullDateText } from '../../../../utils/date.js'
 const CONTACT_TAGS = {
   PROVIDED: {
     label: '이메일 받음',
-    className: 'bg-surface text-gray-ink ring-1 ring-gray-line ring-inset',
+    tone: 'plain',
     icon: MailCheck,
   },
-  DENIED: { label: '비공개', className: 'bg-gray-bg text-gray-ink' },
+  DENIED: { label: '비공개', tone: 'gray' },
 }
 
 // 왼쪽의 통과 답안 목록. 참여자는 익명 번호로만 보여 준다
@@ -31,11 +31,11 @@ export default function PassedAnswerList({ answers, selectedId, onSelect }) {
                 className="flex w-full cursor-pointer items-center gap-2 rounded-2xl px-3.5 py-3 text-left hover:bg-corp-canvas aria-[current=true]:bg-corp-canvas"
               >
                 <span className="flex min-w-0 flex-1 flex-col gap-1">
-                  {/* 익명 번호는 왼쪽, 연락처 상태 알약은 같은 줄 오른쪽 끝에 둔다 */}
+                  {/* 익명 번호는 왼쪽, 이메일 상태 알약은 같은 줄 오른쪽 끝에 둔다 */}
                   <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                     <b className="text-[15px] font-extrabold tabular-nums">{answer.anonymousNo}</b>
                     {tag && (
-                      <Badge className={`items-center gap-1 ${tag.className}`}>
+                      <Badge tone={tag.tone}>
                         {tag.icon && <tag.icon aria-hidden="true" size={14} />}
                         {tag.label}
                       </Badge>

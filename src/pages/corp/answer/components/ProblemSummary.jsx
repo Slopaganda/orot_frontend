@@ -10,7 +10,7 @@ export default function ProblemSummary({ problem }) {
   const [open, setOpen] = useState(false)
   const reviewable = problem.reviewState === 'REVIEWABLE'
 
-  // 숫자 칸들. 평가가 끝나면 통과 수와 연락처 요청 수가 더 붙는다
+  // 숫자 칸들. 평가가 끝나면 통과 수와 이메일 요청 수가 더 붙는다
   const counts = [
     { icon: Users, label: '제출', value: problem.submissionCount },
     ...(reviewable
@@ -30,7 +30,7 @@ export default function ProblemSummary({ problem }) {
       </div>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-2xl font-extrabold tracking-[-0.03em]">{problem.title}</h1>
+          <h1 className="text-[22px] font-extrabold tracking-[-0.03em]">{problem.title}</h1>
           {/* 마감 시각과 숫자들. 숫자는 아이콘과 함께 굵게 보여 준다 */}
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted tabular-nums">
             <span className="inline-flex items-center gap-1.5">

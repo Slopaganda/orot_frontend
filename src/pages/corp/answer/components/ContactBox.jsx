@@ -4,7 +4,7 @@ import Badge from '../../../../components/ui/Badge.jsx'
 import Button from '../../../../components/ui/Button.jsx'
 import ContactRequestDialog from './ContactRequestDialog.jsx'
 
-// 선택한 답안의 연락처 영역. 익명 번호와 같은 줄 오른쪽 끝에 놓인다
+// 선택한 답안의 이메일 영역. 익명 번호와 같은 줄 오른쪽 끝에 놓인다
 // 이메일은 요청해서 받은 뒤(PROVIDED)에만 보인다
 export default function ContactBox({ problemId, answer, contact }) {
   const [open, setOpen] = useState(false)
@@ -14,11 +14,7 @@ export default function ContactBox({ problemId, answer, contact }) {
   }
 
   if (contact.status === 'DENIED') {
-    return (
-      <Badge title="이 참여자는 이메일 제공에 동의하지 않았어요" className="bg-gray-bg text-gray-ink">
-        이메일 비공개
-      </Badge>
-    )
+    return <Badge title="이 참여자는 이메일 제공에 동의하지 않았어요">이메일 비공개</Badge>
   }
 
   return (

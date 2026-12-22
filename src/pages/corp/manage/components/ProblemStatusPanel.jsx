@@ -55,7 +55,7 @@ export default function ProblemStatusPanel({ problem, countdown }) {
             <dt className="font-medium text-muted">제한 시간</dt>
             <dd>
               {/* 제한 시간이 있으면 비공개 문제다 */}
-              <Badge className={timeLimitMinutes != null ? 'bg-point-light text-point' : 'bg-canvas text-label'}>
+              <Badge tone={timeLimitMinutes != null ? 'point' : 'neutral'}>
                 {timeLimitMinutes != null ? `참여 후 ${timeLimitMinutes}분` : '없음'}
               </Badge>
             </dd>

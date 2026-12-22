@@ -1,5 +1,6 @@
 import { Clock, ImageIcon, Lock } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import Badge from '../../../../components/ui/Badge.jsx'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
 import useAuthStore from '../../../../stores/authStore.js'
 import { problemDetailPath } from '../../../../constants/paths.js'
@@ -46,11 +47,8 @@ export default function ProblemCard({ problem }) {
           <h3 className="mt-1.5 line-clamp-1 text-lg leading-[1.42] font-extrabold tracking-[-0.025em]">{title}</h3>
           <ul className="mt-3 mb-3.5 flex gap-1.5 overflow-hidden py-px">
             {tags.slice(0, 3).map((tag) => (
-              <li
-                key={tag}
-                className="shrink-0 rounded-full bg-canvas px-2.75 py-1 text-xs font-bold text-label ring-1 ring-line"
-              >
-                #{tag}
+              <li key={tag} className="shrink-0">
+                <Badge tone="neutral">#{tag}</Badge>
               </li>
             ))}
           </ul>

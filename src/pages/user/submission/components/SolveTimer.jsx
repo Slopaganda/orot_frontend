@@ -1,4 +1,5 @@
 import { Timer } from 'lucide-react'
+import Badge from '../../../../components/ui/Badge.jsx'
 import { formatDday, formatDeadline, formatRemaining } from '../utils/time.js'
 
 // 비공개 문제는 남은 시간, 공개 문제는 마감 날짜와 D-n을 보여 준다
@@ -10,9 +11,9 @@ export default function SolveTimer({ isPrivate, deadlineMs, now, remaining, hot 
       <div className={`${pill} py-2.5 pl-4 pr-[22px]`}>
         <span className="text-[13px] font-bold text-muted">제출 마감</span>
         <b className="text-[17px] font-extrabold tracking-tight tabular-nums">{formatDeadline(deadlineMs)}</b>
-        <span className="rounded-full bg-point px-2.5 py-0.5 text-[11.5px] font-extrabold text-surface tabular-nums">
+        <Badge tone="point" className="tabular-nums">
           {formatDday(deadlineMs, now)}
-        </span>
+        </Badge>
       </div>
     )
   }
