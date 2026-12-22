@@ -12,7 +12,7 @@ export default function ContactBox({ problemId, answer, contact }) {
   if (contact.status === 'PROVIDED') {
     return (
       <div className="mt-4">
-        <Badge className="bg-green-bg text-green-ink">연락처 받음</Badge>
+        <Badge className="bg-green-bg text-green-ink">이메일 받음</Badge>
         <NoticeBox tone="green" size="lg" icon={Mail} className="mt-2">
           <ProvidedEmail email={contact.email} />
         </NoticeBox>
@@ -23,7 +23,7 @@ export default function ContactBox({ problemId, answer, contact }) {
   if (contact.status === 'DENIED') {
     return (
       <div className="mt-4 flex flex-wrap items-center gap-2.5">
-        <Badge className="bg-gray-bg text-gray-ink">연락처 비공개</Badge>
+        <Badge className="bg-gray-bg text-gray-ink">이메일 비공개</Badge>
         <p className="text-[13.5px] text-muted">이 참여자는 이메일 제공에 동의하지 않았어요</p>
       </div>
     )
@@ -31,7 +31,7 @@ export default function ContactBox({ problemId, answer, contact }) {
 
   return (
     <div className="mt-4">
-      <Button onClick={() => setOpen(true)}>연락처 요청</Button>
+      <Button onClick={() => setOpen(true)}>이메일 요청</Button>
       {open && (
         <ContactRequestDialog
           problemId={problemId}

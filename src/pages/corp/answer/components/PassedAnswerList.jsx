@@ -2,7 +2,7 @@ import Badge from '../../../../components/ui/Badge.jsx'
 import { toShortDateText } from '../../../../utils/date.js'
 
 const CONTACT_TAGS = {
-  PROVIDED: { label: '연락처 받음', className: 'bg-green-bg text-green-ink' },
+  PROVIDED: { label: '이메일 받음', className: 'bg-green-bg text-green-ink' },
   DENIED: { label: '비공개', className: 'bg-gray-bg text-gray-ink' },
 }
 
