@@ -120,8 +120,8 @@ src/
 │   ├── userAPI.js             # 내 프로필, 닉네임 확인·수정
 │   ├── companyAPI.js          # 기업 정보, 대표 이미지
 │   ├── problemAPI.js          # 문제 출제·목록·상세, 분야/태그
-│   ├── submissionAPI.js       # 풀이 시작·임시저장·제출, 첨부, 결과
-│   ├── answerReviewAPI.js     # 기업 답안 검토, 연락처 요청
+│   ├── submissionAPI.js       # 풀이 시작·임시저장·제출·취소, 첨부 올리기·받기, 결과
+│   ├── answerReviewAPI.js     # 기업 답안 검토, 첨부 받기, 연락처 요청
 │   ├── practiceAPI.js         # AI 연습 문제
 │   ├── evaluationAPI.js       # AI 평가 결과 (예정)
 │   ├── contactAPI.js          # 기업 연락 요청, 수락/보류 (예정)

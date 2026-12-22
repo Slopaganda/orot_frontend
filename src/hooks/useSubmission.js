@@ -3,6 +3,7 @@ import {
   cancelSubmission,
   checkPrivacy,
   deleteAttachment,
+  downloadAttachment,
   getMySubmissions,
   getSubmission,
   getSubmissionDetail,
@@ -13,6 +14,7 @@ import {
   uploadAttachment,
 } from '../api/submissionAPI.js'
 import useAuthStore from '../stores/authStore.js'
+import { saveBlob } from '../utils/download.js'
 import { currentMemberId, memberIdFromToken } from '../utils/practiceDraft.js'
 
 // 풀이 API의 react-query 훅. 첨부를 올리거나 지우면 캐시의 첨부 목록을 바로 고친다
@@ -132,6 +134,8 @@ export function useCancelSubmission() {
       queryClient.setQueryData(submissionKey(submissionId), (old) =>
         old && { ...old, submission: { ...old.submission, status: 'CANCELED' } },
       )
+      queryClient.invalidateQueries({ queryKey: ['submission-detail', String(submissionId)] })
+      queryClient.invalidateQueries({ queryKey: ['submissions'] })
     },
   })
 }
@@ -157,6 +161,14 @@ export function useUploadAttachment() {
           },
         },
       ),
+  })
+}
+
+// 내 풀이의 첨부 파일 받기. mutate({ submissionId, attachmentId, fileName })로 부른다
+export function useDownloadAttachment() {
+  return useMutation({
+    mutationFn: async ({ submissionId, attachmentId, fileName }) =>
+      saveBlob(await downloadAttachment(submissionId, attachmentId), fileName),
   })
 }
 
