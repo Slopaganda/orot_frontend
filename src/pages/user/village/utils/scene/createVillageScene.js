@@ -1,11 +1,14 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { createBorder } from './border.js'
 import { createCars } from './cars.js'
+import { createRoadFinder, getExits } from './exits.js'
 import { createGrass } from './grass.js'
 import { CELL, createGround } from './ground.js'
-import { createItems, createRoadFinder } from './items.js'
+import { createItems } from './items.js'
 import { createLight } from './light.js'
+import { createOutside } from './outside.js'
 import { createPicker } from './picker.js'
 import { createResidents } from './residents.js'
 import { createWaterMaterial } from './water.js'
@@ -42,7 +45,8 @@ export function createVillageScene(container, landSize) {
 
   // 하늘과 빛. 그림자는 내 땅과 그 둘레까지만 그린다
   const scene = new THREE.Scene()
-  const light = createLight(scene, half + 12, isSmall)
+  const night = { value: 0 }
+  const light = createLight(scene, half + 17, isSmall, night)
   const pmrem = new THREE.PMREMGenerator(renderer)
   // 빛을 계산할 때만 쓰는 방 모양이라 다 만든 뒤 바로 정리한다
   const room = new RoomEnvironment()
@@ -51,14 +55,13 @@ export function createVillageScene(container, landSize) {
   room.dispose()
   scene.environment = environment.texture
 
-  scene.add(createGround(landSize))
-
   // 흐른 시간(초). 풀과 물결을 움직일 때 쓴다
   const time = { value: 0 }
   const waterMaterial = createWaterMaterial(time)
 
-  // 땅 위에 놓인 것, 거기 심은 풀, 차, 주민. setItems가 채운다
+  // 땅 위에 놓인 것, 둘레의 담, 거기 심은 풀, 차, 주민. setItems가 채운다
   let itemGroup = new THREE.Group()
+  let border = new THREE.Group()
   let grass = new THREE.Group()
   let cars = null
   let residents = null
@@ -66,6 +69,28 @@ export function createVillageScene(container, landSize) {
   // 한 번 불러온 모델과 스스로 움직이는 부품
   const models = new Map()
   let movers = []
+
+  // 땅과 바깥 풍경. 마을을 드나드는 곳이 바뀌면 길이 지나가도록 다시 만든다
+  // 바깥 풍경을 불러오는 동안 또 바뀌었거나 화면을 나갔으면 넣지 않고 지운다
+  let land = null
+  let landKey = null
+  const setLand = async (exits) => {
+    const key = JSON.stringify(exits)
+    if (key === landKey) return
+    landKey = key
+    if (land) {
+      scene.remove(land)
+      disposeAll(land)
+    }
+    const nextLand = new THREE.Group().add(createGround(landSize, time, exits))
+    land = nextLand
+    scene.add(land)
+
+    const outside = await createOutside(landSize, exits, time, night, isSmall, waterMaterial, models)
+    if (land !== nextLand) return disposeAll(outside)
+    land.add(outside)
+    renderer.shadowMap.needsUpdate = true
+  }
 
   // 카메라. 끌면 돌아가고, 휠이나 두 손가락으로 확대한다
   const camera = new THREE.PerspectiveCamera(24, 1, 1, 520)
@@ -82,7 +107,7 @@ export function createVillageScene(container, landSize) {
   })
   camera.position.setFromSphericalCoords(1, Math.PI / 2 - VIEW_TILT, VIEW_TURN)
 
-  // 내 땅이 화면을 채우는 거리
+  // 내 땅과 둘레의 담이 화면을 채우는 거리
   let fitDistance = 1
 
   // 화면 크기에 맞춘다. 보던 방향과 확대한 정도는 그대로 둔다
@@ -94,7 +119,7 @@ export function createVillageScene(container, landSize) {
     camera.updateProjectionMatrix()
 
     const zoom = camera.position.distanceTo(controls.target) / fitDistance
-    fitDistance = getFitDistance(half, itemGroup.children, camera.aspect, camera.fov)
+    fitDistance = getFitDistance(half + 2.5, itemGroup.children, camera.aspect, camera.fov)
     controls.minDistance = fitDistance * 0.35
     controls.maxDistance = fitDistance * 1.5
     camera.position
@@ -137,24 +162,29 @@ export function createVillageScene(container, landSize) {
   let lastRequest = 0
   const setItems = async (items, level, fields) => {
     const request = ++lastRequest
-    const isRoad = createRoadFinder(items)
-    const [nextGroup, nextCars, nextResidents] = await Promise.all([
+    const isRoad = createRoadFinder(items, landSize)
+    const exits = getExits(items, landSize)
+    setLand(exits)
+    const [nextGroup, nextBorder, nextCars, nextResidents] = await Promise.all([
       createItems(items, landSize, level, isRoad, models),
-      createCars(items, landSize, isRoad, models),
+      createBorder(landSize, level, exits, models),
+      createCars(items, landSize, exits, isRoad, models),
       createResidents(items, fields, landSize, models),
     ])
 
     // 불러오는 동안 아이템이 또 바뀌었거나 화면을 나갔으면 그만둔다
     if (request !== lastRequest) return
 
-    scene.remove(itemGroup, grass)
+    scene.remove(itemGroup, border, grass)
     if (cars) scene.remove(cars.group, residents.group)
     disposeAll(grass)
+    border.children.forEach((copies) => copies.children.forEach((mesh) => mesh.dispose()))
     itemGroup = nextGroup
+    border = nextBorder
     cars = nextCars
     residents = nextResidents
     grass = createGrass(landSize, time, isSmall, items)
-    scene.add(itemGroup, grass, cars.group, residents.group)
+    scene.add(itemGroup, border, grass, cars.group, residents.group)
 
     movers = []
     itemGroup.traverse((object) => {
@@ -203,6 +233,7 @@ export function createVillageScene(container, landSize) {
   // 정리. 그래픽 메모리는 저절로 비워지지 않아 직접 지운다
   const dispose = () => {
     lastRequest++
+    land = null
     renderer.setAnimationLoop(null)
     observer.disconnect()
     controls.dispose()
@@ -259,7 +290,7 @@ function disposeAll(root) {
 }
 
 // 내 땅이 화면을 채우는 거리. 양옆과 아래 모서리는 조금 잘려도 된다
-// - half: 내 땅 한 변의 절반, items: 놓인 아이템. 꼭대기가 잘리지 않게 한다
+// - half: 땅과 담을 더한 한 변의 절반, items: 놓인 아이템. 꼭대기가 잘리지 않게 한다
 // - aspect: 화면 가로÷세로, fov: 카메라가 보는 위아래 각도
 function getFitDistance(half, items, aspect, fov) {
   const camera = new THREE.PerspectiveCamera(fov, aspect, 1, 1000)
