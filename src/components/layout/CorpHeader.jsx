@@ -5,7 +5,7 @@ import LogoutButton from '../ui/LogoutButton.jsx'
 
 // 기업 메뉴 목록. end가 false면 아래 주소(상세 화면)에서도 메뉴가 켜진다
 const MENUS = [
-  { label: '문제 관리', to: PATH.CORP_PROBLEM, end: true },
+  { label: '문제 관리', to: PATH.CORP_PROBLEM, end: false },
   { label: '답안 검토', to: PATH.CORP_ANSWER, end: false },
   { label: '기업 정보', to: PATH.CORP_INFO, end: true },
 ]
@@ -16,7 +16,7 @@ const MENU_BASE = 'border-b-2 py-1.5 text-base font-bold'
 // 기업 화면 위쪽의 로고, 메뉴, 로그아웃
 export default function CorpHeader() {
   return (
-    <header className="h-22">
+    <header className="h-18">
       <div className="mx-auto grid h-full max-w-300 grid-cols-[1fr_auto] items-center gap-6 px-5 md:grid-cols-[1fr_auto_1fr]">
         {/* 왼쪽: 로고. 누르면 기업 홈으로 간다 */}
         <Link to={PATH.CORP_HOME} aria-label="Orot 기업 홈" className="justify-self-start">
