@@ -50,8 +50,8 @@ export default function PracticeResultPage() {
     return (
       <PracticeLayout>
         <ErrorView error={submission.error} messages={SUBMISSION_ERROR_MESSAGES} onRetry={() => submission.refetch()}>
-          <Link to={PATH.PRACTICE_HISTORY} className={SECONDARY_BUTTON}>
-            내 연습 기록 보기
+          <Link to={`${PATH.MYPAGE}?tab=practice`} className={SECONDARY_BUTTON}>
+            연습 기록 보기
           </Link>
         </ErrorView>
       </PracticeLayout>
@@ -205,7 +205,7 @@ function WaitingView({ query }) {
       </p>
       {isSlow && (
         <p className="mt-3 max-w-[440px] text-[13px] leading-6 text-muted">
-          평소보다 오래 걸리고 있어요. 이 화면을 나가도 채점은 계속되고, 내 연습 기록에서 결과를 볼 수 있어요.
+          평소보다 오래 걸리고 있어요. 이 화면을 나가도 채점은 계속되고, 마이페이지의 연습 기록에서 결과를 볼 수 있어요.
         </p>
       )}
       {stopped && (

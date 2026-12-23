@@ -4,6 +4,7 @@ import AccountTab from './components/account/AccountTab.jsx'
 import MyPageSidebar from './components/MyPageSidebar.jsx'
 import { RESULT_STATUS } from './components/detail/detailStatus.js'
 import DetailTab from './components/detail/DetailTab.jsx'
+import PracticeTab from './components/practice/PracticeTab.jsx'
 import DraftTab from './components/solutions/DraftTab.jsx'
 import EvaluatedTab from './components/solutions/EvaluatedTab.jsx'
 import SubmittedTab from './components/solutions/SubmittedTab.jsx'
@@ -55,6 +56,7 @@ export default function MyPage() {
               {item.tab === 'submitted' && <SubmittedTab />}
               {item.tab === 'waiting' && <WaitingTab />}
               {item.tab === 'evaluated' && <EvaluatedTab />}
+              {item.tab === 'practice' && <PracticeTab />}
             </>
           )}
         </div>

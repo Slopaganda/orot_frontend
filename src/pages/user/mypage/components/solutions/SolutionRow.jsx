@@ -10,14 +10,16 @@ export default function SolutionRow({ to, title, companyName, meta, fieldNames =
         to={to}
         className="group grid gap-3 px-5 py-4 hover:bg-canvas lg:grid-cols-[minmax(0,35fr)_minmax(0,22fr)_minmax(0,28fr)_minmax(0,15fr)] lg:items-center lg:gap-6"
       >
-        {/* 문제 제목과 기업 */}
+        {/* 문제 제목과 기업. 연습 문제는 기업이 없다 */}
         <div className="min-w-0">
           <p className="truncate text-[15.5px] font-extrabold">{title}</p>
           <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 text-[13px] text-muted tabular-nums">
-            <span className="flex items-center gap-1.5">
-              <Building2 aria-hidden="true" size={13} />
-              {companyName}
-            </span>
+            {companyName && (
+              <span className="flex items-center gap-1.5">
+                <Building2 aria-hidden="true" size={13} />
+                {companyName}
+              </span>
+            )}
             {meta && <span>{meta}</span>}
           </p>
         </div>
