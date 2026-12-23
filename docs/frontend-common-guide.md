@@ -196,12 +196,16 @@ pages/user/mypage/
     ├── account/               # 계정 관리: AccountTab + NicknameCard 등
     ├── solutions/             # 풀이 내역 목록: DraftTab, SubmittedTab, WaitingTab, EvaluatedTab + SolutionList·SolutionRow·SolutionToolbar
     ├── withdraw/              # 회원 탈퇴 창: WithdrawDialog (왼쪽 메뉴의 '회원 탈퇴' 버튼이 연다)
-    └── detail/                # 풀이 상세 (/submissions/:id): DetailTab, FeedbackCard(AI 피드백), detailStatus.js(상태별 문구·탭 값)
+    └── detail/                # 풀이 상세 (/submissions/:id): DetailTab, ProblemCard(제목·시각·상태 이름표 + 문제 보기), ProblemDialog(문제 내용 창), FeedbackCard(AI 피드백), AnswerCard(내 답안), detailStatus.js(상태별 이름표·탭 값)
 ```
 
 - 오른쪽에 들어가는 한 화면은 `○○Tab`, 그 안의 칸은 `○○Card`, 창은 `○○Dialog`로 쓴다. 메뉴나 틀은 `MyPage○○`로 쓴다.
 - 풀이 상세(`/submissions/:submissionId`)도 `MyPage`가 보여 주는 탭이다. 풀이 상태(`detailStatus.js`의 `tab`)에 맞는 왼쪽 메뉴가 선택된다.
 - 목록 탭 네 개는 `SolutionList`가 검색·분야·페이지를 맡고, 탭은 불러올 상태와 한 줄의 모양만 정한다.
+- 마이페이지 맨 위 제목 줄은 공통 `PageHeading`(실무 문제 목록과 같은 모양)이다. 제목은 `{닉네임}님의 마이페이지`, 오른쪽 두 칸은 같은 비율(2.2 : 7.8)이라 목록과 높이가 맞는다.
+- 풀이 상세는 위에서부터 문제 카드(`ProblemCard`) → AI 피드백(평가 완료만) → 내 답안(`AnswerCard`)이다. 문제 내용(상황·요구사항)은 `문제 보기` 창(`ProblemDialog`)에서 보고, 태그는 풀이 상세 응답의 `tags`를 쓴다. 긴 글은 바깥 큰 카드 하나만 스크롤한다.
+- 풀이 화면(`/submissions/:id/solve`)에서 나가기는 들어온 곳으로 돌아간다. 들어가는 링크가 `state={{ from: 주소 }}`를 넘기고, 풀이 화면이 `toExitPath(from)`(`pages/user/submission/utils/exitPath.js`)으로 안전한 주소만 골라 쓴다. 없거나 이상하면 실무 문제 목록으로 간다.
+- 날짜는 공통 `utils/date.js`가 `2026.12.21 14:10`처럼 요일 없이 보여 준다.
 
 ### 새 파일을 어디에 둘까
 
@@ -367,6 +371,7 @@ export function useProblems(params) {
 | `FieldLabel`    | 입력칸 위의 이름 줄               |
 | `EditorFrame`   | 여러 줄 글 입력칸의 틀            |
 | `ConfirmDialog` | 확인 창                           |
+| `PageHeading`   | PC 화면 맨 위 제목 줄 (제목·설명·오른쪽 칸). 실무 문제 목록·마이페이지가 쓴다 |
 | `Badge`         | 상태 알약 (테두리 있음. `tone`: `gray`, `neutral`, `plain`, `point`, `blue`, `violet`, `success`, `error`, `rust`, `notice`, `orange`로 색을 고름) |
 | `FilterSelect`  | 목록 위의 걸러 보기 드롭다운      |
 | `Input`         | 입력칸 (한 줄. 여러 줄은 `as="textarea"`로 같은 모양을 씀) |
