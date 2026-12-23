@@ -16,7 +16,7 @@ export default function RewardNotice({ reward }) {
   return (
     <section
       aria-labelledby="reward-title"
-      className="mt-4 flex flex-wrap items-center gap-4 rounded-3xl bg-surface p-6 sm:p-7"
+      className="mt-4 flex flex-wrap items-center gap-4 rounded-[18px] border border-line bg-surface px-5.5 py-5"
     >
       <Coins aria-hidden="true" size={28} className="flex-none text-duck" />
       <div className="min-w-48 flex-1">

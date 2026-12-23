@@ -195,7 +195,7 @@ pages/user/mypage/
     ├── MyPageCard.jsx         # 탭 안의 흰 칸 (제목 + 내용)
     ├── account/               # 계정 관리: AccountTab + NicknameCard 등
     ├── solutions/             # 풀이 내역 목록: DraftTab, SubmittedTab, WaitingTab, EvaluatedTab + SolutionList·SolutionRow·SolutionToolbar
-    ├── practice/              # 연습 기록: PracticeTab(목록·페이지) + PracticePassedTabs(통과 여부 탭) + PracticeToolbar(분야 칩)
+    ├── practice/              # 연습 기록: PracticeTab(목록·페이지) + PracticePassedTabs(통과 여부 탭) + PracticeToolbar(분야 칩) + PracticeDetailTab(연습 풀이 결과)
     ├── withdraw/              # 회원 탈퇴 창: WithdrawDialog (왼쪽 메뉴의 '회원 탈퇴' 버튼이 연다)
     └── detail/                # 풀이 상세 (/submissions/:id): DetailTab, ProblemCard(제목·시각·상태 이름표 + 문제 보기), ProblemDialog(문제 내용 창), FeedbackCard(AI 피드백), AnswerCard(내 답안), detailStatus.js(상태별 이름표·탭 값)
 ```
@@ -205,6 +205,7 @@ pages/user/mypage/
 - 목록 탭 네 개는 `SolutionList`가 검색·분야·페이지를 맡고, 탭은 불러올 상태와 한 줄의 모양만 정한다.
 - 연습 기록(`PracticeTab`)은 `SolutionRow`를 같이 쓰고, 난이도는 `extra` 칸으로 넘겨 제목·분야·난이도·결과·버튼 5칸(40 : 20 : 10 : 15 : 15)으로 그린다. `extra`가 없으면 4칸(37 : 22 : 28 : 15)이다.
 - 연습 기록 위 한 줄은 왼쪽에 통과 여부 밑줄 탭(`PASSED_TABS`: 전체·통과·미달·오류), 오른쪽에 분야 칩이다. 칩 크기와 줄 높이(46px)는 실무 풀이 목록과 같다. 서버가 `평가 오류`를 거르지 못해 오류 탭은 받은 한 쪽 안에서만 거른다.
+- 연습 풀이 결과(`/practice/submissions/:id`)도 `MyPage`가 보여 주는 탭(`PracticeDetailTab`)이고 왼쪽 메뉴는 `연습 기록`이 선택된다. 문제 카드 → 채점 결과(채점 중·평가 오류·결과) → 제출한 답안 → 문제 다시 보기 순서이고, 카드 모양은 실무 풀이 상세와 같게 `rounded-[18px] border border-line`이다. 채점 로직은 `practice/PracticeResultPage.jsx`의 `EvaluationSection`을 쓴다.
 - 분야 칩 순서는 실무 문제와 같게 `백엔드·프론트엔드·데이터·DevOps·AI·보안`이다(`PRACTICE_FIELDS`).
 - 마이페이지 맨 위 제목 줄은 공통 `PageHeading`(실무 문제 목록과 같은 모양)이다. 제목은 `{닉네임}님의 마이페이지`, 오른쪽 두 칸은 같은 비율(2.2 : 7.8)이라 목록과 높이가 맞는다.
 - 풀이 상세는 위에서부터 문제 카드(`ProblemCard`) → AI 피드백(평가 완료만) → 내 답안(`AnswerCard`)이다. 문제 내용(상황·요구사항)은 `문제 보기` 창(`ProblemDialog`)에서 보고, 태그는 풀이 상세 응답의 `tags`를 쓴다. 긴 글은 바깥 큰 카드 하나만 스크롤한다.

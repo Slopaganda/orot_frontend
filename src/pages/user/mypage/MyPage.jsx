@@ -6,6 +6,7 @@ import AccountTab from './components/account/AccountTab.jsx'
 import MyPageSidebar from './components/MyPageSidebar.jsx'
 import { RESULT_STATUS } from './components/detail/detailStatus.js'
 import DetailTab from './components/detail/DetailTab.jsx'
+import PracticeDetailTab from './components/practice/PracticeDetailTab.jsx'
 import PracticeTab from './components/practice/PracticeTab.jsx'
 import DraftTab from './components/solutions/DraftTab.jsx'
 import EvaluatedTab from './components/solutions/EvaluatedTab.jsx'
@@ -18,8 +19,8 @@ export default function MyPage() {
   // 주소의 쿼리. 어떤 탭을 열지 읽는다
   const [searchParams] = useSearchParams()
 
-  // /submissions/:submissionId로 들어왔을 때만 있다
-  const { submissionId } = useParams()
+  // /submissions/:submissionId(실무 풀이)나 /practice/submissions/:practiceSubmissionId(연습 풀이)로 들어왔을 때만 있다
+  const { submissionId, practiceSubmissionId } = useParams()
 
   // 맨 위 제목에 쓸 닉네임. 계정 관리 탭과 같은 캐시를 쓴다
   const { data: profile } = useMyProfile()
@@ -47,19 +48,21 @@ export default function MyPage() {
 
       <div className="grid gap-6 lg:grid-cols-[2.2fr_7.8fr] lg:items-start lg:gap-8">
         {/* 풀이 결과는 좁은 화면에서 메뉴를 숨겨 바로 보이게 한다 */}
-        <div className={submissionId ? 'hidden lg:block' : ''}>
-          <MyPageSidebar currentTab={submissionId ? resultTab : item.tab} />
+        <div className={submissionId || practiceSubmissionId ? 'hidden lg:block' : ''}>
+          <MyPageSidebar currentTab={practiceSubmissionId ? 'practice' : submissionId ? resultTab : item.tab} />
         </div>
 
         <main>
           {/* 화면 제목. PC는 맨 위 줄에 마이페이지가 있어서 좁은 화면에서만 항목 이름을 보여 준다 */}
           <h1 className="text-[28px] font-extrabold tracking-[-0.03em] sm:text-[32px] lg:hidden">
-            {submissionId ? '실무 풀이 내역' : (group.title ?? item.label)}
+            {practiceSubmissionId ? '연습 기록' : submissionId ? '실무 풀이 내역' : (group.title ?? item.label)}
           </h1>
 
           {/* 풀이 결과 또는 탭별 화면 */}
           <div className="mt-4 lg:mt-0">
-            {submissionId ? (
+            {practiceSubmissionId ? (
+              <PracticeDetailTab />
+            ) : submissionId ? (
               <DetailTab />
             ) : (
               <>

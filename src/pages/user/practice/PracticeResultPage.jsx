@@ -93,7 +93,7 @@ export default function PracticeResultPage() {
           />
         </div>
 
-        <details className="group mt-6 rounded-3xl bg-surface">
+        <details className="group mt-6 rounded-[18px] border border-line bg-surface">
           <summary className="cursor-pointer list-none px-6 py-4 text-[15px] font-extrabold">
             제출한 답안 보기
             <span className="ml-2 text-[12.5px] font-semibold text-muted group-open:hidden">펼치기</span>
@@ -101,7 +101,7 @@ export default function PracticeResultPage() {
           <p className="whitespace-pre-wrap border-t border-line px-6 py-5 text-[14px] leading-7">{content}</p>
         </details>
 
-        <details className="group mt-3 rounded-3xl bg-surface">
+        <details className="group mt-3 rounded-[18px] border border-line bg-surface">
           <summary className="cursor-pointer list-none px-6 py-4 text-[15px] font-extrabold">
             문제 다시 보기
             <span className="ml-2 text-[12.5px] font-semibold text-muted group-open:hidden">펼치기</span>
@@ -118,7 +118,7 @@ export default function PracticeResultPage() {
 // 채점 상태에 따라 기다림, 평가 오류, 결과 중 하나를 보여 준다
 // - evaluation: 지금 알고 있는 평가 결과 (status만 있을 수 있음)
 // - query: 평가 결과를 계속 확인하는 react-query 결과. 확인 중 오류가 나면 알린다
-function EvaluationSection({ practiceSubmissionId, evaluation, query }) {
+export function EvaluationSection({ practiceSubmissionId, evaluation, query }) {
   const regrade = useRegradePracticeSubmission(practiceSubmissionId)
   const status = evaluation?.status
 
@@ -134,7 +134,7 @@ function EvaluationSection({ practiceSubmissionId, evaluation, query }) {
 
   if (status === SUBMISSION_STATUS.FAILED) {
     return (
-      <div role="alert" className="rounded-3xl bg-surface p-6 sm:p-7">
+      <div role="alert" className="rounded-[18px] border border-line bg-surface px-5.5 py-5">
         <div className="flex items-start gap-3">
           <AlertTriangle aria-hidden="true" size={22} className="mt-0.5 flex-none text-error" />
           <div className="min-w-0">
@@ -195,7 +195,10 @@ function WaitingView({ query }) {
   const stopped = query.isError && query.fetchStatus === 'idle'
 
   return (
-    <div role="status" className="flex flex-col items-center rounded-3xl bg-surface px-6 py-12 text-center">
+    <div
+      role="status"
+      className="flex flex-col items-center rounded-[18px] border border-line bg-surface px-6 py-12 text-center"
+    >
       <img src={duckPoster} alt="" className="size-44 animate-float" />
       <h2 className="mt-2 flex items-center gap-2 text-[20px] font-extrabold tracking-tight">
         <LoaderCircle aria-hidden="true" size={20} className="animate-spin" />

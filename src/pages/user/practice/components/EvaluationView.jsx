@@ -19,7 +19,7 @@ export default function EvaluationView({ evaluation }) {
 
   return (
     <section aria-labelledby="evaluation-title">
-      <div className="rounded-3xl bg-surface p-6 sm:p-7">
+      <div className="rounded-[18px] border border-line bg-surface px-5.5 py-5">
         <div className="flex flex-wrap items-center gap-2">
           <h2 id="evaluation-title" className="text-lg font-extrabold tracking-tight">
             채점 결과
@@ -59,7 +59,7 @@ export default function EvaluationView({ evaluation }) {
 // 평가 기준 항목 하나의 결과
 function ScoreItem({ item, index }) {
   return (
-    <li className="rounded-3xl bg-surface p-5 sm:px-7">
+    <li className="rounded-[18px] border border-line bg-surface px-5.5 py-4">
       <div className="flex items-start gap-3">
         <span className="mt-0.5 text-[13px] font-extrabold text-muted">{index + 1}</span>
         <div className="min-w-0 flex-1">
