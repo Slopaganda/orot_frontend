@@ -1,7 +1,7 @@
 // 물결. 물 표면을 격자로 나눠 칸마다 높이를 계산하고, 기울기를 밝고 어두운 빛으로 그린다
 
 // 물 캔버스의 높이(px). SwimmingDuck.jsx의 캔버스 높이와 같아야 한다
-export const WATER_HEIGHT = 460
+const WATER_HEIGHT = 460
 
 // 물을 비스듬히 보기 때문에 세로가 눌려 보이는 정도
 const TILT = 0.3
