@@ -8,7 +8,7 @@ import { PATH } from '../../constants/paths.js'
 const MENUS = [
   { label: '실무 문제', to: PATH.PROBLEMS },
   { label: '연습 문제', to: PATH.PRACTICE },
-  { label: '내 공간', to: PATH.HOME },
+  { label: '내 마을', to: PATH.VILLAGE },
   { label: '마이페이지', to: PATH.MYPAGE },
 ]
 
@@ -42,7 +42,11 @@ export default function UserHeader() {
         </nav>
 
         {/* 오른쪽 끝: 임시 로그인·로그아웃. 알림·마이페이지 자리가 정해지면 함께 옮긴다 */}
-        <div className="col-start-2 justify-self-end md:col-start-3">
+        <div className="col-start-2 flex items-center gap-2 justify-self-end md:col-start-3">
+          {/* 메뉴가 숨는 모바일에서도 마을에는 갈 수 있게 한다 */}
+          <Link to={PATH.VILLAGE} className="px-2 py-2.5 text-[13.5px] font-semibold whitespace-nowrap text-muted hover:text-ink md:hidden">
+            내 마을
+          </Link>
           <LoginButton loginPath={PATH.LOGIN} />
           <LogoutButton />
         </div>
