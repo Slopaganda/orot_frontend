@@ -1,32 +1,14 @@
-import { DIFFICULTIES, PRACTICE_FIELDS } from '../../../../../constants/practice.js'
+import { PRACTICE_FIELDS } from '../../../../../constants/practice.js'
 
-// 칩의 첫 항목. value가 빈 글자면 거르지 않는다
-const DIFFICULTY_OPTIONS = [{ label: '전체 난이도', value: '' }, ...DIFFICULTIES]
-const PASSED_OPTIONS = [
-  { label: '전체 결과', value: '' },
-  { label: '통과', value: true },
-  { label: '통과 못 함', value: false },
+// 분야 칩의 첫 항목. value가 빈 글자면 거르지 않는다
+const FIELD_OPTIONS = [
+  { label: '전체', value: '' },
+  ...PRACTICE_FIELDS.map(({ id, name }) => ({ label: name, value: id })),
 ]
-const FIELD_OPTIONS = [{ label: '전체 분야', value: '' }, ...PRACTICE_FIELDS.map(({ id, name }) => ({ label: name, value: id }))]
 
-// 연습 기록 위의 거르기 칩. 첫 줄은 분야, 둘째 줄은 난이도와 통과 여부
-export default function PracticeToolbar({
-  difficulty,
-  onDifficultyChange,
-  passed,
-  onPassedChange,
-  fieldId,
-  onFieldChange,
-}) {
-  return (
-    <div className="flex flex-col gap-3">
-      <ChipGroup label="분야" options={FIELD_OPTIONS} value={fieldId} onChange={onFieldChange} />
-      <div className="flex flex-wrap gap-x-5 gap-y-3">
-        <ChipGroup label="난이도" options={DIFFICULTY_OPTIONS} value={difficulty} onChange={onDifficultyChange} />
-        <ChipGroup label="통과 여부" options={PASSED_OPTIONS} value={passed} onChange={onPassedChange} />
-      </div>
-    </div>
-  )
+// 통과 여부 탭 오른쪽의 분야 칩. 크기는 실무 풀이 목록과 같고, 탭과 한 줄에 놓이다가 좁으면 아랫줄로 내려간다
+export default function PracticeToolbar({ fieldId, onFieldChange }) {
+  return <ChipGroup label="분야" options={FIELD_OPTIONS} value={fieldId} onChange={onFieldChange} />
 }
 
 // 칩 묶음: 하나만 고른다
