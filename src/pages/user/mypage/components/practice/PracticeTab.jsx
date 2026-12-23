@@ -19,8 +19,9 @@ export default function PracticeTab() {
   // 화면 이동
   const navigate = useNavigate()
 
-  // 고른 난이도와 분야. 빈 글자면 전체
+  // 고른 난이도, 통과 여부(true·false), 분야. 빈 글자면 전체
   const [difficulty, setDifficulty] = useState('')
+  const [passed, setPassed] = useState('')
   const [fieldId, setFieldId] = useState('')
 
   // 지금 페이지(0부터)
@@ -29,6 +30,8 @@ export default function PracticeTab() {
   // 연습 기록 불러오기
   const { data, isPending, isError, isPlaceholderData, refetch } = usePracticeSubmissions({
     difficulty: difficulty || undefined,
+    // false도 보내야 하므로 빈 글자일 때만 뺀다
+    passed: passed === '' ? undefined : passed,
     fieldId: fieldId || undefined,
     page,
     size: PAGE_SIZE,
@@ -49,7 +52,7 @@ export default function PracticeTab() {
   }
 
   // 기록이 하나도 없을 때. 조건에 맞는 기록이 없는 것과 따로 안내한다
-  if (data.totalElements === 0 && !difficulty && !fieldId && !isPlaceholderData) {
+  if (data.totalElements === 0 && !difficulty && passed === '' && !fieldId && !isPlaceholderData) {
     return (
       <Message>
         <p className="text-base font-extrabold text-ink">아직 푼 연습 문제가 없어요</p>
@@ -61,9 +64,13 @@ export default function PracticeTab() {
     )
   }
 
-  // 난이도나 분야가 바뀌면 첫 페이지부터 본다
+  // 거르는 조건이 바뀌면 첫 페이지부터 본다
   const handleDifficultyChange = (value) => {
     setDifficulty(value)
+    setPage(0)
+  }
+  const handlePassedChange = (value) => {
+    setPassed(value)
     setPage(0)
   }
   const handleFieldChange = (value) => {
@@ -84,11 +91,13 @@ export default function PracticeTab() {
           <span className="tabular-nums">{data.totalElements}개</span>
         </h2>
 
-        {/* 난이도 칩과 분야 칩 */}
+        {/* 분야, 난이도, 통과 여부 칩 */}
         <div className="mt-3.5">
           <PracticeToolbar
             difficulty={difficulty}
             onDifficultyChange={handleDifficultyChange}
+            passed={passed}
+            onPassedChange={handlePassedChange}
             fieldId={fieldId}
             onFieldChange={handleFieldChange}
           />
@@ -96,7 +105,7 @@ export default function PracticeTab() {
 
         {/* 연습 기록 목록. 조건이나 페이지가 바뀌면 스크롤이 맨 위로 간다 */}
         <div
-          key={`${difficulty}-${fieldId}-${page}`}
+          key={`${difficulty}-${passed}-${fieldId}-${page}`}
           className="mt-3.5 flex min-h-0 flex-col lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl"
         >
           {data.items.length === 0 ? (

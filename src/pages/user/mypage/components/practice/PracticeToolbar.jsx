@@ -2,14 +2,29 @@ import { DIFFICULTIES, PRACTICE_FIELDS } from '../../../../../constants/practice
 
 // 칩의 첫 항목. value가 빈 글자면 거르지 않는다
 const DIFFICULTY_OPTIONS = [{ label: '전체 난이도', value: '' }, ...DIFFICULTIES]
-const FIELD_OPTIONS = [{ label: '전체', value: '' }, ...PRACTICE_FIELDS.map(({ id, name }) => ({ label: name, value: id }))]
+const PASSED_OPTIONS = [
+  { label: '전체 결과', value: '' },
+  { label: '통과', value: true },
+  { label: '통과 못 함', value: false },
+]
+const FIELD_OPTIONS = [{ label: '전체 분야', value: '' }, ...PRACTICE_FIELDS.map(({ id, name }) => ({ label: name, value: id }))]
 
-// 연습 기록 위의 난이도 칩과 분야 칩
-export default function PracticeToolbar({ difficulty, onDifficultyChange, fieldId, onFieldChange }) {
+// 연습 기록 위의 거르기 칩. 첫 줄은 분야, 둘째 줄은 난이도와 통과 여부
+export default function PracticeToolbar({
+  difficulty,
+  onDifficultyChange,
+  passed,
+  onPassedChange,
+  fieldId,
+  onFieldChange,
+}) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <ChipGroup label="난이도" options={DIFFICULTY_OPTIONS} value={difficulty} onChange={onDifficultyChange} />
+    <div className="flex flex-col gap-3">
       <ChipGroup label="분야" options={FIELD_OPTIONS} value={fieldId} onChange={onFieldChange} />
+      <div className="flex flex-wrap gap-x-5 gap-y-3">
+        <ChipGroup label="난이도" options={DIFFICULTY_OPTIONS} value={difficulty} onChange={onDifficultyChange} />
+        <ChipGroup label="통과 여부" options={PASSED_OPTIONS} value={passed} onChange={onPassedChange} />
+      </div>
     </div>
   )
 }
