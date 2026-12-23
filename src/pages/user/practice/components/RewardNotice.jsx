@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Coins } from 'lucide-react'
+import Button from '../../../../components/ui/Button.jsx'
 import { PATH } from '../../../../constants/paths.js'
 import { formatPoint } from '../../village/utils/format.js'
 import { withJosa } from '../../village/utils/korean.js'
-import { SECONDARY_BUTTON } from '../utils/practiceStyle.js'
 
 // 채점 결과로 받은 포인트와 레벨업 안내. 처음 통과한 문제에만 서버가 reward를 보낸다
 // - reward: { point, levelUp: { level, title, landSize } | null }
@@ -29,10 +29,10 @@ export default function RewardNotice({ reward }) {
             : '마을 상점에서 포인트로 건물을 지을 수 있어요.'}
         </p>
       </div>
-      <Link to={PATH.VILLAGE} className={`w-full sm:w-auto ${SECONDARY_BUTTON}`}>
+      <Button as={Link} to={PATH.VILLAGE} variant="outline" className="w-full gap-1.5 sm:w-auto">
         내 마을 가기
         <ArrowRight aria-hidden="true" size={16} />
-      </Link>
+      </Button>
     </section>
   )
 }

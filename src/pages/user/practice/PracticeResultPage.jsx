@@ -8,6 +8,7 @@ import {
   usePracticeSubmission,
   useRegradePracticeSubmission,
 } from '../../../hooks/usePractice.js'
+import Button from '../../../components/ui/Button.jsx'
 import EvaluationView from './components/EvaluationView.jsx'
 import duckPoster from '../../../assets/duck/duck-poster.webp'
 import PracticeLayout from './components/PracticeLayout.jsx'
@@ -152,24 +153,18 @@ export function EvaluationSection({ practiceSubmissionId, evaluation, query }) {
               </p>
             )}
             <div className="mt-4 flex flex-wrap gap-2">
-              <button
-                type="button"
+              <Button
                 onClick={() => regrade.mutate()}
                 disabled={regrade.isPending}
-                className={PRIMARY_BUTTON}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <RotateCcw aria-hidden="true" size={16} />
                 {regrade.isPending ? '요청하는 중...' : '다시 채점하기'}
-              </button>
+              </Button>
               {query.isError && (
-                <button
-                  type="button"
-                  onClick={() => query.refetch()}
-                  disabled={query.isFetching}
-                  className={SECONDARY_BUTTON}
-                >
+                <Button variant="outline" onClick={() => query.refetch()} disabled={query.isFetching}>
                   결과 다시 확인
-                </button>
+                </Button>
               )}
             </div>
           </div>
@@ -214,9 +209,9 @@ function WaitingView({ query }) {
       {stopped && (
         <div className="mt-4 flex flex-col items-center gap-2">
           <p className="text-[13px] text-error">{getErrorMessage(query.error)}</p>
-          <button type="button" onClick={() => query.refetch()} className={SECONDARY_BUTTON}>
+          <Button variant="outline" onClick={() => query.refetch()}>
             결과 다시 확인
-          </button>
+          </Button>
         </div>
       )}
     </div>

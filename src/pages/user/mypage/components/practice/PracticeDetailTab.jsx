@@ -1,6 +1,7 @@
-import { ArrowLeft, RotateCcw, Sparkles } from 'lucide-react'
+import { ArrowLeft, ChevronDown, RotateCcw, Sparkles } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import Button from '../../../../../components/ui/Button.jsx'
+import FieldChip from '../../../../../components/ui/FieldChip.jsx'
 import Message from '../../../../../components/ui/Message.jsx'
 import { PATH, practiceProblemPath } from '../../../../../constants/paths.js'
 import { usePracticeEvaluation, usePracticeSubmission } from '../../../../../hooks/usePractice.js'
@@ -82,24 +83,27 @@ function DetailBody({ practiceSubmissionId, submission, evaluation }) {
     <>
       {/* 문제 카드: 분야·제출 시각, 제목, 다시 풀기 버튼 */}
       <section className="shrink-0 rounded-[18px] border border-line bg-surface px-5.5 py-5">
-        <p className="text-[14px] font-semibold text-muted">
-          {problem.fieldName} · {formatDateTime(submittedAt)} 제출
+        <p className="flex items-center gap-2 text-[14px] font-semibold text-muted">
+          <FieldChip name={problem.fieldName} />
+          {formatDateTime(submittedAt)} 제출
         </p>
         <h2 className="mt-1.5 text-[22px] leading-[1.25] font-extrabold tracking-[-0.03em] text-balance">
           {problem.title}
         </h2>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link to={practiceProblemPath(problem.practiceProblemId)}>
-            <Button variant="outline" size="sm" className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <RotateCcw aria-hidden="true" size={14} />
-              같은 문제 다시 풀기
-            </Button>
-          </Link>
-          <Link to={PATH.PRACTICE}>
-            <Button size="sm" className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <Sparkles aria-hidden="true" size={14} />새 문제 풀기
-            </Button>
-          </Link>
+          <Button
+            as={Link}
+            to={practiceProblemPath(problem.practiceProblemId)}
+            variant="outline"
+            size="sm"
+            className="gap-1.5 whitespace-nowrap"
+          >
+            <RotateCcw aria-hidden="true" size={14} />
+            같은 문제 다시 풀기
+          </Button>
+          <Button as={Link} to={PATH.PRACTICE} size="sm" className="gap-1.5 whitespace-nowrap">
+            <Sparkles aria-hidden="true" size={14} />새 문제 풀기
+          </Button>
         </div>
       </section>
 
@@ -114,18 +118,18 @@ function DetailBody({ practiceSubmissionId, submission, evaluation }) {
 
       {/* 제출한 답안 */}
       <details className="group shrink-0 rounded-[18px] border border-line bg-surface">
-        <summary className="cursor-pointer list-none px-5.5 py-3.5 text-[15px] font-extrabold">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-5.5 py-3.5 text-[15px] font-extrabold">
           제출한 답안 보기
-          <span className="ml-2 text-[12.5px] font-semibold text-muted group-open:hidden">펼치기</span>
+          <ChevronDown aria-hidden="true" size={18} className="text-muted transition group-open:rotate-180" />
         </summary>
         <p className="border-t border-line px-5.5 py-4 text-[14px] leading-7 whitespace-pre-wrap">{content}</p>
       </details>
 
       {/* 문제 다시 보기 */}
       <details className="group shrink-0 rounded-[18px] border border-line bg-surface">
-        <summary className="cursor-pointer list-none px-5.5 py-3.5 text-[15px] font-extrabold">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-5.5 py-3.5 text-[15px] font-extrabold">
           문제 다시 보기
-          <span className="ml-2 text-[12.5px] font-semibold text-muted group-open:hidden">펼치기</span>
+          <ChevronDown aria-hidden="true" size={18} className="text-muted transition group-open:rotate-180" />
         </summary>
         <div className="border-t border-line px-5.5 py-4">
           <ProblemView problem={problem} headingLevel={2} />
