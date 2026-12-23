@@ -1,4 +1,5 @@
 import { X } from 'lucide-react'
+import Markdown from '../../../../components/ui/Markdown.jsx'
 
 const openAsModal = (dialog) => {
   dialog.showModal()
@@ -46,7 +47,7 @@ function TextSection({ title, text }) {
   return (
     <section className="mt-6">
       <h3 className="text-[15px] font-extrabold">{title}</h3>
-      <p className="mt-2 text-sm leading-7 whitespace-pre-line wrap-anywhere text-label">{text}</p>
+      <Markdown className="mt-2 text-sm leading-7 wrap-anywhere text-label">{text}</Markdown>
     </section>
   )
 }

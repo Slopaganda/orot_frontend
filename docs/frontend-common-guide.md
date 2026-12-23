@@ -49,11 +49,12 @@ Orot은 이력서 대신 실무 문제 풀이로 구직자와 기업을 연결�
 | 서버 데이터 | TanStack Query 5      | 조회는 `useQuery`, 저장·수정·삭제는 `useMutation` |
 | 전역 상태   | zustand 5             | 로그인 정보처럼 여러 화면이 같이 쓰는 값만        |
 | 아이콘      | lucide-react          | 필요한 것만 import                                |
+| 마크다운    | react-markdown + remark-gfm + remark-breaks | 문제·풀이 글을 그린다. 엔터 한 번도 줄바꿈으로 보인다 |
 | 달력        | react-day-picker      | 마감일 선택                                       |
 | 애니메이션  | motion                | 랜딩에서만                                        |
 | 코드 리뷰   | CodeRabbit            | `dev`로 가는 PR 자동 리뷰(한국어)                 |
 
-- **라이브러리를 새로 설치할 때는 먼저 팀에 묻는다.** 마크다운 편집기와 폼 검증 라이브러리는 아직 정하지 않았다.
+- **라이브러리를 새로 설치할 때는 먼저 팀에 묻는다.** 마크다운은 `react-markdown`·`remark-gfm`·`remark-breaks`로 그리고(`Markdown`), 글쓰기 도구 줄과 미리보기는 직접 만들어 쓴다(`MarkdownEditor`, `utils/markdownTools.js`). 폼 검증 라이브러리는 아직 정하지 않았다.
 - `package.json`이 바뀌면 `package-lock.json`도 같이 커밋한다.
 
 ---
@@ -175,7 +176,7 @@ src/
 │                              # (useAdmin, useAuth, useAccount, useSignup, useUser, useCompany, useProblems, useSubmission, usePractice, useAnswerReviews)
 ├── constants/                 # 주소(paths), 역할(role), 분야, 연습 문제 같은 고정값
 ├── assets/                    # 이미지
-└── utils/                     # 날짜, 문자열, 오류 판별 등 작은 함수 (남은 시간 계산 `getCountdown`은 date.js)
+└── utils/                     # 날짜, 문자열, 오류 판별 등 작은 함수 (남은 시간 계산 `getCountdown`은 date.js, 마크다운 서식 버튼 함수는 markdownTools.js)
 ```
 
 - 이 트리는 **앞으로 완성할 모습**이다. 아직 없는 폴더와 파일은 필요해질 때 만든다.
@@ -362,6 +363,18 @@ export function useProblems(params) {
 - 아이콘은 `lucide-react`에서 고른다. SVG를 직접 붙여 넣지 않는다.
 - 화면 문구는 `~해요`로 쓴다. (예: "아직 작성한 문제 상황이 없어요.") **(제안)**
 
+### 기업 화면 틀
+
+- 본문 폭은 구직자 화면과 같다(`max-w-340`, 양옆 `px-4 md:px-6 lg:px-8`). 헤더(`CorpHeader`)도 같은 폭이고 높이는 `h-18`이다. 기업 메인(`/corp`)만 헤더를 투명하게 화면 위에 올려 쓴다(`overlay`, 로고·메뉴 흰색).
+- 위쪽 메뉴는 `문제 관리 · 답안 검토 · 기업 관리`다(`/corp/info`가 `기업 관리`).
+- 목록 화면(답안 검토, 문제 관리 상태별 목록, 답안 상세)은 PC에서 화면 높이에 맞추고(`lg:h-[calc(100dvh-8rem)]`, 헤더 72 + 위 8 + 아래 48) 목록 칸 안에서만 스크롤한다. 페이지 번호는 표 아래 같은 높이(42px)의 자리를 항상 차지해서 표 끝 위치가 같고, 번호의 한가운데가 아래 여백 시작선에 온다.
+- 답안 검토 제목 줄은 공통 `PageHeading`이다. 요약 카드(`검토 가능 문제`, `AI 평가 중인 문제`)와 필터 탭은 숫자가 겹치지 않게 탭에는 숫자를 두지 않는다.
+- 기업 관리(`/corp/info`)는 제목 줄(`{기업명}님, 안녕하세요`) 아래에 왼쪽 기업 카드와 오른쪽 탭을 2.5 : 7.5로 둔다. 카드·글자 크기는 마이페이지(`내 계정`)와 같다. 승인된 기업은 `기업 정보` 카드 아래 안내 카드로 알리고, 그 밖의 상태(미신청·심사 중·반려)는 위쪽 띠(`VerificationBand`)로 알린다.
+- 출제 화면(`ProblemFormPage`)을 나가거나 게시를 마치면 들어온 곳으로 돌아간다. 임시 저장 상태별 목록의 줄은 `state={{ from: 주소+쪽 }}`를 넘기고, 그 밖의 진입(문제 관리 메인)은 `from`이 없어서 문제 관리 메인으로 간다. 단계를 옮기거나 처음 저장해 주소가 바뀌어도 `state`를 이어 준다.
+- 평가 기준 칸은 `작성 시작하기`를 누르면 가이드 틀(필수·탈락·애매할 때)이 자동으로 채워진다(`onStart`). 별도의 가이드 버튼은 없다.
+- 답안 검토 상세의 `전체 답안` 탭은 풀이를 `Markdown`으로 그린다. AI가 인용한 문장의 초록 칠은 `markQuotes`(remark 플러그인)가 원문 위치로 찾아 칠한다. 줄바꿈 플러그인이 글 위치를 지우므로 `Markdown`의 `plugins`는 줄바꿈보다 앞에 실행된다.
+- 출제 화면의 문제 상황·요구 사항·평가 기준 입력칸은 `MarkdownEditor`(서식 도구 줄, 편집·미리보기)다. 기업 쪽 보는 화면(문제 상세, `문제 · 평가 기준 보기` 창)도 `Markdown`으로 그려서 구직자 화면과 같게 보인다.
+
 ### 화면 크기 (제안)
 
 - 기업 문제 출제 화면은 PC(1024px 이상, Tailwind `lg`)만 지원한다.
@@ -374,7 +387,8 @@ export function useProblems(params) {
 | 이름            | 쓰임                              |
 | --------------- | --------------------------------- |
 | `FieldLabel`    | 입력칸 위의 이름 줄               |
-| `EditorFrame`   | 여러 줄 글 입력칸의 틀            |
+| `MarkdownEditor` | 마크다운 글 입력칸 (서식 도구 줄, 편집·미리보기, 비었을 때 `작성 시작하기` 안내. `lead`로 도구 줄 왼쪽에 이름·글자 수를 둔다). 기업 출제 세 칸과 연습 풀이가 쓴다 |
+| `Markdown`      | 마크다운 글을 그리는 곳 (이미지는 그리지 않는다. `plugins`로 remark 플러그인을 더한다). 구직자 풀이 작성·마이페이지·기업 출제와 문제 상세가 쓴다 |
 | `ConfirmDialog` | 확인 창                           |
 | `PageHeading`   | PC 화면 맨 위 제목 줄 (제목·설명·오른쪽 칸). 실무 문제 목록·마이페이지가 쓴다 |
 | `Badge`         | 상태 알약 (테두리 있음. `tone`: `gray`, `neutral`, `plain`, `point`, `blue`, `violet`, `success`, `error`, `rust`, `notice`, `orange`로 색을 고름) |
@@ -506,7 +520,7 @@ export function useProblems(params) {
 - [ ] **화면 주소:** 7장의 (제안) 주소
 - [ ] **응답 형식:** 지금처럼 그대로 받을지, `{ success, data, error }`로 감쌀지 (백엔드와 함께)
 - [ ] **페이지 시작 번호:** 0부터 또는 1부터 (백엔드와 함께)
-- [ ] **마크다운 편집기**와 **폼 검증 라이브러리**
+- [ ] **폼 검증 라이브러리**
 - [ ] **지원 화면 크기:** PC만 만들지, 모바일도 만들지. 지금 출제 화면은 가로 960px 이상만 지원한다
 - [ ] **승인 전(PENDING) 기업:** 로그인 후 어떤 화면을 보여 줄지
 - [ ] **API 문서:** Swagger를 붙일지, 명세서 엑셀을 고쳐 쓸지 (백엔드와 함께)

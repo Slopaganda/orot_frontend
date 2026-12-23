@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import Badge from '../../../../components/ui/Badge.jsx'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import Input from '../../../../components/ui/Input.jsx'
@@ -54,17 +53,14 @@ export default function CompanyIntroForm({ company }) {
   return (
     <div className="flex flex-col gap-3.5">
       {/* 한 박스에 산업 분야와 기업 소개를 함께 둔다. 기업 정보 탭과 같은 구조다 */}
-      <section className="rounded-2xl border border-line bg-surface p-4 md:px-5.5 md:py-5">
-        <div className="mb-3.5 flex items-center gap-2">
-          <h2 className="text-base font-extrabold">기업 소개</h2>
-          <Badge tone="orange" className="py-0.5">필수 입력</Badge>
-        </div>
+      <section className="rounded-[18px] border border-line bg-surface p-4 md:px-5.5 md:py-5">
+        <h2 className="mb-3.5 text-lg font-extrabold tracking-[-0.02em]">기업 소개</h2>
 
         <div className="flex flex-col gap-4">
           {/* 산업 분야: 라벨 줄 오른쪽에 글자 수, 아래에 한 줄 입력칸 */}
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <label htmlFor="company-industry" className="text-[13px] font-bold text-label">
+              <label htmlFor="company-industry" className="text-sm font-bold text-muted">
                 산업 분야
               </label>
               <span className="text-xs text-muted tabular-nums">
@@ -84,13 +80,14 @@ export default function CompanyIntroForm({ company }) {
                 setIndustry(e.target.value)
               }}
               placeholder="예) 클라우드 인프라 · 개발자 도구"
+              className="min-h-12 px-4.5 text-[15px]"
             />
           </div>
 
           {/* 소개: 라벨 줄 오른쪽에 글자 수, 아래에 여러 줄 입력칸 */}
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <label htmlFor="company-introduction" className="text-[13px] font-bold text-label">
+              <label htmlFor="company-introduction" className="text-sm font-bold text-muted">
                 기업 설명
               </label>
               <span className="text-xs text-muted tabular-nums">
@@ -111,7 +108,7 @@ export default function CompanyIntroForm({ company }) {
                 setIntroduction(e.target.value)
               }}
               placeholder="어떤 서비스를 만드는 팀인지, 개발 문화는 어떤지 소개해 주세요."
-              className="resize-y py-3 leading-[1.7]"
+              className="resize-y px-4.5 py-3 text-[15px] leading-[1.7]"
             />
           </div>
         </div>

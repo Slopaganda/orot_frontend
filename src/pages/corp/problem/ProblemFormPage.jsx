@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { PATH, corpProblemRubricPath } from '../../../constants/paths.js'
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { PATH, corpProblemRubricPath, corpProblemStatusPath } from '../../../constants/paths.js'
 import ExitDialog from './components/ExitDialog.jsx'
 import LoadStatus from './components/LoadStatus.jsx'
 import ProblemFlowLayout from './layout/ProblemFlowLayout.jsx'
@@ -15,6 +15,7 @@ const STEPS = ['write', 'rubric', 'review']
 // 문제 출제 화면 전체. 주소에 맞는 단계를 보여 주고 이동을 맡는다.
 export default function ProblemFormPage() {
   const navigate = useNavigate()
+  const { state } = useLocation()
 
   // 주소 경로의 문제 번호. 아직 저장 전이면 undefined
   const { problemId } = useParams()
@@ -38,7 +39,8 @@ export default function ProblemFormPage() {
   const wantsExit = useRef(false)
 
   // 같은 문제 안에서 단계를 바꾼다. 주소만 바꾸므로 브라우저 뒤로가기도 이전 단계로 간다
-  const goStep = (name) => setSearchParams({ step: name })
+  // state를 같이 넘겨서 단계를 옮겨도 어디서 왔는지가 남는다
+  const goStep = (name) => setSearchParams({ step: name }, { state })
 
   // 바뀐 것이 있으면 저장하고 그 단계로 간다. 저장에 실패하면 지금 단계에 남는다
   // 화면을 옮길 때는 지난 실패 문구를 지운다
@@ -50,8 +52,9 @@ export default function ProblemFormPage() {
     if (await saveIfChanged()) goStep(name)
   }
 
-// 출제 화면을 나가면 문제 출제 소개 화면으로 이동한다
-  const exit = () => navigate(PATH.CORP_PROBLEM)
+// 나가면 들어온 곳으로 돌아간다. 상태별 목록(임시 저장 줄)에서 들어왔으면 그 목록(같은 쪽)으로, 그 밖에는 문제 관리 메인으로 간다
+  const backTo = state?.from?.startsWith(corpProblemStatusPath('')) ? state.from : PATH.CORP_PROBLEM
+  const exit = () => navigate(backTo)
 
   // 1단계 [다음 →]: 저장하고 2단계로 간다
   const handleWriteNext = async () => {
@@ -65,7 +68,7 @@ export default function ProblemFormPage() {
       goStep('rubric')
     } else {
       // 처음 저장: 번호 주소로 바꿔치기한다. 뒤로가기로 /new에 가서 또 만들지 않게
-      navigate(corpProblemRubricPath(id), { replace: true })
+      navigate(corpProblemRubricPath(id), { replace: true, state })
     }
   }
 

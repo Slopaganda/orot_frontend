@@ -1,7 +1,7 @@
 import { X } from 'lucide-react'
 import { useState } from 'react'
 import FieldChip from '../../../../../components/ui/FieldChip.jsx'
-import Markdown from '../../../submission/components/Markdown.jsx'
+import Markdown from '../../../../../components/ui/Markdown.jsx'
 
 // 탭 목록. 어느 글을 보여 줄지 detail의 키로 정한다
 const TABS = [

@@ -45,7 +45,7 @@ export default function ProblemTable({ items, isDraft }) {
 // 표의 한 줄. 줄 전체가 링크다. 임시 저장은 작성 화면으로, 모집 중·마감은 문제 상세로 간다
 function ProblemRow({ problem, isDraft, columns }) {
   // 지금 보고 있는 전체 목록 주소. 문제 상세에서 뒤로 갈 때 이 목록으로 돌아오게 넘긴다
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
 
   // 임시 저장은 마지막 저장 시각, 그 밖에는 마감 시각
   const dateValue = isDraft ? problem.updatedAt : problem.deadlineAt
@@ -56,10 +56,11 @@ function ProblemRow({ problem, isDraft, columns }) {
   return (
     <Link
       to={isDraft ? corpProblemEditPath(problem.problemId) : corpProblemDetailPath(problem.problemId)}
-      state={{ from: pathname }}
-      className={`group grid gap-x-4 gap-y-2 px-5 py-4 hover:bg-corp-canvas max-lg:grid-cols-2 lg:items-center lg:px-6 ${columns}`}
+      // 임시 저장 줄은 출제 화면을 나올 때 같은 쪽으로 돌아오도록 쪽 번호(search)까지 보낸다
+      state={{ from: isDraft ? `${pathname}${search}` : pathname }}
+      className={`group grid gap-x-4 gap-y-2 px-5 py-4 hover:bg-corp-canvas lg:py-3 max-lg:grid-cols-2 lg:items-center lg:px-6 ${columns}`}
     >
-      <b className="line-clamp-2 text-base max-lg:col-span-2 leading-snug font-extrabold tracking-[-0.02em] break-keep">
+      <b className="line-clamp-2 text-base leading-snug font-extrabold tracking-[-0.02em] break-keep text-ink max-lg:col-span-2">
         {problem.title}
       </b>
 

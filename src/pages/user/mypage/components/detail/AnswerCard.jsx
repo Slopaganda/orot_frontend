@@ -1,4 +1,4 @@
-import Markdown from '../../../submission/components/Markdown.jsx'
+import Markdown from '../../../../../components/ui/Markdown.jsx'
 import AnswerStatusBadge from './AnswerStatusBadge.jsx'
 
 // 풀이 상세의 내 답안 카드. 이 화면의 주인공이라 넓게 쓴다. 남는 자리를 채우고, 글이 길면 카드가 늘어나며 스크롤은 바깥 큰 카드가 맡는다

@@ -1,6 +1,6 @@
 import { ChevronDown, Lock } from 'lucide-react'
 import Badge from '../../../../components/ui/Badge.jsx'
-import Markdown from './Markdown.jsx'
+import Markdown from '../../../../components/ui/Markdown.jsx'
 
 // 문제 카드. 접으면 한 줄 안내, 펼치면 상황과 요구사항 (평가 기준은 없음)
 export default function ProblemCard({ problem, isPrivate, folded, onToggle }) {
