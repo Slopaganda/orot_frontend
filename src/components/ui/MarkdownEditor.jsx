@@ -102,7 +102,9 @@ export default function MarkdownEditor({
       <div className="relative min-h-48 flex-1">
         {preview ? (
           // 미리보기: 입력칸 자리를 그대로 쓰고, 글이 길어지면 안에서 스크롤된다
-          <div className="absolute inset-0 overflow-auto p-4 text-[15px] leading-[1.8] text-label">
+          <div
+            className={`absolute inset-0 overflow-auto p-4 text-[15px] leading-[1.8] text-label ${corner ? 'pb-10' : ''}`}
+          >
             {value.trim() ? (
               <Markdown>{value}</Markdown>
             ) : (
@@ -140,7 +142,7 @@ export default function MarkdownEditor({
             readOnly={readOnly}
             maxLength={maxLength}
             placeholder={placeholder}
-            className="absolute inset-0 h-full w-full resize-none p-4 text-sm leading-7 outline-none"
+            className={`absolute inset-0 h-full w-full resize-none p-4 text-sm leading-7 outline-none ${corner ? 'pb-10' : ''}`}
           />
         )}
 

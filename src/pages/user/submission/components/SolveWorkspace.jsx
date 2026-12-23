@@ -247,7 +247,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
         <ExitButton onClick={exit} />
       </WorkHeader>
 
-      <div className="flex h-14 flex-none items-center justify-center">
+      <div className="flex min-h-14 flex-none items-center justify-center">
         <SolveTimer
           isPrivate={isPrivate}
           timeLimitMinutes={problem.timeLimitMinutes}
