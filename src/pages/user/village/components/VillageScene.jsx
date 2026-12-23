@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import useCellCursor from '../hooks/useCellCursor.js'
 import { createVillageScene } from '../utils/scene/createVillageScene.js'
 import { PANEL } from '../utils/villageStyle.js'
 
@@ -13,7 +14,8 @@ function canShow3D() {
 // - landSize: 내 땅 한 변의 칸 수, level: 내 레벨, items: 내 아이템 목록, fields: 분야별 포인트 목록
 // - picking: 아이템을 놓을 칸을 고르는 중일 때 { cells, item, chosen }, 아니면 null
 // - onPickCell: 노란 칸을 누르면 (x, y)로 부른다
-export default function VillageScene({ landSize, level, items, fields, picking, onPickCell }) {
+// - editing: 꾸미는 중일 때 { selected, isLocked, onSelect, onMove }, 아니면 null
+export default function VillageScene({ landSize, level, items, fields, picking, onPickCell, editing }) {
   // 3D 화면이 들어갈 자리
   const containerRef = useRef(null)
 
@@ -43,6 +45,14 @@ export default function VillageScene({ landSize, level, items, fields, picking, 
     sceneRef.current?.setPicking(picking && { ...picking, items, level }, onPickCell)
   }, [landSize, picking, items, level, onPickCell])
 
+  // 꾸미기를 켜고 끈다. 고른 칸이 바뀌면 테두리를 옮긴다
+  useEffect(() => {
+    sceneRef.current?.setEditing(editing)
+  }, [landSize, editing])
+
+  // 키보드로 칸 고르기. 3D 화면을 만든 뒤에 테두리를 그리도록 위의 useEffect들 다음에 둔다
+  const cursor = useCellCursor({ containerRef, sceneRef, landSize, items, picking, onPickCell, editing })
+
   // 3D 대신 하늘과 풀밭 배경 위에 안내를 보여 준다
   if (!isSupported) {
     return (
@@ -56,11 +66,30 @@ export default function VillageScene({ landSize, level, items, fields, picking, 
   }
 
   return (
-    <div
-      ref={containerRef}
-      role="img"
-      aria-label="3D로 보는 내 마을. 끌어서 돌리고, 휠이나 두 손가락으로 확대해요."
-      className="absolute inset-0 cursor-grab active:cursor-grabbing"
-    />
+    <>
+      <div
+        ref={containerRef}
+        role={cursor.isActive ? 'application' : 'img'}
+        aria-label={
+          cursor.isActive
+            ? '마을 칸 고르기. 화살표 키로 칸을 옮기고 Enter로 골라요.'
+            : '3D로 보는 내 마을. 끌어서 돌리고, 휠이나 두 손가락으로 확대해요.'
+        }
+        className="absolute inset-0 cursor-grab outline-(--focus) focus-visible:outline-3 focus-visible:-outline-offset-4 active:cursor-grabbing"
+        {...cursor.props}
+      />
+
+      {/* 키보드로 보고 있는 칸 */}
+      <p
+        role="status"
+        className={
+          cursor.guide
+            ? `pointer-events-none absolute top-24 left-1/2 w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-full px-4.5 py-2 text-sm md:top-[clamp(20px,4vh,44px)] ${PANEL}`
+            : 'sr-only'
+        }
+      >
+        {cursor.guide}
+      </p>
+    </>
   )
 }

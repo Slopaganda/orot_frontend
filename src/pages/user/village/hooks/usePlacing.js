@@ -3,6 +3,7 @@ import { useBuyVillageItem } from '../../../../hooks/useVillage.js'
 import { errorCode } from '../../../../utils/apiError.js'
 import { formatPoint } from '../utils/format.js'
 import { withJosa } from '../utils/korean.js'
+import { getFreeCells } from '../utils/land.js'
 
 // 사기에 실패했을 때 보여 줄 글. 서버의 에러 코드로 고른다
 const BUY_ERRORS = {
@@ -11,16 +12,6 @@ const BUY_ERRORS = {
   VILLAGE_OUT_OF_BOUNDS: '땅 밖이에요. 노란 칸을 골라 주세요.',
   VILLAGE_FULL: '빈칸이 없어요.',
   VILLAGE_VERSION_CONFLICT: '다른 곳에서 마을이 바뀌어서 새로 불러왔어요. 다시 골라 주세요.',
-}
-
-// 땅에서 아무것도 놓이지 않은 칸 [x, y] 목록
-const getFreeCells = ({ landSize, items }) => {
-  const taken = new Set(items.filter(({ x }) => x !== null).map(({ x, y }) => `${x},${y}`))
-  const cells = []
-  for (let y = 0; y < landSize; y++) {
-    for (let x = 0; x < landSize; x++) if (!taken.has(`${x},${y}`)) cells.push([x, y])
-  }
-  return cells
 }
 
 // 상점에서 고른 아이템을 놓을 칸을 고르고 짓는다
@@ -34,7 +25,7 @@ export default function usePlacing(village, refetch, onShopOpen) {
   // - item: 놓을 아이템, chosen: 고른 칸 [x, y], error: 실패했을 때 보여 줄 글
   const [placing, setPlacing] = useState(null)
 
-  const cells = village ? getFreeCells(village) : []
+  const cells = village ? getFreeCells(village.landSize, village.items) : []
 
   // 상점에서 짓기를 눌렀을 때. 상점을 닫고 노란 칸을 보여 준다
   const start = (item) => setPlacing({ step: 'pick', item, chosen: null, error: null })
