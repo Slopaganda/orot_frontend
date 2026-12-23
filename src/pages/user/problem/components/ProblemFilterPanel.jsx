@@ -84,16 +84,18 @@ export default function ProblemFilterPanel({ filters, canBookmark, onChange, onS
         </div>
       )}
 
-      {/* 맨 아래: 필터 초기화. mt-auto로 패널이 길어도 바닥에 붙는다 */}
-      <div className="mt-auto flex justify-center border-t border-line pt-2.5">
-        <button
-          type="button"
-          onClick={handleReset}
-          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 text-[13.5px] font-bold text-muted hover:bg-canvas"
-        >
-          <RotateCcw size={14} aria-hidden="true" />
-          필터 초기화
-        </button>
+      {/* 맨 아래: 필터 초기화. mt-auto로 패널이 길어도 바닥에 붙고, pt-3으로 위 항목과 선 사이를 띄운다 */}
+      <div className="mt-auto pt-3">
+        <div className="flex justify-center border-t border-line pt-2.5">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 text-[13.5px] font-bold text-muted hover:bg-canvas"
+          >
+            <RotateCcw size={14} aria-hidden="true" />
+            필터 초기화
+          </button>
+        </div>
       </div>
     </>
   )
