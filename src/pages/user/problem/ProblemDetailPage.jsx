@@ -1,10 +1,13 @@
-import { ArrowLeft } from 'lucide-react'
+import { ChevronLeft } from 'lucide-react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
 import { PATH } from '../../../constants/paths.js'
 import { useProblem } from '../../../hooks/useProblems.js'
 import JoinConfirmDialog from './components/JoinConfirmDialog.jsx'
+import ProblemCompanyButton from './components/ProblemCompanyButton.jsx'
+import ProblemCompanyDialog from './components/ProblemCompanyDialog.jsx'
 import ProblemDetailBody from './components/ProblemDetailBody.jsx'
 import ProblemJoinBar from './components/ProblemJoinBar.jsx'
 import ProblemJoinPanel from './components/ProblemJoinPanel.jsx'
@@ -32,17 +35,21 @@ function ProblemDetail({ problemId }) {
   // 마감까지 남은 시간. 참여 칸(PC)과 참여 바(태블릿·모바일)가 같이 쓰므로 여기서 한 번만 센다
   const countdown = useCountdown(data?.deadlineAt, { paused: !data })
 
+  // 기업 정보 창이 열려 있는지
+  const [companyOpen, setCompanyOpen] = useState(false)
+
   // 참여하기 버튼의 동작: 내 풀이 찾기, 확인 창 열기, 풀이 화면으로 이동
   const joinFlow = useJoinFlow(problemId)
 
   return (
-    <section className="flex flex-col">
-      {/* 목록으로 돌아가는 버튼 */}
+    // PC: 헤더 아래 남은 높이를 채운다(화면 높이 - 헤더 4.5rem - 위 여백 1.5rem - 아래 여백 3rem). 위쪽(뒤로 가기, 기업 카드)은 고정하고 본문 카드 안만 스크롤한다
+    <section className="flex flex-col lg:h-[calc(100dvh-9rem)] lg:min-h-180">
+      {/* 목록으로 돌아가는 링크 */}
       <Link
         to={PATH.PROBLEMS}
-        className="inline-flex min-h-9.5 items-center gap-1.5 self-start rounded-full bg-surface pr-3.5 pl-2.5 text-[13.5px] font-bold text-label shadow-sm ring-1 ring-ink/10"
+        className="inline-flex items-center gap-1 self-start text-base font-bold text-muted hover:text-ink"
       >
-        <ArrowLeft size={16} aria-hidden="true" />
+        <ChevronLeft aria-hidden="true" size={20} />
         문제 목록
       </Link>
 
@@ -62,13 +69,25 @@ function ProblemDetail({ problemId }) {
       {/* 불러온 뒤에 본문 카드와 참여 정보를 보여 준다. PC는 본문 오른쪽에 참여 칸, 태블릿·모바일은 본문 아래에 붙는 참여 바 */}
       {data && (
         <>
-          <div className="mt-4 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="mt-4 grid items-start gap-7 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[minmax(0,1fr)]">
             <ProblemDetailBody problem={data} />
-            <ProblemJoinPanel problem={data} countdown={countdown} onJoin={joinFlow.join} joining={joinFlow.joining} />
+            {/* 오른쪽 칸: 참여 칸 아래에 기업 카드(기업 정보 보기). 태블릿·모바일은 참여 칸이 없어서 기업 카드만 본문 위에 놓인다 */}
+            <div className="order-first flex flex-col gap-3 lg:order-none">
+              <ProblemJoinPanel
+                problem={data}
+                countdown={countdown}
+                onJoin={joinFlow.join}
+                joining={joinFlow.joining}
+              />
+              <ProblemCompanyButton company={data.company} onClick={() => setCompanyOpen(true)} />
+            </div>
           </div>
           <ProblemJoinBar problem={data} countdown={countdown} onJoin={joinFlow.join} joining={joinFlow.joining} />
         </>
       )}
+
+      {/* 기업 정보 창. 기업 정보 보기를 누르면 뜬다 */}
+      {companyOpen && data && <ProblemCompanyDialog company={data.company} onClose={() => setCompanyOpen(false)} />}
 
       {/* 참여 확인 창. 참여하기를 누르면 뜬다. 창이 열린 채 다른 문제로 이동하면 새 문제를 불러오기 전까지 열지 않는다 */}
       {joinFlow.open && data && (
