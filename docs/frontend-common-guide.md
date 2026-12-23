@@ -142,7 +142,7 @@ src/
 │   │   ├── main/              # 메인. 로그인 없이 열린다
 │   │   ├── login/             # 로그인
 │   │   ├── signup/            # 1단계 이메일 인증, 2단계 정보 입력
-│   │   ├── problem/           # 문제 목록(로그인 없이 열림)·상세
+│   │   ├── problem/           # 문제 목록(로그인 없이 열림)·상세. 상세는 출제 기업을 한 줄 카드(ProblemCompanyButton)로 보여 주고, 누르면 기업 정보 창(ProblemCompanyDialog)이 열린다
 │   │   ├── submission/        # 실무 풀이 작성·제출
 │   │   ├── practice/          # AI 연습 문제 풀이·결과·이력
 │   │   ├── mypage/            # 마이페이지. 왼쪽 메뉴 + 오른쪽 탭 (아래 '마이페이지 구조')
@@ -347,6 +347,7 @@ export function useProblems(params) {
 
 - **색은 토큰으로 쓴다.** `text-[#5F6B78]` 대신 `text-muted`로 쓴다. 토큰에 없는 색이 필요하면 `src/index.css`에 추가하고 `DESIGN.md` 표에도 적는다.
 - 자주 쓰는 토큰: `ink`(글씨·주 버튼), `muted`(보조 글씨), `canvas`(배경), `surface`(카드), `line`(테두리), `rust`(포인트)
+- **구직자 화면 틀:** 헤더는 기업 헤더와 같은 높이(`h-18`)이고 선택된 메뉴는 `ink` 밑줄이다. 본문은 `max-w-340`(1360px), 배경은 `canvas`다. 구직자 화면에서 `corp-` 이름의 색은 쓰지 않는다
 - **알약은 테두리가 있다.** 모서리는 `rounded-lg`이고, 배경·글자·테두리(`-bg`·`-ink`·`-line`)를 한 묶음으로 쓴다. 직접 만들지 말고 `Badge`, `FieldChip`, `JoinStatus`를 쓴다.
 - 한국어 문장은 단어 중간에서 줄이 바뀌지 않게 `break-keep`을 붙인다.
 - 아이콘은 `lucide-react`에서 고른다. SVG를 직접 붙여 넣지 않는다.
