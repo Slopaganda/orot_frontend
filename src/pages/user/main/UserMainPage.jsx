@@ -25,11 +25,11 @@ export default function UserMainPage() {
   return (
     // 오리가 글과 겹치지 않도록 화면이 낮아도 높이를 남겨 둔다
     // 여기에 relative를 두지 않는다. 배경, 오리, 물결이 본문 여백을 벗어나 UserLayout 전체를 채운다
-    <div className="min-h-185 sm:min-h-199 md:min-h-191.5">
+    <div className="min-h-189 sm:min-h-203 md:min-h-195.5">
       {/* 메인만 쓰는 크림색 배경. 헤더 뒤까지 덮는다 */}
       <div aria-hidden="true" className="absolute inset-0" style={{ background: USER_BACKDROP }} />
 
-      <section className="relative z-20 pt-9 text-center sm:pt-14.5 md:pt-9.5">
+      <section className="relative z-20 pt-13 text-center sm:pt-18.5 md:pt-13.5">
         <h1 className="text-[min(42px,10.7vw)] leading-[1.08] font-extrabold tracking-[-0.04em] sm:text-[72px]">
           {title[0]}
           <br />
