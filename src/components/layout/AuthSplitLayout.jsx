@@ -1,27 +1,56 @@
 import { Link } from 'react-router-dom'
-import heroImage from '../../assets/hero-train-window.jpg'
+import logo from '../../assets/orot-logo.svg'
+import nebula from '../../assets/corp-home/nebula.webp'
+import duckPoster from '../../assets/duck/duck-poster.webp'
+import { USER_BACKDROP } from '../../constants/backdrop.js'
 import { PATH } from '../../constants/paths.js'
+import { SPACE_SHADE } from '../../pages/corp/main/utils/spaceColors.js'
 
-// 로그인·회원가입 화면의 틀. 왼쪽에 사진과 문구, 오른쪽에 폼을 놓는다
-// - title: 사진 위의 큰 문구(줄바꿈은 \n), description: 그 아래 설명
+// 화면 종류별 왼쪽 영역 모양. 구직자는 메인과 같은 밝은 배경에 오리, 기업은 메인과 같은 우주 배경이다
+const VARIANTS = {
+  user: { panel: 'text-ink', description: 'text-label', logo: '' },
+  corp: { panel: 'bg-space text-space-ink', description: 'text-space-desc', logo: 'brightness-0 invert' },
+}
+
+// 로그인·회원가입 화면의 틀. 왼쪽에 그림과 문구, 오른쪽에 폼을 놓는다
+// - title: 왼쪽의 큰 문구(줄바꿈은 \n), description: 그 아래 설명
+// - variant: 'user'(구직자, 기본) 또는 'corp'(기업). 왼쪽 그림과 글자 색이 달라진다
+// - homePath: 왼쪽 위 로고를 눌렀을 때 갈 곳. 기본은 구직자 메인이다
 // - children: 오른쪽에 들어갈 폼
-// homePath는 왼쪽 위 로고를 눌렀을 때 갈 곳. 기본은 구직자 메인이다
-export default function AuthSplitLayout({ title, description, homePath = PATH.HOME, children }) {
+export default function AuthSplitLayout({ title, description, variant = 'user', homePath = PATH.HOME, children }) {
+  const isCorp = variant === 'corp'
+  const style = VARIANTS[variant]
+
   return (
     <div className="flex min-h-screen flex-wrap break-keep bg-surface font-sans text-ink">
-      {/* 왼쪽: 사진과 문구 */}
-      <section className="relative flex min-h-[280px] flex-[1_1_560px] flex-col overflow-hidden bg-ink px-12 py-10">
-        <img src={heroImage} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_40%]" />
+      {/* 왼쪽: 그림과 문구 */}
+      <section
+        className={`relative flex min-h-[280px] flex-[1_1_560px] flex-col overflow-hidden px-12 py-10 ${style.panel}`}
+        style={isCorp ? undefined : { background: USER_BACKDROP }}
+      >
+        {/* 기업: 우주 배경과 왼쪽 그림자 */}
+        {isCorp && (
+          <>
+            <img src={nebula} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <div aria-hidden="true" className="absolute inset-0" style={{ background: SPACE_SHADE }} />
+          </>
+        )}
 
-        <Link to={homePath} className="relative flex items-center gap-2 text-lg font-extrabold text-surface">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface text-xs text-ink">O</span>
-          Orot
+        <Link to={homePath} aria-label="Orot 메인" className="relative self-start">
+          <img src={logo} alt="" className={`h-7.5 w-auto max-w-none ${style.logo}`} />
         </Link>
 
-        <div className="relative my-auto pb-10 text-center">
+        <div className="relative mt-32 text-center">
           <p className="whitespace-pre-line text-[52px] font-extrabold leading-[1.12] tracking-[-0.045em]">{title}</p>
-          <p className="mt-4 font-medium">{description}</p>
+          <p className={`mt-4 font-medium ${style.description}`}>{description}</p>
         </div>
+
+        {/* 구직자: 메인과 같은 오리. 남는 높이 아래쪽에 놓는다 */}
+        {!isCorp && (
+          <div className="relative mt-6 flex min-h-48 flex-1 items-end justify-center">
+            <img src={duckPoster} alt="" className="-mb-6 h-full max-h-[520px] w-auto object-contain object-bottom" />
+          </div>
+        )}
       </section>
 
       {/* 오른쪽: 폼 */}

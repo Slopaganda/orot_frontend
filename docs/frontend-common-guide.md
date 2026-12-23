@@ -376,6 +376,12 @@ export function useProblems(params) {
 - 답안 검토 상세의 `전체 답안` 탭은 풀이를 `Markdown`으로 그린다. AI가 인용한 문장의 초록 칠은 `markQuotes`(remark 플러그인)가 원문 위치로 찾아 칠한다. 줄바꿈 플러그인이 글 위치를 지우므로 `Markdown`의 `plugins`는 줄바꿈보다 앞에 실행된다.
 - 출제 화면의 문제 상황·요구 사항·평가 기준 입력칸은 `MarkdownEditor`(서식 도구 줄, 편집·미리보기)다. 기업 쪽 보는 화면(문제 상세, `문제 · 평가 기준 보기` 창)도 `Markdown`으로 그려서 구직자 화면과 같게 보인다.
 
+### 로그인·회원가입 화면 틀
+
+- 로그인·회원가입·비밀번호 재설정은 공통 `AuthSplitLayout`을 쓴다. 왼쪽은 그림과 문구, 오른쪽은 폼이다.
+- `variant`로 왼쪽 모양이 갈린다. 구직자(`user`, 기본)는 메인과 같은 밝은 배경에 오리(`assets/duck/duck-poster.webp`), 기업(`corp`)은 메인과 같은 우주 배경(`assets/corp-home/nebula.webp`와 `SPACE_SHADE`)에 흰 글씨다. 기업 로그인·회원가입은 `variant="corp"`와 `homePath`를 넘긴다.
+- 왼쪽 위 로고는 헤더와 같은 `assets/orot-logo.svg`다. 기업의 어두운 배경에서는 흰색으로 뒤집는다.
+
 ### 화면 크기 (제안)
 
 - 기업 문제 출제 화면은 PC(1024px 이상, Tailwind `lg`)만 지원한다.
