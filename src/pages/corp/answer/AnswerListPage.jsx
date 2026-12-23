@@ -30,7 +30,8 @@ export default function AnswerListPage() {
   const changeParams = (next) => setSearchParams({ review, sort, page: 0, ...next })
 
   return (
-    <>
+    // PC: 화면 높이에 맞추고(헤더·여백 8rem 제외), 목록 카드가 길어지면 카드 안에서 스크롤한다
+    <div className="flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-120">
       <h1 className="mt-3 text-2xl font-extrabold tracking-[-0.03em]">답안 검토</h1>
       <p className="mt-1 text-sm text-muted">AI 1차 평가를 통과한 답안을 검토해 보세요</p>
 
@@ -75,7 +76,7 @@ export default function AnswerListPage() {
           {data.items.length > 0 ? (
             <section
               aria-label="마감된 문제"
-              className={`mt-4 overflow-hidden rounded-3xl border border-gray-line bg-surface ${isPlaceholderData ? 'opacity-50' : ''}`}
+              className={`mt-4 overflow-hidden rounded-3xl border border-gray-line bg-surface lg:flex lg:min-h-0 lg:flex-col ${isPlaceholderData ? 'opacity-50' : ''}`}
             >
               <AnswerTable items={data.items} />
             </section>
@@ -86,7 +87,7 @@ export default function AnswerListPage() {
           <Pagination page={page} totalPages={data.totalPages} onChange={(next) => changeParams({ page: next })} />
         </>
       )}
-    </>
+    </div>
   )
 }
 

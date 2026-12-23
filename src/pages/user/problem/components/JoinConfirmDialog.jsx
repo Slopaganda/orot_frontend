@@ -33,7 +33,7 @@ export default function JoinConfirmDialog({ hasSubmission, lookupFailed, timeLim
     <ConfirmDialog id="join-dialog" title={title} description={description} onCancel={onCancel} dismissible={!joining}>
       {/* 오류 안내: 참여하지 못했을 때만 보인다 */}
       {errorMessage && (
-        <p role="alert" className="break-keep text-[13px] font-semibold text-error">
+        <p role="alert" className="break-keep text-[13px] font-semibold text-error-ink">
           {errorMessage}
         </p>
       )}

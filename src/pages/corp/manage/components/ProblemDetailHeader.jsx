@@ -5,7 +5,7 @@ export default function ProblemDetailHeader({ problem }) {
   const { fieldNames, title, tags } = problem
 
   return (
-    <header className="mt-3 rounded-3xl border border-gray-line bg-surface p-5 sm:px-6">
+    <header className="rounded-3xl border border-gray-line bg-surface p-5 sm:px-6">
       {/* 분야는 여러 개일 수 있다 */}
       <div className="flex flex-wrap gap-1.5">
         {fieldNames.map((name) => (

@@ -12,16 +12,17 @@ const HEADS = ['상태', '문제', '분야', '마감일', '제출', '통과', '�
 // 답안 검토 게시판. 줄을 누르면 그 문제의 답안 검토 상세로 간다
 export default function AnswerTable({ items }) {
   return (
-    <div>
+    <div className="lg:flex lg:min-h-0 lg:flex-col">
       <div
         aria-hidden="true"
-        className={`hidden gap-4 border-b border-line bg-canvas px-6 py-3 text-xs font-extrabold text-muted lg:grid ${COLUMNS}`}
+        className={`hidden flex-none gap-4 border-b border-line bg-canvas px-6 py-3 text-xs font-extrabold text-muted lg:grid ${COLUMNS}`}
       >
         {HEADS.map((head) => (
           <span key={head}>{head}</span>
         ))}
       </div>
-      <ul>
+      {/* 줄이 많으면 머리글은 두고 줄만 스크롤한다 */}
+      <ul className="lg:min-h-0 lg:overflow-y-auto">
         {items.map((item) => (
           <li key={item.problemId} className="border-b border-corp-divider last:border-b-0">
             <AnswerRow item={item} />

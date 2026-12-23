@@ -24,7 +24,8 @@ export default function ProblemDetailBody({ problem }) {
   }
 
   return (
-    <article className="min-w-0 overflow-hidden rounded-[20px] bg-surface shadow-sm ring-1 ring-ink/5 lg:flex lg:max-h-full lg:flex-col">
+    // PC: 내용이 짧아도 카드가 약 500px(제목 카드와 합쳐 구직자 상세와 비슷한 높이)보다 작아지지 않고, 길면 탭 안에서 스크롤한다
+    <article className="min-w-0 overflow-hidden rounded-[20px] bg-surface shadow-sm ring-1 ring-ink/5 lg:flex lg:max-h-full lg:min-h-125 lg:flex-col">
       <div
         role="tablist"
         aria-label="문제 내용"

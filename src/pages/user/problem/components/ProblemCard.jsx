@@ -1,12 +1,12 @@
 import { Clock, ImageIcon, Lock } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import Badge from '../../../../components/ui/Badge.jsx'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
 import useAuthStore from '../../../../stores/authStore.js'
 import { problemDetailPath } from '../../../../constants/paths.js'
 import { toDeadlineText } from '../../../../utils/date.js'
 import { toImageUrl } from '../../../../utils/imageUrl.js'
 import BookmarkButton from './BookmarkButton.jsx'
+import ProblemCardTags from './ProblemCardTags.jsx'
 
 // 문제 목록의 카드 한 장. 누르면 문제 상세로 가고, 구직자는 오른쪽 위 버튼으로 관심 문제에 담는다
 export default function ProblemCard({ problem }) {
@@ -45,13 +45,7 @@ export default function ProblemCard({ problem }) {
         <div className="flex flex-1 flex-col px-4.5 pt-3.5 pb-3.5">
           <p className="text-sm font-bold text-label">{companyName}</p>
           <h3 className="mt-1.5 line-clamp-1 text-lg leading-[1.42] font-extrabold tracking-[-0.025em]">{title}</h3>
-          <ul className="mt-3 mb-3.5 flex gap-1.5 overflow-hidden py-px">
-            {tags.slice(0, 3).map((tag) => (
-              <li key={tag} className="shrink-0">
-                <Badge tone="neutral">#{tag}</Badge>
-              </li>
-            ))}
-          </ul>
+          <ProblemCardTags tags={tags} />
           {/* 좁은 카드에서는 비공개 표시가 아랫줄로 내려간다 */}
           <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line pt-3.5 text-xs font-semibold text-muted">
             <p className="inline-flex items-center gap-1.5 whitespace-nowrap">
