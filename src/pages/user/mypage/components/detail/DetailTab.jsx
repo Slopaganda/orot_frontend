@@ -26,9 +26,9 @@ export default function DetailTab() {
   const backTab = RESULT_STATUS[data?.status]?.tab ?? 'draft'
 
   return (
-    // 넓은 화면에서는 내용만큼 늘어나다가, 남은 화면 높이(화면 - 헤더·제목 줄·여백 13.625rem)를 넘으면 카드 안만 스크롤한다
-    <div className="flex flex-col rounded-[22px] bg-surface p-3 shadow-md ring-1 ring-ink/5 lg:max-h-[max(24rem,calc(100dvh-13.625rem))]">
-      <div className="flex min-h-0 flex-col gap-3.5 rounded-[20px] bg-canvas p-5.5">
+    // 넓은 화면에서는 남은 화면 높이(화면 - 헤더·제목 줄·여백 13.625rem)에 딱 맞추고, 내용이 더 길면 카드 안만 스크롤한다. 짧으면 내 답안 카드가 남는 자리를 채운다
+    <div className="flex flex-col rounded-[22px] bg-surface p-3 shadow-md ring-1 ring-ink/5 lg:h-[max(24rem,calc(100dvh-13.625rem))]">
+      <div className="flex min-h-0 flex-1 flex-col gap-3.5 rounded-[20px] bg-canvas p-5.5">
         {/* 맨 위: 목록으로 돌아가기 */}
         <Link
           to={`${PATH.MYPAGE}?tab=${backTab}`}
@@ -39,7 +39,7 @@ export default function DetailTab() {
         </Link>
 
         {/* 내용. 목록으로 링크는 고정하고 이 안만 스크롤한다 */}
-        <div className="flex min-h-0 flex-col gap-3.5 lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl">
+        <div className="flex min-h-0 flex-1 flex-col gap-3.5 lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl">
           {/* 처음 불러오는 중 */}
           {isPending && <Message>풀이를 불러오는 중이에요.</Message>}
 
