@@ -1,93 +1,52 @@
-import { useRef, useState } from 'react'
-import { flushSync } from 'react-dom'
-import Markdown from '../../../../components/ui/Markdown.jsx'
-import { MARKDOWN_TOOLS } from '../../../../utils/markdownTools.js'
+import { Lock } from 'lucide-react'
+import Button from '../../../../components/ui/Button.jsx'
+import FieldLabel from '../../../../components/ui/FieldLabel.jsx'
+import MarkdownEditor from '../../../../components/ui/MarkdownEditor.jsx'
 
 const MAX_CONTENT_LENGTH = 20_000
 
-// 풀이 입력칸: Markdown 도구 모음, 편집·미리보기 전환, 글자 수, 풀이 취소
-export default function SolutionEditor({ value, onChange, readOnly, tall, canCancel, onCancel }) {
-  const textareaRef = useRef(null)
-  const [preview, setPreview] = useState(false)
-
-  const applyTool = (apply) => {
-    const textarea = textareaRef.current
-    if (!textarea) return
-
-    const next = apply(value, textarea.selectionStart, textarea.selectionEnd)
-    if (next.value.length > MAX_CONTENT_LENGTH) return
-    flushSync(() => onChange(next.value))
-    textarea.focus()
-    textarea.setSelectionRange(next.start, next.end)
-  }
-
-  const height = tall ? 'h-[520px]' : 'h-[400px]'
-  const segment = 'cursor-pointer rounded-lg px-3 py-[7px] text-[13px] font-bold text-muted aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm'
-
+// 풀이 입력칸: 마크다운 입력칸(글자 수는 오른쪽 아래, 풀이 취소는 이름 줄 오른쪽 끝). 카드가 남는 높이를 채우고, 입력칸이 그 안을 채운다
+// lockedLabel이 있으면 이름 옆에 빨간 알약으로 보여 준다(제출·취소한 풀이)
+export default function SolutionEditor({ value, onChange, readOnly, lockedLabel, canCancel, onCancel }) {
   return (
-    <section aria-label="풀이" className="flex flex-col overflow-hidden rounded-[18px] bg-surface ring-1 ring-line">
-      <div className="flex items-center gap-0.5 border-b border-line py-3 pl-7 pr-4">
-        <label htmlFor="solution" className="mr-2.5 text-base font-extrabold tracking-tight">
-          풀이
-        </label>
-        <span className="mr-auto text-[12.5px] text-muted">보고서 형식 · Markdown</span>
+    <section
+      aria-label="풀이"
+      className="flex flex-1 flex-col rounded-[18px] border border-line bg-surface px-7.5 py-5.5"
+    >
+      <FieldLabel
+        id="solution"
+        title="풀이"
+        tone="red"
+        text={
+          lockedLabel ? (
+            <>
+              <Lock aria-hidden="true" size={12} strokeWidth={2.4} />
+              {lockedLabel}
+            </>
+          ) : undefined
+        }
+        right={
+          <Button variant="dangerOutline" size="sm" onClick={onCancel} disabled={!canCancel}>
+            풀이 취소
+          </Button>
+        }
+      />
 
-        {MARKDOWN_TOOLS.map(({ label, Icon, apply }) => (
-          <button
-            key={label}
-            type="button"
-            aria-label={label}
-            title={label}
-            onClick={() => applyTool(apply)}
-            disabled={readOnly || preview}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-muted hover:bg-canvas hover:text-ink disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
-          >
-            <Icon aria-hidden="true" size={18} strokeWidth={2} />
-          </button>
-        ))}
-
-        <div role="group" aria-label="보기" className="ml-2.5 inline-flex gap-0.5 rounded-xl bg-canvas p-1">
-          <button type="button" aria-pressed={!preview} onClick={() => setPreview(false)} className={segment}>
-            편집
-          </button>
-          <button type="button" aria-pressed={preview} onClick={() => setPreview(true)} className={segment}>
-            미리보기
-          </button>
-        </div>
-      </div>
-
-      <textarea
-        ref={textareaRef}
+      <MarkdownEditor
         id="solution"
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={onChange}
         readOnly={readOnly}
-        hidden={preview}
         maxLength={MAX_CONTENT_LENGTH}
         placeholder="문제 분석, 원인, 개선안, 확인할 지표 순서로 써 보세요."
-        className={`block w-full resize-none px-7 py-[22px] font-mono text-[14.5px] leading-[1.85] caret-point outline-none ${height} ${
-          readOnly ? 'bg-canvas text-muted' : 'bg-surface text-ink'
-        }`}
+        className="min-h-80 flex-1"
+        corner={
+          <span className="text-[12.5px] text-muted tabular-nums">
+            <b className="font-bold text-ink">{value.length.toLocaleString()}</b> /{' '}
+            {MAX_CONTENT_LENGTH.toLocaleString()}자
+          </span>
+        }
       />
-      {preview && (
-        <div className={`overflow-auto px-7 py-[22px] text-[15px] leading-[1.8] text-label ${height}`}>
-          {value.trim() ? <Markdown>{value}</Markdown> : <p className="text-muted">아직 쓴 풀이가 없어요.</p>}
-        </div>
-      )}
-
-      <div className="flex items-center gap-3 border-t border-line py-2.5 pl-7 pr-4">
-        <span className="text-[13px] text-muted tabular-nums">
-          <b className="font-bold text-ink">{value.length.toLocaleString()}</b> / {MAX_CONTENT_LENGTH.toLocaleString()}자
-        </span>
-        <button
-          type="button"
-          onClick={onCancel}
-          disabled={!canCancel}
-          className="ml-auto inline-flex min-h-10 cursor-pointer items-center rounded-lg px-2.5 text-[13.5px] font-bold text-error hover:bg-error/8 disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent"
-        >
-          풀이 취소
-        </button>
-      </div>
     </section>
   )
 }
