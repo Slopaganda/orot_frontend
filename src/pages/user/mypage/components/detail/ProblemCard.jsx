@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import Button from '../../../../../components/ui/Button.jsx'
 import { submissionSolvePath } from '../../../../../constants/paths.js'
 import { toDeadlineText, toFullDateText } from '../../../../../utils/date.js'
-import ProblemDialog from './ProblemDialog.jsx'
+import ProblemDialog from '../../../../../components/ui/ProblemDialog.jsx'
 
 // 풀이 상세의 문제 카드. 기업명·제목·시각만 보여 주고(분야는 창 안에), 공개 문제면 오른쪽 버튼으로 문제 내용을 창에서 본다
 export default function ProblemCard({ detail }) {

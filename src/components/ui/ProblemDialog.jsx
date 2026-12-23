@@ -1,7 +1,7 @@
 import { X } from 'lucide-react'
 import { useState } from 'react'
-import FieldChip from '../../../../../components/ui/FieldChip.jsx'
-import Markdown from '../../../../../components/ui/Markdown.jsx'
+import FieldChip from './FieldChip.jsx'
+import Markdown from './Markdown.jsx'
 
 // 탭 목록. 어느 글을 보여 줄지 detail의 키로 정한다
 const TABS = [
@@ -15,7 +15,7 @@ const openAsModal = (dialog) => {
   return () => dialog.close()
 }
 
-// 풀이 상세의 문제 보기 창. 상황·요구사항을 탭으로 오가고, 글이 길면 창 안에서 스크롤한다. 바깥을 누르거나 Esc를 누르면 닫힌다
+// 문제 보기 창. 마이페이지 풀이 상세와 풀이 작성 화면이 같이 쓴다. 상황·요구사항을 탭으로 오가고, 글이 길면 창 안에서 스크롤한다. 바깥을 누르거나 Esc를 누르면 닫힌다
 export default function ProblemDialog({ detail, onClose }) {
   // 지금 고른 탭의 id
   const [tab, setTab] = useState('situation')
@@ -48,7 +48,7 @@ export default function ProblemDialog({ detail, onClose }) {
     >
       {/* 흰 바탕에 제목을 바로 두고, 그 아래에 상황·요구사항 탭과 글 */}
       <div className="flex max-h-[84dvh] flex-col">
-        {/* 제목: 분야 칩, 기업, 제목, 닫기 */}
+        {/* 제목: 분야 칩, 제목, 태그, 닫기 */}
         <header className="flex flex-none items-start justify-between gap-4 px-5 pt-5 pb-4 md:px-8">
           <div className="min-w-0">
             <div className="flex flex-wrap gap-1.5">
@@ -56,10 +56,9 @@ export default function ProblemDialog({ detail, onClose }) {
                 <FieldChip key={name} name={name} />
               ))}
             </div>
-            <p className="mt-2.5 text-[13px] font-bold text-muted">{detail.companyName}</p>
             <h2
               id="problem-dialog-title"
-              className="mt-0.5 text-[22px] leading-[1.3] font-extrabold tracking-[-0.035em] break-keep"
+              className="mt-2.5 text-[22px] leading-[1.3] font-extrabold tracking-[-0.035em] break-keep"
             >
               {detail.problemTitle}
             </h2>
