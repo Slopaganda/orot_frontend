@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Button from '../../../components/ui/Button.jsx'
 import { USER_BACKDROP } from '../../../constants/backdrop.js'
 import { PATH } from '../../../constants/paths.js'
 import { useDraftSubmissions } from '../../../hooks/useSubmission.js'
@@ -6,11 +7,6 @@ import useAuthStore from '../../../stores/authStore.js'
 import SwimmingDuck from './components/SwimmingDuck.jsx'
 import useNow from './hooks/useNow.js'
 import { GUEST_HERO, getUserHero } from './utils/hero.js'
-
-// 두 버튼의 공통 모양
-const BUTTON =
-  'flex min-h-11.5 items-center rounded-full border px-5.5 text-[14.5px] font-bold transition-transform active:scale-97 ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink'
 
 // 구직자 메인 (/). 로그인하지 않아도 볼 수 있다
 // 위쪽에 안내 문구와 버튼 두 개, 아래쪽에 커서를 따라 헤엄치는 고무 오리가 있다
@@ -44,18 +40,18 @@ export default function UserMainPage() {
         <div className={loggedIn && isPending ? 'invisible' : ''}>
           <p className="mx-auto mt-4 max-w-155 text-[15.5px] leading-[1.7] text-balance text-muted">{description}</p>
           <div className="mt-6.5 flex justify-center gap-2.5">
-            <Link to={primary.to} state={{ from: PATH.HOME }} className={`${BUTTON} border-ink bg-ink text-surface`}>
+            <Button as={Link} to={primary.to} state={{ from: PATH.HOME }} size="lg">
               {primary.label}
-            </Link>
+            </Button>
             {/* to가 없으면 이동하지 않는 버튼으로 그린다 */}
             {secondary.to ? (
-              <Link to={secondary.to} className={`${BUTTON} border-ink/20`}>
+              <Button as={Link} to={secondary.to} variant="ghost" size="lg">
                 {secondary.label}
-              </Link>
+              </Button>
             ) : (
-              <button type="button" className={`${BUTTON} cursor-pointer border-ink/20`}>
+              <Button variant="ghost" size="lg">
                 {secondary.label}
-              </button>
+              </Button>
             )}
           </div>
         </div>
