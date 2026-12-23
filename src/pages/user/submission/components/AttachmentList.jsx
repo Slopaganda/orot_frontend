@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { isCancel } from 'axios'
-import { FileText, X } from 'lucide-react'
+import { FileText, Paperclip, X } from 'lucide-react'
 import { useDeleteAttachment, useUploadAttachment } from '../../../../hooks/useSubmission.js'
 import { errorMessage } from '../../../../utils/apiError.js'
 import { formatFileSize } from '../../../../utils/fileSize.js'
@@ -102,7 +102,38 @@ export default function AttachmentList({ submissionId, attachments, disabled }) 
         </span>
       </div>
 
-      <ul className="mt-3 flex flex-col gap-2">
+      {canAdd && (
+        <label
+          onDragOver={(e) => {
+            e.preventDefault()
+            setDragging(true)
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={onDrop}
+          className={`mt-2.5 flex min-h-[84px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-2xl border-[1.5px] border-dashed text-[13.5px] font-bold ${
+            dragging ? 'border-point bg-point-light' : 'border-field bg-canvas'
+          }`}
+        >
+          <Paperclip aria-hidden="true" size={20} className="mb-1 text-muted" />
+          파일을 끌어다 놓거나 눌러서 고르기
+          <span className="text-xs font-medium text-muted">PDF · 이미지 · 설계도 · 코드 · 한 파일 10MB</span>
+          <input
+            type="file"
+            multiple
+            accept={ACCEPT}
+            className="sr-only"
+            onChange={(e) => {
+              addFiles([...e.target.files])
+              e.target.value = ''
+            }}
+          />
+        </label>
+      )}
+
+      <p className="mt-2.5 text-xs text-muted">출제 기업과 나만 열어 볼 수 있어요.</p>
+
+      {/* 올린 파일은 안내 아래에 쌓는다 */}
+      <ul className="mt-3 flex flex-col gap-2 empty:mt-0">
         {attachments.map((file) => (
           <li key={file.attachmentId} className={`${row} bg-surface ring-line`}>
             <span className={`${iconBox} text-label`}>
@@ -125,7 +156,7 @@ export default function AttachmentList({ submissionId, attachments, disabled }) 
         ))}
 
         {pending.map((item) => (
-          <li key={item.key} className={`${row} ${item.error ? 'bg-error/5 ring-error/30' : 'bg-point-light ring-point-line'}`}>
+          <li key={item.key} className={`${row} ${item.error ? 'bg-error-bg ring-error-line' : 'bg-point-light ring-point-line'}`}>
             <span className={`${iconBox} ${item.error ? 'text-error' : 'text-point'}`}>
               <FileText aria-hidden="true" size={18} strokeWidth={1.8} />
             </span>
@@ -155,35 +186,6 @@ export default function AttachmentList({ submissionId, attachments, disabled }) 
           </li>
         ))}
       </ul>
-
-      {canAdd && (
-        <label
-          onDragOver={(e) => {
-            e.preventDefault()
-            setDragging(true)
-          }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={onDrop}
-          className={`mt-2.5 flex min-h-[84px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-2xl border-[1.5px] border-dashed text-[13.5px] font-bold ${
-            dragging ? 'border-point bg-point-light' : 'border-field bg-canvas'
-          }`}
-        >
-          파일을 끌어다 놓거나 눌러서 고르기
-          <span className="text-xs font-medium text-muted">PDF · 이미지 · 설계도 · 코드 · 한 파일 10MB</span>
-          <input
-            type="file"
-            multiple
-            accept={ACCEPT}
-            className="sr-only"
-            onChange={(e) => {
-              addFiles([...e.target.files])
-              e.target.value = ''
-            }}
-          />
-        </label>
-      )}
-
-      <p className="mt-2.5 text-xs text-muted">출제 기업과 나만 열어 볼 수 있어요.</p>
 
       {deleteTarget && !disabled && (
         <DeleteAttachmentDialog

@@ -7,7 +7,7 @@ export default function SubmitSummary({ count, hasAiUsage, fileCount }) {
   ]
 
   return (
-    <dl className="flex flex-col gap-2.5 rounded-2xl bg-point-light px-[18px] py-4 text-sm tabular-nums ring-1 ring-point-line ring-inset">
+    <dl className="flex flex-col gap-2.5 rounded-2xl border-[1.5px] border-dashed border-field bg-canvas px-[18px] py-4 text-sm tabular-nums">
       {rows.map(([label, value]) => (
         <div key={label} className="flex justify-between">
           <dt className="text-muted">{label}</dt>

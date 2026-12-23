@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
-import { Check, LogOut, Timer } from 'lucide-react'
+import { Check, Timer } from 'lucide-react'
+import WorkHeader from '../../../../components/layout/WorkHeader.jsx'
 import Button from '../../../../components/ui/Button.jsx'
+import ExitButton from '../../../../components/ui/ExitButton.jsx'
 import { queueSave } from '../../../../api/submissionAPI.js'
 import {
   useCancelSubmission,
@@ -34,10 +36,8 @@ const ONE_MINUTE = 60_000
 
 const SAVE_DIALOGS = ['saved', 'saveFailed']
 
-const LOCKED_TEXT = {
-  SUBMITTED: '제출한 풀이예요. 고칠 수 없고, 마감 전까지 취소만 할 수 있어요.',
-  CANCELED: '취소한 풀이예요.',
-}
+// 제출·취소한 풀이일 때 `풀이` 이름 옆에 붙는 알약 글자
+const LOCKED_LABEL = { SUBMITTED: '제출됨 · 수정 불가', CANCELED: '취소됨 · 수정 불가' }
 
 // 풀이 작성 화면 본문: 입력·자동 저장·타이머·제출·취소를 맡는다
 export default function SolveWorkspace({ submission, serverOffset: initialOffset }) {
@@ -52,7 +52,6 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   const [aiUsage, setAiUsage] = useState(submission.aiUsage ?? '')
   const [serverOffset, setServerOffset] = useState(initialOffset)
   const [savedAt, setSavedAt] = useState(() => parseServerTime(submission.updatedAt))
-  const [folded, setFolded] = useState(!isPrivate)
   const [dialog, setDialog] = useState(null)
   const [oneMinuteClosed, setOneMinuteClosed] = useState(false)
   const [timeoutClosed, setTimeoutClosed] = useState(false)
@@ -194,7 +193,9 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
       refresh()
     }
   }
-  const submitError = submitMutation.error ? errorMessage(submitMutation.error, '제출하지 못했어요. 잠시 후 다시 시도해 주세요.') : ''
+  const submitError = submitMutation.error
+    ? errorMessage(submitMutation.error, '제출하지 못했어요. 잠시 후 다시 시도해 주세요.')
+    : ''
 
   const cancelMutation = useCancelSubmission()
   const showCanceled = () => {
@@ -216,59 +217,58 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   if (ended && (dialog === 'submit' || dialog === 'cancel' || isSaveDialog)) activeDialog = null
   if (!isDraft && (dialog === 'submit' || isSaveDialog)) activeDialog = null
   if (isDraft && ended && !timeoutClosed && dialog !== 'done') activeDialog = 'timeout'
-  else if ((!dialog || isSaveDialog) && editable && remaining <= ONE_MINUTE && !oneMinuteClosed) activeDialog = 'oneMinute'
+  else if ((!dialog || isSaveDialog) && editable && remaining <= ONE_MINUTE && !oneMinuteClosed)
+    activeDialog = 'oneMinute'
 
   let saveText = ''
   if (!isDraft) saveText = submission.status === 'CANCELED' ? '취소한 풀이' : '제출 완료'
   else if (autosave.saving) saveText = '저장 중…'
   else if (autosave.failed) saveText = '저장하지 못했어요'
-  else if (savedAt) saveText = `${autosave.dirty ? '마지막 저장' : '자동 저장됨'} · ${formatClock(savedAt)}`
+  else if (savedAt) saveText = `${autosave.dirty ? '마지막 저장' : '임시 저장됨'} · ${formatClock(savedAt)}`
 
   const notes = isPrivate
-    ? ['제한 시간이 지나면 제출할 수 없어요.', '풀이를 취소하면 이 문제에 다시 참여할 수 없어요.']
-    : ['제출하면 풀이를 고칠 수 없어요.', '공개 문제라 취소한 뒤 다시 도전할 수 있어요.']
-
-  const lockedText = !isDraft ? LOCKED_TEXT[submission.status] ?? '제출한 풀이예요. 고칠 수 없어요.' : ''
+      ? ['제한 시간이 지나면 제출할 수 없어요.', '풀이를 취소하면 이 문제에 다시 참여할 수 없어요.']
+      : ['제출하면 풀이를 수정할 수 없어요.', '공개 문제라 취소한 뒤 다시 도전할 수 있어요.']
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas font-sans text-[14px] text-ink lg:h-screen lg:min-h-[760px]">
-      <header className="grid h-17 flex-none grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-8">
-        <button type="button" onClick={exit} aria-label="나가기" className="cursor-pointer justify-self-start text-lg font-black tracking-tight">
-          OROT
-        </button>
-        <span className="text-[17px] font-extrabold tracking-tight">실무 풀이 작성</span>
-        <div className="flex items-center gap-3.5 justify-self-end">
-          {saveText && (
-            <span
-              role="status"
-              className={`inline-flex items-center gap-1.5 text-[13px] font-semibold tabular-nums ${autosave.failed && isDraft ? 'text-error' : 'text-muted'}`}
-            >
-              {isDraft && !autosave.saving && !autosave.failed && !autosave.dirty && (
-                <Check aria-hidden="true" size={15} strokeWidth={2.6} className="text-success" />
-              )}
-              {saveText}
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={exit}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full pl-3 pr-3.5 text-sm font-bold text-label hover:bg-surface hover:text-ink"
+      <WorkHeader title="실무 풀이 작성">
+        {saveText && (
+          <span
+            role="status"
+            className={`inline-flex items-center gap-1.5 text-[12.5px] font-semibold tabular-nums ${autosave.failed && isDraft ? 'text-error' : 'text-muted'}`}
           >
-            <LogOut aria-hidden="true" size={16} strokeWidth={2.2} />
-            나가기
-          </button>
-        </div>
-      </header>
+            {isDraft && !autosave.saving && !autosave.failed && !autosave.dirty && (
+              <Check aria-hidden="true" size={15} strokeWidth={2.6} className="text-success" />
+            )}
+            {saveText}
+          </span>
+        )}
+        <ExitButton onClick={exit} />
+      </WorkHeader>
 
-      <div className="flex h-14 flex-none items-center justify-center">
-        <SolveTimer isPrivate={isPrivate} deadlineMs={deadlineMs} now={now} remaining={remaining} hot={hot || (isDraft && ended)} />
+      <div className="flex min-h-14 flex-none items-center justify-center">
+        <SolveTimer
+          isPrivate={isPrivate}
+          timeLimitMinutes={problem.timeLimitMinutes}
+          deadlineMs={deadlineMs}
+          now={now}
+          remaining={remaining}
+          hot={hot || (isDraft && ended)}
+        />
       </div>
 
-      <div className="grid flex-1 grid-cols-1 gap-6 px-[clamp(1rem,3vw,2.5rem)] pt-2 lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <section aria-label="풀이 작성" className="flex flex-col rounded-t-[26px] bg-surface px-3 pt-3 shadow-xl ring-1 ring-line lg:min-h-0">
-          <div className="flex flex-1 flex-col gap-4 rounded-t-[20px] bg-canvas px-[22px] pb-7 pt-[22px] lg:min-h-0 lg:overflow-auto">
+      <div className="grid flex-1 grid-cols-1 gap-6 px-[clamp(1rem,3vw,2.5rem)] pb-6 pt-2 lg:min-h-0 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">
+        <section
+          aria-label="풀이 작성"
+          className="flex flex-col rounded-[26px] border border-line bg-surface p-3 lg:min-h-0"
+        >
+          <div className="flex flex-1 flex-col gap-4 rounded-[20px] bg-canvas p-5.5 lg:min-h-0 lg:overflow-auto">
             {hot && editable && (
-              <div role="status" className="flex items-center gap-3 rounded-[18px] bg-error/8 px-5 py-3.5 ring-1 ring-error/20">
+              <div
+                role="status"
+                className="flex items-center gap-3 rounded-[18px] bg-error-bg px-5 py-3.5 ring-1 ring-error-line"
+              >
                 <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-surface text-error">
                   <Timer aria-hidden="true" size={16} strokeWidth={2.2} />
                 </span>
@@ -279,18 +279,19 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
               </div>
             )}
 
-            {lockedText && <Notice lines={[lockedText]} />}
             {isDraft && !clockKnown && (
-              <Notice lines={['서버 시각을 확인하지 못해 남은 시간은 이 기기 시각으로 보여요. 마감은 서버가 판단해요.']} />
+              <Notice
+                lines={['서버 시각을 확인하지 못해 남은 시간은 이 기기 시각으로 보여요. 마감은 서버가 판단해요.']}
+              />
             )}
 
-            <ProblemCard problem={problem} isPrivate={isPrivate} folded={folded} onToggle={() => setFolded((v) => !v)} />
+            <ProblemCard problem={problem} />
 
             <SolutionEditor
               value={content}
               onChange={setContent}
               readOnly={!editable || exiting}
-              tall={folded}
+              lockedLabel={!isDraft ? LOCKED_LABEL[submission.status] ?? '수정 불가' : ''}
               canCancel={canCancel}
               onCancel={() => {
                 cancelMutation.reset()
@@ -300,14 +301,14 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           </div>
         </section>
 
-        <aside className="flex flex-col gap-3 pb-6 lg:min-h-0">
-          <div className="flex flex-1 flex-col gap-5 rounded-[26px] bg-surface p-[22px] shadow-xl ring-1 ring-line lg:min-h-0 lg:overflow-auto">
+        <aside className="flex flex-col gap-3 lg:min-h-0">
+          <div className="flex flex-1 flex-col gap-5 rounded-[20px] border border-line bg-surface p-5 lg:min-h-0 lg:overflow-auto">
             <section>
               <label htmlFor="ai-usage" className="block text-[15px] font-extrabold tracking-tight">
                 AI 활용 프롬프트 <span className="text-[12.5px] font-semibold text-muted">선택</span>
               </label>
               <p className="mt-1 break-keep text-[12.5px] leading-[1.55] text-muted">
-                AI를 썼다면 프롬프트를 그대로 붙여 넣어 주세요. 기업이 풀이와 함께 봐요.
+                AI를 사용했다면 프롬프트를 그대로 붙여 넣어 주세요.
               </p>
               <textarea
                 id="ai-usage"
@@ -315,7 +316,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
                 onChange={(e) => setAiUsage(e.target.value)}
                 readOnly={!editable || exiting}
                 maxLength={20_000}
-                className={`mt-3 block min-h-[120px] w-full resize-y rounded-[14px] bg-canvas px-3.5 py-3 text-[13.5px] leading-[1.6] outline-none focus:ring-1 focus:ring-ink ${
+                className={`mt-3 block min-h-[120px] w-full resize-y rounded-2xl border-[1.5px] border-dashed border-field bg-canvas px-3.5 py-3 text-[13.5px] leading-[1.6] outline-none focus:border-solid focus:border-ink ${
                   editable ? 'text-ink' : 'text-muted'
                 }`}
               />
@@ -332,11 +333,11 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
               size="lg"
               onClick={saveDraft}
               disabled={!editable || autosave.saving || exiting}
-              className="flex-1"
+              className="flex-[0.8]"
             >
               임시 저장
             </Button>
-            <Button size="lg" onClick={openSubmit} disabled={!editable || exiting} className="flex-[1.4]">
+            <Button size="lg" onClick={openSubmit} disabled={!editable || exiting} className="flex-[1.2]">
               제출하기
             </Button>
           </div>
@@ -392,13 +393,20 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
         <CancelDialog
           isPrivate={isPrivate}
           canceling={cancelMutation.isPending}
-          error={cancelMutation.error ? errorMessage(cancelMutation.error, '취소하지 못했어요. 잠시 후 다시 시도해 주세요.') : ''}
+          error={
+            cancelMutation.error
+              ? errorMessage(cancelMutation.error, '취소하지 못했어요. 잠시 후 다시 시도해 주세요.')
+              : ''
+          }
           onConfirm={cancel}
           onCancel={() => setDialog(null)}
         />
       )}
       {activeDialog === 'canceled' && (
-        <CanceledDialog isPrivate={isPrivate} onClose={() => navigate(toExitPath(locationState?.from), { replace: true })} />
+        <CanceledDialog
+          isPrivate={isPrivate}
+          onClose={() => navigate(toExitPath(locationState?.from), { replace: true })}
+        />
       )}
       {activeDialog === 'exitFailed' && (
         <ExitFailedDialog
@@ -411,7 +419,9 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           onCancel={stayHere}
         />
       )}
-      {activeDialog === 'timeout' && <TimeoutDialog timeLimitMinutes={problem.timeLimitMinutes} onClose={() => setTimeoutClosed(true)} />}
+      {activeDialog === 'timeout' && (
+        <TimeoutDialog timeLimitMinutes={problem.timeLimitMinutes} onClose={() => setTimeoutClosed(true)} />
+      )}
     </div>
   )
 }

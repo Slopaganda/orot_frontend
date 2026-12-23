@@ -163,7 +163,7 @@ src/
 │   │   │                      # LoginButton, LogoutButton 등
 │   │   ├── auth/              # 로그인·회원가입 화면에서만 쓰는 것 (LoginForm, PasswordFields 등)
 │   │   └── guard/             # 403 접근 제한 처리 (ForbiddenBoundary, ForbiddenView)
-│   └── layout/                # UserLayout, CorpLayout, AdminLayout, UserHeader, CorpHeader, AdminHeader, AuthSplitLayout
+│   └── layout/                # UserLayout, CorpLayout, AdminLayout, UserHeader, CorpHeader, AdminHeader, AuthSplitLayout, WorkHeader
 │
 ├── routes/                    # 라우트 정의
 │   ├── index.jsx              # 전체 라우트 모음
@@ -198,7 +198,7 @@ pages/user/mypage/
     ├── solutions/             # 풀이 내역 목록: DraftTab, SubmittedTab, WaitingTab, EvaluatedTab + SolutionList·SolutionRow·SolutionToolbar
     ├── practice/              # 연습 기록: PracticeTab(목록·페이지) + PracticePassedTabs(통과 여부 탭) + PracticeToolbar(분야 칩) + PracticeDetailTab(연습 풀이 결과)
     ├── withdraw/              # 회원 탈퇴 창: WithdrawDialog (왼쪽 메뉴의 '회원 탈퇴' 버튼이 연다)
-    └── detail/                # 풀이 상세 (/submissions/:id): DetailTab, ProblemCard(제목·시각·상태 이름표 + 문제 보기), ProblemDialog(문제 내용 창), FeedbackCard(AI 피드백), AnswerCard(내 답안), detailStatus.js(상태별 이름표·탭 값)
+    └── detail/                # 풀이 상세 (/submissions/:id): DetailTab, ProblemCard(제목·시각·상태 이름표 + 문제 보기), FeedbackCard(AI 피드백), AnswerCard(내 답안), detailStatus.js(상태별 이름표·탭 값)
 ```
 
 - 오른쪽에 들어가는 한 화면은 `○○Tab`, 그 안의 칸은 `○○Card`, 창은 `○○Dialog`로 쓴다. 메뉴나 틀은 `MyPage○○`로 쓴다.
@@ -209,8 +209,9 @@ pages/user/mypage/
 - 연습 풀이 결과(`/practice/submissions/:id`)도 `MyPage`가 보여 주는 탭(`PracticeDetailTab`)이고 왼쪽 메뉴는 `연습 기록`이 선택된다. 문제 카드 → 채점 결과(채점 중·평가 오류·결과) → 제출한 답안 → 문제 다시 보기 순서이고, 카드 모양은 실무 풀이 상세와 같게 `rounded-[18px] border border-line`이다. 채점 로직은 `practice/PracticeResultPage.jsx`의 `EvaluationSection`을 쓴다.
 - 분야 칩 순서는 실무 문제와 같게 `백엔드·프론트엔드·데이터·DevOps·AI·보안`이다(`PRACTICE_FIELDS`).
 - 마이페이지 맨 위 제목 줄은 공통 `PageHeading`(실무 문제 목록과 같은 모양)이다. 제목은 `{닉네임}님의 마이페이지`, 오른쪽 두 칸은 같은 비율(2.2 : 7.8)이라 목록과 높이가 맞는다.
-- 풀이 상세는 위에서부터 문제 카드(`ProblemCard`) → AI 피드백(평가 완료만) → 내 답안(`AnswerCard`)이다. 문제 내용(상황·요구사항)은 `문제 보기` 창(`ProblemDialog`)에서 보고, 태그는 풀이 상세 응답의 `tags`를 쓴다. 긴 글은 바깥 큰 카드 하나만 스크롤한다.
+- 풀이 상세는 위에서부터 문제 카드(`ProblemCard`) → AI 피드백(평가 완료만) → 내 답안(`AnswerCard`)이다. 문제 내용(상황·요구사항)은 `문제 보기` 창(공통 `ProblemDialog`)에서 보고, 태그는 풀이 상세 응답의 `tags`를 쓴다. 긴 글은 바깥 큰 카드 하나만 스크롤한다.
 - 풀이 화면(`/submissions/:id/solve`)에서 나가기는 들어온 곳으로 돌아간다. 들어가는 링크가 `state={{ from: 주소 }}`를 넘기고, 풀이 화면이 `toExitPath(from)`(`pages/user/submission/utils/exitPath.js`)으로 안전한 주소만 골라 쓴다. 없거나 이상하면 실무 문제 목록으로 간다.
+- 풀이 작성 화면(`SolveWorkspace`)은 기업 출제 화면과 같은 틀이다. 헤더(공통 `WorkHeader`: 가운데 제목, 오른쪽에 저장 문구 12.5px와 공통 `ExitButton`), 본문 3 : 1, 카드(`border`, 바깥 모서리 26px·안쪽 20px)가 같고, 풀이 입력칸(`SolutionEditor`)은 공통 `MarkdownEditor`를 쓴다. 문제 카드(`ProblemCard`)는 분야·제목·태그와 `출제 기업`·`문제 보기` 버튼만 두고 기업 정보와 문제 내용은 각각 `ProblemCompanyDialog`·`ProblemDialog` 창으로 보며, 공개·비공개는 위쪽 시간 표시줄(`SolveTimer`) 안에서 알린다. 글자 수는 입력칸 오른쪽 아래에(`MarkdownEditor`의 `corner`), 풀이 취소는 `풀이` 이름 줄 오른쪽 끝에(`FieldLabel`의 `right`) 둔다. 제출·취소한 풀이는 `풀이` 옆에 자물쇠가 붙은 빨간 알약(`제출됨 · 수정 불가`)으로 알리고, 저장 상태 문구는 `임시 저장됨`이다. 오른쪽 안내 상자(`Notice`)는 상태와 관계없이 보인다. 첨부 영역(`AttachmentList`)은 점선 상자, 안내 문구, 올린 파일 목록 순서이고, 프롬프트 칸도 같은 점선 테두리다.
 - 날짜는 공통 `utils/date.js`가 `2026.12.21 14:10`처럼 요일 없이 보여 준다.
 
 ### 새 파일을 어디에 둘까
@@ -386,15 +387,18 @@ export function useProblems(params) {
 
 | 이름            | 쓰임                              |
 | --------------- | --------------------------------- |
-| `FieldLabel`    | 입력칸 위의 이름 줄               |
-| `MarkdownEditor` | 마크다운 글 입력칸 (서식 도구 줄, 편집·미리보기, 비었을 때 `작성 시작하기` 안내. `lead`로 도구 줄 왼쪽에 이름·글자 수를 둔다). 기업 출제 세 칸과 연습 풀이가 쓴다 |
+| `FieldLabel`    | 입력칸 위의 이름 줄 (`text`로 알약을 붙이고 `tone`은 `green`·`gray`·`orange`·`red`, `right`로 오른쪽 끝에 버튼을 둔다) |
+| `MarkdownEditor` | 마크다운 글 입력칸 (서식 도구 줄, 편집·미리보기, 비었을 때 `작성 시작하기` 안내. `lead`로 도구 줄 왼쪽에 이름·글자 수를, `corner`로 입력칸 오른쪽 아래에 글자 수 등을 둔다. `maxLength`로 글자 수를 막는다). 기업 출제 세 칸과 구직자 풀이 작성, 연습 풀이가 쓴다 |
+| `ExitButton` | 작업 화면(풀이 작성·문제 출제) 위쪽 줄의 나가기 버튼. 위쪽 줄은 `layout/WorkHeader`가 만든다 |
+| `ProblemDialog` | 문제 보기 창 (상황·요구사항 탭, 분야 알약, 태그). 마이페이지 풀이 상세와 풀이 작성 화면이 쓴다 |
+| `ProblemCompanyDialog` | 출제 기업 정보 창 (대표 이미지, 기업명, 업종, 소개). 문제 상세와 풀이 작성 화면이 쓴다 |
 | `Markdown`      | 마크다운 글을 그리는 곳 (이미지는 그리지 않는다. `plugins`로 remark 플러그인을 더한다). 구직자 풀이 작성·마이페이지·기업 출제와 문제 상세가 쓴다 |
 | `ConfirmDialog` | 확인 창                           |
 | `PageHeading`   | PC 화면 맨 위 제목 줄 (제목·설명·오른쪽 칸). 실무 문제 목록·마이페이지가 쓴다 |
 | `Badge`         | 상태 알약 (테두리 있음. `tone`: `gray`, `neutral`, `plain`, `point`, `blue`, `violet`, `success`, `error`, `rust`, `notice`, `orange`로 색을 고름) |
 | `FilterSelect`  | 목록 위의 걸러 보기 드롭다운      |
 | `Input`         | 입력칸 (한 줄. 여러 줄은 `as="textarea"`로 같은 모양을 씀) |
-| `Button`        | 버튼 (`variant`: `primary`, `outline`, `text`, `danger`, `dangerOutline` / `size`: `sm`, `md`, `lg`. 크기별 모서리는 8px, 10px, 12px. 이동하는 버튼은 `as={Link}`로 링크를 버튼 모양으로 그림) |
+| `Button`        | 버튼 (`variant`: `primary`, `outline`, `ghost`(배경 없는 테두리. 메인의 크림색 바탕 위), `text`, `danger`, `dangerOutline` / `size`: `sm`, `md`, `lg`. 크기별 모서리는 8px, 10px, 12px. 이동하는 버튼은 `as={Link}`로 링크를 버튼 모양으로 그림) |
 | `Pagination`    | 목록 아래 페이지 번호 (3개씩 묶음) |
 | `JoinStatus`    | 접수·모집 상태 알약 (진행 중 파랑·깜빡임, 마감 회색. 테두리 있음. `tone`: `blue`, `violet`로 색을 직접 고름) |
 | `Message`       | 로딩·에러·빈 목록 안내 칸         |

@@ -1,4 +1,6 @@
-import { LogOut, Monitor } from 'lucide-react'
+import { Monitor } from 'lucide-react'
+import ExitButton from '../../../../components/ui/ExitButton.jsx'
+import WorkHeader from '../../../../components/layout/WorkHeader.jsx'
 import StepBar from '../components/StepBar.jsx'
 
 // 단계 표시줄에 보이는 단계 이름
@@ -13,24 +15,11 @@ export default function ProblemFlowLayout({ step, saveText, onClose, children })
   return (
     // 화면 높이에 고정(내용은 안에서 스크롤). PC에서 창이 낮으면 스크롤이 생긴다
     <div className="flex h-screen flex-col bg-corp-canvas font-sans text-ink lg:min-h-180">
-      {/* 헤더: 제목 · 저장 상태와 나가기 버튼. 왼쪽은 제목을 가운데에 두려고 비워 둔다 */}
-      <header className="grid h-17 flex-none grid-cols-[1fr_auto_1fr] items-center px-[clamp(1rem,3vw,2rem)]">
-        <span aria-hidden="true" />
-        <h1 className="text-[17px] font-extrabold tracking-tight">실무 문제 출제</h1>
-        <div className="flex items-center gap-3.5 justify-self-end">
-          <span className="text-[12.5px] text-muted">{saveText}</span>
-          {/* 구직자 풀이 작성 화면의 나가기 버튼과 같은 모양 */}
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="출제 나가기"
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full pr-3.5 pl-3 text-sm font-bold text-label hover:bg-surface hover:text-ink"
-          >
-            <LogOut aria-hidden="true" size={16} strokeWidth={2.2} />
-            나가기
-          </button>
-        </div>
-      </header>
+      {/* 헤더: 제목 · 저장 상태와 나가기 버튼 */}
+      <WorkHeader title="실무 문제 출제">
+        <span className="text-[12.5px] text-muted">{saveText}</span>
+        <ExitButton onClick={onClose} label="출제 나가기" />
+      </WorkHeader>
 
       {/* 좁은 화면 안내 */}
       <div className="flex flex-1 flex-col items-center justify-center break-keep px-6 text-center lg:hidden">
@@ -45,7 +34,9 @@ export default function ProblemFlowLayout({ step, saveText, onClose, children })
         <StepBar steps={STEPS} current={step} label="출제 단계" />
 
         {/* 본문: 남은 높이를 차지한다. 왼쪽과 오른쪽 폭은 75:25 */}
-        <main className="grid min-h-0 flex-1 grid-cols-[minmax(0,3fr)_minmax(0,1fr)] gap-6 px-[clamp(1rem,3vw,2.5rem)] pb-6 pt-2">{children}</main>
+        <main className="grid min-h-0 flex-1 grid-cols-[minmax(0,3fr)_minmax(0,1fr)] gap-6 px-[clamp(1rem,3vw,2.5rem)] pb-6 pt-2">
+          {children}
+        </main>
       </div>
     </div>
   )
