@@ -142,7 +142,7 @@ src/
 │   │   ├── main/              # 메인. 로그인 없이 열린다
 │   │   ├── login/             # 로그인
 │   │   ├── signup/            # 1단계 이메일 인증, 2단계 정보 입력
-│   │   ├── problem/           # 문제 목록(로그인 없이 열림)·상세. 상세는 출제 기업을 한 줄 카드(ProblemCompanyButton)로 보여 주고, 누르면 기업 정보 창(ProblemCompanyDialog)이 열린다
+│   │   ├── problem/           # 문제 목록(로그인 없이 열림)·상세. 목록 카드의 태그는 한 줄에 들어가는 만큼만 보이고 나머지는 +개수(ProblemCardTags)로 줄인다. 상세는 기업 상세와 같이 제목 카드(ProblemDetailHeader) 아래 본문 카드에 상황·요구사항 탭이 있고(비공개 문제는 잠금 안내), 출제 기업은 한 줄 카드(ProblemCompanyButton)를 누르면 기업 정보 창(ProblemCompanyDialog)이 열린다
 │   │   ├── submission/        # 실무 풀이 작성·제출
 │   │   ├── practice/          # AI 연습 문제 풀이·결과·이력
 │   │   ├── mypage/            # 마이페이지. 왼쪽 메뉴 + 오른쪽 탭 (아래 '마이페이지 구조')
