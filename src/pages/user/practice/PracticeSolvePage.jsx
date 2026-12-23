@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ChevronLeft, PenLine, Send } from 'lucide-react'
 import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx'
-import EditorFrame from '../../../components/ui/EditorFrame.jsx'
+import MarkdownEditor from '../../../components/ui/MarkdownEditor.jsx'
 import { PATH, practiceResultPath } from '../../../constants/paths.js'
 import { usePracticeProblem, useSubmitPracticeAnswer } from '../../../hooks/usePractice.js'
 import useAuthStore from '../../../stores/authStore.js'
@@ -165,14 +165,14 @@ function SolveForm({ problem }) {
         aria-label="답안 작성"
         className={`min-w-0 flex-col lg:flex lg:min-h-0 ${tab === 'answer' ? 'flex' : 'hidden'}`}
       >
-        <EditorFrame
+        <MarkdownEditor
           id="practice-answer"
           value={content}
           onChange={handleChange}
           placeholder="문제 상황과 요구사항에 맞춰 풀이를 적어 주세요."
           className="h-[70vh] bg-surface lg:h-auto lg:min-h-0 lg:flex-1"
           empty={{ icon: PenLine, text: '평가 기준을 보고\n풀이를 적어 보세요.' }}
-          toolbar={
+          lead={
             <>
               <label htmlFor="practice-answer" className="text-[13.5px] font-bold">
                 내 답안
