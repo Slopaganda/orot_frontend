@@ -92,7 +92,7 @@ export default function CompanyProfileCard({ company }) {
   return (
     <aside className="grid grid-cols-[92px_minmax(0,1fr)] gap-x-3.5 overflow-hidden rounded-3xl border border-gray-line bg-surface px-3.5 pt-3.5 md:grid-cols-[132px_minmax(0,1fr)] md:gap-x-5 md:px-4.5 md:pt-4.5 lg:sticky lg:top-28 lg:block lg:px-0 lg:pt-0 lg:text-center">
       {/* 대표 이미지. 없으면 건물 아이콘을 보여 준다 */}
-      <div className="row-span-2 flex aspect-16/10 items-center justify-center self-center overflow-hidden rounded-xl bg-canvas text-muted lg:mx-5 lg:mt-5 lg:rounded-2xl">
+      <div className="row-span-2 flex aspect-16/10 lg:aspect-16/9 items-center justify-center self-center overflow-hidden rounded-xl bg-canvas text-muted lg:rounded-none">
         {imageUrl ? (
           <img src={toImageUrl(imageUrl)} alt={`${companyName} 대표 이미지`} className="h-full w-full object-cover" />
         ) : (
@@ -102,7 +102,9 @@ export default function CompanyProfileCard({ company }) {
 
       {/* 기업명, 사업자등록번호 */}
       <p className="self-end text-lg font-extrabold tracking-[-0.03em] md:text-xl lg:mt-4 lg:px-5">{companyName}</p>
-      <p className="mt-1 self-start text-[12.5px] text-muted tabular-nums">사업자 {toBusinessNumberText(businessNumber)}</p>
+      <p className="mt-1 self-start text-sm text-muted tabular-nums lg:px-5 lg:text-[15px]">
+        사업자 {toBusinessNumberText(businessNumber)}
+      </p>
 
       {/* 아래 줄: 지금 상태 글, 되돌리기 버튼, 올리기 버튼 */}
       <div className="col-span-2 -mx-3.5 mt-3.5 flex items-center justify-between border-t border-line px-3.5 py-2.5 text-[13.5px] font-bold md:-mx-4.5 md:mt-4.5 md:px-4.5 md:py-3 md:text-[14.5px] lg:mx-0 lg:mt-5 lg:px-5">

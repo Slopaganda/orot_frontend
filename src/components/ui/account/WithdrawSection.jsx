@@ -55,12 +55,12 @@ function WithdrawForm() {
   return (
     <section
       aria-labelledby="withdraw-title"
-      className="rounded-2xl border border-line bg-surface p-4 md:px-5.5 md:py-5"
+      className="rounded-[18px] border border-line bg-surface p-4 md:px-5.5 md:py-5"
     >
       {/* 설명은 왼쪽, 버튼은 오른쪽 끝에 둔다. 좁은 화면에서는 위아래로 쌓인다 */}
       <div className="flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between md:gap-4">
         <div>
-          <h2 id="withdraw-title" className="text-base font-extrabold">
+          <h2 id="withdraw-title" className="text-lg font-extrabold tracking-[-0.02em]">
             회원 탈퇴
           </h2>
           <p className="mt-1.5 break-keep text-[13.5px] leading-6 text-muted">
