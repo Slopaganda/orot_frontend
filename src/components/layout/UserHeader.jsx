@@ -12,14 +12,15 @@ const MENUS = [
   { label: '마이페이지', to: PATH.MYPAGE },
 ]
 
-// 메뉴 글자의 공통 모양. 지금 화면의 메뉴는 검은 밑줄이 붙는다. 기업 헤더와 같은 모양이다
+// 메뉴 글자의 공통 모양. 지금 화면의 메뉴는 남색 밑줄이 붙는다. 기업 헤더와 같은 모양이다
 const MENU_BASE = 'border-b-2 py-1.5 text-base font-bold'
 
-// 구직자 화면 위쪽의 로고, 메뉴, 로그인·로그아웃. 높이와 너비는 기업 헤더와 같다
+// 구직자 화면 위쪽의 로고, 메뉴, 로그인·로그아웃. 높이, 여백, 메뉴 모양은 기업 헤더와 같고, 너비만 더 넓다
+// relative z-30: 구직자 메인의 배경(absolute)이 헤더를 덮지 않게 한다
 export default function UserHeader() {
   return (
-    <header className="sticky top-0 z-30 h-18 bg-cream/80 backdrop-blur-md">
-      <div className="mx-auto grid h-full max-w-300 grid-cols-[1fr_auto] items-center gap-6 px-5 md:grid-cols-[1fr_auto_1fr]">
+    <header className="relative z-30 h-18">
+      <div className="mx-auto grid h-full max-w-340 grid-cols-[1fr_auto] items-center gap-6 px-4 md:grid-cols-[1fr_auto_1fr] md:px-6 lg:px-8">
         {/* 왼쪽: 로고. 누르면 메인으로 간다 */}
         <Link to={PATH.HOME} aria-label="Orot 메인" className="justify-self-start">
           <img src={logo} alt="" className="h-7.5 w-auto max-w-none" />

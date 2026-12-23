@@ -82,9 +82,9 @@ export function createPondWaves(stage, canvas) {
         const slope = ((now[i + 1] - now[i - 1]) * 0.55 + (now[i + cols] - now[i - cols])) * visible[i]
         const bright = slope > 0
         const p = i * 4
-        pixels[p] = bright ? 255 : 78
-        pixels[p + 1] = bright ? 255 : 122
-        pixels[p + 2] = bright ? 255 : 152
+        pixels[p] = bright ? 255 : 70
+        pixels[p + 1] = bright ? 255 : 120
+        pixels[p + 2] = bright ? 255 : 172
         pixels[p + 3] = bright ? 225 * (1 - Math.exp(-slope * 9)) : 92 * (1 - Math.exp(slope * 9))
       }
     }
