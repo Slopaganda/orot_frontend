@@ -22,7 +22,6 @@ import ResetPasswordPage from '../pages/user/password/ResetPasswordPage.jsx'
 import MyPage from '../pages/user/mypage/MyPage.jsx'
 import PracticeStartPage from '../pages/user/practice/PracticeStartPage.jsx'
 import PracticeSolvePage from '../pages/user/practice/PracticeSolvePage.jsx'
-import PracticeResultPage from '../pages/user/practice/PracticeResultPage.jsx'
 import VillagePage from '../pages/user/village/VillagePage.jsx'
 import ForbiddenBoundary from '../components/ui/guard/ForbiddenBoundary.jsx'
 import RequireRole from './RequireRole.jsx'
@@ -61,7 +60,7 @@ export default function AppRoutes() {
           <Route path="/mypage" element={<MyPage />} />
           <Route path="/practice" element={<PracticeStartPage />} />
           <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
-          <Route path="/practice/submissions/:practiceSubmissionId" element={<PracticeResultPage />} />
+          <Route path="/practice/submissions/:practiceSubmissionId" element={<MyPage />} />
         </Route>
       </Route>
 

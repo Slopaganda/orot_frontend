@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { submissionSolvePath } from '../../../../constants/paths.js'
+import { problemDetailPath, submissionSolvePath } from '../../../../constants/paths.js'
 import { useFindMySubmission, useStartSubmission } from '../../../../hooks/useSubmission.js'
 import { errorMessage } from '../../../../utils/apiError.js'
 
@@ -49,10 +49,12 @@ export default function useJoinFlow(problemId) {
   const confirm = () => {
     if (joining) return
     if (lookupFailed) return join()
-    if (mySubmission) return navigate(submissionSolvePath(mySubmission.submissionId))
+    if (mySubmission)
+      return navigate(submissionSolvePath(mySubmission.submissionId), { state: { from: problemDetailPath(problemId) } })
 
     startSubmission.mutate(Number(problemId), {
-      onSuccess: ({ submissionId }) => navigate(submissionSolvePath(submissionId)),
+      onSuccess: ({ submissionId }) =>
+        navigate(submissionSolvePath(submissionId), { state: { from: problemDetailPath(problemId) } }),
     })
   }
 

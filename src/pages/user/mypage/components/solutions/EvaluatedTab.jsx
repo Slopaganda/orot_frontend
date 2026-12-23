@@ -1,7 +1,7 @@
 import { Check, CircleCheck, X } from 'lucide-react'
 import Badge from '../../../../../components/ui/Badge.jsx'
 import { PATH, submissionResultPath } from '../../../../../constants/paths.js'
-import { toShortDateText } from '../../../../../utils/date.js'
+import { toFullDateText } from '../../../../../utils/date.js'
 import SolutionList from './SolutionList.jsx'
 import SolutionRow from './SolutionRow.jsx'
 
@@ -42,7 +42,7 @@ function renderEvaluatedRow({ submissionId, problemTitle, companyName, fieldName
         evaluatedAt && (
           <span className="flex items-center gap-1.5">
             <CircleCheck aria-hidden="true" size={13} />
-            {toShortDateText(new Date(evaluatedAt))} 평가 완료
+            {toFullDateText(new Date(evaluatedAt))} 평가 완료
           </span>
         )
       }

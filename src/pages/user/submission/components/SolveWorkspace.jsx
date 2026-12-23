@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
 import { Check, LogOut, Timer } from 'lucide-react'
 import Button from '../../../../components/ui/Button.jsx'
 import { queueSave } from '../../../../api/submissionAPI.js'
-import { PATH } from '../../../../constants/paths.js'
 import {
   useCancelSubmission,
   usePrivacyCheck,
@@ -22,6 +21,7 @@ import TimeoutDialog from '../dialogs/TimeoutDialog.jsx'
 import useAutosave from '../hooks/useAutosave.js'
 import useCountdown from '../hooks/useCountdown.js'
 import { errorCode, errorMessage } from '../../../../utils/apiError.js'
+import { toExitPath } from '../utils/exitPath.js'
 import { formatClock, formatDeadline, parseServerTime } from '../utils/time.js'
 import AttachmentList from './AttachmentList.jsx'
 import Notice from './Notice.jsx'
@@ -42,6 +42,8 @@ const LOCKED_TEXT = {
 // 풀이 작성 화면 본문: 입력·자동 저장·타이머·제출·취소를 맡는다
 export default function SolveWorkspace({ submission, serverOffset: initialOffset }) {
   const navigate = useNavigate()
+  // 어디서 들어왔는지. 나갈 때 그곳으로 돌아간다
+  const { state: locationState } = useLocation()
   const queryClient = useQueryClient()
   const { submissionId, problem } = submission
   const isPrivate = problem.timeLimitMinutes != null
@@ -126,7 +128,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
         if (exitId === exitIdRef.current) setExiting(false)
       }
     }
-    if (exitId === exitIdRef.current) navigate(PATH.PROBLEMS)
+    if (exitId === exitIdRef.current) navigate(toExitPath(locationState?.from))
   }
   const stopExit = () => {
     exitIdRef.current += 1
@@ -231,7 +233,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
   return (
     <div className="flex min-h-screen flex-col bg-canvas font-sans text-[14px] text-ink lg:h-screen lg:min-h-[760px]">
       <header className="grid h-17 flex-none grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-8">
-        <button type="button" onClick={exit} aria-label="문제 목록으로 나가기" className="cursor-pointer justify-self-start text-lg font-black tracking-tight">
+        <button type="button" onClick={exit} aria-label="나가기" className="cursor-pointer justify-self-start text-lg font-black tracking-tight">
           OROT
         </button>
         <span className="text-[17px] font-extrabold tracking-tight">실무 풀이 작성</span>
@@ -344,7 +346,6 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
       {(activeDialog === 'saved' || activeDialog === 'saveFailed') && (
         <SaveDialog
           failed={activeDialog === 'saveFailed'}
-          savedAt={savedAt}
           saving={autosave.saving}
           exiting={exiting}
           onRetry={saveDraft}
@@ -397,7 +398,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
         />
       )}
       {activeDialog === 'canceled' && (
-        <CanceledDialog isPrivate={isPrivate} onClose={() => navigate(PATH.PROBLEMS, { replace: true })} />
+        <CanceledDialog isPrivate={isPrivate} onClose={() => navigate(toExitPath(locationState?.from), { replace: true })} />
       )}
       {activeDialog === 'exitFailed' && (
         <ExitFailedDialog
@@ -405,7 +406,7 @@ export default function SolveWorkspace({ submission, serverOffset: initialOffset
           onRetry={exit}
           onDiscard={() => {
             autosave.discard()
-            navigate(PATH.PROBLEMS)
+            navigate(toExitPath(locationState?.from))
           }}
           onCancel={stayHere}
         />

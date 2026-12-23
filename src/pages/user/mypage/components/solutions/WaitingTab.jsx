@@ -1,5 +1,6 @@
+import { Send } from 'lucide-react'
 import { PATH, submissionResultPath } from '../../../../../constants/paths.js'
-import { toShortDateText } from '../../../../../utils/date.js'
+import { toFullDateText } from '../../../../../utils/date.js'
 import CalendarText from './CalendarText.jsx'
 import SolutionList from './SolutionList.jsx'
 import SolutionRow from './SolutionRow.jsx'
@@ -28,12 +29,19 @@ function renderWaitingRow({ submissionId, problemTitle, companyName, fieldNames,
       to={submissionResultPath(submissionId)}
       title={problemTitle}
       companyName={companyName}
-      meta={submittedAt && `${toShortDateText(new Date(submittedAt))} 제출`}
+      meta={
+        submittedAt && (
+          <span className="flex items-center gap-1.5">
+            <Send aria-hidden="true" size={13} />
+            {toFullDateText(new Date(submittedAt))} 제출
+          </span>
+        )
+      }
       fieldNames={fieldNames}
       actionText="상세 보기"
     >
       {/* 평가가 시작된 시각(마감 시각) */}
-      {deadlineAt && <CalendarText>{toShortDateText(new Date(deadlineAt))} 평가 시작</CalendarText>}
+      {deadlineAt && <CalendarText>{toFullDateText(new Date(deadlineAt))} 평가 시작</CalendarText>}
     </SolutionRow>
   )
 }
