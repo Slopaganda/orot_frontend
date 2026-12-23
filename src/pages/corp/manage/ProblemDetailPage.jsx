@@ -67,10 +67,14 @@ function ProblemDetail({ problemId }) {
       {/* 불러온 문제를 보여 준다 */}
       {data && !isDraft && (
         <>
-          <ProblemDetailHeader problem={data} />
-          {/* PC는 본문 오른쪽에 모집 현황, 태블릿·모바일은 본문 위에 모집 현황이 놓인다 */}
-          <div className="mt-4 grid gap-6 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[minmax(0,1fr)]">
-            <ProblemDetailBody problem={data} />
+          {/* PC는 왼쪽 칸에 제목 카드와 본문 카드, 오른쪽 칸에 모집 현황이 위에서부터 놓인다. 태블릿·모바일은 제목, 모집 현황, 본문 순서다 */}
+          <div className="mt-3 grid gap-6 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[minmax(0,1fr)]">
+            <div className="flex flex-col gap-4 max-lg:contents lg:min-h-0">
+              <div className="max-lg:order-first lg:contents">
+                <ProblemDetailHeader problem={data} />
+              </div>
+              <ProblemDetailBody problem={data} />
+            </div>
             <ProblemStatusPanel problem={data} countdown={countdown} />
           </div>
         </>
