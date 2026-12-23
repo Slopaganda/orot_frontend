@@ -6,6 +6,7 @@ import { PATH } from '../../../constants/paths.js'
 import { useMyVillage } from '../../../hooks/useVillage.js'
 import EditBar from './components/EditBar.jsx'
 import EmptyVillageGuide from './components/EmptyVillageGuide.jsx'
+import LeaveDialog from './components/LeaveDialog.jsx'
 import PointHistoryPanel from './components/PointHistoryPanel.jsx'
 import PlaceBar from './components/PlaceBar.jsx'
 import ShopPanel from './components/ShopPanel.jsx'
@@ -41,6 +42,14 @@ export default function VillagePage() {
 
   // 꾸미기. 옮기고 돌린 것은 다 꾸민 뒤 한 번에 저장한다
   const edit = useEditing(village, refetch)
+
+  // 나가기 확인 창이 열려 있는지. 저장하지 않은 꾸미기가 있을 때만 연다
+  const [isLeaving, setIsLeaving] = useState(false)
+  const handleLeave = (e) => {
+    if (!edit.isChanged) return
+    e.preventDefault()
+    setIsLeaving(true)
+  }
 
   // 판을 닫으면 키보드가 있던 버튼으로 돌아간다
   const shopButtonRef = useRef(null)
@@ -184,10 +193,13 @@ export default function VillagePage() {
         hidden={isShopOpen || isHistoryOpen || Boolean(edit.storage)}
         className={`absolute top-5 right-4 rounded-full p-1.25 md:top-[clamp(20px,4vh,44px)] md:right-[4vw] ${PANEL}`}
       >
-        <Link to={PATH.HOME} aria-label="마을에서 나가기" title="나가기" className={ICON_BUTTON}>
+        <Link to={PATH.HOME} onClick={handleLeave} aria-label="마을에서 나가기" title="나가기" className={ICON_BUTTON}>
           <LogOut aria-hidden="true" size={22} />
         </Link>
       </div>
+
+      {/* 저장하지 않고 나가려고 할 때 */}
+      {isLeaving && <LeaveDialog onCancel={() => setIsLeaving(false)} />}
     </main>
   )
 }

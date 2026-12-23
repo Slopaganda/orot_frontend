@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSaveVillageItems } from '../../../../hooks/useVillage.js'
 import { errorCode } from '../../../../utils/apiError.js'
 import { withJosa } from '../utils/korean.js'
@@ -44,6 +44,14 @@ export default function useEditing(village, refetch) {
   const taking = draft?.find(({ villageItemId }) => villageItemId === takingId)
   const stored = draft?.filter(({ x }) => x === null) ?? []
   const isChanged = draft !== null && JSON.stringify(draft.map(toSaved)) !== JSON.stringify(base.items.map(toSaved))
+
+  // 저장하지 않고 새로고침하거나 창을 닫으면 브라우저가 한 번 더 묻는다
+  useEffect(() => {
+    if (!isChanged) return
+    const warn = (e) => e.preventDefault()
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [isChanged])
 
   // 꾸미기를 켜고 끈다. 켜면 보관함 판도 같이 연다
   const start = () => {
@@ -178,6 +186,9 @@ export default function useEditing(village, refetch) {
 
   return {
     isEditing: draft !== null,
+
+    // 저장하지 않은 것이 있는지. 나가기 전에 물어볼 때 쓴다
+    isChanged,
 
     // 꾸미는 동안 3D 화면에 보여 줄 아이템
     items: draft ?? village?.items,
