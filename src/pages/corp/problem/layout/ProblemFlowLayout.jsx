@@ -7,7 +7,7 @@ const STEPS = ['문제 작성', '요구 사항 · 평가 기준', '분야 · 태
 // 문제 출제 단계들이 같이 쓰는 틀: 헤더 + 단계 표시 + 본문
 // PC 전용이라 좁은 화면에서는 본문 대신 PC에서 작성해 달라는 안내를 보여 준다
 // - step: 지금 몇 번째 단계인지. 단계 표시줄에서 이 번호의 단계만 진하게 보인다.
-// - saveText: 헤더의 저장 상태 문구. 예) "마지막 저장 · 2026.12.09 (수) 01:24"
+// - saveText: 헤더의 저장 상태 문구. 예) "마지막 저장 · 2026.12.09 01:24"
 // - onClose: 헤더 오른쪽의 × 버튼을 눌렀을 때 실행할 동작. 출제 화면을 나갈 때 동작
 export default function ProblemFlowLayout({ step, saveText, onClose, children }) {
   return (
