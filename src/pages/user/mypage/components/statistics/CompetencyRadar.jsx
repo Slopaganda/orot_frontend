@@ -8,7 +8,7 @@ export default function CompetencyRadar({ fields, series, label }) {
           <PolarGrid stroke="var(--color-line)" />
           <PolarAngleAxis dataKey="fieldName" tick={{ fill: 'var(--color-label)', fontSize: 12 }} />
           <PolarRadiusAxis domain={[0, 100]} tickCount={6} tick={false} axisLine={false} />
-          <Tooltip formatter={(value, name) => [`${Number(value).toFixed(2)}점`, name]} />
+          <Tooltip formatter={(value, name) => [`${Math.trunc(Number(value))}점`, name]} />
           {series.map((item) => (
             <Radar
               key={item.key}

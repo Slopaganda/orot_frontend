@@ -47,6 +47,11 @@ export default function HexagonTab() {
   const selected = data.fields.find((field) => field.fieldId === selectedId) ?? primary ?? data.fields[0]
   const series = SERIES.filter((item) => filter === 'all' || filter === item.key)
   const count = data.evaluationCounts
+  const growth = Math.trunc(data.primaryFieldGrowth30Days)
+  const remainingScore =
+    selected?.nextLevelScore == null
+      ? 0
+      : Math.max(0, Math.trunc(selected.nextLevelScore) - Math.trunc(selected.proficiencyScore))
 
   return (
     <div className="space-y-5 break-keep">
@@ -57,7 +62,7 @@ export default function HexagonTab() {
         </Metric>
         <Metric
           label="주력 분야"
-          description={primary ? `숙련도 ${primary.proficiencyScore.toFixed(2)}점` : '첫 평가를 완료해 보세요.'}
+          description={primary ? `숙련도 ${Math.trunc(primary.proficiencyScore)}점` : '첫 평가를 완료해 보세요.'}
         >
           {primary ? (
             <>
@@ -71,8 +76,8 @@ export default function HexagonTab() {
           label="최근 30일 성장"
           description={primary ? `${primary.fieldName} 숙련도 기준` : '평가가 반영되면 확인할 수 있어요.'}
         >
-          {data.primaryFieldGrowth30Days >= 0 ? '+' : ''}
-          {data.primaryFieldGrowth30Days.toFixed(2)}
+          {growth > 0 ? '+' : ''}
+          {growth}
           <span className="ml-1 text-sm text-muted">점</span>
         </Metric>
       </div>
@@ -136,7 +141,7 @@ export default function HexagonTab() {
                     {field.fieldName} <span className="text-xs text-muted">Lv.{field.level}</span>
                   </span>
                   <span className="tabular-nums">
-                    <span className="font-bold text-point-ink">{field.proficiencyScore.toFixed(2)}</span>
+                    <span className="font-bold text-point-ink">{Math.trunc(field.proficiencyScore)}</span>
                     <span className="text-muted"> / </span>
                     <span className="text-success-ink">{field.interestScore}</span>
                   </span>
@@ -158,14 +163,14 @@ export default function HexagonTab() {
                 ? '첫 정상 평가를 완료하면 Lv.1이 돼요.'
                 : selected.nextLevel === null
                   ? '최고 레벨에 도달했어요.'
-                  : `Lv.${selected.nextLevel}까지 숙련도 ${selected.remainingScore.toFixed(2)}점이 더 필요해요.`}
+                  : `Lv.${selected.nextLevel}까지 숙련도 ${remainingScore}점이 더 필요해요.`}
             </p>
             <div
               role="progressbar"
               aria-label={`${selected.fieldName} 숙련도`}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuenow={selected.proficiencyScore}
+              aria-valuenow={Math.trunc(selected.proficiencyScore)}
               className="mt-3 h-2 overflow-hidden rounded-full bg-field"
             >
               <div className="h-full rounded-full bg-point-ink" style={{ width: `${selected.proficiencyScore}%` }} />

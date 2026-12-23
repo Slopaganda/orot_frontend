@@ -96,19 +96,21 @@ export default function GrowthTab() {
                   </thead>
                   <tbody>
                     {data.comparison.map((field) => {
-                      const change = metric === 'proficiencyScore' ? field.proficiencyChange : field.interestChange
+                      const previous = Math.trunc(field.previous[metric])
+                      const current = Math.trunc(field.current[metric])
+                      const change = current - previous
                       return (
                         <tr key={field.current.fieldId} className="border-b border-line last:border-0">
                           <th scope="row" className="py-3 font-bold">
                             {field.current.fieldName}
                           </th>
-                          <td className="text-right text-muted">{field.previous[metric].toFixed(2)}</td>
-                          <td className="text-right font-bold">{field.current[metric].toFixed(2)}</td>
+                          <td className="text-right text-muted">{previous}</td>
+                          <td className="text-right font-bold">{current}</td>
                           <td
                             className={`text-right font-bold ${change > 0 ? 'text-success-ink' : change < 0 ? 'text-error-ink' : 'text-muted'}`}
                           >
                             {change > 0 ? '+' : ''}
-                            {change.toFixed(2)}
+                            {change}
                           </td>
                         </tr>
                       )
@@ -173,7 +175,7 @@ export default function GrowthTab() {
                     tick={{ fontSize: 11, fill: 'var(--color-muted)' }}
                   />
                   <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: 'var(--color-muted)' }} />
-                  <Tooltip formatter={(value, label) => [`${Number(value).toFixed(2)}점`, label]} />
+                  <Tooltip formatter={(value, label) => [`${Math.trunc(Number(value))}점`, label]} />
                   {data.comparison
                     .filter((field) => selectedField === null || selectedField === field.current.fieldId)
                     .map((field) => {
@@ -219,7 +221,7 @@ export default function GrowthTab() {
                         </th>
                         {point.fields.map((field) => (
                           <td key={field.fieldId} className="p-2">
-                            {field[metric].toFixed(2)}
+                            {Math.trunc(field[metric])}
                           </td>
                         ))}
                       </tr>
