@@ -21,8 +21,8 @@ export default function MarkdownEditor({
   // 입력칸을 직접 가리키는 손잡이. 도구가 글의 선택 범위를 읽고 바꿀 때, 커서를 둘 때 쓴다
   const textareaRef = useRef(null)
 
-  // 작성 시작하기를 눌렀는지. 한 번 시작하면 글을 다 지워도 입력칸이 그대로 남는다
-  const [started, setStarted] = useState(false)
+  // 작성 시작하기를 눌렀는지(이미 글이 있으면 시작한 것으로 본다). 한 번 시작하면 글을 다 지워도 입력칸이 그대로 남는다
+  const [started, setStarted] = useState(value !== '')
 
   // 미리보기를 보고 있는지
   const [preview, setPreview] = useState(false)
