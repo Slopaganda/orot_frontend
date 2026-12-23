@@ -6,7 +6,7 @@ import { toFullDateText } from '../../../../utils/date.js'
 import ReviewStateBadge from './ReviewStateBadge.jsx'
 
 const COLUMNS =
-  'lg:grid-cols-[minmax(0,7fr)_minmax(0,35fr)_minmax(0,20fr)_minmax(0,20fr)_minmax(0,4fr)_minmax(0,4fr)_minmax(0,10fr)]'
+  'lg:grid-cols-[minmax(0,10fr)_minmax(0,35fr)_minmax(0,20fr)_minmax(0,15fr)_minmax(0,5fr)_minmax(0,5fr)_minmax(0,10fr)]'
 const HEADS = ['상태', '문제', '분야', '마감일', '제출', '통과', '이동']
 
 // 답안 검토 게시판. 줄을 누르면 그 문제의 답안 검토 상세로 간다
@@ -42,7 +42,7 @@ function AnswerRow({ item }) {
     <Link
       to={corpAnswerPath(item.problemId)}
       state={{ from: `${pathname}${search}` }}
-      className={`group flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 text-[13.5px] text-muted hover:bg-corp-canvas lg:grid lg:px-6 ${COLUMNS}`}
+      className={`group flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 text-[13.5px] text-muted hover:bg-corp-canvas lg:grid lg:px-6 lg:py-3 ${COLUMNS}`}
     >
       <span>
         <ReviewStateBadge state={item.reviewState} />

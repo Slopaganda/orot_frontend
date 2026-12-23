@@ -65,9 +65,9 @@ function StatusList({ column }) {
   const filtered = Boolean(keyword || field)
 
   return (
-    // 넓은 화면(lg)에서는 헤더 아래 남은 높이(화면 높이 - 헤더 5.5rem - 위아래 여백 3.5rem)를 꽉 채운다
+    // 넓은 화면(lg)에서는 헤더 아래 남은 높이(화면 높이 - 헤더 4.5rem - 위아래 여백 3.5rem)를 꽉 채운다
     // 위쪽(뒤로 가기·머리 카드·검색)은 고정하고, 아래 목록과 페이지 번호만 스크롤한다
-    <div className="flex flex-col lg:h-[calc(100dvh-9rem)] lg:min-h-96">
+    <div className="flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-96">
       <Link
         to={PATH.CORP_PROBLEM}
         className="mt-3 inline-flex items-center gap-1 text-base font-bold text-muted hover:text-ink"
@@ -77,10 +77,10 @@ function StatusList({ column }) {
       </Link>
 
       {/* 머리 카드: 일러스트, 제목과 설명, 오른쪽에 다른 상태로 바꾸는 탭 */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-gray-line bg-surface p-5 sm:px-6">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-gray-line bg-surface px-5 py-4.5 sm:px-6">
         <div className="flex items-center gap-4">
-          <span className="flex size-16 flex-none items-center justify-center rounded-2xl bg-corp-canvas">
-            <img src={image} alt="" aria-hidden="true" className="size-12" />
+          <span className="flex size-13 flex-none items-center justify-center rounded-2xl bg-corp-canvas">
+            <img src={image} alt="" aria-hidden="true" className="size-10" />
           </span>
           <div>
             <h1 className="text-2xl font-extrabold tracking-[-0.03em]">
@@ -120,10 +120,10 @@ function StatusList({ column }) {
         onField={changeField}
       />
 
-      {/* 스크롤 영역: 목록과 페이지 번호. 좁은 화면에서는 페이지 전체가 스크롤된다 */}
-      <div className="min-h-0 flex-1 lg:overflow-y-auto lg:pr-2">
+      {/* 스크롤 영역: 목록. 위 간격은 스크롤 영역 밖에 두어 검색창과 붙지 않게 한다. 좁은 화면에서는 페이지 전체가 스크롤된다 */}
+      <div className="mt-4 min-h-0 flex-1 lg:overflow-y-auto lg:rounded-3xl">
         {/* 로딩, 에러, 빈 목록, 표 중 하나만 보인다 */}
-        <section className="mt-4 overflow-hidden rounded-3xl border border-gray-line bg-surface">
+        <section className="overflow-hidden rounded-3xl border border-gray-line bg-surface">
           {isPending && <Message>문제 목록을 불러오는 중이에요.</Message>}
 
           {isError && (
@@ -147,9 +147,15 @@ function StatusList({ column }) {
               <ProblemTable items={data.items} isDraft={isDraft} />
             ))}
         </section>
-
-        {data && <Pagination page={data.page} totalPages={data.totalPages} onChange={setPage} />}
       </div>
+
+      {/* 페이지 번호 자리. 번호가 있든 없든 같은 높이(42px)를 차지해서 표 끝 위치가 같다.
+          넓은 화면에서는 번호의 한가운데가 아래 여백이 시작하는 선에 오고, 아래 절반(18px)이 여백으로 나간다 */}
+      {data && (
+        <div className="lg:h-10.5 lg:shrink-0">
+          <Pagination page={data.page} totalPages={data.totalPages} onChange={setPage} />
+        </div>
+      )}
     </div>
   )
 }

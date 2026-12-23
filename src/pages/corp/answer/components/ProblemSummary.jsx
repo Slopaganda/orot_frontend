@@ -22,7 +22,7 @@ export default function ProblemSummary({ problem }) {
   ]
 
   return (
-    <section className="mt-3 rounded-3xl border border-gray-line bg-surface p-5 sm:px-6">
+    <section className="mt-3 rounded-3xl border border-gray-line bg-surface px-5 py-3.5 sm:px-6">
       <div className="flex flex-wrap items-center gap-1.5">
         {problem.fieldNames.map((name) => (
           <FieldChip key={name} name={name} />

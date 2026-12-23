@@ -1,8 +1,8 @@
-// 목록의 상태 필터. countKey는 서버 응답 counts의 이름이다
+// 목록의 상태 필터
 export const REVIEW_FILTERS = [
-  { value: 'ALL', label: '전체', countKey: 'all' },
-  { value: 'REVIEWABLE', label: '검토 가능', countKey: 'reviewable' },
-  { value: 'EVALUATING', label: 'AI 평가 중', countKey: 'evaluating' },
+  { value: 'ALL', label: '전체' },
+  { value: 'REVIEWABLE', label: '검토 가능' },
+  { value: 'EVALUATING', label: 'AI 평가 중' },
 ]
 
 export const SORT_OPTIONS = [

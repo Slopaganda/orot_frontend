@@ -18,8 +18,7 @@ export default function ProblemBanner() {
       </div>
       <div className="relative grid items-center gap-6 px-5 py-6 sm:px-7 sm:pt-7 sm:pb-7.5 lg:py-7.5 lg:pr-9 lg:pl-10 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div>
-          <p className="text-sm font-bold tracking-[0.02em] text-surface/70">실무 문제 출제, Orot에서</p>
-          <h2 className="mt-2 text-[21px] leading-[1.32] sm:text-[25px] lg:text-[28px] font-extrabold tracking-[-0.035em]">
+          <h2 className="text-[21px] leading-[1.32] sm:text-[25px] lg:text-[28px] font-extrabold tracking-[-0.035em]">
             우리 팀이 겪은 문제로
             <br />
             함께할 개발자를 찾아보세요

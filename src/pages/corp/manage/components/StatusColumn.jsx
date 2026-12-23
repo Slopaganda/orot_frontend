@@ -20,10 +20,10 @@ export default function StatusColumn({ column }) {
       {/* 열 머리: 상태 점과 이름, 설명, 전체 개수, 오른쪽에 상태 일러스트 */}
       <div className="flex items-center justify-between gap-3 px-1 pb-4">
         <div className="min-w-0">
-          <h2 className="flex items-center gap-2 text-base font-extrabold tracking-[-0.02em]">
+          <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-[-0.02em]">
             <i aria-hidden="true" className={`size-2.25 rounded-full ${dotClass}`} />
             {label}
-            {data && <span className="text-sm font-bold text-corp-text-4">{data.totalElements}</span>}
+            {data && <span className="text-base font-bold text-corp-text-4">{data.totalElements}</span>}
           </h2>
           <p className="mt-1 text-[14.5px] text-muted break-keep">{desc}</p>
         </div>
