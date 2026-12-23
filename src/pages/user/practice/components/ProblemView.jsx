@@ -5,7 +5,7 @@ import { CRITERIA_TYPE_LABEL, DIFFICULTY_LABEL } from '../../../../constants/pra
 import { sumMaxScore } from '../utils/practiceFormat.js'
 
 // 분야·난이도 같은 짧은 표시
-export function MetaTag({ children }) {
+function MetaTag({ children }) {
   return <Badge tone="neutral">{children}</Badge>
 }
 

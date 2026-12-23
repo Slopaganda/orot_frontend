@@ -12,7 +12,7 @@ import { SUBMISSION_STATUS } from '../constants/practice.js'
 import { removeSubmittedDraft } from '../utils/practiceDraft.js'
 
 // 캐시 이름. 같은 데이터를 여러 화면이 같이 쓰도록 한곳에 모은다
-export const practiceKeys = {
+const practiceKeys = {
   problem: (practiceProblemId) => ['practice', 'problem', String(practiceProblemId)],
   submissions: (params) => ['practice', 'submissions', params],
   allSubmissions: ['practice', 'submissions'],

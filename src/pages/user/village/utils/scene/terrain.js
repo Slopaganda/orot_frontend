@@ -12,14 +12,14 @@ const { smoothstep } = THREE.MathUtils
 export const getStreamX = (z, half) => -(half + 13.5) + Math.sin(z * 0.11) * 1.7 + Math.sin(z * 0.043 + 1) * 1.8
 
 // 개울 가운데에서 떨어진 거리
-export const getStreamDistance = (x, z, half) => Math.abs(x - getStreamX(z, half))
+const getStreamDistance = (x, z, half) => Math.abs(x - getStreamX(z, half))
 
 // 내 땅의 가장자리에서 바깥으로 떨어진 거리. 내 땅 안이면 0보다 작다
 export const getOutside = (x, z, half) => Math.max(Math.abs(x), Math.abs(z)) - half
 
 // 마을 밖으로 나가는 가장 가까운 길에서 옆으로 떨어진 거리
 // - exits: 마을을 드나드는 곳 목록
-export const getRoadDistance = (x, z, half, exits) =>
+const getRoadDistance = (x, z, half, exits) =>
   Math.min(
     ...exits.map(({ side, line }) => {
       const [along, across] = side % 2 ? [z, x] : [x, z]
