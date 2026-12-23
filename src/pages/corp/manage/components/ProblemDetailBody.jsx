@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Markdown from '../../../../components/ui/Markdown.jsx'
 
 // 탭 목록. 어느 글을 보여 줄지 problem의 키로 정한다
 const TABS = [
@@ -63,7 +64,7 @@ export default function ProblemDetailBody({ problem }) {
           className="px-5 py-6 md:px-8 md:py-7 lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
         >
           {problem[key] ? (
-            <p className="text-[15px] leading-[1.78] break-words whitespace-pre-line text-label">{problem[key]}</p>
+            <Markdown className="text-[15px] leading-[1.78] break-words text-label">{problem[key]}</Markdown>
           ) : (
             <p className="text-sm text-muted">작성한 내용이 없어요.</p>
           )}
