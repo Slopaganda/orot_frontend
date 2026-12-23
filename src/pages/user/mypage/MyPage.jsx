@@ -1,4 +1,6 @@
+import { lazy, Suspense } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
+import Message from '../../../components/ui/Message.jsx'
 import { useSubmissionDetail } from '../../../hooks/useSubmission.js'
 import AccountTab from './components/account/AccountTab.jsx'
 import MyPageSidebar from './components/MyPageSidebar.jsx'
@@ -9,6 +11,8 @@ import EvaluatedTab from './components/solutions/EvaluatedTab.jsx'
 import SubmittedTab from './components/solutions/SubmittedTab.jsx'
 import WaitingTab from './components/solutions/WaitingTab.jsx'
 import { DEFAULT_TAB, findMenu } from './utils/menus.js'
+const HexagonTab = lazy(() => import('./components/statistics/HexagonTab.jsx'))
+const GrowthTab = lazy(() => import('./components/statistics/GrowthTab.jsx'))
 
 // 마이페이지. 왼쪽 메뉴로 탭을 고르고, 탭은 주소의 ?tab= 에 담는다
 export default function MyPage() {
@@ -38,7 +42,7 @@ export default function MyPage() {
         <MyPageSidebar currentTab={submissionId ? resultTab : item.tab} />
       </div>
 
-      <main>
+      <main className="min-w-0">
         {/* 화면 제목 */}
         <h1 className="text-[28px] font-extrabold tracking-[-0.03em] sm:text-[32px]">
           {submissionId ? '실무 풀이 내역' : (group.title ?? item.label)}
@@ -55,6 +59,10 @@ export default function MyPage() {
               {item.tab === 'submitted' && <SubmittedTab />}
               {item.tab === 'waiting' && <WaitingTab />}
               {item.tab === 'evaluated' && <EvaluatedTab />}
+              <Suspense fallback={<Message>역량 화면을 불러오는 중이에요.</Message>}>
+                {item.tab === 'hexagon' && <HexagonTab />}
+                {item.tab === 'growth' && <GrowthTab />}
+              </Suspense>
             </>
           )}
         </div>
