@@ -9,6 +9,7 @@ import JoinConfirmDialog from './components/JoinConfirmDialog.jsx'
 import ProblemCompanyButton from './components/ProblemCompanyButton.jsx'
 import ProblemCompanyDialog from './components/ProblemCompanyDialog.jsx'
 import ProblemDetailBody from './components/ProblemDetailBody.jsx'
+import ProblemDetailHeader from './components/ProblemDetailHeader.jsx'
 import ProblemJoinBar from './components/ProblemJoinBar.jsx'
 import ProblemJoinPanel from './components/ProblemJoinPanel.jsx'
 import useCountdown from './hooks/useCountdown.js'
@@ -70,7 +71,13 @@ function ProblemDetail({ problemId }) {
       {data && (
         <>
           <div className="mt-4 grid items-start gap-7 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[minmax(0,1fr)]">
-            <ProblemDetailBody problem={data} />
+            {/* 왼쪽 칸: 제목 카드와 본문 카드. 태블릿·모바일은 칸을 풀어서 제목, 기업·참여, 본문 순서가 된다 */}
+            <div className="flex flex-col gap-4 max-lg:contents lg:min-h-0 lg:self-stretch">
+              <div className="max-lg:order-first lg:contents">
+                <ProblemDetailHeader problem={data} />
+              </div>
+              <ProblemDetailBody problem={data} />
+            </div>
             {/* 오른쪽 칸: 참여 칸 아래에 기업 카드(기업 정보 보기). 태블릿·모바일은 참여 칸이 없어서 기업 카드만 본문 위에 놓인다 */}
             <div className="order-first flex flex-col gap-3 lg:order-none">
               <ProblemJoinPanel
