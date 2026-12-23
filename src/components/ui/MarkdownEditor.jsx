@@ -5,6 +5,14 @@ import Markdown from './Markdown.jsx'
 import { MARKDOWN_TOOLS } from '../../utils/markdownTools.js'
 
 // 마크다운 글 입력칸. 테두리 하나 안에 위쪽 도구 줄(서식 버튼, 편집·미리보기 전환)과 입력칸을 묶는다
+// - id: 입력칸의 id. 이름표(label)와 이을 때 쓴다
+// - value, onChange: 글과 글이 바뀔 때 실행할 동작. 예) onChange('새 글')
+// - lead: 도구 줄 왼쪽에 둘 내용. 없으면 비워 둔다
+// - empty: 비어 있을 때 보여 줄 안내. { icon, text }
+// - onStart: [작성 시작하기]를 눌렀을 때 실행할 동작. 예) 입력칸에 기본 틀을 채운다
+// - maxLength: 쓸 수 있는 최대 글자 수. 없으면 제한하지 않는다
+// - corner: 입력칸 오른쪽 아래에 띄울 작은 내용. 예) 글자 수
+// - readOnly: true면 글을 고칠 수 없다
 export default function MarkdownEditor({
   id,
   value,
@@ -13,6 +21,8 @@ export default function MarkdownEditor({
   lead,
   empty,
   onStart,
+  maxLength,
+  corner,
   readOnly = false,
   className = '',
 }) {
@@ -41,6 +51,7 @@ export default function MarkdownEditor({
     if (!textarea) return
 
     const next = apply(value, textarea.selectionStart, textarea.selectionEnd)
+    if (maxLength && next.value.length > maxLength) return
     flushSync(() => onChange(next.value))
     textarea.focus()
     textarea.setSelectionRange(next.start, next.end)
@@ -127,9 +138,15 @@ export default function MarkdownEditor({
             value={value}
             onChange={(e) => onChange(e.target.value)}
             readOnly={readOnly}
+            maxLength={maxLength}
             placeholder={placeholder}
             className="absolute inset-0 h-full w-full resize-none p-4 text-sm leading-7 outline-none"
           />
+        )}
+
+        {/* 오른쪽 아래에 띄우는 내용(글자 수 등). 글을 가리지 않게 클릭은 통과시킨다 */}
+        {corner && (
+          <div className="pointer-events-none absolute right-4 bottom-3 rounded-md bg-surface/90 px-1.5">{corner}</div>
         )}
       </div>
     </div>
