@@ -1,6 +1,6 @@
 import { Globe, Lock, Save } from 'lucide-react'
 import { PATH, submissionResultPath, submissionSolvePath } from '../../../../../constants/paths.js'
-import { toDeadlineText, toFullDateText } from '../../../../../utils/date.js'
+import { toFullDateText } from '../../../../../utils/date.js'
 import SolutionList from './SolutionList.jsx'
 import SolutionRow from './SolutionRow.jsx'
 
@@ -79,7 +79,7 @@ function Deadline({ value, isPublic }) {
           <Icon aria-hidden="true" size={13} />
         </span>
       )}
-      {toDeadlineText(new Date(value))}
+      {toFullDateText(new Date(value))} 마감
     </span>
   )
 }
