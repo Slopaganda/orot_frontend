@@ -52,7 +52,7 @@ export default function MyPage() {
           <MyPageSidebar currentTab={practiceSubmissionId ? 'practice' : submissionId ? resultTab : item.tab} />
         </div>
 
-        <main>
+        <div>
           {/* 화면 제목. PC는 맨 위 줄에 마이페이지가 있어서 좁은 화면에서만 항목 이름을 보여 준다 */}
           <h1 className="text-[28px] font-extrabold tracking-[-0.03em] sm:text-[32px] lg:hidden">
             {practiceSubmissionId ? '연습 기록' : submissionId ? '실무 풀이 내역' : (group.title ?? item.label)}
@@ -75,7 +75,7 @@ export default function MyPage() {
               </>
             )}
           </div>
-        </main>
+        </div>
       </div>
     </div>
   )

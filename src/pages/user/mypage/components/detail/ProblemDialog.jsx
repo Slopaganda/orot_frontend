@@ -120,7 +120,9 @@ export default function ProblemDialog({ detail, onClose }) {
               role="tabpanel"
               aria-labelledby={`detail-tab-${id}`}
               hidden={tab !== id}
-              className="min-h-60 overflow-y-auto px-5 py-6 md:px-8 md:py-7"
+              // 낮은 화면에서는 남은 높이까지 줄어들고, 키보드로도 포커스해 스크롤할 수 있다
+              tabIndex={0}
+              className="min-h-0 flex-1 overflow-y-auto px-5 py-6 md:px-8 md:py-7"
             >
               {texts[id] ? (
                 <Markdown className="text-[15px] leading-[1.78] wrap-anywhere text-label">{texts[id]}</Markdown>

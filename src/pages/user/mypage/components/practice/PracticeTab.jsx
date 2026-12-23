@@ -88,7 +88,8 @@ export default function PracticeTab() {
         {/* 목록 제목과 전체 개수 */}
         <h2 className="flex items-baseline gap-2 text-lg font-extrabold tracking-[-0.02em]">
           연습 기록
-          <span className="tabular-nums">{data.totalElements}개</span>
+          {/* 오류 탭은 서버가 거르지 못해 전체 개수가 오류 개수가 아니라서 보여 주지 않는다 */}
+          {passed !== 'error' && <span className="tabular-nums">{data.totalElements}개</span>}
         </h2>
 
         {/* 통과 여부 탭(왼쪽)과 분야 칩(오른쪽). 한 줄 아래에 선을 긋고, 좁으면 칩이 아랫줄로 내려간다 */}
@@ -106,7 +107,11 @@ export default function PracticeTab() {
           className="mt-3.5 flex min-h-0 flex-col lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl"
         >
           {rows.length === 0 ? (
-            <Message>조건에 맞는 기록이 없어요.</Message>
+            <Message>
+              {passed === 'error'
+                ? '이 쪽에는 평가 오류 기록이 없어요. 다른 쪽도 확인해 보세요.'
+                : '조건에 맞는 기록이 없어요.'}
+            </Message>
           ) : (
             <ul className="shrink-0 divide-y divide-line overflow-hidden rounded-2xl bg-surface">
               {rows.map(renderPracticeRow)}
