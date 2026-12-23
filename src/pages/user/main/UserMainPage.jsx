@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { USER_BACKDROP } from '../../../constants/backdrop.js'
+import { PATH } from '../../../constants/paths.js'
 import { useDraftSubmissions } from '../../../hooks/useSubmission.js'
 import useAuthStore from '../../../stores/authStore.js'
 import SwimmingDuck from './components/SwimmingDuck.jsx'
@@ -43,7 +44,7 @@ export default function UserMainPage() {
         <div className={loggedIn && isPending ? 'invisible' : ''}>
           <p className="mx-auto mt-4 max-w-155 text-[15.5px] leading-[1.7] text-balance text-muted">{description}</p>
           <div className="mt-6.5 flex justify-center gap-2.5">
-            <Link to={primary.to} className={`${BUTTON} border-ink bg-ink text-surface`}>
+            <Link to={primary.to} state={{ from: PATH.HOME }} className={`${BUTTON} border-ink bg-ink text-surface`}>
               {primary.label}
             </Link>
             {/* to가 없으면 이동하지 않는 버튼으로 그린다 */}

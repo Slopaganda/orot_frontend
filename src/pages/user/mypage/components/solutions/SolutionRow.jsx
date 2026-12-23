@@ -1,13 +1,17 @@
 import { ArrowRight, Building2 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import FieldChip from '../../../../../components/ui/FieldChip.jsx'
 
 // 풀이 목록의 한 줄. 줄 전체가 링크다
 export default function SolutionRow({ to, title, companyName, meta, fieldNames = [], actionText, children }) {
+  // 지금 목록 주소. 풀이 화면에서 나갈 때 이곳으로 돌아온다
+  const { pathname, search } = useLocation()
+
   return (
     <li>
       <Link
         to={to}
+        state={{ from: `${pathname}${search}` }}
         className="group grid gap-3 px-5 py-4 hover:bg-canvas lg:grid-cols-[minmax(0,35fr)_minmax(0,22fr)_minmax(0,28fr)_minmax(0,15fr)] lg:items-center lg:gap-6"
       >
         {/* 문제 제목과 기업. 연습 문제는 기업이 없다 */}
