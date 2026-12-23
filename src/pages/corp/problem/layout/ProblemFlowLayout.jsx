@@ -1,4 +1,4 @@
-import { Monitor } from 'lucide-react'
+import { LogOut, Monitor } from 'lucide-react'
 import StepBar from '../components/StepBar.jsx'
 
 // 단계 표시줄에 보이는 단계 이름
@@ -19,13 +19,15 @@ export default function ProblemFlowLayout({ step, saveText, onClose, children })
         <h1 className="text-[17px] font-extrabold tracking-tight">실무 문제 출제</h1>
         <div className="flex items-center gap-3.5 justify-self-end">
           <span className="text-[12.5px] text-muted">{saveText}</span>
+          {/* 구직자 풀이 작성 화면의 나가기 버튼과 같은 모양 */}
           <button
             type="button"
             onClick={onClose}
             aria-label="출제 나가기"
-            className="flex h-10 w-10 items-center justify-center text-[26px]"
+            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full pr-3.5 pl-3 text-sm font-bold text-label hover:bg-surface hover:text-ink"
           >
-            ×
+            <LogOut aria-hidden="true" size={16} strokeWidth={2.2} />
+            나가기
           </button>
         </div>
       </header>
