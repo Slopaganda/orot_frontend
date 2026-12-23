@@ -13,7 +13,7 @@ export default function MyPageSidebar({ currentTab }) {
   return (
     <aside
       aria-label="마이페이지 메뉴"
-      className="rounded-[22px] bg-surface px-3.5 pt-3.5 pb-3 shadow-[0_20px_50px_rgba(30,47,102,0.08)] ring-1 ring-ink/5"
+      className="rounded-[22px] bg-surface px-3.5 pt-3.5 pb-3 shadow-md ring-1 ring-ink/5"
     >
       {/* 메뉴 묶음. 첫 묶음을 뺀 나머지는 위에 구분선이 생긴다 */}
       {MENU_GROUPS.map(({ label, items }) => (

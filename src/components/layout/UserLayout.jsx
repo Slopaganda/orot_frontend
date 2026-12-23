@@ -7,7 +7,7 @@ export default function UserLayout() {
   return (
     <div className="relative min-h-screen break-keep bg-canvas font-sans text-ink">
       <UserHeader />
-      <main className="mx-auto max-w-340 px-4 pt-6 pb-12 md:px-6 lg:px-8">
+      <main className="mx-auto max-w-340 px-4 pt-2 pb-12 md:px-6 lg:px-8">
         <ForbiddenBoundary>
           <Outlet />
         </ForbiddenBoundary>

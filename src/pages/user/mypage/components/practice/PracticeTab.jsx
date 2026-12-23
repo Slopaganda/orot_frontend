@@ -79,10 +79,10 @@ export default function PracticeTab() {
   }
 
   return (
-    // 넓은 화면에서는 목록만큼 늘어나다가, 남은 화면 높이(화면 - 헤더·제목·여백 12.5rem)를 넘으면 목록만 스크롤한다
+    // 넓은 화면에서는 목록만큼 늘어나다가, 남은 화면 높이(화면 - 헤더·제목·여백 13.625rem)를 넘으면 목록만 스크롤한다
     <section
       aria-label="연습 기록"
-      className="flex flex-col lg:max-h-[max(24rem,calc(100dvh-12.5rem))] rounded-[26px] bg-surface p-3 shadow-[0_30px_70px_rgba(30,47,102,0.1)] ring-1 ring-ink/5"
+      className="flex flex-col lg:max-h-[max(24rem,calc(100dvh-13.625rem))] rounded-[22px] bg-surface p-3 shadow-md ring-1 ring-ink/5"
     >
       <div className="flex min-h-0 flex-col rounded-[20px] bg-canvas p-5">
         {/* 목록 제목과 전체 개수 */}
