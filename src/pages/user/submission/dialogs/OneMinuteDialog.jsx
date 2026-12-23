@@ -16,7 +16,7 @@ export default function OneMinuteDialog({ remaining, summary, checking, submitti
     >
       <p className="text-[13px] font-bold text-error tabular-nums">남은 시간 {formatRemaining(remaining)}</p>
       <SubmitSummary {...summary} />
-      <Notice lines={[<>제출하면 <b>풀이를 고칠 수 없어요.</b></>, '계속 쓰면 남은 시간 안에 직접 제출해야 해요.']} />
+      <Notice lines={[<>제출하면 <b>풀이를 수정할 수 없어요.</b></>, '계속 쓰면 남은 시간 안에 직접 제출해야 해요.']} />
 
       {error && (
         <p role="alert" className="break-keep text-[13px] font-semibold text-error">
