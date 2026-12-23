@@ -26,6 +26,17 @@ const wrap = (before, after, placeholder) => (value, start, end) => {
   }
 }
 
+// 굵게: 고른 글 양 끝의 공백은 ** 밖에 둔다. 닫는 ** 앞에 공백이 있으면 굵게가 적용되지 않기 때문이다
+const bold = (value, start, end) => {
+  const selected = value.slice(start, end)
+  const from = start + (selected.length - selected.trimStart().length)
+  const to = end - (selected.length - selected.trimEnd().length)
+
+  // 공백만 있거나 아무것도 고르지 않았으면 그대로 감싼다(기본 문구가 들어간다)
+  if (from >= to) return wrap('**', '**', '굵은 글씨')(value, start, end)
+  return wrap('**', '**', '굵은 글씨')(value, from, to)
+}
+
 const longestBackticks = (text) => Math.max(0, ...(text.match(/`+/g) ?? []).map((run) => run.length))
 
 const fence = (value, start, end) => {
@@ -61,7 +72,7 @@ const insertTable = (value, start, end) => {
 
 export const MARKDOWN_TOOLS = [
   { label: '제목', Icon: Heading2, apply: prefixLines('## ') },
-  { label: '굵게', Icon: Bold, apply: wrap('**', '**', '굵은 글씨') },
+  { label: '굵게', Icon: Bold, apply: bold },
   { label: '목록', Icon: List, apply: prefixLines('- ') },
   { label: '코드', Icon: Code, apply: code },
   { label: '표', Icon: Table, apply: insertTable },
