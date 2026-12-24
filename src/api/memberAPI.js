@@ -18,6 +18,11 @@ export async function checkDuplicate({ type, value }) {
   return data
 }
 
+// 이메일 인증 후 사업자 진위·영업 상태와 서비스 가입 중복을 함께 확인한다.
+export async function verifyBusiness(form) {
+  await axiosInstance.post('/api/auth/business/verify', form)
+}
+
 // 일반유저 회원가입이 성공하면 만들어진 회원 ID를 돌려준다.
 export async function signupUser({ email, nickname, password, emailToken }) {
   const { data } = await axiosInstance.post('/api/auth/signup/user', { email, nickname, password, emailToken })
@@ -25,12 +30,14 @@ export async function signupUser({ email, nickname, password, emailToken }) {
 }
 
 // 기업유저 회원가입이 성공하면 만들어진 회원 ID를 돌려준다.
-export async function signupCompany({ email, password, companyName, businessNumber, emailToken }) {
+export async function signupCompany({ email, password, companyName, businessNumber, representativeName, openingDate, emailToken }) {
   const { data } = await axiosInstance.post('/api/auth/signup/company', {
     email,
     password,
     companyName,
     businessNumber,
+    representativeName,
+    openingDate,
     emailToken,
   })
   return data
