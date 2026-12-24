@@ -1,18 +1,23 @@
 import { useRef } from 'react'
 import { X } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { PATH } from '../../../../constants/paths.js'
 import { useShopItems } from '../../../../hooks/useVillage.js'
 import { formatPoint } from '../utils/format.js'
 import { getItemImage } from '../utils/itemImages.js'
 import { DARK_BUTTON, FOCUS, ICON_BUTTON, PANEL } from '../utils/villageStyle.js'
 
 // 포인트 상점. 탭을 골라 아이템을 보고, 짓기를 누르면 놓을 칸을 고르러 간다
-// - tab: 열어 둔 탭(BUILDING 등), onTabChange: 탭을 바꿀 때 부른다
+// - tab: 열어 둔 탭(BUILDING 등). 아직 고르지 않았으면 null, onTabChange: 탭을 바꿀 때 부른다
 // - balance: 쓸 수 있는 포인트, isFull: 빈칸이 없는지
 // - onBuy: 짓기를 누르면 아이템으로 부른다, onClose: 닫기
 export default function ShopPanel({ tab, onTabChange, balance, isFull, onBuy, onClose }) {
   const { data, isPending, isError, refetch } = useShopItems(true)
   const tabs = data?.tabs ?? []
-  const current = tabs.find((shopTab) => shopTab.tab === tab) ?? tabs[0]
+
+  // 아직 탭을 고르지 않았으면 지금 포인트로 살 수 있는 아이템이 있는 탭을 연다
+  const affordable = tabs.find(({ items }) => items.some(({ price }) => price <= balance))
+  const current = tabs.find((shopTab) => shopTab.tab === tab) ?? affordable ?? tabs[0]
 
   // 탭 버튼들. 화살표 키로 옆 탭에 가면 그 버튼으로 초점을 옮긴다
   const tabRefs = useRef({})
@@ -83,6 +88,12 @@ export default function ShopPanel({ tab, onTabChange, balance, isFull, onBuy, on
 
       <p className="mx-5.5 mt-3.5 mb-3 flex items-center gap-2 text-(--text-soft) tabular-nums">
         내 포인트 <b className="text-lg font-bold text-(--text)">{formatPoint(balance)}</b>
+        <Link
+          to={PATH.PRACTICE}
+          className={`ml-auto rounded-full text-sm font-[650] underline underline-offset-4 ${FOCUS}`}
+        >
+          연습 문제로 포인트 받기
+        </Link>
       </p>
       {isFull && (
         <p className="mx-5.5 mb-2.5 font-[650] text-(--warn)">

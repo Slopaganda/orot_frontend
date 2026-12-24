@@ -53,13 +53,13 @@ export default function useEditing(village, refetch) {
     return () => window.removeEventListener('beforeunload', warn)
   }, [isChanged])
 
-  // 꾸미기를 켜고 끈다. 켜면 보관함 판도 같이 연다
+  // 꾸미기를 켜고 끈다. 보관함에 넣어 둔 것이 있으면 보관함 판도 같이 연다
   const start = () => {
     setBase(village)
     setDraft(village.items)
     setSelectedId(null)
     setMessage(null)
-    setIsStorageOpen(true)
+    setIsStorageOpen(village.items.some(({ x }) => x === null))
   }
   const stop = () => {
     setDraft(null)

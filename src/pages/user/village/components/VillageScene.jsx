@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import useCellCursor from '../hooks/useCellCursor.js'
 import { createVillageScene } from '../utils/scene/createVillageScene.js'
 import { PANEL } from '../utils/villageStyle.js'
@@ -26,7 +26,8 @@ export default function VillageScene({ landSize, level, items, fields, picking, 
   const [isSupported] = useState(canShow3D)
 
   // 들어올 때 3D 화면을 만들고, 나가거나 땅 크기가 바뀌면 정리한다
-  useEffect(() => {
+  // 화면에서 캔버스가 사라지기 전에 정리해야 메모리가 남지 않아서 useLayoutEffect를 쓴다
+  useLayoutEffect(() => {
     if (!isSupported) return
     sceneRef.current = createVillageScene(containerRef.current, landSize)
     return () => {

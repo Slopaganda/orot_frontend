@@ -30,9 +30,9 @@ export default function VillagePage() {
   // 들어왔을 때 밤인지. 3D를 불러오는 동안의 배경을 3D 하늘과 맞춘다
   const [isNight] = useState(() => getDaylight(new Date()).night > 0.66)
 
-  // 상점이 열려 있는지와 열어 둔 탭
+  // 상점이 열려 있는지와 고른 탭. 아직 고르지 않았으면 null
   const [isShopOpen, setIsShopOpen] = useState(false)
-  const [shopTab, setShopTab] = useState('BUILDING')
+  const [shopTab, setShopTab] = useState(null)
 
   // 포인트 내역이 열려 있는지
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
@@ -120,8 +120,10 @@ export default function VillagePage() {
         </SceneBoundary>
       )}
 
-      {/* 아래 버튼 위: 아직 받은 포인트가 없으면 연습 문제를 안내한다 */}
-      {village?.totalPoint === 0 && isIdle && <EmptyVillageGuide />}
+      {/* 아래 버튼 위: 아직 지은 것이 없으면 다음에 할 일을 안내한다 */}
+      {village?.items.length === 0 && isIdle && (
+        <EmptyVillageGuide balance={village.balance} onShopOpen={() => setIsShopOpen(true)} />
+      )}
 
       {/* 왼쪽 위: 내 상태. 누르면 펼쳐진다. 칸을 고르거나 꾸미는 동안에는 포인트 내역을 열지 않는다 */}
       {village && (
