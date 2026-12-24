@@ -2,6 +2,7 @@ import { LogOut } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PATH } from '../../../../constants/paths.js'
+import { useMyHeadhunt } from '../../../../hooks/useHeadhunt.js'
 import { MENU_GROUPS } from '../utils/menus.js'
 import WithdrawDialog from './withdraw/WithdrawDialog.jsx'
 
@@ -9,6 +10,10 @@ import WithdrawDialog from './withdraw/WithdrawDialog.jsx'
 export default function MyPageSidebar({ currentTab }) {
   // 회원 탈퇴 창이 열려 있는지
   const [withdrawOpen, setWithdrawOpen] = useState(false)
+
+  // 답변을 기다리는 제안 수. '받은 제안' 옆에 보여 준다
+  const { data: headhunt } = useMyHeadhunt()
+  const pendingOfferCount = headhunt?.pendingOfferCount ?? 0
 
   return (
     <aside
@@ -38,6 +43,13 @@ export default function MyPageSidebar({ currentTab }) {
                     {/* 선택된 항목의 아이콘만 파랗게 */}
                     <Icon aria-hidden="true" size={17} className={active ? 'text-blue-ink' : 'text-muted'} />
                     {itemLabel}
+                    {/* 답변할 제안이 있을 때만 보이는 개수 */}
+                    {tab === 'offers' && pendingOfferCount > 0 && (
+                      <span className="ml-auto min-w-5 rounded-full bg-blue-ink px-1.5 text-center text-xs leading-5 font-extrabold text-surface tabular-nums">
+                        <span className="sr-only">답변할 제안 </span>
+                        {pendingOfferCount}
+                      </span>
+                    )}
                   </Link>
                 </li>
               )

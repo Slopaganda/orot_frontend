@@ -13,6 +13,9 @@ import CorpProblemStatusPage from '../pages/corp/manage/ProblemStatusPage.jsx'
 import CorpProblemDetailPage from '../pages/corp/manage/ProblemDetailPage.jsx'
 import AnswerDetailPage from '../pages/corp/answer/AnswerDetailPage.jsx'
 import AnswerListPage from '../pages/corp/answer/AnswerListPage.jsx'
+import SentOfferPage from '../pages/corp/talent/SentOfferPage.jsx'
+import TalentDetailPage from '../pages/corp/talent/TalentDetailPage.jsx'
+import TalentListPage from '../pages/corp/talent/TalentListPage.jsx'
 import UserLoginPage from '../pages/user/login/UserLoginPage.jsx'
 import CorpLoginPage from '../pages/corp/login/CorpLoginPage.jsx'
 import UserSignupPage from '../pages/user/signup/UserSignupPage.jsx'
@@ -120,6 +123,9 @@ export default function AppRoutes() {
             <Route path="problem/:problemId/view" element={<CorpProblemDetailPage />} />
             <Route path="answer" element={<AnswerListPage />} />
             <Route path="answer/:problemId" element={<AnswerDetailPage />} />
+            <Route path="talent" element={<TalentListPage />} />
+            <Route path="talent/offers" element={<SentOfferPage />} />
+            <Route path="talent/:userId" element={<TalentDetailPage />} />
           </Route>
 
           {/* 헤더가 없는 기업 화면 */}

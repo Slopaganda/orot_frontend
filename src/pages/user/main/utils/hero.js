@@ -10,7 +10,7 @@ export const GUEST_HERO = {
   title: ['이름 대신,', '풀이로 보여 주세요.'],
   description: '학교·나이·사진 없이, 기업은 익명 번호와 풀이만 봐요.',
   primary: { label: '문제 둘러보기', to: PATH.PROBLEMS },
-  // 아직 이동할 곳이 없어 to를 두지 않는다. 버튼만 보여 준다
+  // 이동하지 않고 평가 안내 창을 여는 버튼이라 to를 두지 않는다
   secondary: { label: '어떻게 평가하나요?' },
 }
 

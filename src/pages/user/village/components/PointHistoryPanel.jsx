@@ -2,7 +2,7 @@ import { X } from 'lucide-react'
 import { usePointHistory } from '../../../../hooks/useVillage.js'
 import { toShortDateText } from '../../../../utils/date.js'
 import { formatPoint } from '../utils/format.js'
-import { DARK_BUTTON, ICON_BUTTON, LIGHT_BUTTON, PANEL } from '../utils/villageStyle.js'
+import { DARK_BUTTON, ICON_BUTTON, LIGHT_BUTTON, PANEL, SHORT_PANEL } from '../utils/villageStyle.js'
 
 // 포인트 내역. 받은 포인트와 쓴 포인트를 최신순으로 보여 준다
 // - onClose: 닫기
@@ -15,14 +15,16 @@ export default function PointHistoryPanel({ onClose }) {
       role="dialog"
       aria-labelledby="history-title"
       onKeyDown={(event) => event.key === 'Escape' && onClose()}
-      className={`fixed inset-x-2 bottom-2 flex max-h-[72dvh] flex-col overflow-hidden rounded-[26px] transition duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] starting:translate-y-2 starting:opacity-0 md:top-[clamp(16px,3vh,32px)] md:right-[clamp(16px,3vw,40px)] md:bottom-auto md:left-auto md:max-h-[calc(100dvh-130px)] md:w-107.5 ${PANEL}`}
+      className={`fixed inset-x-2 bottom-2 flex max-h-[72dvh] flex-col overflow-hidden rounded-[26px] transition duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] starting:translate-y-2 starting:opacity-0 md:top-[clamp(16px,3vh,32px)] md:right-[clamp(16px,3vw,40px)] md:bottom-auto md:left-auto md:max-h-[calc(100dvh-130px)] md:w-107.5 ${SHORT_PANEL} ${PANEL}`}
     >
-      <header className="flex justify-between gap-2 pt-5 pr-3 pb-3 pl-5.5">
+      <header className="flex justify-between gap-2 pt-5 pr-3 pb-3 pl-5.5 [@media(max-height:500px)]:pt-3 [@media(max-height:500px)]:pb-0">
         <div>
           <h2 id="history-title" className="text-2xl font-bold tracking-tight">
             포인트 내역
           </h2>
-          <p className="mt-1 text-sm text-(--text-soft)">연습 문제로 받은 포인트와 상점에서 쓴 포인트예요.</p>
+          <p className="mt-1 text-sm text-(--text-soft) [@media(max-height:500px)]:hidden">
+            연습 문제로 받은 포인트와 상점에서 쓴 포인트예요.
+          </p>
         </div>
         <button
           type="button"

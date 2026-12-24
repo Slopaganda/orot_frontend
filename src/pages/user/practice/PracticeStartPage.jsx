@@ -8,6 +8,7 @@ import { FIELDS } from '../../../constants/fields.js'
 import { practiceProblemPath } from '../../../constants/paths.js'
 import { DIFFICULTIES, PRACTICE_FIELDS } from '../../../constants/practice.js'
 import { useDrawPracticeProblem } from '../../../hooks/usePractice.js'
+import DraftList from './components/DraftList.jsx'
 import PracticeLayout from './components/PracticeLayout.jsx'
 import RecentPracticeCard from './components/RecentPracticeCard.jsx'
 import { getErrorMessage } from './utils/practiceFormat.js'
@@ -60,86 +61,94 @@ export default function PracticeStartPage() {
       </div>
 
       <div className="mt-5 grid items-start gap-5 lg:mt-0 lg:gap-6 xl:grid-cols-2">
-        {/* 왼쪽: 분야와 난이도를 고르는 카드 */}
-        <form onSubmit={handleSubmit} className="rounded-[22px] bg-surface p-5 shadow-md ring-1 ring-ink/5 md:p-6">
-          <fieldset>
-            <legend className="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-[-0.02em]">
-              <LayoutGrid aria-hidden="true" size={20} />
-              분야 선택
-            </legend>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6 xl:grid-cols-3">
-              {PRACTICE_FIELDS.map(({ id, name }) => {
-                const Icon = FIELDS.find((field) => field.name === name)?.icon
-                return (
-                  <ChoiceButton
-                    key={id}
-                    selected={fieldId === id}
-                    onClick={() => choose(setFieldId)(id)}
-                    className="min-h-24 flex-col gap-2"
+        {/* 왼쪽: 풀던 문제(있을 때만)와 분야·난이도를 고르는 카드 */}
+        <div className="flex flex-col gap-5 lg:gap-6">
+          {/* 풀던 문제 목록의 위쪽 여백은 이 칸의 간격으로 대신한다 */}
+          <div className="empty:hidden [&>section]:mt-0">
+            <DraftList />
+          </div>
+          <form onSubmit={handleSubmit} className="rounded-[22px] bg-surface p-5 shadow-md ring-1 ring-ink/5 md:p-6">
+            <fieldset>
+              <legend className="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-[-0.02em]">
+                <LayoutGrid aria-hidden="true" size={20} />
+                분야 선택
+              </legend>
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6 xl:grid-cols-3">
+                {PRACTICE_FIELDS.map(({ id, name }) => {
+                  const Icon = FIELDS.find((field) => field.name === name)?.icon
+                  return (
+                    <ChoiceButton
+                      key={id}
+                      selected={fieldId === id}
+                      onClick={() => choose(setFieldId)(id)}
+                      className="min-h-24 flex-col gap-2"
+                    >
+                      {Icon && <Icon aria-hidden="true" size={24} />}
+                      {name}
+                    </ChoiceButton>
+                  )
+                })}
+              </div>
+            </fieldset>
+
+            <fieldset className="mt-7">
+              <legend className="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-[-0.02em]">
+                <ChartNoAxesColumn aria-hidden="true" size={20} />
+                난이도 선택
+              </legend>
+              {/* 세 칸이 한 덩어리로 묶인 분할 버튼. 고른 칸이 흰 판으로 올라온다 */}
+              <div className="grid grid-cols-3 gap-1 rounded-[14px] bg-canvas p-1 ring-1 ring-line">
+                {DIFFICULTIES.map(({ value, label, point }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={difficulty === value}
+                    onClick={() => choose(setDifficulty)(value)}
+                    className={`flex min-h-14 cursor-pointer flex-col items-center justify-center rounded-[10px] text-[14.5px] font-extrabold ${
+                      difficulty === value
+                        ? 'bg-surface text-ink shadow-sm ring-1 ring-ink/5'
+                        : 'text-muted hover:text-ink'
+                    }`}
                   >
-                    {Icon && <Icon aria-hidden="true" size={24} />}
-                    {name}
-                  </ChoiceButton>
-                )
-              })}
-            </div>
-          </fieldset>
+                    {label}
+                    <span className="block text-xs font-semibold opacity-70">{point}포인트</span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 text-[12.5px] text-muted">문제를 처음 통과하면 마을에서 쓰는 포인트를 받아요.</p>
+            </fieldset>
 
-          <fieldset className="mt-7">
-            <legend className="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-[-0.02em]">
-              <ChartNoAxesColumn aria-hidden="true" size={20} />
-              난이도 선택
-            </legend>
-            {/* 세 칸이 한 덩어리로 묶인 분할 버튼. 고른 칸이 흰 판으로 올라온다 */}
-            <div className="grid grid-cols-3 gap-1 rounded-[14px] bg-canvas p-1 ring-1 ring-line">
-              {DIFFICULTIES.map(({ value, label }) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={difficulty === value}
-                  onClick={() => choose(setDifficulty)(value)}
-                  className={`min-h-11 cursor-pointer rounded-[10px] text-[14.5px] font-extrabold ${
-                    difficulty === value
-                      ? 'bg-surface text-ink shadow-sm ring-1 ring-ink/5'
-                      : 'text-muted hover:text-ink'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
+            <label className="mt-5 flex cursor-pointer items-center gap-2.5 text-[14px] font-semibold text-label">
+              <input
+                type="checkbox"
+                checked={excludeSolved}
+                onChange={(e) => choose(setExcludeSolved)(e.target.checked)}
+                className="size-4 cursor-pointer accent-ink"
+              />
+              이미 푼 문제는 빼고 받기
+            </label>
 
-          <label className="mt-5 flex cursor-pointer items-center gap-2.5 text-[14px] font-semibold text-label">
-            <input
-              type="checkbox"
-              checked={excludeSolved}
-              onChange={(e) => choose(setExcludeSolved)(e.target.checked)}
-              className="size-4 cursor-pointer accent-ink"
-            />
-            이미 푼 문제는 빼고 받기
-          </label>
+            {draw.isError && (
+              <NoticeBox tone="error" icon={CircleAlert} role="alert" className="mt-4">
+                {getErrorMessage(draw.error, DRAW_ERROR_MESSAGES)}
+              </NoticeBox>
+            )}
 
-          {draw.isError && (
-            <NoticeBox tone="error" icon={CircleAlert} role="alert" className="mt-4">
-              {getErrorMessage(draw.error, DRAW_ERROR_MESSAGES)}
-            </NoticeBox>
-          )}
-
-          <Button
-            type="submit"
-            size="lg"
-            disabled={!canDraw}
-            className="mt-5 flex w-full items-center justify-center gap-1.5"
-          >
-            <Sparkles aria-hidden="true" size={16} />
-            {draw.isPending ? '문제를 고르는 중...' : '문제 받기'}
-            <ChevronRight aria-hidden="true" size={16} />
-          </Button>
-          {(fieldId === null || difficulty === null) && (
-            <p className="mt-2 text-center text-[12.5px] text-muted">분야와 난이도를 하나씩 골라 주세요.</p>
-          )}
-        </form>
+            <Button
+              type="submit"
+              size="lg"
+              disabled={!canDraw}
+              className="mt-5 flex w-full items-center justify-center gap-1.5"
+            >
+              <Sparkles aria-hidden="true" size={16} />
+              {draw.isPending ? '문제를 고르는 중...' : '문제 받기'}
+              <ChevronRight aria-hidden="true" size={16} />
+            </Button>
+            {(fieldId === null || difficulty === null) && (
+              <p className="mt-2 text-center text-[12.5px] text-muted">분야와 난이도를 하나씩 골라 주세요.</p>
+            )}
+          </form>
+        </div>
 
         {/* 오른쪽: 최근 연습 기록 */}
         <RecentPracticeCard />

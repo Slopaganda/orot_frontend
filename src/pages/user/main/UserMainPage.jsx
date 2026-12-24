@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Button from '../../../components/ui/Button.jsx'
 import { USER_BACKDROP } from '../../../constants/backdrop.js'
 import { PATH } from '../../../constants/paths.js'
 import { useDraftSubmissions } from '../../../hooks/useSubmission.js'
 import useAuthStore from '../../../stores/authStore.js'
+import EvaluationGuideDialog from './components/EvaluationGuideDialog.jsx'
 import SwimmingDuck from './components/SwimmingDuck.jsx'
 import useNow from './hooks/useNow.js'
 import { GUEST_HERO, getUserHero } from './utils/hero.js'
@@ -12,6 +14,9 @@ import { GUEST_HERO, getUserHero } from './utils/hero.js'
 // 위쪽에 안내 문구와 버튼 두 개, 아래쪽에 커서를 따라 헤엄치는 고무 오리가 있다
 export default function UserMainPage() {
   const loggedIn = useAuthStore((state) => state.role === 'USER')
+
+  // 평가 안내 창이 열려 있는지
+  const [guideOpen, setGuideOpen] = useState(false)
 
   // 쓰다 멈춘 기업 문제 풀이. 로그인한 구직자만 불러온다
   // - isPending: 처음 불러오는 중, isError: 실패. 다시 불러오기만 실패하면 data에 예전 목록이 남으므로 isError로 가른다
@@ -43,13 +48,13 @@ export default function UserMainPage() {
             <Button as={Link} to={primary.to} state={{ from: PATH.HOME }} size="lg">
               {primary.label}
             </Button>
-            {/* to가 없으면 이동하지 않는 버튼으로 그린다 */}
+            {/* to가 없으면 이동하지 않고 평가 안내 창을 연다 */}
             {secondary.to ? (
               <Button as={Link} to={secondary.to} variant="ghost" size="lg">
                 {secondary.label}
               </Button>
             ) : (
-              <Button variant="ghost" size="lg">
+              <Button variant="ghost" size="lg" onClick={() => setGuideOpen(true)}>
                 {secondary.label}
               </Button>
             )}
@@ -58,6 +63,8 @@ export default function UserMainPage() {
       </section>
 
       <SwimmingDuck />
+
+      {guideOpen && <EvaluationGuideDialog onClose={() => setGuideOpen(false)} />}
     </div>
   )
 }

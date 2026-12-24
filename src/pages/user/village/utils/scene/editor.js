@@ -57,9 +57,10 @@ export function createEditor(scene, camera, canvas, controls, landSize, getItems
   // 누르고 있는 손가락(pointerId), 아이템과 그 칸, 처음 누른 자리, 끌었는지, 놓을 칸
   let drag = null
 
-  // 왼쪽 버튼이나 첫 손가락만 받는다. 이미 누르고 있으면 다른 손가락은 무시한다
+  // 왼쪽 버튼이나 첫 손가락만 받는다. 두 번째 손가락이 닿으면 끌던 아이템을 제자리에 두고 화면을 확대하게 한다
   const down = (event) => {
-    if (drag || !event.isPrimary || event.button !== 0) return
+    if (drag) return release()
+    if (!event.isPrimary || event.button !== 0) return
     if (!handlers || handlers.isLocked || !getItems()) return
     const { object, cell } = findItem(event)
     const { pointerId, clientX, clientY } = event
@@ -67,7 +68,7 @@ export function createEditor(scene, camera, canvas, controls, landSize, getItems
 
     // 아이템을 눌렀으면 화면 돌리기를 멈추고 아이템을 끈다
     if (object) {
-      controls.enabled = false
+      controls.enableRotate = false
       canvas.setPointerCapture(pointerId)
     }
   }
@@ -99,7 +100,7 @@ export function createEditor(scene, camera, canvas, controls, landSize, getItems
   // 손을 떼면 끌기를 끝내고 화면을 다시 돌릴 수 있게 한다
   const finish = () => {
     putBack()
-    controls.enabled = true
+    controls.enableRotate = true
     drag = null
   }
 

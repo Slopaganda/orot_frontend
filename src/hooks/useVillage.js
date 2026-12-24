@@ -29,6 +29,8 @@ export function useBuyVillageItem() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: buyVillageItem,
+    // 인터넷이 끊기면 기다리지 않고 바로 실패를 알린다
+    networkMode: 'always',
     // 서버가 바뀐 마을을 돌려줘서 다시 조회하지 않고 바로 넣는다. 포인트 내역은 다시 불러오게 한다
     onSuccess: (village) => {
       queryClient.setQueryData(['my-village'], village)
@@ -42,6 +44,8 @@ export function useSaveVillageItems() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: saveVillageItems,
+    // 인터넷이 끊기면 기다리지 않고 바로 실패를 알린다
+    networkMode: 'always',
     // 서버가 바뀐 마을을 돌려줘서 다시 조회하지 않고 바로 넣는다
     onSuccess: (village) => queryClient.setQueryData(['my-village'], village),
   })

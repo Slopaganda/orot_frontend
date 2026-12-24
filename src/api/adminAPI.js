@@ -1,3 +1,5 @@
+import axiosInstance from '../axios/axiosInstance.js'
+
 // 관리자 서버 호출. 백엔드 API가 만들어지기 전까지는 아래 임시 데이터를 돌려준다.
 // TODO: ADMIN-001 ~ ADMIN-004 API가 나오면 함수 안을 axiosInstance 호출로 바꾼다
 
@@ -264,6 +266,19 @@ export async function saveAdminPracticeProblem({ practiceProblemId, title, situa
         }
       : problem,
   )
+}
+
+// 서버가 문제 하나를 만드는 데 쓰는 시간은 최대 20분이다. 서버가 먼저 답하도록 1분 더 기다린다
+const GENERATE_TIMEOUT = 21 * 60 * 1000
+
+// POST: AI로 연습 문제 만들기. { practiceProblemId, status, checkReason, attempts }를 돌려준다
+export async function generateAdminPracticeProblem({ fieldId, difficulty }) {
+  const { data } = await axiosInstance.post(
+    '/api/admin/practice-problems/generate',
+    { fieldId, difficulty },
+    { timeout: GENERATE_TIMEOUT },
+  )
+  return data
 }
 
 // 처리할 수 없는 요청일 때 axios 오류와 같은 모양

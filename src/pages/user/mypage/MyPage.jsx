@@ -8,6 +8,8 @@ import AccountTab from './components/account/AccountTab.jsx'
 import MyPageSidebar from './components/MyPageSidebar.jsx'
 import { RESULT_STATUS } from './components/detail/detailStatus.js'
 import DetailTab from './components/detail/DetailTab.jsx'
+import HeadhuntTab from './components/headhunt/HeadhuntTab.jsx'
+import OffersTab from './components/headhunt/OffersTab.jsx'
 import PracticeDetailTab from './components/practice/PracticeDetailTab.jsx'
 import PracticeTab from './components/practice/PracticeTab.jsx'
 import DraftTab from './components/solutions/DraftTab.jsx'
@@ -80,6 +82,8 @@ export default function MyPage() {
             ) : (
               <>
                 {item.tab === 'account' && <AccountTab />}
+                {item.tab === 'headhunt' && <HeadhuntTab />}
+                {item.tab === 'offers' && <OffersTab />}
                 {item.tab === 'draft' && <DraftTab />}
                 {item.tab === 'submitted' && <SubmittedTab />}
                 {item.tab === 'waiting' && <WaitingTab />}

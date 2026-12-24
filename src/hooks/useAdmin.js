@@ -1,5 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
+  generateAdminPracticeProblem,
   getAdminCompanies,
   getAdminPracticeProblem,
   getAdminPracticeProblems,
@@ -80,6 +81,23 @@ export function useSaveAdminPracticeProblem() {
     // 목록과 상세를 모두 다시 받는다
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['admin', 'practice-problems'] }),
   })
+}
+
+const GENERATE_KEY = ['admin', 'practice-generate']
+
+// AI로 연습 문제 만들기. mutate({ fieldId, difficulty })로 부른다
+export function useGeneratePracticeProblem() {
+  return useMutation({
+    mutationKey: GENERATE_KEY,
+    mutationFn: generateAdminPracticeProblem,
+    // 다른 화면에 오래 있다가 돌아와도 결과를 볼 수 있게 지우지 않는다
+    gcTime: Infinity,
+  })
+}
+
+// 마지막 문제 만들기의 상태. 다른 화면에 다녀와도 이어서 보인다. 만든 적이 없으면 undefined
+export function useLastPracticeGeneration() {
+  return useMutationState({ filters: { mutationKey: GENERATE_KEY } }).at(-1)
 }
 
 // 관리자용 회원 목록

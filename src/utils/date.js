@@ -7,6 +7,11 @@ export const toDateString = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-
 // '2026-12-20' 글자를 Date 객체로 바꾼다. 비어 있으면 null
 export const parseDate = (value) => (value ? new Date(`${value}T00:00:00`) : null)
 
+// '12.08'
+export function toDayText(date) {
+  return `${pad(date.getMonth() + 1)}.${pad(date.getDate())}`
+}
+
 // '12.08 18:00'
 export function toShortDateText(date) {
   return `${pad(date.getMonth() + 1)}.${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`
