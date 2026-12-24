@@ -8,6 +8,7 @@ import MyPageCard from '../MyPageCard.jsx'
 import CompetencyRadar from './CompetencyRadar.jsx'
 import GrowthSummaryCard from './GrowthSummaryCard.jsx'
 import StatisticsControls from './StatisticsControls.jsx'
+import StatisticsPanel from './StatisticsPanel.jsx'
 
 const SERIES = [
   { key: 'proficiencyScore', name: '숙련도', color: 'var(--color-point-ink)' },
@@ -54,33 +55,37 @@ export default function HexagonTab() {
       : Math.max(0, Math.trunc(selected.nextLevelScore) - Math.trunc(selected.proficiencyScore))
 
   return (
-    <div className="space-y-5 break-keep">
-      <div className="grid gap-3 sm:grid-cols-3">
-        <Metric label="평가 완료" description={`연습 ${count.practiceCount} · 실무 ${count.companyCount}`}>
-          {count.evaluatedCount}
-          <span className="ml-1 text-sm text-muted">건</span>
-        </Metric>
-        <Metric
-          label="주력 분야"
-          description={primary ? `숙련도 ${Math.trunc(primary.proficiencyScore)}점` : '첫 평가를 완료해 보세요.'}
-        >
-          {primary ? (
-            <>
-              {primary.fieldName} <span className="text-sm text-muted">Lv.{primary.level}</span>
-            </>
-          ) : (
-            '아직 없어요'
-          )}
-        </Metric>
-        <Metric
-          label="최근 30일 성장"
-          description={primary ? `${primary.fieldName} 숙련도 기준` : '평가가 반영되면 확인할 수 있어요.'}
-        >
-          {growth > 0 ? '+' : ''}
-          {growth}
-          <span className="ml-1 text-sm text-muted">점</span>
-        </Metric>
-      </div>
+    <StatisticsPanel
+      label="내 육각형"
+      header={
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Metric label="평가 완료" description={`연습 ${count.practiceCount} · 실무 ${count.companyCount}`}>
+            {count.evaluatedCount}
+            <span className="ml-1 text-sm text-muted">건</span>
+          </Metric>
+          <Metric
+            label="주력 분야"
+            description={primary ? `숙련도 ${Math.trunc(primary.proficiencyScore)}점` : '첫 평가를 완료해 보세요.'}
+          >
+            {primary ? (
+              <>
+                {primary.fieldName} <span className="text-sm text-muted">Lv.{primary.level}</span>
+              </>
+            ) : (
+              '아직 없어요'
+            )}
+          </Metric>
+          <Metric
+            label="최근 30일 성장"
+            description={primary ? `${primary.fieldName} 숙련도 기준` : '평가가 반영되면 확인할 수 있어요.'}
+          >
+            {growth > 0 ? '+' : ''}
+            {growth}
+            <span className="ml-1 text-sm text-muted">점</span>
+          </Metric>
+        </div>
+      }
+    >
 
       {count.evaluatedCount === 0 && (
         <Message>
@@ -128,14 +133,15 @@ export default function HexagonTab() {
               <span>분야별 점수</span>
               <span>숙련도 / 관심도</span>
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               {data.fields.map((field) => (
-                <button
-                  type="button"
+                <Button
+                  variant="selection"
+                  size="lg"
                   key={field.fieldId}
                   aria-pressed={selected?.fieldId === field.fieldId}
                   onClick={() => setSelectedId(field.fieldId)}
-                  className={`flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-ink ${selected?.fieldId === field.fieldId ? 'bg-point-bg ring-1 ring-point-line' : 'hover:bg-canvas'}`}
+                  className="flex w-full items-center justify-between gap-2 text-left aria-[pressed=false]:border-line focus-visible:outline-2 focus-visible:outline-ink"
                 >
                   <span className="font-bold">
                     {field.fieldName} <span className="text-xs text-muted">Lv.{field.level}</span>
@@ -145,7 +151,7 @@ export default function HexagonTab() {
                     <span className="text-muted"> / </span>
                     <span className="text-success-ink">{field.interestScore}</span>
                   </span>
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -184,6 +190,6 @@ export default function HexagonTab() {
         )}
       </MyPageCard>
       <GrowthSummaryCard />
-    </div>
+    </StatisticsPanel>
   )
 }

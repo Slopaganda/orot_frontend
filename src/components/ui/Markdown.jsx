@@ -43,10 +43,16 @@ const COMPONENTS = {
 // 마크다운 글을 그린다 (remark-gfm 포함, 엔터 한 번도 줄바꿈으로 보인다). 외부로 요청이 나가지 않게 이미지는 그리지 않는다
 // - plugins: 더 쓸 remark 플러그인. 예) 인용한 문장을 칠하는 플러그인
 //   줄바꿈 플러그인이 글의 위치 정보를 지우므로, 위치가 필요한 플러그인은 그보다 앞에 둔다
-export default function Markdown({ children, plugins = [], className = '' }) {
+export default function Markdown({ children, plugins = [], className = '', disableLinks = false }) {
   return (
     <div className={`break-keep ${className}`}>
-      <ReactMarkdown remarkPlugins={[remarkGfm, ...plugins, remarkBreaks]} components={COMPONENTS} disallowedElements={['img']}>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm, ...plugins, remarkBreaks]}
+        components={COMPONENTS}
+        disallowedElements={disableLinks ? ['img', 'a'] : ['img']}
+        skipHtml={disableLinks}
+        unwrapDisallowed={disableLinks}
+      >
         {children}
       </ReactMarkdown>
     </div>

@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { RefreshCw, Sparkles } from 'lucide-react'
-import ReactMarkdown from 'react-markdown'
+import { CircleAlert, RefreshCw, Sparkles } from 'lucide-react'
 import Button from '../../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../../components/ui/ConfirmDialog.jsx'
 import Message from '../../../../../components/ui/Message.jsx'
+import Markdown from '../../../../../components/ui/Markdown.jsx'
+import NoticeBox from '../../../../../components/ui/NoticeBox.jsx'
 import { useGenerateMyGrowthSummary, useMyGrowthSummary } from '../../../../../hooks/useStatistics.js'
 import MyPageCard from '../MyPageCard.jsx'
 
@@ -65,11 +66,9 @@ export default function GrowthSummaryCard() {
             <p className="mt-2 text-xs text-muted">최근 분석 · {data.createdAt.slice(0, 10).replaceAll('-', '.')}</p>
           )}
           {data.summary ? (
-            <div className="mt-4 space-y-3 text-sm leading-7 break-keep text-label [&_h2]:font-extrabold [&_h3]:font-extrabold [&_li]:ml-5 [&_ul]:list-disc">
-              <ReactMarkdown skipHtml disallowedElements={['img', 'a']} unwrapDisallowed>
-                {data.summary}
-              </ReactMarkdown>
-            </div>
+            <Markdown disableLinks className="mt-4 text-sm leading-7 wrap-anywhere text-label">
+              {data.summary}
+            </Markdown>
           ) : (
             <p className="mt-4 text-sm leading-7 text-muted">
               평가 결과를 바탕으로 강점과 다음 학습 방향을 정리해 드려요.
@@ -101,10 +100,10 @@ export default function GrowthSummaryCard() {
         </p>
       )}
       {generation.isError && (
-        <p role="alert" className="mt-3 text-sm text-error-ink">
+        <NoticeBox tone="error" icon={CircleAlert} role="alert" className="mt-3">
           {ERRORS[generation.error.response?.data?.code] ??
             '분석 요청을 완료하지 못했어요. 다시 불러와 결과를 확인해 주세요.'}
-        </p>
+        </NoticeBox>
       )}
       {confirmOpen && (
         <ConfirmDialog
