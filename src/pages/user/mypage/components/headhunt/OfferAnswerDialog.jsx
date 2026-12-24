@@ -30,7 +30,7 @@ export default function OfferAnswerDialog({ offer, answer, onClose }) {
       description={
         isAccept
           ? `${offer.companyName}에만 이메일이 전달돼요. 전달한 이메일은 되돌릴 수 없어요.`
-          : '이메일은 전달되지 않아요. 기업에는 거절했다는 것만 보이고, 거절한 뒤에는 바꿀 수 없어요.'
+          : '이 제안으로는 이메일이 전달되지 않아요. 기업에는 거절했다는 것만 보이고, 거절한 뒤에는 바꿀 수 없어요.'
       }
       dismissible={!request.isPending}
       onCancel={onClose}
