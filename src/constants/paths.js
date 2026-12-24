@@ -36,6 +36,10 @@ export const PATH = {
   CORP_PROBLEM_NEW: '/corp/problem/new',
   // 답안 검토 목록
   CORP_ANSWER: '/corp/answer',
+  // 포지션 제안 인재 목록
+  CORP_TALENT: '/corp/talent',
+  // 보낸 포지션 제안
+  CORP_TALENT_OFFERS: '/corp/talent/offers',
 
   // 관리자 첫 주소. 기업 승인 화면으로 넘어간다.
   ADMIN_HOME: '/admin',
@@ -81,6 +85,12 @@ export const corpProblemStatusPath = (status) => `/corp/problem/list/${status}`
 // 답안 검토 문제 상세. submissionId가 있으면 그 답안을 연다
 export const corpAnswerPath = (problemId, submissionId) =>
   `/corp/answer/${problemId}${submissionId ? `?submission=${submissionId}` : ''}`
+
+// 마이페이지 받은 제안 상세
+export const receivedOfferPath = (offerId) => `/mypage?tab=offers&offer=${offerId}`
+
+// 포지션 제안 인재 상세
+export const corpTalentPath = (userId) => `/corp/talent/${userId}`
 
 // 실무 풀이 작성
 export const submissionSolvePath = (submissionId) => `/submissions/${submissionId}/solve`
