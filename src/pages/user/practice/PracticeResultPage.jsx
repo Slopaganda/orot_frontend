@@ -28,8 +28,8 @@ const REGRADE_ERROR_MESSAGES = {
   PRACTICE_REGRADE_NOT_ALLOWED: '이미 다시 채점하고 있거나 채점이 끝난 풀이예요. 화면을 새로고침해 주세요.',
 }
 
-// 채점이 이 시간보다 오래 걸리면 안내 문구를 더 보여 준다
-const SLOW_NOTICE_MS = 60_000
+// 채점은 보통 10~30초 걸린다. 이 시간보다 오래 걸리면 안내 문구를 바꾼다
+const SLOW_NOTICE_MS = 30_000
 
 // 연습 풀이 결과 화면 (/practice/submissions/:practiceSubmissionId)
 // 채점 중이면 기다림 화면을 보여 주며 결과를 계속 확인하고, 끝나면 점수와 항목별 결과를 보여 준다
@@ -176,7 +176,8 @@ export function EvaluationSection({ practiceSubmissionId, evaluation, query }) {
   return <WaitingView query={query} />
 }
 
-// 채점을 기다리는 화면. 오래 걸리면 나가도 괜찮다고 알려 주고, 확인 중 오류가 나면 다시 확인 버튼을 준다
+// 채점을 기다리는 화면. 보통 얼마나 걸리는지 알려 주고, 그보다 오래 걸리면 나가도 괜찮다고 안내를 바꾼다
+// 확인 중 오류가 나면 다시 확인 버튼을 준다
 function WaitingView({ query }) {
   const [isSlow, setIsSlow] = useState(false)
 
@@ -191,18 +192,20 @@ function WaitingView({ query }) {
   return (
     <div
       role="status"
-      className="flex flex-col items-center rounded-[18px] border border-line bg-surface px-6 py-12 text-center"
+      className="flex flex-col items-center rounded-[18px] border border-line bg-surface px-6 py-8 text-center"
     >
       <img src={duckPoster} alt="" className="size-44 animate-float" />
       <h2 className="mt-2 flex items-center gap-2 text-[20px] font-extrabold tracking-tight">
         <LoaderCircle aria-hidden="true" size={20} className="animate-spin" />
         AI가 채점하고 있어요</h2>
-      <p className="mt-1.5 max-w-[440px] text-[13.5px] leading-6 text-label">
-        평가 기준을 하나씩 확인하는 중이에요. 끝나면 이 화면에 바로 결과가 나와요.
+      <p className="mt-1.5 max-w-[440px] text-[13.5px] leading-6 text-balance text-label">
+        {isSlow
+          ? '조금 더 걸리고 있어요. 1분 넘게 걸릴 때도 있어요.'
+          : '보통 10~30초 걸려요. 끝나면 이 화면에 바로 결과가 나와요.'}
       </p>
       {isSlow && (
-        <p className="mt-3 max-w-[440px] text-[13px] leading-6 text-muted">
-          평소보다 오래 걸리고 있어요. 이 화면을 나가도 채점은 계속되고, 마이페이지의 연습 기록에서 결과를 볼 수 있어요.
+        <p className="mt-1 max-w-[440px] text-[13px] leading-6 text-balance text-muted">
+          이 화면을 나가도 채점은 계속되고, 마이페이지의 연습 기록에서 결과를 볼 수 있어요.
         </p>
       )}
       {stopped && (
