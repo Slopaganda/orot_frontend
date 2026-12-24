@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import analyzingImage from '../../../../assets/ai-analyzing.svg'
+import analyzingImage from '../../../../assets/corp-problem/ai-analyzing.svg'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import AnalyzingCards from '../components/AnalyzingCards.jsx'
