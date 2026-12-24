@@ -27,7 +27,7 @@ export default function HistoryTable({ companies }) {
               <td className="px-3 py-3">
                 <StatusBadge status={company.verificationStatus} />
               </td>
-              <td className="px-3 py-3 whitespace-nowrap">관리자 #{company.adminId}</td>
+              <td className="px-3 py-3 whitespace-nowrap">{company.adminId ? `관리자 #${company.adminId}` : '-'}</td>
               <td className="px-3 py-3 whitespace-nowrap tabular-nums">
                 {toFullDateText(new Date(company.processedAt))}
               </td>
