@@ -66,12 +66,15 @@ export function useSubmitPracticeAnswer() {
 }
 
 // 내 풀이 목록. 페이지를 넘기는 동안 이전 목록을 그대로 보여 준다
+// 채점 중인 풀이가 있으면 3초마다 다시 물어보고, 모두 끝나면 멈춘다
 export function usePracticeSubmissions(params) {
   return useQuery({
     queryKey: practiceKeys.submissions(params),
     queryFn: () => getPracticeSubmissions(params),
     placeholderData: keepPreviousData,
     retry: retryOnServerError,
+    refetchInterval: (query) =>
+      query.state.data?.items.some(({ status }) => status === SUBMISSION_STATUS.EVALUATING) ? POLL_INTERVAL_MS : false,
   })
 }
 
