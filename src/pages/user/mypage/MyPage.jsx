@@ -1,4 +1,6 @@
+import { lazy, Suspense } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
+import Message from '../../../components/ui/Message.jsx'
 import PageHeading from '../../../components/ui/PageHeading.jsx'
 import { useMyProfile } from '../../../hooks/useUser.js'
 import { useSubmissionDetail } from '../../../hooks/useSubmission.js'
@@ -13,6 +15,8 @@ import EvaluatedTab from './components/solutions/EvaluatedTab.jsx'
 import SubmittedTab from './components/solutions/SubmittedTab.jsx'
 import WaitingTab from './components/solutions/WaitingTab.jsx'
 import { DEFAULT_TAB, findMenu } from './utils/menus.js'
+const HexagonTab = lazy(() => import('./components/statistics/HexagonTab.jsx'))
+const GrowthTab = lazy(() => import('./components/statistics/GrowthTab.jsx'))
 
 // 마이페이지. 왼쪽 메뉴로 탭을 고르고, 탭은 주소의 ?tab= 에 담는다
 export default function MyPage() {
@@ -72,6 +76,10 @@ export default function MyPage() {
                 {item.tab === 'waiting' && <WaitingTab />}
                 {item.tab === 'evaluated' && <EvaluatedTab />}
                 {item.tab === 'practice' && <PracticeTab />}
+                <Suspense fallback={<Message>역량 화면을 불러오는 중이에요.</Message>}>
+                  {item.tab === 'hexagon' && <HexagonTab />}
+                  {item.tab === 'growth' && <GrowthTab />}
+                </Suspense>
               </>
             )}
           </div>

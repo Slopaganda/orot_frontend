@@ -25,7 +25,10 @@ export const MENU_GROUPS = [
   },
   {
     label: '분야 육각형',
-    items: [{ tab: 'hexagon', label: '내 육각형', icon: Hexagon }],
+    items: [
+      { tab: 'hexagon', label: '내 육각형', icon: Hexagon },
+      { tab: 'growth', label: '내 역량 변화', icon: ChartNoAxesColumn },
+    ],
   },
 ]
 
