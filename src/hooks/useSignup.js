@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 import { login } from '../api/authAPI.js'
-import { checkDuplicate, sendEmailCode, signupCompany, signupUser, verifyEmailCode } from '../api/memberAPI.js'
+import { checkDuplicate, sendEmailCode, signupCompany, signupUser, verifyBusiness, verifyEmailCode } from '../api/memberAPI.js'
 
 // 인증번호 메일 보내기
 export function useSendEmailCode() {
@@ -15,6 +15,10 @@ export function useVerifyEmailCode() {
 // 이메일, 닉네임, 사업자번호 중복 확인
 export function useCheckDuplicate() {
   return useMutation({ mutationFn: checkDuplicate })
+}
+
+export function useVerifyBusiness() {
+  return useMutation({ mutationFn: verifyBusiness })
 }
 
 // 가입이 끝나면 같은 이메일, 비밀번호로 바로 로그인한다.

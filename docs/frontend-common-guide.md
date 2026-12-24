@@ -117,7 +117,7 @@ src/
 │   ├── adminAPI.js            # 관리자 기능 (지금은 임시 데이터)
 │   ├── authAPI.js             # 로그인, 토큰 재발급, 로그아웃, 비밀번호 재설정 메일 요청·재설정
 │   ├── accountAPI.js          # 로그인한 회원의 비밀번호 변경, 탈퇴 (/api/members/me)
-│   ├── memberAPI.js           # 회원가입, 중복 확인, 이메일 인증
+│   ├── memberAPI.js           # 회원가입, 중복 확인, 이메일·사업자 인증
 │   ├── userAPI.js             # 내 프로필, 닉네임 확인·수정
 │   ├── companyAPI.js          # 기업 정보, 대표 이미지
 │   ├── problemAPI.js          # 문제 출제·목록·상세, 분야/태그
@@ -153,7 +153,7 @@ src/
 │   └── corp/                  # 기업(COMPANY)
 │       ├── main/              # 기업 메인
 │       ├── login/             # 기업 로그인
-│       ├── signup/            # 1단계 회사 이메일 인증, 2단계 정보 입력
+│       ├── signup/            # 회사 이메일 인증 → 기업 정보 입력 → 계정 설정
 │       ├── info/              # 기업 정보, 대표 이미지
 │       ├── problem/           # 문제 출제
 │       └── answer/            # 답안 검토 목록·상세, 이메일 요청 (통과 답안이 없을 때 `NoPassedNotice`)
@@ -317,6 +317,14 @@ export function useProblems(params) {
 - 재발급으로 **다른 계정**이 되면(다른 탭에서 로그인) 이전 계정이 보낸 요청은 다시 보내지 않는다. 요청을 보낼 때의 회원 번호(`sub`)를 `config.sentSubject`에 기억해 비교한다. 조회는 `authStore`가 이전 결과를 비우고 새 계정으로 다시 불러온다.
 
 **화면 접근 제한은 편의 기능이다.** 실제 보안은 백엔드가 401·403으로 지킨다.
+
+### 기업 회원가입
+
+- `/corp/signup`은 **이메일 인증 → 기업 정보 입력 → 계정 설정** 3단계다. `SignupProgress`, `EmailVerifyStep`, `Input`, `Button`, `Badge`, `NoticeBox`, `PasswordFields`, `SignupDoneDialog`를 재사용한다.
+- 기업 정보 단계의 `CorpInfoStep`은 기업명·사업자등록번호·대표자명·개업일자를 받는다. `useVerifyBusiness`가 `POST /api/auth/business/verify`를 호출하며, 국세청 진위·영업 상태와 가입 중복을 모두 통과해야 다음으로 이동한다.
+- `CorpAccountStep`은 확인한 기업·사업자번호·로그인 이메일을 요약하고 비밀번호와 약관 동의를 받는다. 최종 가입 요청에도 대표자명과 개업일자를 보내며 서버가 다시 검증한다.
+- 이전 단계로 돌아가도 입력을 유지한다. 사업자 정보나 이메일 인증 정보가 바뀌면 확인 결과를 초기화한다. 이메일 인증 만료는 1단계로 돌아가 재인증하도록 안내한다.
+- 국세청 인증키는 백엔드에만 설정한다. 로컬 UI 테스트를 위해 바꾼 단계·이메일·토큰 초기값은 커밋하지 않는다.
 
 ---
 
