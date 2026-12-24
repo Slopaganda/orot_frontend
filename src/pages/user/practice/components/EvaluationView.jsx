@@ -2,6 +2,7 @@ import { Check, X } from 'lucide-react'
 import Badge from '../../../../components/ui/Badge.jsx'
 import { CRITERIA_TYPE_LABEL, VERDICT_LABEL } from '../../../../constants/practice.js'
 import { formatDateTime, sumMaxScore } from '../utils/practiceFormat.js'
+import ModelAnswer from './ModelAnswer.jsx'
 import StatusPill from './StatusPill.jsx'
 
 // 판정 알약 색
@@ -55,6 +56,8 @@ export default function EvaluationView({ evaluation, children }) {
           ))}
         </ol>
       )}
+
+      <ModelAnswer modelAnswer={evaluation.modelAnswer} />
     </section>
   )
 }
