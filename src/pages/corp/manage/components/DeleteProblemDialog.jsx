@@ -39,7 +39,7 @@ export default function DeleteProblemDialog({ problem, onClose, onDeleted }) {
       onCancel={onClose}
     >
       {error && (
-        <p role="alert" className="break-keep text-[13px] font-semibold text-error">
+        <p role="alert" className="break-keep text-[13px] font-semibold text-error-ink">
           {error}
         </p>
       )}

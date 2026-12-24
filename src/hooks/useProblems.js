@@ -18,13 +18,13 @@ export function useUpdateProblem() {
   })
 }
 
-// 임시 저장 문제 삭제하기. mutateAsync(problemId)로 부른다. 끝나면 내 문제 목록을 다시 불러온다
+// 임시 저장 문제 삭제하기. mutateAsync(problemId)로 부른다. 성공하든 실패하든(이미 삭제됐거나 게시된 경우 등) 내 문제 목록을 다시 불러온다
 export function useDeleteProblem() {
   const queryClient = useQueryClient()
 
   return useMutation({
     mutationFn: deleteProblem,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['my-problems'] }),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['my-problems'] }),
   })
 }
 

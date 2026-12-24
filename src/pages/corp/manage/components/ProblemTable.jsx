@@ -49,7 +49,7 @@ export default function ProblemTable({ items, isDraft, onDeleted }) {
   )
 }
 
-// 표의 한 줄. 줄 전체가 링크다. 임시 저장은 작성 화면으로, 모집 중·마감은 문제 상세로 간다
+// 표의 한 줄. 제목 링크가 줄 전체로 늘어나 줄 어디를 눌러도 이동한다. 임시 저장은 작성 화면으로, 모집 중·마감은 문제 상세로 간다
 function ProblemRow({ problem, isDraft, columns, onDelete }) {
   // 지금 보고 있는 전체 목록 주소. 문제 상세에서 뒤로 갈 때 이 목록으로 돌아오게 넘긴다
   const { pathname, search } = useLocation()
@@ -61,15 +61,20 @@ function ProblemRow({ problem, isDraft, columns, onDelete }) {
   const dateText = dateValue ? toFullDateText(new Date(dateValue)) : '–'
 
   return (
-    <Link
-      to={isDraft ? corpProblemEditPath(problem.problemId) : corpProblemDetailPath(problem.problemId)}
-      // 임시 저장 줄은 출제 화면을 나올 때 같은 쪽으로 돌아오도록 쪽 번호(search)까지 보낸다
-      state={{ from: isDraft ? `${pathname}${search}` : pathname }}
-      className={`group grid gap-x-4 gap-y-2 px-5 py-4 hover:bg-corp-canvas lg:py-3 max-lg:grid-cols-2 lg:items-center lg:px-6 ${columns}`}
+    // 줄 전체를 누르면 이동하도록 제목 링크를 줄 크기로 늘린다(after). 삭제 버튼은 링크 밖에 두고 그 위에 띄운다
+    <div
+      className={`group relative grid gap-x-4 gap-y-2 px-5 py-4 hover:bg-corp-canvas lg:py-3 max-lg:grid-cols-2 lg:items-center lg:px-6 ${columns}`}
     >
-      <b className="line-clamp-2 text-base leading-snug font-extrabold tracking-[-0.02em] break-keep text-ink max-lg:col-span-2">
-        {problem.title}
-      </b>
+      <Link
+        to={isDraft ? corpProblemEditPath(problem.problemId) : corpProblemDetailPath(problem.problemId)}
+        // 임시 저장 줄은 출제 화면을 나올 때 같은 쪽으로 돌아오도록 쪽 번호(search)까지 보낸다
+        state={{ from: isDraft ? `${pathname}${search}` : pathname }}
+        className="after:absolute after:inset-0 max-lg:col-span-2"
+      >
+        <b className="line-clamp-2 text-base leading-snug font-extrabold tracking-[-0.02em] break-keep text-ink">
+          {problem.title}
+        </b>
+      </Link>
 
       {/* 임시 저장은 작성 현황 막대, 모집 중·마감은 분야 칩을 보여 준다 */}
       {isDraft ? <Progress filled={problem.filledCount} /> : <Fields names={problem.fields} />}
@@ -89,16 +94,12 @@ function ProblemRow({ problem, isDraft, columns, onDelete }) {
         </span>
       )}
 
-      {/* 삭제 버튼. 임시 저장의 경우에만 보여 준다. 줄 전체가 링크라서 누를 때 이동하지 않게 막는다 */}
+      {/* 삭제 버튼. 임시 저장의 경우에만 보여 준다. 늘어난 링크 위에 띄워서 누르면 이동하지 않고 삭제를 묻는다 */}
       {isDraft && (
         <button
           type="button"
-          onClick={(event) => {
-            event.preventDefault()
-            event.stopPropagation()
-            onDelete()
-          }}
-          className="inline-flex min-h-10 w-fit cursor-pointer items-center gap-1.5 text-[13px] font-bold text-corp-text-4 hover:text-red-ink max-lg:order-last max-lg:justify-self-end"
+          onClick={onDelete}
+          className="relative z-10 inline-flex min-h-10 w-fit cursor-pointer items-center gap-1.5 text-[13px] font-bold text-corp-text-4 hover:text-red-ink max-lg:order-last max-lg:justify-self-end"
         >
           <Trash2 aria-hidden="true" size={15} />
           삭제
@@ -109,7 +110,7 @@ function ProblemRow({ problem, isDraft, columns, onDelete }) {
         {isDraft ? '이어 쓰기' : '문제 상세'}
         <ArrowRight aria-hidden="true" size={15} />
       </span>
-    </Link>
+    </div>
   )
 }
 
