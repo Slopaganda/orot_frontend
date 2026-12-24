@@ -86,8 +86,11 @@ function OfferList() {
       {data.items.length === 0 ? (
         <Message>이 상태의 제안이 없어요.</Message>
       ) : (
-        // 상태나 페이지가 바뀌면 스크롤이 맨 위로 간다
-        <div key={`${status}-${page}`} className="min-h-0 rounded-2xl lg:overflow-y-auto lg:overscroll-contain">
+        // 상태나 페이지가 바뀌면 스크롤이 맨 위로 간다. 더 있는 것을 알도록 스크롤 막대를 늘 보여 준다
+        <div
+          key={`${status}-${page}`}
+          className="min-h-0 rounded-2xl bg-surface scrollbar-card lg:overflow-y-auto lg:overscroll-contain"
+        >
           <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface">
             {data.items.map((offer) => (
               <OfferRow key={offer.offerId} offer={offer} />

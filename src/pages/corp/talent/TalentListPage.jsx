@@ -37,7 +37,8 @@ export default function TalentListPage() {
   const changeParams = (next) => setSearchParams({ field, sort, page: 0, ...next })
 
   return (
-    <div className="flex flex-col">
+    // PC: 화면 높이에 맞추고(헤더·여백 8rem 제외), 표가 길어지면 표 안에서만 스크롤한다
+    <div className="flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-110">
       <TalentHeader />
 
       {isPending && <Message>인재 목록을 불러오는 중이에요.</Message>}
@@ -75,9 +76,11 @@ export default function TalentListPage() {
           </div>
 
           {data.items.length > 0 ? (
+            // 분야, 정렬, 페이지가 바뀌면 스크롤이 맨 위로 간다
             <section
+              key={`${field}-${sort}-${page}`}
               aria-label="인재 목록"
-              className={`mt-3 overflow-hidden rounded-3xl border border-gray-line bg-surface ${isPlaceholderData ? 'opacity-50' : ''}`}
+              className={`mt-3 overflow-hidden rounded-3xl border border-gray-line bg-surface lg:flex lg:min-h-0 lg:flex-col ${isPlaceholderData ? 'opacity-50' : ''}`}
             >
               <TalentTable items={data.items} isFiltered={Boolean(field)} />
             </section>
@@ -87,7 +90,10 @@ export default function TalentListPage() {
             </Message>
           )}
 
-          <Pagination page={page} totalPages={data.totalPages} onChange={(next) => changeParams({ page: next })} />
+          {/* 답안 검토 목록과 같은 번호 자리. 넓은 화면에서는 번호의 아래 절반(18px)이 바닥 여백으로 나간다. 한 페이지뿐이면 자리를 두지 않는다 */}
+          <div className="empty:hidden lg:h-10.5 lg:shrink-0">
+            <Pagination page={page} totalPages={data.totalPages} onChange={(next) => changeParams({ page: next })} />
+          </div>
         </>
       )}
     </div>

@@ -60,20 +60,20 @@ export default function PracticeStartPage() {
         <p className="mt-1.5 text-sm break-keep text-muted">{DESCRIPTION}</p>
       </div>
 
-      <div className="mt-5 grid items-start gap-5 lg:mt-0 lg:gap-6 xl:grid-cols-2">
-        {/* 왼쪽: 풀던 문제(있을 때만)와 분야·난이도를 고르는 카드 */}
-        <div className="flex flex-col gap-5 lg:gap-6">
-          {/* 풀던 문제 목록의 위쪽 여백은 이 칸의 간격으로 대신한다 */}
-          <div className="empty:hidden [&>section]:mt-0">
-            <DraftList />
-          </div>
-          <form onSubmit={handleSubmit} className="rounded-[22px] bg-surface p-5 shadow-md ring-1 ring-ink/5 md:p-6">
+      <div className="mt-5 grid items-start gap-5 lg:mt-0 lg:min-h-0 lg:flex-1 lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)] lg:gap-6">
+        {/* 왼쪽: 분야·난이도를 고르는 카드. PC에서 창이 낮으면 고르는 칸만 스크롤하고 [문제 받기]는 늘 보인다 */}
+        <form
+          onSubmit={handleSubmit}
+          className="rounded-[22px] bg-surface p-5 shadow-md ring-1 ring-ink/5 md:p-6 lg:flex lg:max-h-full lg:min-h-0 lg:flex-col short:px-5 short:py-4"
+        >
+          {/* 스크롤 막대는 카드의 오른쪽 여백에 둔다. 왼쪽 4px은 버튼 테두리가 잘리지 않게 하는 자리다 */}
+          <div className="relative scrollbar-card lg:-mr-5 lg:-ml-1 lg:min-h-0 lg:overflow-y-auto lg:pt-px lg:pr-1.5 lg:pl-1 lg:[scrollbar-gutter:stable]">
             <fieldset>
-              <legend className="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-[-0.02em]">
+              <legend className="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-[-0.02em] short:mb-2">
                 <LayoutGrid aria-hidden="true" size={20} />
                 분야 선택
               </legend>
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6 xl:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {PRACTICE_FIELDS.map(({ id, name }) => {
                   const Icon = FIELDS.find((field) => field.name === name)?.icon
                   return (
@@ -81,7 +81,7 @@ export default function PracticeStartPage() {
                       key={id}
                       selected={fieldId === id}
                       onClick={() => choose(setFieldId)(id)}
-                      className="min-h-24 flex-col gap-2"
+                      className="min-h-24 flex-col gap-2 short:min-h-11 short:flex-row"
                     >
                       {Icon && <Icon aria-hidden="true" size={24} />}
                       {name}
@@ -91,8 +91,8 @@ export default function PracticeStartPage() {
               </div>
             </fieldset>
 
-            <fieldset className="mt-7">
-              <legend className="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-[-0.02em]">
+            <fieldset className="mt-7 short:mt-4">
+              <legend className="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-[-0.02em] short:mb-2">
                 <ChartNoAxesColumn aria-hidden="true" size={20} />
                 난이도 선택
               </legend>
@@ -118,7 +118,7 @@ export default function PracticeStartPage() {
               <p className="mt-2 text-[12.5px] text-muted">문제를 처음 통과하면 마을에서 쓰는 포인트를 받아요.</p>
             </fieldset>
 
-            <label className="mt-5 flex cursor-pointer items-center gap-2.5 text-[14px] font-semibold text-label">
+            <label className="mt-5 flex cursor-pointer items-center gap-2.5 text-[14px] font-semibold text-label short:mt-3">
               <input
                 type="checkbox"
                 checked={excludeSolved}
@@ -127,31 +127,37 @@ export default function PracticeStartPage() {
               />
               이미 푼 문제는 빼고 받기
             </label>
+          </div>
 
-            {draw.isError && (
-              <NoticeBox tone="error" icon={CircleAlert} role="alert" className="mt-4">
-                {getErrorMessage(draw.error, DRAW_ERROR_MESSAGES)}
-              </NoticeBox>
-            )}
+          {draw.isError && (
+            <NoticeBox tone="error" icon={CircleAlert} role="alert" className="mt-4 flex-none short:mt-3">
+              {getErrorMessage(draw.error, DRAW_ERROR_MESSAGES)}
+            </NoticeBox>
+          )}
 
-            <Button
-              type="submit"
-              size="lg"
-              disabled={!canDraw}
-              className="mt-5 flex w-full items-center justify-center gap-1.5"
-            >
-              <Sparkles aria-hidden="true" size={16} />
-              {draw.isPending ? '문제를 고르는 중...' : '문제 받기'}
-              <ChevronRight aria-hidden="true" size={16} />
-            </Button>
-            {(fieldId === null || difficulty === null) && (
-              <p className="mt-2 text-center text-[12.5px] text-muted">분야와 난이도를 하나씩 골라 주세요.</p>
-            )}
-          </form>
+          <Button
+            type="submit"
+            size="lg"
+            disabled={!canDraw}
+            className="mt-5 flex w-full flex-none items-center justify-center gap-1.5 short:mt-3"
+          >
+            <Sparkles aria-hidden="true" size={16} />
+            {draw.isPending ? '문제를 고르는 중...' : '문제 받기'}
+            <ChevronRight aria-hidden="true" size={16} />
+          </Button>
+          {(fieldId === null || difficulty === null) && (
+            <p className="mt-2 flex-none text-center text-[12.5px] text-muted">분야와 난이도를 하나씩 골라 주세요.</p>
+          )}
+        </form>
+
+        {/* 오른쪽: 풀던 문제(있을 때만)와 최근 연습 기록. 좁은 화면에서는 풀던 문제가 맨 위에 온다 */}
+        <div className="max-lg:contents lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:gap-6">
+          {/* 풀던 문제 목록의 위쪽 여백은 이 칸의 간격으로 대신한다. PC에서 많으면 오른쪽 칸의 절반까지만 쓴다 */}
+          <div className="empty:hidden max-lg:order-first lg:flex lg:max-h-1/2 lg:flex-none lg:flex-col [&>section]:mt-0">
+            <DraftList />
+          </div>
+          <RecentPracticeCard />
         </div>
-
-        {/* 오른쪽: 최근 연습 기록 */}
-        <RecentPracticeCard />
       </div>
     </PracticeLayout>
   )

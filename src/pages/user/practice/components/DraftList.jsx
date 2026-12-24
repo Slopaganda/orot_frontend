@@ -33,7 +33,10 @@ export default function DraftList() {
   }
 
   return (
-    <section aria-labelledby="draft-list-title" className="mt-6 rounded-2xl border border-line bg-surface p-6">
+    <section
+      aria-labelledby="draft-list-title"
+      className="mt-6 rounded-2xl border border-line bg-surface p-6 lg:flex lg:min-h-0 lg:flex-col short:p-5"
+    >
       <h2 id="draft-list-title" className="text-base font-bold">
         풀던 문제
       </h2>
@@ -41,7 +44,8 @@ export default function DraftList() {
         이 브라우저에 저장된 답안이에요. 로그아웃하거나 14일 동안 쓰지 않으면 지워져요.
       </p>
 
-      <ul className="mt-3 flex flex-col divide-y divide-line">
+      {/* PC에서 많으면 이 목록만 스크롤한다 */}
+      <ul className="mt-3 flex flex-col divide-y divide-line scrollbar-card lg:min-h-0 lg:overflow-y-auto short:mt-1.5">
         {drafts.map((draft) => (
           <li key={draft.practiceProblemId} className="flex flex-col gap-3 py-4 last:pb-0 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">

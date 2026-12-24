@@ -6,7 +6,7 @@ export default function TalentSolutionList({ practices, submissions, selected, o
     // 좁은 화면에서는 목록이 길면 이 칸 안에서 스크롤해서, 고른 풀이가 바로 아래에 보인다
     <nav
       aria-label="통과한 풀이"
-      className="max-h-80 overflow-y-auto rounded-3xl border border-gray-line bg-surface p-3 lg:max-h-full lg:self-start"
+      className="max-h-80 overflow-y-auto rounded-3xl border border-gray-line bg-surface p-3 scrollbar-card lg:max-h-full lg:self-start"
     >
       <Group
         title="연습 풀이"

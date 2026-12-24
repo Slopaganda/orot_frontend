@@ -30,7 +30,8 @@ export default function SentOfferPage() {
   const [canceling, setCanceling] = useState(null)
 
   return (
-    <div className="flex flex-col">
+    // PC: 화면 높이에 맞추고(헤더·여백 8rem 제외), 표가 길어지면 표 안에서만 스크롤한다
+    <div className="flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-110">
       <TalentHeader />
 
       {isPending && <Message>보낸 제안을 불러오는 중이에요.</Message>}
@@ -46,20 +47,23 @@ export default function SentOfferPage() {
       )}
 
       {data?.items.length > 0 && (
+        // 페이지가 바뀌면 스크롤이 맨 위로 간다
         <section
+          key={page}
           aria-label="보낸 제안"
-          className={`mt-5 overflow-hidden rounded-3xl border border-gray-line bg-surface ${isPlaceholderData ? 'opacity-50' : ''}`}
+          className={`mt-5 overflow-hidden rounded-3xl border border-gray-line bg-surface lg:flex lg:min-h-0 lg:flex-col ${isPlaceholderData ? 'opacity-50' : ''}`}
         >
-          {/* 표 머리 */}
+          {/* 표 머리. 오른쪽에 스크롤 막대 자리(14px)를 더 비워 아래 칸과 맞춘다 */}
           <div
             aria-hidden="true"
-            className={`hidden gap-4 border-b border-line bg-canvas px-6 py-3 text-xs font-extrabold text-muted lg:grid ${COLUMNS}`}
+            className={`hidden flex-none gap-4 border-b border-line bg-canvas py-3 pr-9.5 pl-6 text-xs font-extrabold text-muted lg:grid ${COLUMNS}`}
           >
             {HEADS.map((head) => (
               <span key={head}>{head}</span>
             ))}
           </div>
-          <ul>
+          {/* 줄이 많으면 표 머리는 두고 줄만 스크롤한다. 막대 자리는 줄이 적어도 늘 둔다 */}
+          <ul className="relative scrollbar-card lg:min-h-0 lg:overflow-y-scroll">
             {data.items.map((offer) => (
               <SentOfferRow key={offer.offerId} offer={offer} onCancel={() => setCanceling(offer)} />
             ))}

@@ -22,9 +22,9 @@ export default function RecentPracticeCard() {
   return (
     <section
       aria-labelledby="recent-practice-title"
-      className="rounded-[22px] bg-surface p-3 shadow-md ring-1 ring-ink/5"
+      className="rounded-[22px] bg-surface p-3 shadow-md ring-1 ring-ink/5 lg:flex lg:min-h-0 lg:flex-col"
     >
-      <div className="rounded-[20px] bg-canvas p-5">
+      <div className="rounded-[20px] bg-canvas p-5 lg:flex lg:min-h-0 lg:flex-col">
         <div className="flex items-center justify-between gap-3">
           <h2 id="recent-practice-title" className="flex items-center gap-2 text-lg font-extrabold tracking-[-0.02em]">
             <Clock aria-hidden="true" size={20} />
@@ -39,8 +39,8 @@ export default function RecentPracticeCard() {
           </Link>
         </div>
 
-        {/* 기록 목록. 회색 바탕 위에 흰 판으로 올린다 */}
-        <div className="mt-3.5 overflow-hidden rounded-2xl bg-surface">
+        {/* 기록 목록. 회색 바탕 위에 흰 판으로 올린다. PC에서 길면 이 안만 스크롤한다 */}
+        <div className="relative mt-3.5 overflow-hidden rounded-2xl bg-surface scrollbar-card lg:min-h-0 lg:overflow-y-auto">
           {isPending && <Note>연습 기록을 불러오는 중이에요.</Note>}
           {isError && <Note>연습 기록을 불러오지 못했어요.</Note>}
           {data && data.items.length === 0 && <Note>아직 푼 연습 문제가 없어요. 첫 문제를 받아 보세요.</Note>}
