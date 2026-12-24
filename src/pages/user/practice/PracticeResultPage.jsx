@@ -28,8 +28,8 @@ const REGRADE_ERROR_MESSAGES = {
   PRACTICE_REGRADE_NOT_ALLOWED: '이미 다시 채점하고 있거나 채점이 끝난 풀이예요. 화면을 새로고침해 주세요.',
 }
 
-// 채점은 보통 10~30초 걸린다. 이 시간보다 오래 걸리면 안내 문구를 바꾼다
-const SLOW_NOTICE_MS = 30_000
+// 채점은 보통 1분 안에 끝난다. 이 시간보다 오래 걸리면 안내 문구를 바꾼다
+const SLOW_NOTICE_MS = 60_000
 
 // 연습 풀이 결과 화면 (/practice/submissions/:practiceSubmissionId)
 // 채점 중이면 기다림 화면을 보여 주며 결과를 계속 확인하고, 끝나면 점수와 항목별 결과를 보여 준다
@@ -200,8 +200,8 @@ function WaitingView({ query }) {
         AI가 채점하고 있어요</h2>
       <p className="mt-1.5 max-w-[440px] text-[13.5px] leading-6 text-balance text-label">
         {isSlow
-          ? '조금 더 걸리고 있어요. 1분 넘게 걸릴 때도 있어요.'
-          : '보통 10~30초 걸려요. 끝나면 이 화면에 바로 결과가 나와요.'}
+          ? '평소보다 조금 더 걸리고 있어요. 조금만 더 기다려 주세요.'
+          : '보통 1분 안에 끝나요. 결과는 이 화면에 바로 나와요.'}
       </p>
       {isSlow && (
         <p className="mt-1 max-w-[440px] text-[13px] leading-6 text-balance text-muted">
