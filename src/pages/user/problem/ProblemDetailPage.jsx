@@ -7,7 +7,7 @@ import { PATH } from '../../../constants/paths.js'
 import { useProblem } from '../../../hooks/useProblems.js'
 import JoinConfirmDialog from './components/JoinConfirmDialog.jsx'
 import ProblemCompanyButton from './components/ProblemCompanyButton.jsx'
-import ProblemCompanyDialog from './components/ProblemCompanyDialog.jsx'
+import ProblemCompanyDialog from '../../../components/ui/ProblemCompanyDialog.jsx'
 import ProblemDetailBody from './components/ProblemDetailBody.jsx'
 import ProblemDetailHeader from './components/ProblemDetailHeader.jsx'
 import ProblemJoinBar from './components/ProblemJoinBar.jsx'
@@ -44,11 +44,11 @@ function ProblemDetail({ problemId }) {
 
   return (
     // PC: 헤더 아래 남은 높이를 채운다(화면 높이 - 헤더 4.5rem - 위 여백 1.5rem - 아래 여백 3rem). 위쪽(뒤로 가기, 기업 카드)은 고정하고 본문 카드 안만 스크롤한다
-    <section className="flex flex-col lg:h-[calc(100dvh-9rem)] lg:min-h-180">
+    <section className="flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-180">
       {/* 목록으로 돌아가는 링크 */}
       <Link
         to={PATH.PROBLEMS}
-        className="inline-flex items-center gap-1 self-start text-base font-bold text-muted hover:text-ink"
+        className="mt-3 inline-flex items-center gap-1 self-start text-base font-bold text-muted hover:text-ink"
       >
         <ChevronLeft aria-hidden="true" size={20} />
         문제 목록

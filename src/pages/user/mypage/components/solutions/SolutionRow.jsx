@@ -1,23 +1,33 @@
 import { ArrowRight, Building2 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import FieldChip from '../../../../../components/ui/FieldChip.jsx'
 
-// 풀이 목록의 한 줄. 줄 전체가 링크다
-export default function SolutionRow({ to, title, companyName, meta, fieldNames = [], actionText, children }) {
+// 풀이 목록의 한 줄. 줄 전체가 링크다. extra를 넘기면 분야와 마감·결과 사이에 칸이 하나 더 생긴다(연습 기록의 난이도)
+export default function SolutionRow({ to, title, companyName, meta, fieldNames = [], extra, actionText, children }) {
+  // 지금 목록 주소. 풀이 화면에서 나갈 때 이곳으로 돌아온다
+  const { pathname, search } = useLocation()
+
   return (
     <li>
       <Link
         to={to}
-        className="group grid gap-3 px-5 py-4 hover:bg-canvas lg:grid-cols-[minmax(0,35fr)_minmax(0,22fr)_minmax(0,28fr)_minmax(0,15fr)] lg:items-center lg:gap-6"
+        state={{ from: `${pathname}${search}` }}
+        className={`group grid gap-3 px-5 py-4 hover:bg-canvas lg:items-center lg:gap-6 ${
+          extra
+            ? 'lg:grid-cols-[minmax(0,40fr)_minmax(0,20fr)_minmax(0,10fr)_minmax(0,15fr)_minmax(0,15fr)]'
+            : 'lg:grid-cols-[minmax(0,37fr)_minmax(0,22fr)_minmax(0,28fr)_minmax(0,15fr)]'
+        }`}
       >
-        {/* 문제 제목과 기업 */}
+        {/* 문제 제목과 기업. 연습 문제는 기업이 없다 */}
         <div className="min-w-0">
           <p className="truncate text-[15.5px] font-extrabold">{title}</p>
           <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 text-[13px] text-muted tabular-nums">
-            <span className="flex items-center gap-1.5">
-              <Building2 aria-hidden="true" size={13} />
-              {companyName}
-            </span>
+            {companyName && (
+              <span className="flex items-center gap-1.5">
+                <Building2 aria-hidden="true" size={13} />
+                {companyName}
+              </span>
+            )}
             {meta && <span>{meta}</span>}
           </p>
         </div>
@@ -28,6 +38,9 @@ export default function SolutionRow({ to, title, companyName, meta, fieldNames =
             <FieldChip key={name} name={name} />
           ))}
         </div>
+
+        {/* 추가 칸. 있을 때만 그린다 */}
+        {extra && <div className="text-[14px] font-extrabold break-keep">{extra}</div>}
 
         {/* 마감일이나 결과 */}
         <div className="text-[14px] font-extrabold break-keep tabular-nums">{children}</div>

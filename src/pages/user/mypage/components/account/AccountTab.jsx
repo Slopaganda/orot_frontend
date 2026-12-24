@@ -45,7 +45,7 @@ export default function AccountTab() {
   const updatedText = formatDateTime(data.updatedAt, toShortDateText)
 
   return (
-    <div className="rounded-[26px] bg-surface p-3 shadow-[0_30px_70px_rgba(30,47,102,0.1)] ring-1 ring-ink/5">
+    <div className="rounded-[22px] bg-surface p-3 shadow-md ring-1 ring-ink/5">
       <div className="flex flex-col gap-3.5 rounded-[20px] bg-canvas p-5.5">
         {/* 제목 줄: 왼쪽에 제목, 오른쪽에 마지막 수정 시각(읽을 수 없으면 숨긴다) */}
         <div className="flex items-center justify-between gap-3 px-0.5">

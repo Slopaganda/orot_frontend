@@ -2,7 +2,7 @@ import { CircleAlert } from 'lucide-react'
 
 // 노란 안내 상자. tone="danger"면 빨간 강조
 export default function Notice({ lines, tone = 'notice', className = '' }) {
-  const box = tone === 'danger' ? 'border-error/25 bg-error/5' : 'border-notice-line bg-notice'
+  const box = tone === 'danger' ? 'border-error-line bg-error-bg' : 'border-notice-line bg-notice'
 
   return (
     <div role="note" className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 ${box} ${className}`}>

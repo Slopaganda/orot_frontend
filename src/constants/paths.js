@@ -19,8 +19,6 @@ export const PATH = {
   PROBLEMS: '/problems',
   // 연습 문제 시작
   PRACTICE: '/practice',
-  // 연습 문제 제출 기록
-  PRACTICE_HISTORY: '/practice/submissions',
   // 내 마을
   VILLAGE: '/village',
 

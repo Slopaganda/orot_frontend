@@ -50,22 +50,23 @@ function ChangePasswordForm() {
   return (
     <section
       aria-labelledby="change-password-title"
-      className="rounded-2xl border border-line bg-surface p-4 md:px-5.5 md:py-5"
+      className="rounded-[18px] border border-line bg-surface p-4 md:px-5.5 md:py-5"
     >
-      <h2 id="change-password-title" className="text-base font-extrabold">
+      <h2 id="change-password-title" className="text-lg font-extrabold tracking-[-0.02em]">
         비밀번호 변경
       </h2>
 
       <form onSubmit={handleSubmit} className="mt-3.5">
         {/* 보내는 동안 입력칸을 잠가, 응답을 기다리며 쓴 내용이 성공 뒤 비워질 때 같이 사라지지 않게 한다 */}
         <fieldset disabled={change.isPending} className="min-w-0">
-          <label htmlFor="current-password" className="mb-2 block text-[13px] font-bold text-label">
+          <label htmlFor="current-password" className="mb-2 block text-sm font-bold text-muted">
             현재 비밀번호
           </label>
           <Input
             id="current-password"
             type="password"
             autoComplete="current-password"
+            className="min-h-12 px-4.5 text-[15px]"
             value={currentPassword}
             onChange={(e) => {
               clearResult()

@@ -7,7 +7,7 @@ export default function CorpLayout() {
   return (
     <div className="relative min-h-screen break-keep bg-corp-canvas font-sans text-ink">
       <CorpHeader />
-      <main className="mx-auto max-w-300 px-5 pt-2 pb-12">
+      <main className="mx-auto max-w-340 px-4 pt-2 pb-12 md:px-6 lg:px-8">
         <ForbiddenBoundary>
           <Outlet />
         </ForbiddenBoundary>

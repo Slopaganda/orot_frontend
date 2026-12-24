@@ -5,18 +5,18 @@ import { TITLE_SHADOW } from './utils/spaceColors.js'
 // 3D 라이브러리가 커서 기업 홈에 들어올 때만 내려받는다. 받는 동안은 어두운 바탕만 보인다
 const StarSpace = lazy(() => import('./components/StarSpace.jsx'))
 
-// 기업 홈. 공통 헤더 아래를 우주 배경과 소개 문구로 가득 채운다
+// 기업 홈. 우주 배경이 화면 맨 위부터 가득 채우고, 공통 헤더는 그 위에 투명하게 올라탄다
 export default function CorpMainPage() {
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-corp-canvas break-keep text-ink">
-      <CorpHeader />
+    <div className="relative h-dvh overflow-hidden bg-space break-keep text-space-ink">
+      <CorpHeader overlay />
 
-      <main className="relative min-h-0 flex-1 overflow-hidden bg-space text-space-ink">
+      <main className="relative h-full overflow-hidden">
         <Suspense fallback={null}>
           <StarSpace />
         </Suspense>
 
-        <section className="pointer-events-none relative z-10 mx-auto flex h-full max-w-300 items-start px-5 pt-[clamp(44px,9vh,96px)] sm:items-center sm:pt-0 sm:pb-[5vh]">
+        <section className="pointer-events-none relative z-10 mx-auto flex h-full max-w-340 items-start px-4 md:px-6 lg:px-8 pt-[clamp(44px,9vh,96px)] sm:items-center sm:pt-0 sm:pb-[5vh]">
           <div className="transition duration-1000 starting:translate-y-3 starting:opacity-0 sm:max-w-[59%]">
             <p className="mb-5 text-[11px] tracking-[0.29em] whitespace-nowrap text-space-eyebrow sm:mb-[clamp(22px,3vh,32px)] sm:text-[clamp(12px,1.17vw,20px)] sm:tracking-[0.38em]">
               DISCOVER YOUR STARS

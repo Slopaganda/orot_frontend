@@ -29,6 +29,16 @@ const SPEED = 0.72
 // 구경하지 않는 것
 const NOT_SIGHTS = [...LAKE_MODELS, ...ROAD_MODELS, 'parking-lot']
 
+// 같은 곳에 온 주민끼리 겹치지 않게 저마다 서는 자리. 문 앞에서 [옆으로, 바깥으로] 떨어진 거리이고 한 칸이 1이다
+const STANDS = [
+  [-0.12, 0.01],
+  [0.2, 0.05],
+  [-0.4, 0.04],
+  [0.38, 0],
+  [0.04, 0.06],
+  [-0.26, 0.06],
+]
+
 // 포인트를 받은 분야마다 주민을 한 명씩 만든다. 돌려받은 update를 부를 때마다 조금씩 움직인다
 // 주민은 칸과 칸 사이를 걷는다. 길목 (x, y)는 칸 (x, y)의 왼쪽 위 모서리다
 // - fields: 분야별 포인트 목록
@@ -54,13 +64,16 @@ export async function createResidents(items, fields, landSize, cache) {
   // 길목의 자리. 칸의 모서리라서 칸 가운데보다 반 칸 앞이다
   const toSpot = ([x, y]) => new THREE.Vector3(toPosition(x - 0.5, landSize), 0.06, toPosition(y - 0.5, landSize))
 
-  // 찾아갈 곳. corners는 앞쪽의 두 길목, front는 문 앞, center는 건물 가운데다
+  // 찾아갈 곳. corners는 앞쪽의 두 길목, front는 문 앞, stands는 주민마다 서는 자리, center는 건물 가운데다
   const createPlace = ({ x, y, direction }) => {
     const [dx, dy] = DIRECTIONS[(5 - direction) % 4]
     const corners = [-0.5, 0.5].map((side) => [x + 0.5 + dx / 2 - dy * side, y + 0.5 + dy / 2 + dx * side])
     const center = new THREE.Vector3(toPosition(x, landSize), 0.06, toPosition(y, landSize))
     const front = center.clone().add(new THREE.Vector3((dx * CELL) / 2, 0, (dy * CELL) / 2))
-    return { center, front, corners, steps: countSteps(corners, getNext) }
+    const stands = STANDS.map(([side, out]) =>
+      front.clone().add(new THREE.Vector3((dx * out - dy * side) * CELL, 0, (dy * out + dx * side) * CELL)),
+    )
+    return { center, front, stands, corners, steps: countSteps(corners, getNext) }
   }
   const findPlaces = (isPlace) => placed.filter(isPlace).map(createPlace)
   const homes = findPlaces(({ modelName }) => HOMES.includes(modelName))
@@ -96,7 +109,7 @@ export async function createResidents(items, fields, landSize, cache) {
       if (!model) return
       const mixer = new THREE.AnimationMixer(model)
       const walking = mixer.clipAction(model.animations[0]).play()
-      residents.push({ object: model, mixer, walking, isInside: false })
+      residents.push({ object: model, mixer, walking, stand: residents.length, isInside: false })
     }),
   )
 
@@ -108,7 +121,7 @@ export async function createResidents(items, fields, landSize, cache) {
     const place = starts[(i * 3) % starts.length]
     const { object } = resident
     group.add(object)
-    object.position.copy(place.front)
+    object.position.copy(place.stands[resident.stand])
     object.visible = !isNight
     Object.assign(resident, { place, node: pickRandom(place.corners), isInside: isNight, wait: i * 0.6, targets: [] })
   })
@@ -123,8 +136,8 @@ export async function createResidents(items, fields, landSize, cache) {
       resident.node = getNext(...resident.node).find((next) => place.steps.get(next.join()) === steps - 1)
       targets.push(toSpot(resident.node))
     }
-    targets.push(place.front)
-    if (isInside) targets.push(place.front.clone().lerp(place.center, 0.5))
+    if (isInside) targets.push(place.front, place.front.clone().lerp(place.center, 0.5))
+    else targets.push(place.stands[resident.stand])
     Object.assign(resident, { place, isInside, targets })
     resident.object.visible = true
   }

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import Badge from '../../../components/ui/Badge.jsx'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
+import PageHeading from '../../../components/ui/PageHeading.jsx'
 import Pagination from '../../../components/ui/Pagination.jsx'
 import { useProblemList } from '../../../hooks/useProblems.js'
 import useAuthStore from '../../../stores/authStore.js'
@@ -53,10 +54,9 @@ export default function ProblemListPage() {
   return (
     <div>
       {/* PC: 필터와 목록 두 칸 위의 줄. 왼쪽에 제목, 오른쪽 끝에 정렬이 놓여서 두 칸이 같은 높이에서 시작한다 */}
-      <div className="mb-4 hidden items-center justify-between lg:flex">
-        <h1 className="text-[32px] font-extrabold tracking-[-0.035em]">{title}</h1>
+      <PageHeading title={title} description="분야와 풀이 방식을 골라 지금 참여할 실무 문제를 찾아보세요">
         <ProblemSortTabs value={sort} onChange={changeSort} />
-      </div>
+      </PageHeading>
 
       <div className="lg:grid lg:grid-cols-[2.2fr_7.8fr] lg:gap-8">
         {/* PC: 왼쪽에 고정 */}

@@ -1,10 +1,11 @@
 import { Clock, Target } from 'lucide-react'
 import Badge from '../../../../components/ui/Badge.jsx'
+import FieldChip from '../../../../components/ui/FieldChip.jsx'
 import { CRITERIA_TYPE_LABEL, DIFFICULTY_LABEL } from '../../../../constants/practice.js'
 import { sumMaxScore } from '../utils/practiceFormat.js'
 
 // 분야·난이도 같은 짧은 표시
-export function MetaTag({ children }) {
+function MetaTag({ children }) {
   return <Badge tone="neutral">{children}</Badge>
 }
 
@@ -19,7 +20,7 @@ export default function ProblemView({ problem, headingLevel = 1 }) {
   return (
     <article>
       <div className="flex flex-wrap items-center gap-1.5">
-        <MetaTag>{problem.fieldName}</MetaTag>
+        <FieldChip name={problem.fieldName} />
         <MetaTag>{DIFFICULTY_LABEL[problem.difficulty] ?? problem.difficulty}</MetaTag>
         {problem.estimatedMinutes != null && (
           <MetaTag>

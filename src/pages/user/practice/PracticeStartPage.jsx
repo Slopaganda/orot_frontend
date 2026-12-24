@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { History, Sparkles } from 'lucide-react'
-import { PATH, practiceProblemPath } from '../../../constants/paths.js'
+import { useNavigate } from 'react-router-dom'
+import { Sparkles } from 'lucide-react'
+import { practiceProblemPath } from '../../../constants/paths.js'
 import { DIFFICULTIES, PRACTICE_FIELDS } from '../../../constants/practice.js'
 import { useDrawPracticeProblem } from '../../../hooks/usePractice.js'
 import PracticeLayout from './components/PracticeLayout.jsx'
@@ -18,7 +18,6 @@ const DRAW_ERROR_MESSAGES = {
 const BUTTON =
   'inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-[18px] text-[14.5px] font-bold disabled:cursor-default disabled:opacity-40'
 const PRIMARY_BUTTON = `${BUTTON} bg-ink text-surface hover:bg-ink/90`
-const SECONDARY_BUTTON = `${BUTTON} border border-line bg-surface text-ink hover:bg-canvas`
 
 // AI 연습 문제 시작 화면 (/practice)
 // 분야와 난이도를 고르고 [문제 받기]를 누르면 문제 하나를 무작위로 받아 풀이 화면으로 간다
@@ -50,17 +49,10 @@ export default function PracticeStartPage() {
   return (
     <PracticeLayout>
       <div className="mx-auto max-w-[720px]">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-[26px] font-extrabold tracking-tight">AI 연습 문제</h1>
-            <p className="mt-1.5 text-[14px] text-muted">
-              분야와 난이도를 고르면 실무 상황 문제를 하나 드려요. 풀이를 내면 AI가 평가 기준에 맞춰 채점해요.
-            </p>
-          </div>
-          <Link to={PATH.PRACTICE_HISTORY} className={SECONDARY_BUTTON}>
-            <History aria-hidden="true" size={16} />내 연습 기록
-          </Link>
-        </div>
+        <h1 className="text-[26px] font-extrabold tracking-tight">AI 연습 문제</h1>
+        <p className="mt-1.5 text-[14px] text-muted">
+          분야와 난이도를 고르면 실무 상황 문제를 하나 드려요. 풀이를 내면 AI가 평가 기준에 맞춰 채점해요.
+        </p>
 
         <form onSubmit={handleSubmit} className="mt-6 rounded-2xl border border-line bg-surface p-6">
           <fieldset>

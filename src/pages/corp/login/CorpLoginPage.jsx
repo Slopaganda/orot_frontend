@@ -8,6 +8,7 @@ export default function CorpLoginPage() {
     <AuthSplitLayout
       title={'풀이로\n인재를 만나요'}
       description="우리 팀이 겪은 문제를 내고, 스펙 대신 풀이를 보고 먼저 연락하세요."
+      variant="corp"
       homePath={PATH.CORP_HOME}
     >
       <LoginForm

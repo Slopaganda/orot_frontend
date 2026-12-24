@@ -1,6 +1,6 @@
 import { ImageIcon } from 'lucide-react'
-import Button from '../../../../components/ui/Button.jsx'
-import { toImageUrl } from '../../../../utils/imageUrl.js'
+import { toImageUrl } from '../../utils/imageUrl.js'
+import Button from './Button.jsx'
 
 // <dialog>를 모달창으로 띄우고, 사라질 때 닫는다
 const openAsModal = (dialog) => {
@@ -8,7 +8,7 @@ const openAsModal = (dialog) => {
   return () => dialog.close()
 }
 
-// 문제 상세의 출제 기업 정보 창. 확인 창처럼 뒤를 어둡게 하고, 바깥을 누르거나 Esc를 누르면 닫힌다
+// 출제 기업 정보 창. 문제 상세와 풀이 작성 화면이 같이 쓴다. 확인 창처럼 뒤를 어둡게 하고, 바깥을 누르거나 Esc를 누르면 닫힌다
 export default function ProblemCompanyDialog({ company, onClose }) {
   const { companyName, industry, introduction, imageUrl } = company
 

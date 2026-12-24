@@ -32,7 +32,7 @@ export default function AnswerDetailPage() {
     : { to: fromList ? state.from : PATH.CORP_ANSWER, label: '답안 검토' }
 
   return (
-    <div className="flex flex-col lg:h-[calc(100dvh-9rem)] lg:min-h-140">
+    <div className="flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-140">
       {/* 돌아가기. 이름은 돌아갈 화면 이름이다 */}
       <Link
         to={back.to}
@@ -57,7 +57,7 @@ export default function AnswerDetailPage() {
           {data.problem.reviewState === 'EVALUATING' ? (
             <EvaluatingNotice submissionCount={data.problem.submissionCount} />
           ) : selected ? (
-            <div className="mt-4 grid gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[18rem_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)]">
+            <div className="mt-4 grid gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,2.5fr)_minmax(0,7.5fr)] lg:grid-rows-[minmax(0,1fr)]">
               <PassedAnswerList
                 answers={answers}
                 selectedId={selected.submissionId}

@@ -6,7 +6,7 @@ export const MENU_GROUPS = [
     label: '내 정보',
     items: [
       { tab: 'account', label: '계정 관리', icon: User },
-      { tab: 'contact', label: '연락처 전달 내역', icon: Mail },
+      { tab: 'contact', label: '이메일 전달 내역', icon: Mail },
     ],
   },
   {

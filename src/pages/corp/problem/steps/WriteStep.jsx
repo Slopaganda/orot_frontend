@@ -1,6 +1,6 @@
 import { FileQuestion } from 'lucide-react'
 import FieldLabel from '../../../../components/ui/FieldLabel.jsx'
-import EditorFrame from '../../../../components/ui/EditorFrame.jsx'
+import MarkdownEditor from '../../../../components/ui/MarkdownEditor.jsx'
 import PublishSettings from '../components/PublishSettings.jsx'
 
 // 문제 출제 1단계: 제목, 문제 상황, 게시 설정을 입력한다
@@ -32,9 +32,9 @@ export default function WriteStep({ form, onChange, onSettingsChange, onNext, ca
             {/* 제목에 커서가 있으면 구분선이 진해진다 */}
             <hr className="my-4 border-line transition-colors peer-focus:border-ink" />
 
-            {/* 문제 상황: 마크다운 편집기를 정하기 전까지 일반 입력칸 */}
+            {/* 문제 상황: 마크다운으로 쓴다. 구직자에게는 서식이 적용돼서 보인다 */}
             <FieldLabel id="problem-situation" title="문제 상황" />
-            <EditorFrame
+            <MarkdownEditor
               id="problem-situation"
               value={form.situation}
               onChange={(text) => onChange({ situation: text })}

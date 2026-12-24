@@ -1,10 +1,10 @@
 import { CircleCheck, ListChecks } from 'lucide-react'
 import Button from '../../../../components/ui/Button.jsx'
 import FieldLabel from '../../../../components/ui/FieldLabel.jsx'
-import EditorFrame from '../../../../components/ui/EditorFrame.jsx'
+import MarkdownEditor from '../../../../components/ui/MarkdownEditor.jsx'
 import CriteriaFlow from '../components/CriteriaFlow.jsx'
 
-// [가이드로 시작하기]를 누르면 평가 기준 칸에 채워지는 틀
+// [작성 시작하기]를 누르면 평가 기준 칸에 채워지는 틀
 const CRITERIA_GUIDE = `통과하려면 꼭 포함돼야 해요
 -
 
@@ -31,26 +31,28 @@ export default function RubricStep({ form, onChange, onPrev, onNext, canNext, sa
       <section className="flex min-h-0 flex-col rounded-[26px] border border-line bg-surface p-3">
         <div className="min-h-0 flex-1 overflow-auto rounded-[20px] bg-canvas p-5.5">
           <div className="flex min-h-full flex-col rounded-[18px] border border-line bg-surface px-7.5 py-5.5">
-            {/* 요구 사항: 마크다운 편집기를 정하기 전까지 일반 입력칸 */}
-            <FieldLabel id="problem-requirement" title="요구 사항" text="참여자에게 보여요" tone="green" />
-            <EditorFrame
-              id="problem-requirement"
-              value={requirement}
-              onChange={(text) => onChange({ requirement: text })}
-              readOnly={saving}
-              placeholder="참여자가 풀이에 꼭 담아야 할 내용을 적어 주세요. 아래 평가 기준과 이어지게 쓰면 평가가 더 정확해져요."
-              empty={{
-                icon: CircleCheck,
-                text: '아직 작성한 요구 사항이 없어요.\n참여자가 풀이에 꼭 담아야 할 내용을 적어 주세요.',
-              }}
-              className="min-h-60 flex-1"
-            />
+            {/* 요구 사항: 마크다운으로 쓴다. 구직자에게는 서식이 적용돼서 보인다 */}
+            <div className="flex flex-1 flex-col">
+              <FieldLabel id="problem-requirement" title="요구 사항" text="참여자에게 보여요" tone="green" />
+              <MarkdownEditor
+                id="problem-requirement"
+                value={requirement}
+                onChange={(text) => onChange({ requirement: text })}
+                readOnly={saving}
+                placeholder="참여자가 풀이에 꼭 담아야 할 내용을 적어 주세요. 아래 평가 기준과 이어지게 쓰면 평가가 더 정확해져요."
+                empty={{
+                  icon: CircleCheck,
+                  text: '아직 작성한 요구 사항이 없어요.\n참여자가 풀이에 꼭 담아야 할 내용을 적어 주세요.',
+                }}
+                className="mt-2.5 min-h-60 flex-1"
+              />
+            </div>
 
             {/* 평가 기준: 남는 높이를 요구 사항 칸과 반씩 나눈다 */}
             <div className="mt-5.5 flex flex-1 flex-col">
               <FieldLabel id="problem-criteria" title="평가 기준" text="AI 평가에 쓰여요" tone="green" />
-              {/* 도구 줄의 가이드 버튼은 비어 있을 때만 눌린다(쓴 내용이 지워지지 않게) */}
-              <EditorFrame
+              {/* [작성 시작하기]를 누르면 가이드 틀이 자동으로 채워진다 */}
+              <MarkdownEditor
                 id="problem-criteria"
                 value={criteria}
                 onChange={(text) => onChange({ criteria: text })}
@@ -61,19 +63,7 @@ export default function RubricStep({ form, onChange, onPrev, onNext, canNext, sa
                   text: '아직 작성한 평가 기준이 없어요.\n어떤 풀이를 받아 보고 싶은지 적어 주세요.',
                 }}
                 className="mt-2.5 min-h-60 flex-1"
-                toolbar={
-                  <>
-                    <span className="text-[12.5px] text-muted">무엇부터 써야 할지 모르겠다면</span>
-                    <Button
-                      onClick={() => onChange({ criteria: CRITERIA_GUIDE })}
-                      disabled={saving || criteria.length > 0}
-                      variant="outline"
-                      size="sm"
-                    >
-                      가이드로 시작하기
-                    </Button>
-                  </>
-                }
+                onStart={() => onChange({ criteria: CRITERIA_GUIDE })}
               />
             </div>
           </div>

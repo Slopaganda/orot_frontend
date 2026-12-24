@@ -1,6 +1,6 @@
-import { Globe, Lock } from 'lucide-react'
+import { Globe, Lock, Save } from 'lucide-react'
 import { PATH, submissionResultPath, submissionSolvePath } from '../../../../../constants/paths.js'
-import { toDeadlineText, toShortDateText } from '../../../../../utils/date.js'
+import { toFullDateText } from '../../../../../utils/date.js'
 import SolutionList from './SolutionList.jsx'
 import SolutionRow from './SolutionRow.jsx'
 
@@ -42,7 +42,14 @@ function renderDraftRow({
       title={problemTitle}
       companyName={companyName}
       // 마지막 저장 시각은 서버가 줄 때만 보여 준다
-      meta={lastSavedAt && `${toShortDateText(new Date(lastSavedAt))} 마지막 저장`}
+      meta={
+        lastSavedAt && (
+          <span className="flex items-center gap-1.5">
+            <Save aria-hidden="true" size={13} />
+            {toFullDateText(new Date(lastSavedAt))} 저장
+          </span>
+        )
+      }
       fieldNames={fieldNames}
       actionText={closed ? '상세 보기' : '이어 쓰기'}
     >
@@ -72,7 +79,7 @@ function Deadline({ value, isPublic }) {
           <Icon aria-hidden="true" size={13} />
         </span>
       )}
-      {toDeadlineText(new Date(value))}
+      {toFullDateText(new Date(value))} 마감
     </span>
   )
 }

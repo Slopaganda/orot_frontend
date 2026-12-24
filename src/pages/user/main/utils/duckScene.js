@@ -5,7 +5,7 @@ import { createPondWaves } from './pondWaves.js'
 // 오리의 움직임. 커서를 따라 헤엄치고, 고개로 커서를 보고, 누르면 꽥 하며 튀어 오른다
 
 // 오리 캔버스 한 변의 길이(px). SwimmingDuck.jsx의 크기와 같아야 한다
-export const DUCK_SIZE = 520
+const DUCK_SIZE = 520
 
 // 캔버스 안에서 오리가 물에 닿는 점. 이 점을 오리의 위치로 삼는다
 const ANCHOR = { x: 260, y: 346 }
