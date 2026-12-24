@@ -3,7 +3,7 @@ import { Link, Navigate, NavLink } from 'react-router-dom'
 import Button from '../Button.jsx'
 import Input from '../Input.jsx'
 import { PATH } from '../../../constants/paths.js'
-import { HOME_PATH } from '../../../constants/role.js'
+import { FORGOT_PASSWORD_PATH, HOME_PATH } from '../../../constants/role.js'
 import { useLogin } from '../../../hooks/useAuth.js'
 import useAuthStore from '../../../stores/authStore.js'
 
@@ -105,7 +105,7 @@ export default function LoginForm({ description, emailLabel, memberRole }) {
       </Button>
 
       <p className="mt-3.5 flex justify-between text-[13px]">
-        <Link to={PATH.FORGOT_PASSWORD} className="font-bold text-muted">
+        <Link to={FORGOT_PASSWORD_PATH[memberRole]} className="font-bold text-muted">
           비밀번호를 잊으셨나요?
         </Link>
         {signupLink && (

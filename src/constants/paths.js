@@ -9,7 +9,7 @@ export const PATH = {
   LOGIN: '/login',
   // 구직자 회원가입
   SIGNUP: '/signup',
-  // 비밀번호 재설정 메일 요청 (개인·기업 공통)
+  // 구직자 비밀번호 재설정 메일 요청
   FORGOT_PASSWORD: '/forgot-password',
   // 비밀번호 재설정. 메일 링크가 token을 붙여 연다 (백엔드 PASSWORD_RESET_LINK_BASE_URL과 같아야 한다)
   RESET_PASSWORD: '/reset-password',
@@ -28,6 +28,9 @@ export const PATH = {
   CORP_LOGIN: '/corp/login',
   // 기업 회원가입
   CORP_SIGNUP: '/corp/signup',
+  // 기업 비밀번호 재설정 메일 요청·변경
+  CORP_FORGOT_PASSWORD: '/corp/forgot-password',
+  CORP_RESET_PASSWORD: '/corp/reset-password',
   // 기업 정보
   CORP_INFO: '/corp/info',
   // 문제 출제 소개
