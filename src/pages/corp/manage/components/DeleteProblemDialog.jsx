@@ -32,8 +32,8 @@ export default function DeleteProblemDialog({ problem, onClose, onDeleted }) {
   return (
     <ConfirmDialog
       id="delete-problem-dialog"
-      title="이 임시 저장 문제를 삭제할까요?"
-      description={`'${problem.title || '제목 없는 문제'}'\n삭제한 문제는 되돌릴 수 없어요.`}
+      title="임시 저장 문제를 삭제할까요?"
+      description="삭제한 임시 저장 문제는 복구할 수 없어요."
       // 삭제하는 동안에는 창을 닫지 못하게 한다
       dismissible={!deleteProblem.isPending}
       onCancel={onClose}
