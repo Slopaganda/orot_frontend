@@ -1,5 +1,14 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { buyVillageItem, getMyVillage, getPointHistory, getShopItems, saveVillageItems } from '../api/villageAPI.js'
+import {
+  buyVillageItem,
+  changeVillagePrivacy,
+  getMyVillage,
+  getPointHistory,
+  getShopItems,
+  saveVillageItems,
+  visitRandomVillage,
+  visitVillage,
+} from '../api/villageAPI.js'
 
 // 포인트 내역 한 쪽에 불러오는 개수
 const HISTORY_SIZE = 20
@@ -48,6 +57,27 @@ export function useSaveVillageItems() {
     networkMode: 'always',
     // 서버가 바뀐 마을을 돌려줘서 다시 조회하지 않고 바로 넣는다
     onSuccess: (village) => queryClient.setQueryData(['my-village'], village),
+  })
+}
+
+// 내 마을 비공개 설정. mutate(true)면 비공개, mutate(false)면 공개
+export function useChangeVillagePrivacy() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: changeVillagePrivacy,
+    // 인터넷이 끊기면 기다리지 않고 바로 실패를 알린다
+    networkMode: 'always',
+    // 서버가 바뀐 마을을 돌려줘서 다시 조회하지 않고 바로 넣는다
+    onSuccess: (village) => queryClient.setQueryData(['my-village'], village),
+  })
+}
+
+// 다른 사람의 마을 구경하기. mutate({ nickname })이면 그 사람의 마을로, mutate({ current })이면 무작위로 간다
+export function useVisitVillage() {
+  return useMutation({
+    mutationFn: ({ nickname, current }) => (nickname ? visitVillage(nickname) : visitRandomVillage(current)),
+    // 인터넷이 끊기면 기다리지 않고 바로 실패를 알린다
+    networkMode: 'always',
   })
 }
 

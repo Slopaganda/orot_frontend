@@ -6,6 +6,7 @@ import axiosInstance from '../axios/axiosInstance.js'
 // - totalPoint: 지금까지 받은 포인트, balance: 지금 쓸 수 있는 포인트
 // - title: 칭호. 레벨 0이면 null이다
 // - nextLevelPoint: 다음 레벨이 되는 포인트, pointToNextLevel: 다음 레벨까지 남은 포인트. 가장 높은 레벨이면 둘 다 null
+// - isPrivate: 비공개 여부. true면 다른 사람이 구경할 수 없다
 // - landSize: 땅의 한 변 칸 수, fields: 분야별로 받은 포인트 [{ fieldId, fieldName, point }]
 // - items: 내가 가진 아이템 [{ villageItemId, itemId, name, tab, modelName, x, y, direction }]
 //   x·y는 놓인 칸(왼쪽 위가 0, 0)이고 보관함에 있으면 둘 다 null, direction은 90도씩 돌린 횟수(0~3)
@@ -39,4 +40,28 @@ export async function saveVillageItems({ version, items }) {
 export async function getPointHistory(params) {
   const { data } = await axiosInstance.get('/api/users/me/village/point-history', { params })
   return data
+}
+
+// 내 마을을 비공개로 하거나 다시 공개한다. 바뀐 마을을 돌려준다
+export async function changeVillagePrivacy(isPrivate) {
+  const { data } = await axiosInstance.patch('/api/users/me/village/privacy', { isPrivate })
+  return data
+}
+
+// 닉네임으로 다른 사람의 마을을 구경한다. { nickname, level, title, landSize, fields, items }
+// - 포인트와 보관함은 오지 않는다. 없는 닉네임이나 비공개 마을이면 실패한다
+export async function visitVillage(nickname) {
+  const { data } = await axiosInstance.get('/api/users/villages', { params: { nickname } })
+  return toVisitVillage(data)
+}
+
+// 무작위로 다른 사람의 마을을 구경한다. current: 지금 구경 중인 마을의 닉네임. 갈 곳이 더 있으면 이 마을은 빼고 고른다
+export async function visitRandomVillage(current) {
+  const { data } = await axiosInstance.get('/api/users/villages/random', { params: { current } })
+  return toVisitVillage(data)
+}
+
+// 구경하는 마을은 포인트를 받은 분야의 이름만 온다. 주민이 나오도록 내 마을의 분야 목록과 같은 모양으로 바꾼다
+function toVisitVillage({ fieldNames, ...village }) {
+  return { ...village, fields: fieldNames.map((fieldName) => ({ fieldName, point: 1 })) }
 }
