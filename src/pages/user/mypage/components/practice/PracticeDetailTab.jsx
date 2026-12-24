@@ -16,7 +16,7 @@ const SUBMISSION_ERROR_MESSAGES = {
 }
 
 // 마이페이지 안의 연습 풀이 결과 (/practice/submissions/:practiceSubmissionId)
-// 문제 제목 카드 → 채점 결과 → 제출한 답안 → 문제 다시 보기 순서이고, 내용이 길면 카드가 늘어나 페이지 전체를 스크롤한다
+// 문제 제목 카드 → 채점 결과 → 제출한 답안 → 문제 다시 보기 순서이고, 긴 내용은 바깥 큰 카드 하나만 스크롤한다
 export default function PracticeDetailTab() {
   // 주소에 있는 풀이 번호
   const { practiceSubmissionId } = useParams()
@@ -29,10 +29,9 @@ export default function PracticeDetailTab() {
   const notFound = submission.error?.response?.status === 404
 
   return (
-    // 넓은 화면에서는 내용이 짧아도 남은 화면 높이(화면 - 헤더·제목 줄·여백 13.625rem)만큼은 채운다
-    // 채점 이유가 길어서 카드 안에 가두지 않는다. 가두면 작은 창에서 총평과 포인트 안내가 가려진다
-    <div className="flex flex-col rounded-[22px] bg-surface p-3 shadow-md ring-1 ring-ink/5 lg:min-h-[max(24rem,calc(100dvh-13.625rem))]">
-      <div className="flex flex-1 flex-col gap-3.5 rounded-[20px] bg-canvas p-5.5">
+    // 넓은 화면에서는 남은 화면 높이(화면 - 헤더·제목 줄·여백 13.625rem)에 딱 맞추고, 내용이 더 길면 카드 안만 스크롤한다
+    <div className="flex flex-col rounded-[22px] bg-surface p-3 shadow-md ring-1 ring-ink/5 lg:h-[max(24rem,calc(100dvh-13.625rem))]">
+      <div className="flex min-h-0 flex-1 flex-col gap-3.5 rounded-[20px] bg-canvas p-5.5">
         {/* 맨 위: 연습 기록으로 돌아가기 */}
         <Link
           to={`${PATH.MYPAGE}?tab=practice`}
@@ -42,8 +41,8 @@ export default function PracticeDetailTab() {
           목록으로
         </Link>
 
-        {/* 내용 */}
-        <div className="flex flex-1 flex-col gap-3.5">
+        {/* 내용. 목록으로 링크는 고정하고 이 안만 스크롤한다 */}
+        <div className="flex min-h-0 flex-1 flex-col gap-3.5 lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl">
           {/* 처음 불러오는 중 */}
           {submission.isPending && <Message>풀이를 불러오는 중이에요.</Message>}
 
