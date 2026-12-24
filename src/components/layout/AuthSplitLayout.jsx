@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import logo from '../../assets/orot-logo.svg'
 import nebula from '../../assets/corp-home/nebula.webp'
-import duckPoster from '../../assets/duck/duck-poster.webp'
+import duckPoster from '../../assets/user-home/duck-poster.webp'
 import { USER_BACKDROP } from '../../constants/backdrop.js'
 import { PATH } from '../../constants/paths.js'
 import { SPACE_SHADE } from '../../pages/corp/main/utils/spaceColors.js'
