@@ -20,7 +20,8 @@ export default function OfferAnswerDialog({ offer, answer, onClose }) {
   const request = useAnswerOffer()
 
   // 수락하면 전달할 내 이메일. 확인하고 보내도록 불러온 뒤에만 수락할 수 있다
-  const { data: profile } = useMyProfile()
+  const { data: profile, isError, isFetching, refetch } = useMyProfile()
+  const isProfileFailed = isError && !profile && !isFetching
 
   return (
     <ConfirmDialog
@@ -37,7 +38,14 @@ export default function OfferAnswerDialog({ offer, answer, onClose }) {
       {isAccept && (
         <div className="mb-2 rounded-2xl bg-canvas px-4.5 py-3.5">
           <p className="text-[13px] text-muted">전달할 이메일</p>
-          <p className="mt-1 text-base font-extrabold wrap-anywhere">{profile?.email ?? '불러오는 중이에요.'}</p>
+          <p className="mt-1 text-base font-extrabold wrap-anywhere">
+            {profile?.email ?? (isProfileFailed ? '이메일을 불러오지 못했어요.' : '불러오는 중이에요.')}
+          </p>
+          {isProfileFailed && (
+            <Button variant="outline" size="sm" onClick={() => refetch()} className="mt-2">
+              다시 불러오기
+            </Button>
+          )}
         </div>
       )}
 
