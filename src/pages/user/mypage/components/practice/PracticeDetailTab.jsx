@@ -2,6 +2,7 @@ import { ArrowLeft, ChevronDown, RotateCcw, Sparkles } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import Button from '../../../../../components/ui/Button.jsx'
 import FieldChip from '../../../../../components/ui/FieldChip.jsx'
+import Markdown from '../../../../../components/ui/Markdown.jsx'
 import Message from '../../../../../components/ui/Message.jsx'
 import { PATH, practiceProblemPath } from '../../../../../constants/paths.js'
 import { usePracticeEvaluation, usePracticeSubmission } from '../../../../../hooks/usePractice.js'
@@ -122,7 +123,9 @@ function DetailBody({ practiceSubmissionId, submission, evaluation }) {
           제출한 답안 보기
           <ChevronDown aria-hidden="true" size={18} className="text-muted transition group-open:rotate-180" />
         </summary>
-        <p className="border-t border-line px-5.5 py-4 text-[14px] leading-7 whitespace-pre-wrap">{content}</p>
+        <div className="border-t border-line px-5.5 py-4">
+          <Markdown className="text-[15px] leading-[1.78] wrap-anywhere text-label">{content}</Markdown>
+        </div>
       </details>
 
       {/* 문제 다시 보기 */}

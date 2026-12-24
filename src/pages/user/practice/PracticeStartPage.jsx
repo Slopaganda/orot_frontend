@@ -1,23 +1,27 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Sparkles } from 'lucide-react'
+import { ChartNoAxesColumn, Check, ChevronRight, CircleAlert, LayoutGrid, Sparkles } from 'lucide-react'
+import Button from '../../../components/ui/Button.jsx'
+import NoticeBox from '../../../components/ui/NoticeBox.jsx'
+import PageHeading from '../../../components/ui/PageHeading.jsx'
+import { FIELDS } from '../../../constants/fields.js'
 import { practiceProblemPath } from '../../../constants/paths.js'
 import { DIFFICULTIES, PRACTICE_FIELDS } from '../../../constants/practice.js'
 import { useDrawPracticeProblem } from '../../../hooks/usePractice.js'
 import PracticeLayout from './components/PracticeLayout.jsx'
+import RecentPracticeCard from './components/RecentPracticeCard.jsx'
 import { getErrorMessage } from './utils/practiceFormat.js'
 
 // 문제를 받지 못했을 때 이 화면에서만 쓰는 문구
 const DRAW_ERROR_MESSAGES = {
-  PRACTICE_PROBLEM_EXHAUSTED: '이 분야와 난이도의 문제를 모두 풀었어요. 다른 난이도를 고르거나, 푼 문제도 받기로 바꿔 보세요.',
+  PRACTICE_PROBLEM_EXHAUSTED:
+    '이 분야와 난이도의 문제를 모두 풀었어요. 다른 난이도를 고르거나, 푼 문제도 받기로 바꿔 보세요.',
   PRACTICE_PROBLEM_NOT_FOUND: '아직 이 분야와 난이도의 문제가 없어요. 다른 조합을 골라 주세요.',
   FIELD_NOT_FOUND: '고른 분야를 찾을 수 없어요. 다른 분야를 골라 주세요.',
 }
 
-// 시작 화면의 버튼 모양. 다른 연습 문제 화면은 practiceStyle.js의 둥근 버튼을 쓴다
-const BUTTON =
-  'inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-[18px] text-[14.5px] font-bold disabled:cursor-default disabled:opacity-40'
-const PRIMARY_BUTTON = `${BUTTON} bg-ink text-surface hover:bg-ink/90`
+// 화면 제목 아래 설명. PC 제목 줄과 좁은 화면 제목이 같이 쓴다
+const DESCRIPTION = '분야와 난이도를 고르면 연습 문제를 하나 드려요. 풀이를 내면 AI가 평가 기준에 맞춰 채점해요.'
 
 // AI 연습 문제 시작 화면 (/practice)
 // 분야와 난이도를 고르고 [문제 받기]를 누르면 문제 하나를 무작위로 받아 풀이 화면으로 간다
@@ -47,37 +51,66 @@ export default function PracticeStartPage() {
   }
 
   return (
-    <PracticeLayout>
-      <div className="mx-auto max-w-[720px]">
-        <h1 className="text-[26px] font-extrabold tracking-tight">AI 연습 문제</h1>
-        <p className="mt-1.5 text-[14px] text-muted">
-          분야와 난이도를 고르면 실무 상황 문제를 하나 드려요. 풀이를 내면 AI가 평가 기준에 맞춰 채점해요.
-        </p>
+    <PracticeLayout wide>
+      {/* PC는 공통 제목 줄, 좁은 화면은 이 제목 */}
+      <PageHeading title="AI 연습 문제" description={DESCRIPTION} />
+      <div className="lg:hidden">
+        <h1 className="text-[28px] font-extrabold tracking-[-0.03em] sm:text-[32px]">AI 연습 문제</h1>
+        <p className="mt-1.5 text-sm break-keep text-muted">{DESCRIPTION}</p>
+      </div>
 
-        <form onSubmit={handleSubmit} className="mt-6 rounded-2xl border border-line bg-surface p-6">
+      <div className="mt-5 grid items-start gap-5 lg:mt-0 lg:gap-6 xl:grid-cols-2">
+        {/* 왼쪽: 분야와 난이도를 고르는 카드 */}
+        <form onSubmit={handleSubmit} className="rounded-[22px] bg-surface p-5 shadow-md ring-1 ring-ink/5 md:p-6">
           <fieldset>
-            <legend className="mb-2.5 text-base font-bold">분야</legend>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-              {PRACTICE_FIELDS.map(({ id, name }) => (
-                <ChoiceButton key={id} selected={fieldId === id} onClick={() => choose(setFieldId)(id)}>
-                  {name}
-                </ChoiceButton>
-              ))}
+            <legend className="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-[-0.02em]">
+              <LayoutGrid aria-hidden="true" size={20} />
+              분야 선택
+            </legend>
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6 xl:grid-cols-3">
+              {PRACTICE_FIELDS.map(({ id, name }) => {
+                const Icon = FIELDS.find((field) => field.name === name)?.icon
+                return (
+                  <ChoiceButton
+                    key={id}
+                    selected={fieldId === id}
+                    onClick={() => choose(setFieldId)(id)}
+                    className="min-h-24 flex-col gap-2"
+                  >
+                    {Icon && <Icon aria-hidden="true" size={24} />}
+                    {name}
+                  </ChoiceButton>
+                )
+              })}
             </div>
           </fieldset>
 
-          <fieldset className="mt-6">
-            <legend className="mb-2.5 text-base font-bold">난이도</legend>
-            <div className="grid grid-cols-3 gap-2.5">
+          <fieldset className="mt-7">
+            <legend className="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-[-0.02em]">
+              <ChartNoAxesColumn aria-hidden="true" size={20} />
+              난이도 선택
+            </legend>
+            {/* 세 칸이 한 덩어리로 묶인 분할 버튼. 고른 칸이 흰 판으로 올라온다 */}
+            <div className="grid grid-cols-3 gap-1 rounded-[14px] bg-canvas p-1 ring-1 ring-line">
               {DIFFICULTIES.map(({ value, label }) => (
-                <ChoiceButton key={value} selected={difficulty === value} onClick={() => choose(setDifficulty)(value)}>
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={difficulty === value}
+                  onClick={() => choose(setDifficulty)(value)}
+                  className={`min-h-11 cursor-pointer rounded-[10px] text-[14.5px] font-extrabold ${
+                    difficulty === value
+                      ? 'bg-surface text-ink shadow-sm ring-1 ring-ink/5'
+                      : 'text-muted hover:text-ink'
+                  }`}
+                >
                   {label}
-                </ChoiceButton>
+                </button>
               ))}
             </div>
           </fieldset>
 
-          <label className="mt-6 flex cursor-pointer items-center gap-2.5 text-[14px] font-semibold text-label">
+          <label className="mt-5 flex cursor-pointer items-center gap-2.5 text-[14px] font-semibold text-label">
             <input
               type="checkbox"
               checked={excludeSolved}
@@ -88,35 +121,49 @@ export default function PracticeStartPage() {
           </label>
 
           {draw.isError && (
-            <div role="alert" className="mt-5 rounded-xl border border-notice-line bg-notice-bg px-4 py-3 text-[13.5px] leading-6 text-notice-ink">
+            <NoticeBox tone="error" icon={CircleAlert} role="alert" className="mt-4">
               {getErrorMessage(draw.error, DRAW_ERROR_MESSAGES)}
-            </div>
+            </NoticeBox>
           )}
 
-          <button type="submit" disabled={!canDraw} className={`${PRIMARY_BUTTON} mt-6 w-full min-h-[50px]`}>
+          <Button
+            type="submit"
+            size="lg"
+            disabled={!canDraw}
+            className="mt-5 flex w-full items-center justify-center gap-1.5"
+          >
             <Sparkles aria-hidden="true" size={16} />
             {draw.isPending ? '문제를 고르는 중...' : '문제 받기'}
-          </button>
+            <ChevronRight aria-hidden="true" size={16} />
+          </Button>
           {(fieldId === null || difficulty === null) && (
             <p className="mt-2 text-center text-[12.5px] text-muted">분야와 난이도를 하나씩 골라 주세요.</p>
           )}
         </form>
+
+        {/* 오른쪽: 최근 연습 기록 */}
+        <RecentPracticeCard />
       </div>
     </PracticeLayout>
   )
 }
 
-// 하나만 고르는 버튼. selected면 진하게 칠한다
-function ChoiceButton({ selected, onClick, children }) {
+// 하나만 고르는 버튼. selected면 진하게 칠하고 오른쪽 위에 체크를 단다. className으로 모양(글자 위 아이콘 등)을 더한다
+function ChoiceButton({ selected, onClick, className = '', children }) {
   return (
     <button
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`min-h-[50px] cursor-pointer rounded-[14px] border px-3 text-[14.5px] font-extrabold ${
+      className={`relative flex min-h-12.5 cursor-pointer items-center justify-center rounded-[14px] border px-3 text-[14.5px] font-extrabold ${
         selected ? 'border-ink bg-ink text-surface' : 'border-line bg-surface text-ink hover:border-ink/40'
-      }`}
+      } ${className}`}
     >
+      {selected && (
+        <span className="absolute top-2 right-2 flex size-5 items-center justify-center rounded-full bg-surface text-ink">
+          <Check aria-hidden="true" size={13} strokeWidth={3} />
+        </span>
+      )}
       {children}
     </button>
   )
