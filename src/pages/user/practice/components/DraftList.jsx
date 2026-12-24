@@ -1,0 +1,84 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Trash2 } from 'lucide-react'
+import Button from '../../../../components/ui/Button.jsx'
+import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
+import FieldChip from '../../../../components/ui/FieldChip.jsx'
+import { practiceProblemPath } from '../../../../constants/paths.js'
+import { DIFFICULTY_LABEL } from '../../../../constants/practice.js'
+import { currentMemberId, listDrafts, removeDraft } from '../../../../utils/practiceDraft.js'
+import { formatDateTime, formatNumber } from '../utils/practiceFormat.js'
+import { SECONDARY_BUTTON } from '../utils/practiceStyle.js'
+
+// 풀던 문제 목록. 이 브라우저에 보관한 답안을 이어서 풀거나 지운다. 없으면 아무것도 그리지 않는다
+export default function DraftList() {
+  const [ownerId] = useState(currentMemberId)
+  const [drafts, setDrafts] = useState(() => listDrafts(ownerId))
+  // 지울지 묻고 있는 초안. 없으면 null
+  const [removing, setRemoving] = useState(null)
+
+  if (drafts.length === 0) return null
+
+  const handleRemove = () => {
+    removeDraft(ownerId, removing.practiceProblemId)
+    setDrafts(listDrafts(ownerId))
+    setRemoving(null)
+  }
+
+  return (
+    <section aria-labelledby="draft-list-title" className="mt-6 rounded-2xl border border-line bg-surface p-6">
+      <h2 id="draft-list-title" className="text-base font-bold">
+        풀던 문제
+      </h2>
+      <p className="mt-1 text-[12.5px] break-keep text-muted">
+        이 브라우저에 저장된 답안이에요. 로그아웃하거나 14일 동안 쓰지 않으면 지워져요.
+      </p>
+
+      <ul className="mt-3 flex flex-col divide-y divide-line">
+        {drafts.map((draft) => (
+          <li key={draft.practiceProblemId} className="flex flex-col gap-3 py-4 last:pb-0 sm:flex-row sm:items-center">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <FieldChip name={draft.fieldName} />
+                <span className="text-[12.5px] font-semibold text-muted">{DIFFICULTY_LABEL[draft.difficulty]}</span>
+              </div>
+              <p className="mt-2 text-[14.5px] leading-6 font-bold break-keep">{draft.title}</p>
+              <p className="mt-0.5 text-[12.5px] text-muted">
+                {draft.content ? `${formatNumber(draft.content.length)}자 씀` : '아직 쓰지 않음'} · {formatDateTime(draft.savedAt)}
+              </p>
+            </div>
+            <div className="flex flex-none items-center gap-1">
+              <Link to={practiceProblemPath(draft.practiceProblemId)} className={`${SECONDARY_BUTTON} max-sm:flex-1`}>
+                이어서 풀기
+              </Link>
+              <button
+                type="button"
+                aria-label={`${draft.title} 답안 지우기`}
+                onClick={() => setRemoving(draft)}
+                className="grid size-11 cursor-pointer place-items-center rounded-full text-muted hover:text-ink"
+              >
+                <Trash2 aria-hidden="true" size={18} />
+              </button>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {removing && (
+        <ConfirmDialog
+          id="draft-remove-dialog"
+          title="쓰던 답안을 지울까요?"
+          description={`'${removing.title}'\n지운 답안은 되돌릴 수 없어요.`}
+          onCancel={() => setRemoving(null)}
+        >
+          <Button variant="danger" onClick={handleRemove}>
+            지우기
+          </Button>
+          <Button variant="outline" onClick={() => setRemoving(null)}>
+            그대로 두기
+          </Button>
+        </ConfirmDialog>
+      )}
+    </section>
+  )
+}

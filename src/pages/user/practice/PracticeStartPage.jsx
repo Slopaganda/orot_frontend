@@ -4,6 +4,7 @@ import { Sparkles } from 'lucide-react'
 import { practiceProblemPath } from '../../../constants/paths.js'
 import { DIFFICULTIES, PRACTICE_FIELDS } from '../../../constants/practice.js'
 import { useDrawPracticeProblem } from '../../../hooks/usePractice.js'
+import DraftList from './components/DraftList.jsx'
 import PracticeLayout from './components/PracticeLayout.jsx'
 import { getErrorMessage } from './utils/practiceFormat.js'
 
@@ -53,6 +54,8 @@ export default function PracticeStartPage() {
         <p className="mt-1.5 text-[14px] text-muted">
           분야와 난이도를 고르면 실무 상황 문제를 하나 드려요. 풀이를 내면 AI가 평가 기준에 맞춰 채점해요.
         </p>
+
+        <DraftList />
 
         <form onSubmit={handleSubmit} className="mt-6 rounded-2xl border border-line bg-surface p-6">
           <fieldset>
