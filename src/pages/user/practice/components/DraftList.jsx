@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Trash2 } from 'lucide-react'
 import Button from '../../../../components/ui/Button.jsx'
@@ -16,6 +16,13 @@ export default function DraftList() {
   const [drafts, setDrafts] = useState(() => listDrafts(ownerId))
   // 지울지 묻고 있는 초안. 없으면 null
   const [removing, setRemoving] = useState(null)
+
+  // 다른 탭에서 답안을 쓰거나 지우거나 로그아웃하면 목록을 다시 읽는다
+  useEffect(() => {
+    const refresh = () => setDrafts(listDrafts(ownerId))
+    window.addEventListener('storage', refresh)
+    return () => window.removeEventListener('storage', refresh)
+  }, [ownerId])
 
   if (drafts.length === 0) return null
 

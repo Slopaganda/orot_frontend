@@ -6,8 +6,8 @@ export default function ModelAnswer({ modelAnswer }) {
   // 해설은 한 줄에 하나씩 '- '로 시작한다. 코드가 섞여 있어 마크다운으로 바꾸지 않고 글자 그대로 보여 준다
   const explanations = (modelAnswer?.explanation ?? '')
     .split('\n')
-    .map((line) => line.replace(/^- /, '').trim())
-    .filter(Boolean)
+    .map((line) => line.replace(/^- /, ''))
+    .filter((line) => line.trim() !== '')
 
   if (!modelAnswer) {
     return (
@@ -53,7 +53,7 @@ export default function ModelAnswer({ modelAnswer }) {
         {explanations.length > 0 && (
           <div className="rounded-xl bg-canvas px-4 py-3">
             <h3 className="text-[13.5px] font-extrabold">해설</h3>
-            <ul className="mt-1.5 flex list-disc flex-col gap-1.5 pl-4.5 text-[13.5px] leading-6 break-words text-label">
+            <ul className="mt-1.5 flex list-disc flex-col gap-1.5 pl-4.5 text-[13.5px] leading-6 break-words whitespace-pre-wrap text-label">
               {explanations.map((line) => (
                 <li key={line}>{line}</li>
               ))}
