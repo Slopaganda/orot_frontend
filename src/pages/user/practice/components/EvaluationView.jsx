@@ -99,7 +99,7 @@ function ScoreItem({ item, index }) {
   )
 }
 
-// 조건 하나의 충족 여부와, 답안에서 근거로 옮긴 문장
+// 조건 하나의 충족 여부와 확인하는 이유, 답안에서 근거로 옮긴 문장
 function ConditionCheck({ check }) {
   const Icon = check.met ? Check : X
 
@@ -114,6 +114,13 @@ function ConditionCheck({ check }) {
         />
         <span>{check.condition}</span>
       </p>
+      {/* 채우지 못한 조건에는 이 조건을 왜 확인하는지 알려 준다 */}
+      {!check.met && check.conditionReason && (
+        <p className="mt-1 pl-6 text-[12.5px] leading-5 break-keep text-label">
+          <span className="mr-1.5 font-bold">왜 필요한가요?</span>
+          {check.conditionReason}
+        </p>
+      )}
       {check.evidence?.length > 0 && (
         <div className="mt-1.5 flex flex-col gap-1 pl-6">
           {check.evidence.map((quote, i) => (
