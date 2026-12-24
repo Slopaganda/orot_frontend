@@ -67,8 +67,9 @@ export function useChangeVillagePrivacy() {
     mutationFn: changeVillagePrivacy,
     // 인터넷이 끊기면 기다리지 않고 바로 실패를 알린다
     networkMode: 'always',
-    // 서버가 바뀐 마을을 돌려줘서 다시 조회하지 않고 바로 넣는다
-    onSuccess: (village) => queryClient.setQueryData(['my-village'], village),
+    // 비공개 값만 바꾼다. 그사이 산 아이템이 늦게 온 응답으로 사라지지 않게 한다
+    onSuccess: ({ isPrivate }) =>
+      queryClient.setQueryData(['my-village'], (village) => village && { ...village, isPrivate }),
   })
 }
 

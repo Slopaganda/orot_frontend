@@ -161,6 +161,7 @@ export default function VillagePage() {
               : () => {
                   setIsShopOpen(false)
                   setIsVisitOpen(false)
+                  visiting.leave()
                   setIsHistoryOpen(true)
                 }
           }
