@@ -69,7 +69,7 @@ export const STEM_COLOR = '#7FA650'
 // 아이템을 놓을 수 있는 칸에 까는 노란 판
 export const MARK_COLOR = '#FFD84D'
 
-// 꾸미기에서 칸을 나누는 선과 고른 칸 테두리
+// 꾸미기에서 칸마다 까는 판과 고른 칸 테두리
 export const GRID_COLOR = '#FFFFFF'
 export const SELECT_COLOR = '#FFC928'
 

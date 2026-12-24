@@ -6,7 +6,8 @@ import { FOCUS, LIGHT_BUTTON, PANEL } from '../utils/villageStyle.js'
 // 내 상태 카드. 평소에는 칭호와 레벨만 보이고, 누르면 포인트가 펼쳐진다
 // - village: 서버에서 받은 내 마을, onHistoryOpen: 포인트 내역 버튼을 누르면 부른다. 없으면 버튼을 감춘다
 // - historyButtonRef: 포인트 내역을 닫으면 초점을 돌려줄 버튼
-export default function VillageStatusCard({ village, onHistoryOpen, historyButtonRef }) {
+// - isCovered: 좁은 화면에서 상점이나 포인트 내역이 카드를 덮고 있으면 감춘다
+export default function VillageStatusCard({ village, onHistoryOpen, historyButtonRef, isCovered }) {
   const { level, title, totalPoint, nextLevelPoint, pointToNextLevel, balance, fields } = village
 
   // 카드가 펼쳐져 있는지. 마을을 가리지 않게 접힌 채로 시작한다
@@ -22,7 +23,7 @@ export default function VillageStatusCard({ village, onHistoryOpen, historyButto
     // 휴대폰에서는 오른쪽 나가기 버튼 자리를 비워 둔다. 화면이 낮으면 아래 버튼과 겹치지 않게 줄이고 카드 안에서 스크롤한다
     <section
       aria-label="내 상태"
-      className={`absolute top-5 left-4 max-h-[calc(100svh-40px)] max-w-[calc(100vw-108px)] overflow-y-auto rounded-[27px] p-1.25 tabular-nums md:top-[clamp(20px,4vh,44px)] md:left-[4vw] [@media(max-height:500px)]:max-h-[calc(100svh-108px)] ${isOpen ? 'w-78.5' : ''} ${PANEL}`}
+      className={`absolute top-5 left-4 max-h-[calc(100svh-40px)] max-w-[calc(100vw-108px)] overflow-y-auto rounded-[27px] p-1.25 tabular-nums md:top-[clamp(20px,4vh,44px)] md:left-[4vw] [@media(max-height:500px)]:max-h-[calc(100svh-108px)] ${isOpen ? 'w-78.5' : ''} ${isCovered ? 'max-md:hidden' : ''} ${PANEL}`}
     >
       {/* 칭호와 레벨. 누르면 펼치고 접는다. 레벨 0은 아직 칭호가 없다 */}
       <button
