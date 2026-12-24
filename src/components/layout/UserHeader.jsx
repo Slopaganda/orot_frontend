@@ -19,15 +19,15 @@ const MENU_BASE = 'border-b-2 py-1.5 text-base font-bold'
 // relative z-30: 구직자 메인의 배경(absolute)이 헤더를 덮지 않게 한다
 export default function UserHeader() {
   return (
-    <header className="relative z-30 h-18">
-      <div className="mx-auto grid h-full max-w-340 grid-cols-[1fr_auto] items-center gap-6 px-4 md:grid-cols-[1fr_auto_1fr] md:px-6 lg:px-8">
+    <header className="relative z-30 md:h-18">
+      <div className="mx-auto grid max-w-340 grid-cols-[1fr_auto] grid-rows-[4.5rem_auto] items-center gap-x-6 px-4 md:h-full md:grid-cols-[1fr_auto_1fr] md:grid-rows-1 md:px-6 lg:px-8">
         {/* 왼쪽: 로고. 누르면 메인으로 간다 */}
         <Link to={PATH.HOME} aria-label="Orot 메인" className="justify-self-start">
           <img src={logo} alt="" className="h-7.5 w-auto max-w-none" />
         </Link>
 
-        {/* 가운데: 메뉴. 모바일에서는 숨기고 로고와 로그인·로그아웃만 보인다 */}
-        <nav aria-label="주 메뉴" className="hidden gap-10 md:flex">
+        {/* 가운데: 메뉴. 모바일에서는 로고 아랫줄에 한 줄로 편다 */}
+        <nav aria-label="주 메뉴" className="col-span-2 row-start-2 flex justify-between pb-2 whitespace-nowrap md:col-span-1 md:col-start-2 md:row-start-1 md:gap-10 md:pb-0">
           {MENUS.map(({ label, to }) => (
             <NavLink
               key={label}
@@ -42,11 +42,7 @@ export default function UserHeader() {
         </nav>
 
         {/* 오른쪽 끝: 임시 로그인·로그아웃. 알림·마이페이지 자리가 정해지면 함께 옮긴다 */}
-        <div className="col-start-2 flex items-center gap-2 justify-self-end md:col-start-3">
-          {/* 메뉴가 숨는 모바일에서도 마을에는 갈 수 있게 한다 */}
-          <Link to={PATH.VILLAGE} className="px-2 py-2.5 text-[13.5px] font-semibold whitespace-nowrap text-muted hover:text-ink md:hidden">
-            내 마을
-          </Link>
+        <div className="col-start-2 row-start-1 flex items-center gap-2 justify-self-end md:col-start-3">
           <LoginButton loginPath={PATH.LOGIN} />
           <LogoutButton />
         </div>

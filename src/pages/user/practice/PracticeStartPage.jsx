@@ -4,6 +4,7 @@ import { Sparkles } from 'lucide-react'
 import { practiceProblemPath } from '../../../constants/paths.js'
 import { DIFFICULTIES, PRACTICE_FIELDS } from '../../../constants/practice.js'
 import { useDrawPracticeProblem } from '../../../hooks/usePractice.js'
+import DraftList from './components/DraftList.jsx'
 import PracticeLayout from './components/PracticeLayout.jsx'
 import { getErrorMessage } from './utils/practiceFormat.js'
 
@@ -54,6 +55,8 @@ export default function PracticeStartPage() {
           분야와 난이도를 고르면 실무 상황 문제를 하나 드려요. 풀이를 내면 AI가 평가 기준에 맞춰 채점해요.
         </p>
 
+        <DraftList />
+
         <form onSubmit={handleSubmit} className="mt-6 rounded-2xl border border-line bg-surface p-6">
           <fieldset>
             <legend className="mb-2.5 text-base font-bold">분야</legend>
@@ -69,12 +72,14 @@ export default function PracticeStartPage() {
           <fieldset className="mt-6">
             <legend className="mb-2.5 text-base font-bold">난이도</legend>
             <div className="grid grid-cols-3 gap-2.5">
-              {DIFFICULTIES.map(({ value, label }) => (
+              {DIFFICULTIES.map(({ value, label, point }) => (
                 <ChoiceButton key={value} selected={difficulty === value} onClick={() => choose(setDifficulty)(value)}>
                   {label}
+                  <span className="block text-xs font-semibold opacity-70">{point}포인트</span>
                 </ChoiceButton>
               ))}
             </div>
+            <p className="mt-2 text-[12.5px] text-muted">문제를 처음 통과하면 마을에서 쓰는 포인트를 받아요.</p>
           </fieldset>
 
           <label className="mt-6 flex cursor-pointer items-center gap-2.5 text-[14px] font-semibold text-label">

@@ -2,6 +2,7 @@ import { Check, X } from 'lucide-react'
 import Badge from '../../../../components/ui/Badge.jsx'
 import { CRITERIA_TYPE_LABEL, VERDICT_LABEL } from '../../../../constants/practice.js'
 import { formatDateTime, sumMaxScore } from '../utils/practiceFormat.js'
+import ModelAnswer from './ModelAnswer.jsx'
 import StatusPill from './StatusPill.jsx'
 
 // 판정 알약 색
@@ -13,7 +14,8 @@ const VERDICT_TONES = {
 
 // 채점이 끝난(DONE) 평가 결과. 총점과 통과 여부, 한 줄 평, 항목별 점수와 이유를 보여 준다
 // - evaluation: 백엔드 PracticeEvaluationResponse
-export default function EvaluationView({ evaluation }) {
+// - children: 점수 카드 바로 아래, 항목별 결과 위에 둘 내용. 예) 받은 포인트 안내
+export default function EvaluationView({ evaluation, children }) {
   const items = evaluation.items ?? []
   const maxScore = sumMaxScore(items)
 
@@ -45,6 +47,8 @@ export default function EvaluationView({ evaluation }) {
         )}
       </div>
 
+      {children}
+
       {items.length > 0 && (
         <ol className="mt-4 flex flex-col gap-3">
           {items.map((item, index) => (
@@ -52,6 +56,8 @@ export default function EvaluationView({ evaluation }) {
           ))}
         </ol>
       )}
+
+      <ModelAnswer modelAnswer={evaluation.modelAnswer} />
     </section>
   )
 }

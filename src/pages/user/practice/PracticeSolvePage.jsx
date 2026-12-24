@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ChevronLeft, PenLine, Send } from 'lucide-react'
 import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx'
@@ -71,6 +71,8 @@ function SolveForm({ problem }) {
   // 초안의 번호. 보관할 때마다 같이 적어, 늦게 끝난 제출이 다른 화면에서 새로 쓴 초안을 지우지 않게 한다
   // 꺼낸 초안을 그대로 두면 그 번호를 이어 쓰고(제출이 끝나면 지워진다), 한 글자라도 고치면 새 번호로 바꾼다
   const [draftRev, setDraftRev] = useState(() => restored.rev ?? newDraftRev())
+  // 지금 답안이 이 브라우저에 보관됐는지. 못 했으면 아래에 알린다
+  const [isSaved, setIsSaved] = useState(true)
   const [confirming, setConfirming] = useState(false)
   // 좁은 화면에서 보고 있는 탭. 넓은 화면에서는 문제와 답안을 함께 보여서 쓰지 않는다
   const [tab, setTab] = useState('problem')
@@ -80,10 +82,11 @@ function SolveForm({ problem }) {
   // 화면을 열 때 회원을 몰랐다면(토큰 없음) 비교하지 않는다. 그때는 초안도 보관하지 않는다
   const isOwnerChanged = draftOwnerId !== null && memberId !== draftOwnerId
 
-  // 쓰는 대로 보관해 둔다 (새로고침해도 이 탭 안에서는 남는다)
+  // 화면을 열면 받은 문제를 보관해, 아직 쓰지 않았어도 연습 문제 화면에서 돌아올 수 있게 한다
+  const saveOnOpen = useEffectEvent(() => saveDraft(draftOwnerId, problem, content, draftRev))
   useEffect(() => {
-    saveDraft(draftOwnerId, practiceProblemId, content, draftRev)
-  }, [content, draftOwnerId, draftRev, practiceProblemId])
+    saveOnOpen()
+  }, [])
 
   const isBlank = content.trim() === ''
   const isTooLong = maxAnswerLength != null && content.length > maxAnswerLength
@@ -94,7 +97,10 @@ function SolveForm({ problem }) {
     if (submit.isPending) return
     setContent(value)
     // 꺼낸 초안을 처음 고치는 순간, 이제부터는 이 화면의 새 작업이다
-    if (draftRev === restored.rev) setDraftRev(newDraftRev())
+    const rev = draftRev === restored.rev ? newDraftRev() : draftRev
+    setDraftRev(rev)
+    // 쓰는 대로 보관해 둔다 (탭을 닫아도 남는다)
+    setIsSaved(saveDraft(draftOwnerId, problem, value, rev))
     if (submit.isError) submit.reset()
   }
 
@@ -172,16 +178,17 @@ function SolveForm({ problem }) {
           placeholder="문제 상황과 요구사항에 맞춰 풀이를 적어 주세요."
           className="h-[70vh] bg-surface lg:h-auto lg:min-h-0 lg:flex-1"
           empty={{ icon: PenLine, text: '평가 기준을 보고\n풀이를 적어 보세요.' }}
+          // 좁은 화면에서는 도구 버튼과 겹치지 않게 이름을 숨긴다. 위쪽 [답안] 탭이 이름을 대신한다
           lead={
-            <>
-              <label htmlFor="practice-answer" className="text-[13.5px] font-bold">
-                내 답안
-              </label>
-              <span aria-live="polite" className={`text-[12.5px] font-semibold ${isTooLong ? 'text-error' : 'text-muted'}`}>
-                {formatNumber(content.length)}
-                {maxAnswerLength != null && ` / ${formatNumber(maxAnswerLength)}자`}
-              </span>
-            </>
+            <label htmlFor="practice-answer" className="text-[13.5px] font-bold max-sm:sr-only">
+              내 답안
+            </label>
+          }
+          corner={
+            <span aria-live="polite" className={`text-[12.5px] font-semibold ${isTooLong ? 'text-error' : 'text-muted'}`}>
+              {formatNumber(content.length)}
+              {maxAnswerLength != null && ` / ${formatNumber(maxAnswerLength)}자`}
+            </span>
           }
         />
 
@@ -199,7 +206,13 @@ function SolveForm({ problem }) {
         )}
 
         <div className="mt-4 flex flex-none flex-wrap items-center justify-between gap-3">
-          <p className="text-[12.5px] text-muted">쓰던 답안은 이 탭을 닫기 전까지 남아 있어요.</p>
+          {isSaved ? (
+            <p className="text-[12.5px] break-keep text-muted">쓰던 답안은 이 브라우저에 저장돼요. 로그아웃하면 지워져요.</p>
+          ) : (
+            <p role="alert" className="text-[12.5px] break-keep text-error">
+              답안을 저장하지 못했어요. 창을 닫기 전에 따로 복사해 두세요.
+            </p>
+          )}
           <button type="button" disabled={!canSubmit} onClick={() => setConfirming(true)} className={PRIMARY_BUTTON}>
             <Send aria-hidden="true" size={16} />
             제출하기
