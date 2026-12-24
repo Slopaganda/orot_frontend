@@ -424,7 +424,7 @@ export function useProblems(params) {
 | `Pagination`    | 목록 아래 페이지 번호 (3개씩 묶음) |
 | `JoinStatus`    | 접수·모집 상태 알약 (진행 중 파랑·깜빡임, 마감 회색. 테두리 있음. `tone`: `blue`, `violet`로 색을 직접 고름) |
 | `Message`       | 로딩·에러·빈 목록 안내 칸         |
-| `FieldChip`     | 직무 분야 알약 (분야별 색·아이콘) |
+| `FieldChip`     | 직무 분야 알약 (분야별 색·아이콘). `as="button"`이면 선택 버튼으로 쓰며 `aria-pressed`로 선택 표시. 내 역량 변화의 분야별 추이 선택에도 재사용 |
 | `NoticeBox`     | 아이콘이 붙은 안내 상자 (`notice`, `success`, `error`) |
 | `SignupProgress`  | 회원가입 진행 표시 (막대형)       |
 | `EmailVerifyStep` | 가입의 이메일 인증 단계           |
