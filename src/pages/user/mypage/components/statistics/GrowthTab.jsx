@@ -6,6 +6,7 @@ import { useMyStatisticsHistory } from '../../../../../hooks/useStatistics.js'
 import MyPageCard from '../MyPageCard.jsx'
 import CompetencyRadar from './CompetencyRadar.jsx'
 import StatisticsControls from './StatisticsControls.jsx'
+import StatisticsPanel from './StatisticsPanel.jsx'
 
 const COLORS = [
   'var(--color-point-ink)',
@@ -30,19 +31,23 @@ export default function GrowthTab() {
   const previousLabel = period === 'WEEK' ? '일주일 전' : '한 달 전'
 
   return (
-    <div className="space-y-5 break-keep">
-      <div className="flex flex-wrap justify-between gap-3">
-        <StatisticsControls
-          label="비교 기간"
-          value={period}
-          onChange={setPeriod}
-          options={[
-            { value: 'WEEK', label: '주간' },
-            { value: 'MONTH', label: '월간' },
-          ]}
-        />
-        <StatisticsControls label="역량 변화 지표" value={metric} onChange={setMetric} options={METRICS} />
-      </div>
+    <StatisticsPanel
+      label="내 역량 변화"
+      header={
+        <div className="flex flex-wrap justify-between gap-3">
+          <StatisticsControls
+            label="비교 기간"
+            value={period}
+            onChange={setPeriod}
+            options={[
+              { value: 'WEEK', label: '주간' },
+              { value: 'MONTH', label: '월간' },
+            ]}
+          />
+          <StatisticsControls label="역량 변화 지표" value={metric} onChange={setMetric} options={METRICS} />
+        </div>
+      }
+    >
       {query.isPending && <Message>역량 변화를 불러오는 중이에요.</Message>}
       {query.isError && (
         <Message>
@@ -126,25 +131,25 @@ export default function GrowthTab() {
               {period === 'WEEK' ? '최근 7일' : '최근 6개월'} · 누적 {name} 기준
             </p>
             <div role="group" aria-label="추이를 볼 분야" className="mt-4 flex flex-wrap gap-2">
-              <button
-                type="button"
+              <Button
+                variant="selection"
+                size="sm"
                 aria-pressed={selectedField === null}
                 onClick={() => setSelectedField(null)}
-                className={`min-h-9 cursor-pointer rounded-lg border px-3 text-xs font-bold ${selectedField === null ? 'border-point-line bg-point-bg text-point-ink' : 'border-line text-muted'}`}
               >
                 전체
-              </button>
+              </Button>
               {data.comparison.map((field, index) => (
-                <button
+                <Button
                   key={field.current.fieldId}
-                  type="button"
+                  variant="selection"
+                  size="sm"
                   aria-pressed={selectedField === field.current.fieldId}
                   onClick={() => setSelectedField(field.current.fieldId)}
-                  className={`min-h-9 cursor-pointer rounded-lg border px-3 text-xs font-bold ${selectedField === field.current.fieldId ? 'border-point-line bg-point-bg' : 'border-line'}`}
                   style={{ color: COLORS[index % COLORS.length] }}
                 >
                   {field.current.fieldName}
-                </button>
+                </Button>
               ))}
             </div>
             <div
@@ -233,6 +238,6 @@ export default function GrowthTab() {
           </MyPageCard>
         </>
       )}
-    </div>
+    </StatisticsPanel>
   )
 }

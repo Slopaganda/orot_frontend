@@ -5,6 +5,7 @@ const VARIANTS = {
   // 배경이 없는 테두리 버튼. 색이 있는 바탕(메인의 크림색) 위에서 쓴다
   ghost: 'border-ink/20 text-ink',
   text: 'border-transparent text-muted',
+  selection: 'border-transparent bg-surface text-ink hover:bg-canvas aria-pressed:border-point-line aria-pressed:bg-point-bg',
   danger: 'border-error bg-error text-surface',
   dangerOutline: 'border-error/30 bg-surface text-error',
 }

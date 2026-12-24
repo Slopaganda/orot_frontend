@@ -37,6 +37,7 @@ export default function MyPage() {
 
   // 그룹은 제목에, 아아템은 왼쪽 메뉴의 선택 표시와 탭 화면에 사용한다
   const { group, item } = found
+  const statisticsTab = !submissionId && !practiceSubmissionId && ['hexagon', 'growth'].includes(item.tab)
 
   // 풀이 결과에서는 상태를 읽기 전까지 아무 메뉴도 선택하지 않는다
   const resultTab = submission && (RESULT_STATUS[submission.status]?.tab ?? 'draft')
@@ -52,11 +53,19 @@ export default function MyPage() {
 
       <div className="grid gap-6 lg:grid-cols-[2.2fr_7.8fr] lg:items-start lg:gap-8">
         {/* 풀이 결과는 좁은 화면에서 메뉴를 숨겨 바로 보이게 한다 */}
-        <div className={submissionId || practiceSubmissionId ? 'hidden lg:block' : ''}>
+        <div
+          className={
+            submissionId || practiceSubmissionId
+              ? 'hidden lg:block'
+              : statisticsTab
+                ? 'lg:[@media(min-height:30rem)]:max-h-[calc(100dvh-13.625rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-[22px]'
+                : ''
+          }
+        >
           <MyPageSidebar currentTab={practiceSubmissionId ? 'practice' : submissionId ? resultTab : item.tab} />
         </div>
 
-        <div>
+        <div className="min-w-0">
           {/* 화면 제목. PC는 맨 위 줄에 마이페이지가 있어서 좁은 화면에서만 항목 이름을 보여 준다 */}
           <h1 className="text-[28px] font-extrabold tracking-[-0.03em] sm:text-[32px] lg:hidden">
             {practiceSubmissionId ? '연습 기록' : submissionId ? '실무 풀이 내역' : (group.title ?? item.label)}
