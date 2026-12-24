@@ -145,7 +145,7 @@ src/
 │   │   ├── signup/            # 1단계 이메일 인증, 2단계 정보 입력
 │   │   ├── problem/           # 문제 목록(로그인 없이 열림)·상세. 목록 카드의 태그는 한 줄에 들어가는 만큼만 보이고 나머지는 +개수(ProblemCardTags)로 줄인다. 상세는 기업 상세와 같이 제목 카드(ProblemDetailHeader) 아래 본문 카드에 상황·요구사항 탭이 있고(비공개 문제는 잠금 안내), 출제 기업은 한 줄 카드(ProblemCompanyButton)를 누르면 기업 정보 창(ProblemCompanyDialog)이 열린다
 │   │   ├── submission/        # 실무 풀이 작성·제출
-│   │   ├── practice/          # AI 연습 문제 풀이·결과·이력
+│   │   ├── practice/          # AI 연습 문제 시작(고르기 + 최근 기록)·풀이·결과
 │   │   ├── mypage/            # 마이페이지. 왼쪽 메뉴 + 오른쪽 탭 (아래 '마이페이지 구조')
 │   │   ├── bookmark/          # 북마크한 문제 (예정)
 │   │   ├── contact/           # 받은 연락 요청 수락·보류 (예정)
@@ -193,8 +193,8 @@ pages/user/mypage/
 ├── utils/menus.js             # 왼쪽 메뉴 묶음·항목, 기본 탭
 └── components/
     ├── MyPageSidebar.jsx      # 왼쪽 메뉴
-    ├── MyPageCard.jsx         # 탭 안의 흰 칸 (제목 + 내용)
-    ├── account/               # 계정 관리: AccountTab + NicknameCard 등
+    ├── MyPageCard.jsx         # 탭 안의 흰 칸 (제목 + 내용). compact면 위아래 여백을 20px에서 16px로 줄인다
+    ├── account/               # 계정 관리: AccountTab + AccountInfoCard·NicknameCard·EmailConsentCard (비밀번호 변경은 공용 ChangePasswordSection)
     ├── solutions/             # 풀이 내역 목록: DraftTab, SubmittedTab, WaitingTab, EvaluatedTab + SolutionList·SolutionRow·SolutionToolbar
     ├── practice/              # 연습 기록: PracticeTab(목록·페이지) + PracticePassedTabs(통과 여부 탭) + PracticeToolbar(분야 칩) + PracticeDetailTab(연습 풀이 결과)
     ├── withdraw/              # 회원 탈퇴 창: WithdrawDialog (왼쪽 메뉴의 '회원 탈퇴' 버튼이 연다)
@@ -204,9 +204,15 @@ pages/user/mypage/
 - 오른쪽에 들어가는 한 화면은 `○○Tab`, 그 안의 칸은 `○○Card`, 창은 `○○Dialog`로 쓴다. 메뉴나 틀은 `MyPage○○`로 쓴다.
 - 풀이 상세(`/submissions/:submissionId`)도 `MyPage`가 보여 주는 탭이다. 풀이 상태(`detailStatus.js`의 `tab`)에 맞는 왼쪽 메뉴가 선택된다.
 - 목록 탭 네 개는 `SolutionList`가 검색·분야·페이지를 맡고, 탭은 불러올 상태와 한 줄의 모양만 정한다.
-- 연습 기록(`PracticeTab`)은 `SolutionRow`를 같이 쓰고, 난이도는 `extra` 칸으로 넘겨 제목·분야·난이도·결과·버튼 5칸(40 : 20 : 10 : 15 : 15)으로 그린다. `extra`가 없으면 4칸(37 : 22 : 28 : 15)이다.
+- 연습 기록(`PracticeTab`)은 `SolutionRow`를 같이 쓰고, 난이도는 `extra` 칸으로 넘겨 제목·분야·난이도·결과·버튼 5칸(40 : 20 : 10 : 15 : 15)으로 그린다. `extra`가 없으면 4칸(37 : 22 : 28 : 15)이다. `extra`는 있고 `actionText`가 없으면 버튼 없이 4칸(55 : 20 : 10 : 15, 칸 사이 12px)이고 결과는 오른쪽 끝에 붙는다. 시작 화면의 최근 기록이 이 모양이다.
+- 계정 관리 탭(`AccountTab`)은 가입 정보(이메일·가입 일시를 넓은 화면에서 한 줄에 나란히) → 닉네임 → 비밀번호 변경(공용 `ChangePasswordSection`에 `compact`) → 이메일 제공 동의 순서다. 넓은 화면에서는 남은 화면 높이를 넘으면 제목 줄을 두고 칸들만 카드 안에서 스크롤한다. 칸의 위아래 여백은 `compact`로 줄인다.
 - 연습 기록 위 한 줄은 왼쪽에 통과 여부 밑줄 탭(`PASSED_TABS`: 전체·통과·미달·오류), 오른쪽에 분야 칩이다. 칩 크기와 줄 높이(46px)는 실무 풀이 목록과 같다. 서버가 `평가 오류`를 거르지 못해 오류 탭은 받은 한 쪽 안에서만 거른다.
 - 연습 풀이 결과(`/practice/submissions/:id`)도 `MyPage`가 보여 주는 탭(`PracticeDetailTab`)이고 왼쪽 메뉴는 `연습 기록`이 선택된다. 문제 카드 → 채점 결과(채점 중·평가 오류·결과) → 제출한 답안 → 문제 다시 보기 순서이고, 카드 모양은 실무 풀이 상세와 같게 `rounded-[18px] border border-line`이다. 채점 로직은 `practice/PracticeResultPage.jsx`의 `EvaluationSection`을 쓴다.
+- AI 연습 문제 풀이 화면(`/practice/problems/:id`, `PracticeSolvePage`)은 실무 풀이처럼 `UserLayout` 밖의 헤더 없는 전체 화면이다(`ForbiddenBoundary fullScreen`). 위에 `WorkHeader`(제목 `AI 연습 문제 풀이`, 오른쪽 `ExitButton`)를 두고, 넓은 화면에서는 화면 높이를 꽉 채워 왼쪽 문제 카드와 오른쪽 답안 카드를 1 : 1로 놓는다. 두 카드는 실무 풀이와 같은 이중 테두리이고 길면 카드 안에서만 스크롤한다. 좁은 화면은 `문제`·`답안` 탭이다. 답안 입력칸 위에는 공통 `FieldLabel`로 `내 답안`을 두고 글자 수는 입력칸 오른쪽 아래(`corner`)에 둔다.
+- 풀이 화면은 쓰는 대로 답안을 이 탭의 `sessionStorage`에 자동으로 보관한다(`utils/practiceDraft.js`). 답안이 있는 채로 `나가기`를 누르면 확인 창(`나가기` / `계속 작성하기`)을 띄우고, 나가도 보관한 답안은 남아 같은 문제를 다시 열면 이어서 쓴다. 답안이 비었으면 묻지 않는다. 제출하면 보관한 답안을 지운다.
+- 연습 문제 본문(`ProblemView`)의 `문제 상황`·`요구사항`은 마크다운이 아니라 서버가 조립한 일반 글이라 줄바꿈만 살려 그리고, 서버가 붙인 `■` 머리글 줄만 굵게 한다. 두 구역과 `평가 기준`은 흰 카드이고, 평가 기준은 번호·문장·점수, 종류 알약(`정답 찾기` 파랑, `조건 판단` 보라), 그 항목까지 쌓인 점수 비율 막대로 보여 준다. 난이도 알약은 초급 초록·중급 노랑·고급 빨강, 통과 점수는 `point` 색이다. 이 본문은 마이페이지 연습 풀이 결과에서도 같이 쓴다.
+- 제출한 연습 답안은 마크다운 입력칸으로 쓴 글이라 결과 화면에서 공통 `Markdown`으로 그린다.
+- AI 연습 문제 시작 화면(`/practice`, `PracticeStartPage`)은 `PracticeLayout wide`로 `UserLayout`의 최대 너비(`max-w-340`)를 그대로 쓰고, 맨 위에 공통 `PageHeading`을 둔다. 1280px 이상에서는 왼쪽에 분야·난이도를 고르는 카드, 오른쪽에 `RecentPracticeCard`(최근 연습 기록 10개)를 1 : 1로 놓고, 그보다 좁으면 위아래로 쌓는다. 분야 타일 아이콘은 실무 문제와 같은 `constants/fields.js`를 쓴다.
 - 분야 칩 순서는 실무 문제와 같게 `백엔드·프론트엔드·데이터·DevOps·AI·보안`이다(`PRACTICE_FIELDS`).
 - 마이페이지 맨 위 제목 줄은 공통 `PageHeading`(실무 문제 목록과 같은 모양)이다. 제목은 `{닉네임}님의 마이페이지`, 오른쪽 두 칸은 같은 비율(2.2 : 7.8)이라 목록과 높이가 맞는다.
 - 풀이 상세는 위에서부터 문제 카드(`ProblemCard`) → AI 피드백(평가 완료만) → 내 답안(`AnswerCard`)이다. 문제 내용(상황·요구사항)은 `문제 보기` 창(공통 `ProblemDialog`)에서 보고, 태그는 풀이 상세 응답의 `tags`를 쓴다. 긴 글은 바깥 큰 카드 하나만 스크롤한다.
@@ -380,6 +386,7 @@ export function useProblems(params) {
 
 - 로그인·회원가입·비밀번호 재설정은 공통 `AuthSplitLayout`을 쓴다. 왼쪽은 그림과 문구, 오른쪽은 폼이다.
 - `variant`로 왼쪽 모양이 갈린다. 구직자(`user`, 기본)는 메인과 같은 밝은 배경에 오리(`assets/duck/duck-poster.webp`), 기업(`corp`)은 메인과 같은 우주 배경(`assets/corp-home/nebula.webp`와 `SPACE_SHADE`)에 흰 글씨다. 기업 로그인·회원가입은 `variant="corp"`와 `homePath`를 넘긴다.
+- 왼쪽 제목(`풀이로`·`오롯이`)과 오른쪽 폼은 두 칸이 나란할 때(1040px 이상) 모두 위에서 260px에서 시작해 높이가 같다. 구직자의 오리는 제목 아래 남는 높이 안에서만 커지고 화면을 늘리지 않는다.
 - 왼쪽 위 로고는 헤더와 같은 `assets/orot-logo.svg`다. 기업의 어두운 배경에서는 흰색으로 뒤집는다.
 
 ### 화면 크기 (제안)
@@ -413,7 +420,7 @@ export function useProblems(params) {
 | `SignupProgress`  | 회원가입 진행 표시 (막대형)       |
 | `EmailVerifyStep` | 가입의 이메일 인증 단계           |
 | `PasswordFields`  | 새 비밀번호와 확인 입력칸         |
-| `ChangePasswordSection` | 로그인한 상태의 비밀번호 변경 칸 (`ui/account/`, 마이페이지·기업 정보의 '계정 설정') |
+| `ChangePasswordSection` | 로그인한 상태의 비밀번호 변경 칸 (`ui/account/`, 마이페이지 '계정 관리'·기업 정보의 '계정 설정'). `compact`면 위아래 여백을 줄인다 |
 | `WithdrawSection` | 회원 탈퇴 칸. 확인 창에서 비밀번호·사유 입력 (`ui/account/`) |
 | `WithdrawDoneDialog` | 탈퇴 완료 창. 화면이 아니라 `App.jsx`에 하나 둔다. 탈퇴한 계정의 로그인만 정리한다 (`ui/account/`) |
 

@@ -1,4 +1,5 @@
 import { Clock } from 'lucide-react'
+import ChangePasswordSection from '../../../../../components/ui/account/ChangePasswordSection.jsx'
 import Button from '../../../../../components/ui/Button.jsx'
 import Message from '../../../../../components/ui/Message.jsx'
 import { useMyProfile } from '../../../../../hooks/useUser.js'
@@ -13,7 +14,7 @@ function formatDateTime(value, format) {
   return value && !Number.isNaN(date.getTime()) ? format(date) : ''
 }
 
-// 마이페이지 '계정 관리' 탭. 가입 정보, 닉네임, 이메일 제공 동의 세 칸을 보여 준다
+// 마이페이지 '계정 관리' 탭. 가입 정보, 닉네임, 비밀번호 변경, 이메일 제공 동의 네 칸을 보여 준다
 export default function AccountTab() {
   // 내 프로필 불러오기
   const { data, isPending, isError, error, refetch } = useMyProfile()
@@ -45,8 +46,9 @@ export default function AccountTab() {
   const updatedText = formatDateTime(data.updatedAt, toShortDateText)
 
   return (
-    <div className="rounded-[22px] bg-surface p-3 shadow-md ring-1 ring-ink/5">
-      <div className="flex flex-col gap-3.5 rounded-[20px] bg-canvas p-5.5">
+    // 넓은 화면에서는 남은 화면 높이(화면 - 헤더·제목 줄·여백 13.625rem)를 넘지 않게 하고, 넘치면 칸들만 스크롤한다
+    <div className="flex flex-col rounded-[22px] bg-surface p-3 shadow-md ring-1 ring-ink/5 lg:max-h-[max(24rem,calc(100dvh-13.625rem))]">
+      <div className="flex min-h-0 flex-col gap-3.5 rounded-[20px] bg-canvas p-5.5">
         {/* 제목 줄: 왼쪽에 제목, 오른쪽에 마지막 수정 시각(읽을 수 없으면 숨긴다) */}
         <div className="flex items-center justify-between gap-3 px-0.5">
           <h2 className="text-lg font-extrabold tracking-[-0.02em]">내 계정</h2>
@@ -57,12 +59,17 @@ export default function AccountTab() {
             </p>
           )}
         </div>
-        {/* 가입 정보: 이메일과 가입 일시를 보기만 한다 */}
-        <AccountInfoCard email={data.email} joinedText={joinedText} />
-        {/* 닉네임: 중복 확인 뒤 바꾼다 */}
-        <NicknameCard profile={data} />
-        {/* 이메일 제공 동의: 스위치로 동의·철회한다. 계정마다 상태를 따로 불러오려고 이메일을 넘긴다 */}
-        <EmailConsentCard email={data.email} />
+        {/* 칸들. 제목 줄은 고정하고 이 안만 스크롤한다 */}
+        <div className="flex min-h-0 flex-col gap-3.5 lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl">
+          {/* 가입 정보: 이메일과 가입 일시를 보기만 한다 */}
+          <AccountInfoCard email={data.email} joinedText={joinedText} />
+          {/* 닉네임: 중복 확인 뒤 바꾼다 */}
+          <NicknameCard profile={data} />
+          {/* 비밀번호 변경: 기업 계정 화면과 같은 공용 칸 */}
+          <ChangePasswordSection compact />
+          {/* 이메일 제공 동의: 스위치로 동의·철회한다. 계정마다 상태를 따로 불러오려고 이메일을 넘긴다 */}
+          <EmailConsentCard email={data.email} />
+        </div>
       </div>
     </div>
   )

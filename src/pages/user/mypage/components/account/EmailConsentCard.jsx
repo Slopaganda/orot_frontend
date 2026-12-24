@@ -51,7 +51,7 @@ export default function EmailConsentCard({ email }) {
   const agreedDate = consent?.agreed ? formatDate(consent.agreedAt) : ''
 
   return (
-    <MyPageCard>
+    <MyPageCard compact>
       <div className="flex items-center gap-5">
         <div className="min-w-0 flex-1">
           <h3 className="text-base font-extrabold">이메일 제공 동의</h3>

@@ -44,12 +44,13 @@ export default function AppRoutes() {
     <Routes>
       <Route path="/landing" element={<LandingPage />} />
 
-      {/* 구직자 화면 */}
-      <Route path="/login" element={<UserLoginPage />} />
-      <Route path="/signup" element={<UserSignupPage />} />
       {/* 개인·기업 회원이 함께 쓰는 비밀번호 재설정 */}
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
+
+      {/* 구직자 화면 */}
+      <Route path="/login" element={<UserLoginPage />} />
+      <Route path="/signup" element={<UserSignupPage />} />
 
       {/* 헤더가 있는 구직자 화면 */}
       <Route element={<UserLayout />}>
@@ -62,7 +63,6 @@ export default function AppRoutes() {
           <Route path="/submissions/:submissionId" element={<MyPage />} />
           <Route path="/mypage" element={<MyPage />} />
           <Route path="/practice" element={<PracticeStartPage />} />
-          <Route path="/practice/problems/:practiceProblemId" element={<PracticeSolvePage />} />
           <Route path="/practice/submissions/:practiceSubmissionId" element={<MyPage />} />
         </Route>
       </Route>
@@ -75,6 +75,15 @@ export default function AppRoutes() {
           element={
             <ForbiddenBoundary fullScreen>
               <SubmissionSolvePage />
+            </ForbiddenBoundary>
+          }
+        />
+        {/* 연습 문제 풀이 페이지 */}
+        <Route
+          path="/practice/problems/:practiceProblemId"
+          element={
+            <ForbiddenBoundary fullScreen>
+              <PracticeSolvePage />
             </ForbiddenBoundary>
           }
         />
