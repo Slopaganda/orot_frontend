@@ -114,7 +114,7 @@ src/
 │   └── axiosInstance.js       # 공유 axios, 토큰 붙이기, 401 재발급
 │
 ├── api/                       # 서버 호출. 백엔드 domain 이름과 맞춘다
-│   ├── adminAPI.js            # 관리자 기능 (지금은 임시 데이터)
+│   ├── adminAPI.js            # 관리자 기능 (기업 승인, 연습 문제 생성만 실제 API. 나머지는 임시 데이터)
 │   ├── authAPI.js             # 로그인, 토큰 재발급, 로그아웃, 비밀번호 재설정 메일 요청·재설정
 │   ├── accountAPI.js          # 로그인한 회원의 비밀번호 변경, 탈퇴 (/api/members/me)
 │   ├── memberAPI.js           # 회원가입, 중복 확인, 이메일·사업자 인증
