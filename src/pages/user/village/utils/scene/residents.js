@@ -80,9 +80,16 @@ export async function createResidents(items, fields, landSize, cache) {
   const companies = findPlaces(({ modelName }) => COMPANIES.includes(modelName))
   const sights = findPlaces(({ tab, modelName }) => SIGHT_TABS.includes(tab) && !NOT_SIGHTS.includes(modelName))
 
+  // 산책하러 갈 아무 칸이나 고른다. 호수에 막혀 걸어갈 수 없는 칸이면 null이다
+  const chooseWalk = (resident) => {
+    const [x, y, direction] = [landSize, landSize, 4].map((count) => Math.floor(Math.random() * count))
+    const place = createPlace({ x, y, direction })
+    return place.steps.has(resident.node.join()) ? { place, isInside: false } : null
+  }
+
   // 시각에 맞는 다음 목적지를 고른다. 걸어갈 수 있는 곳이 없으면 null이다
   // 밤에는 집에 있고, 주말에는 구경을 다닌다. 평일에는 낮에 회사, 저녁에 집을 오가며 사이사이 쉰다
-  // 집이나 회사가 아직 없으면 가게나 명소로 대신한다
+  // 집이나 회사가 아직 없으면 가게나 명소로 대신한다. 그마저 없으면 가만히 서 있지 않게 산책한다
   const choosePlace = (resident, date) => {
     const { isNight, isWork, isWeekend } = getDayPart(date)
     if (isNight && resident.isInside && (homes.includes(resident.place) || !homes.length)) return null
@@ -99,7 +106,7 @@ export async function createResidents(items, fields, landSize, cache) {
       (place) => (place !== resident.place || isNight) && canWalk(place),
     )
     if (places.length) return { place: pickRandom(places), isInside: true }
-    return null
+    return chooseWalk(resident)
   }
 
   const residents = []
