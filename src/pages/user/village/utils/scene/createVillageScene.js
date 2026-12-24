@@ -143,8 +143,14 @@ export function createVillageScene(container, landSize, { onProgress, onPlaced }
   // 꾸미기. 꾸미는 동안에는 차와 주민을 감춘다
   // 아이템을 새로 놓는 동안에는 전에 놓은 것을 만지지 못하게 한다
   let isPlacing = false
-  const editor = createEditor(scene, camera, renderer.domElement, controls, landSize, () =>
-    isPlacing ? null : itemGroup.children,
+  const editor = createEditor(
+    scene,
+    camera,
+    renderer.domElement,
+    controls,
+    landSize,
+    () => (isPlacing ? null : itemGroup.children),
+    () => (renderer.shadowMap.needsUpdate = true),
   )
   let isEditing = false
   const setEditing = (editing) => {
