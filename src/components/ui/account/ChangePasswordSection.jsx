@@ -19,7 +19,7 @@ function getErrorMessage(error) {
 }
 
 // 로그인한 상태에서 비밀번호를 바꾸는 칸. 바꿔도 로그인은 유지된다
-function ChangePasswordForm() {
+function ChangePasswordForm({ compact }) {
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [newPasswordConfirm, setNewPasswordConfirm] = useState('')
@@ -50,7 +50,7 @@ function ChangePasswordForm() {
   return (
     <section
       aria-labelledby="change-password-title"
-      className="rounded-[18px] border border-line bg-surface p-4 md:px-5.5 md:py-5"
+      className={`rounded-[18px] border border-line bg-surface p-4 md:px-5.5 ${compact ? 'md:py-4' : 'md:py-5'}`}
     >
       <h2 id="change-password-title" className="text-lg font-extrabold tracking-[-0.02em]">
         비밀번호 변경
@@ -115,8 +115,9 @@ function ChangePasswordForm() {
 }
 
 // 로그인한 계정이 바뀌면 입력하던 내용을 버리고 새로 만든다. 이전 계정의 비밀번호가 새 계정으로 나가지 않게 한다
-export default function ChangePasswordSection() {
+// compact면 위아래 여백을 줄인다
+export default function ChangePasswordSection({ compact = false }) {
   const subject = useAuthStore((state) => getTokenSubject(state.accessToken))
 
-  return <ChangePasswordForm key={subject} />
+  return <ChangePasswordForm key={subject} compact={compact} />
 }

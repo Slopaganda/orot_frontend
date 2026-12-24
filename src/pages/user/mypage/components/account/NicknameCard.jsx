@@ -96,7 +96,7 @@ export default function NicknameCard({ profile }) {
         : '중복 확인'
 
   return (
-    <MyPageCard title="닉네임">
+    <MyPageCard title="닉네임" compact>
       <form onSubmit={handleSubmit} noValidate>
         <div className="flex flex-wrap gap-2.5">
           {/* 입력칸. 오른쪽 안에 지금 글자 수와 최대 글자 수를 보여 준다 */}
@@ -120,7 +120,7 @@ export default function NicknameCard({ profile }) {
             </p>
           </div>
           {/* 닉네임을 고쳤을 때만 눌러 볼 수 있다 */}
-          <Button type="submit" variant="outline" size="lg" disabled={!canPress} className="min-w-35">
+          <Button type="submit" size="lg" disabled={!canPress} className="min-w-35">
             {buttonLabel}
           </Button>
         </div>
