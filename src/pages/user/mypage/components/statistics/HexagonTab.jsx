@@ -133,7 +133,7 @@ export default function HexagonTab() {
               <span>분야별 점수</span>
               <span>숙련도 / 관심도</span>
             </div>
-            <div className="space-y-1">
+            <div className="space-y-2">
               {data.fields.map((field) => (
                 <Button
                   variant="selection"
@@ -141,7 +141,7 @@ export default function HexagonTab() {
                   key={field.fieldId}
                   aria-pressed={selected?.fieldId === field.fieldId}
                   onClick={() => setSelectedId(field.fieldId)}
-                  className="flex w-full items-center justify-between gap-2 text-left focus-visible:outline-2 focus-visible:outline-ink"
+                  className="flex w-full items-center justify-between gap-2 text-left aria-[pressed=false]:border-line focus-visible:outline-2 focus-visible:outline-ink"
                 >
                   <span className="font-bold">
                     {field.fieldName} <span className="text-xs text-muted">Lv.{field.level}</span>
