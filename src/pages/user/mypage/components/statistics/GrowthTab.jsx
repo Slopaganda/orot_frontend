@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import Button from '../../../../../components/ui/Button.jsx'
+import FieldChip from '../../../../../components/ui/FieldChip.jsx'
 import Message from '../../../../../components/ui/Message.jsx'
 import { useMyStatisticsHistory } from '../../../../../hooks/useStatistics.js'
 import MyPageCard from '../MyPageCard.jsx'
@@ -131,25 +132,20 @@ export default function GrowthTab() {
               {period === 'WEEK' ? '최근 7일' : '최근 6개월'} · 누적 {name} 기준
             </p>
             <div role="group" aria-label="추이를 볼 분야" className="mt-4 flex flex-wrap gap-2">
-              <Button
-                variant="selection"
-                size="sm"
+              <FieldChip
+                as="button"
+                name="전체"
                 aria-pressed={selectedField === null}
                 onClick={() => setSelectedField(null)}
-              >
-                전체
-              </Button>
-              {data.comparison.map((field, index) => (
-                <Button
+              />
+              {data.comparison.map((field) => (
+                <FieldChip
+                  as="button"
                   key={field.current.fieldId}
-                  variant="selection"
-                  size="sm"
+                  name={field.current.fieldName}
                   aria-pressed={selectedField === field.current.fieldId}
                   onClick={() => setSelectedField(field.current.fieldId)}
-                  style={{ color: COLORS[index % COLORS.length] }}
-                >
-                  {field.current.fieldName}
-                </Button>
+                />
               ))}
             </div>
             <div
