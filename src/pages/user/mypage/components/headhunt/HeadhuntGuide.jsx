@@ -10,7 +10,7 @@ const getShownItems = (nickname) => [
 
 // 켜도 기업에 보이지 않는 것
 const HIDDEN_ITEMS = [
-  { title: '이름과 이메일', description: '이메일은 내가 수락한 기업에만 가요' },
+  { title: '이름과 이메일', description: '제안을 수락하면 그 기업에 이메일이 가요' },
   { title: '통과하지 못한 풀이', description: '비공개 실무 풀이도 안 보여요' },
   { title: '답안에 적은 이메일과 휴대폰 번호', description: '기업에는 가려서 보여 줘요' },
   { title: '내가 숨긴 풀이', description: '풀이마다 따로 숨길 수 있어요' },
@@ -31,7 +31,8 @@ export default function HeadhuntGuide({ nickname }) {
       </div>
       <p className="mt-4 flex items-center gap-2 px-1 text-sm break-keep text-label">
         <Mail aria-hidden="true" size={16} className="flex-none text-muted" />
-        이메일은 내가 제안을 수락한 기업에만 전달돼요.
+        계정 관리에서 이메일 제공 동의를 켜 두면, 내가 통과한 실무 문제를 낸 기업은 제안과 상관없이 이메일을 요청해 받을
+        수 있어요.
       </p>
     </div>
   )

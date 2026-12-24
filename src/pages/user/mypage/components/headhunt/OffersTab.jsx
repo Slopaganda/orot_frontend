@@ -101,7 +101,7 @@ function OfferList() {
 
       <p className="mt-3.5 flex flex-none items-center gap-2 px-1 text-[13.5px] leading-6 break-keep text-muted">
         <Info aria-hidden="true" size={16} className="flex-none" />
-        받은 날부터 7일 안에 답할 수 있고, 수락한 기업에만 내 이메일이 전달돼요.
+        받은 날부터 7일 안에 답할 수 있고, 수락하면 그 기업에 내 이메일이 전달돼요.
       </p>
     </HeadhuntPanel>
   )
