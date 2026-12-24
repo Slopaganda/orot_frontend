@@ -16,7 +16,17 @@ function canShow3D() {
 // - picking: 아이템을 놓을 칸을 고르는 중일 때 { cells, item, chosen }, 아니면 null
 // - onPickCell: 노란 칸을 누르면 (x, y)로 부른다
 // - editing: 꾸미는 중일 때 { selected, isLocked, onSelect, onMove }, 아니면 null
-export default function VillageScene({ landSize, level, items, fields, picking, onPickCell, editing }) {
+// - name: 화면을 읽어 주는 기능이 부를 마을 이름
+export default function VillageScene({
+  landSize,
+  level,
+  items,
+  fields,
+  picking,
+  onPickCell,
+  editing,
+  name = '내 마을',
+}) {
   // 3D 화면이 들어갈 자리
   const containerRef = useRef(null)
 
@@ -85,7 +95,7 @@ export default function VillageScene({ landSize, level, items, fields, picking, 
         aria-label={
           cursor.isActive
             ? '마을 칸 고르기. 화살표 키로 칸을 옮기고 Enter로 골라요.'
-            : '3D로 보는 내 마을. 끌어서 돌리고, 휠이나 두 손가락으로 확대해요.'
+            : `3D로 보는 ${name}. 끌어서 돌리고, 휠이나 두 손가락으로 확대해요.`
         }
         className="absolute inset-0 cursor-grab outline-(--focus) focus-visible:outline-3 focus-visible:-outline-offset-4 active:cursor-grabbing"
         {...cursor.props}

@@ -6,7 +6,7 @@ import { FOCUS, LIGHT_BUTTON, PANEL } from '../utils/villageStyle.js'
 // 내 상태 카드. 평소에는 칭호와 레벨만 보이고, 누르면 포인트가 펼쳐진다
 // - village: 서버에서 받은 내 마을, onHistoryOpen: 포인트 내역 버튼을 누르면 부른다. 없으면 버튼을 감춘다
 // - historyButtonRef: 포인트 내역을 닫으면 초점을 돌려줄 버튼
-// - isCovered: 좁은 화면에서 상점이나 포인트 내역이 카드를 덮고 있으면 감춘다
+// - isCovered: 좁은 화면에서 상점, 포인트 내역, 놀러 가기 창이 떠 있으면 감춘다
 export default function VillageStatusCard({ village, onHistoryOpen, historyButtonRef, isCovered }) {
   const { level, title, totalPoint, nextLevelPoint, pointToNextLevel, balance, fields } = village
 
