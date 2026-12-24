@@ -3,6 +3,8 @@
    TYPE: Pretendard. LAYOUT: 화면 고정 무대 위에 구간별 문구가 가운데로 떠오름. */
 .hero{--ink:#121b23;--accent:#e2683a;color:var(--ink);background:#20302f}
 .hero *{min-width:0}
+/* 한글이 단어 중간에서 끊기지 않도록 띄어쓰기에서만 줄을 바꾼다 */
+.hero{word-break:keep-all}
 
 .hero{position:relative;height:620vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#33494a url(/landing/poster.jpg) center/cover}
@@ -55,7 +57,7 @@
 .dec{font-weight:700;letter-spacing:-.035em;line-height:1.08;font-size:clamp(32px,5vw,60px);color:#fff;text-shadow:0 2px 28px rgba(0,0,0,.45);margin-top:18px;text-wrap:balance}
 .dec .enc{color:#ffd9c9}
 .dec{display:block;white-space:nowrap}.dec2{margin-top:0}
-@media (max-width:520px){.dec{white-space:normal;word-break:keep-all}}
+@media (max-width:520px){.dec{white-space:normal}}
 
 .two{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 
