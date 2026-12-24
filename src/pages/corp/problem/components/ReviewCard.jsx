@@ -1,5 +1,5 @@
 import { ArrowRight, Check, CircleAlert, LoaderCircle } from 'lucide-react'
-import mascot from '../../../../assets/mascot.svg'
+import mascot from '../../../../assets/corp-problem/mascot.svg'
 import Button from '../../../../components/ui/Button.jsx'
 import TypingTitle from './TypingTitle.jsx'
 

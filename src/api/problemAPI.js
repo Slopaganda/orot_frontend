@@ -14,6 +14,11 @@ export async function updateProblem(problemId, body) {
   return data
 }
 
+// DELETE: 임시 저장 문제 삭제하기. 본문 없는 204를 돌려준다. 이미 삭제한 문제도 204다
+export async function deleteProblem(problemId) {
+  await axiosInstance.delete(`/api/problems/${problemId}`)
+}
+
 // POST: 문제 게시하기. body는 수정과 같고, 저장한 뒤 게시한다. { problemId, publishedAt }을 돌려준다
 export async function publishProblem(problemId, body) {
   const { data } = await axiosInstance.post(`/api/problems/${problemId}/publish`, body)

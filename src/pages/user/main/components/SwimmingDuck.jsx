@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 // ?url: 모델이 커서(1.7MB) 앱 코드에 넣지 않고 주소만 가져와, 화면이 뜬 뒤 따로 받는다
-import duckModelUrl from '../../../../assets/duck/duck.json?url'
-import duckPoster from '../../../../assets/duck/duck-poster.webp'
-import duckShadow from '../../../../assets/duck/duck-shadow.webp'
+import duckModelUrl from '../../../../assets/user-home/duck.json?url'
+import duckPoster from '../../../../assets/user-home/duck-poster.webp'
+import duckShadow from '../../../../assets/user-home/duck-shadow.webp'
 import { startDuckScene } from '../utils/duckScene.js'
 
 // 오리를 누르면 차례로 나오는 말. code는 코드 글씨로 보여 줄 부분

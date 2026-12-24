@@ -378,6 +378,7 @@ export function useProblems(params) {
 - 답안 검토 제목 줄은 공통 `PageHeading`이다. 요약 카드(`검토 가능 문제`, `AI 평가 중인 문제`)와 필터 탭은 숫자가 겹치지 않게 탭에는 숫자를 두지 않는다.
 - 기업 관리(`/corp/info`)는 제목 줄(`{기업명}님, 안녕하세요`) 아래에 왼쪽 기업 카드와 오른쪽 탭을 2.5 : 7.5로 둔다. 카드·글자 크기는 마이페이지(`내 계정`)와 같다. 승인된 기업은 `기업 정보` 카드 아래 안내 카드로 알리고, 그 밖의 상태(미신청·심사 중·반려)는 위쪽 띠(`VerificationBand`)로 알린다.
 - 출제 화면(`ProblemFormPage`)을 나가거나 게시를 마치면 들어온 곳으로 돌아간다. 임시 저장 상태별 목록의 줄은 `state={{ from: 주소+쪽 }}`를 넘기고, 그 밖의 진입(문제 관리 메인)은 `from`이 없어서 문제 관리 메인으로 간다. 단계를 옮기거나 처음 저장해 주소가 바뀌어도 `state`를 이어 준다.
+- 임시 저장 전체 목록(`ProblemTable`)의 `삭제`는 확인 창(`DeleteProblemDialog`)을 거쳐 `DELETE /api/problems/{id}`(`useDeleteProblem`)를 부른다. 서버는 행을 지우지 않고 `CANCELED`로 바꾸고 목록에서 뺀다. 이미 삭제한 문제는 204, 없는 문제·남의 문제는 404(`PROBLEM_NOT_FOUND`), 게시한 문제는 409(`PROBLEM_NOT_EDITABLE`)라 오류는 확인 창 안에 안내한다. 이 쪽의 마지막 문제를 지우면 앞 쪽으로 돌아간다.
 - 평가 기준 칸은 `작성 시작하기`를 누르면 가이드 틀(필수·탈락·애매할 때)이 자동으로 채워진다(`onStart`). 별도의 가이드 버튼은 없다.
 - 답안 검토 상세의 `전체 답안` 탭은 풀이를 `Markdown`으로 그린다. AI가 인용한 문장의 초록 칠은 `markQuotes`(remark 플러그인)가 원문 위치로 찾아 칠한다. 줄바꿈 플러그인이 글 위치를 지우므로 `Markdown`의 `plugins`는 줄바꿈보다 앞에 실행된다.
 - 출제 화면의 문제 상황·요구 사항·평가 기준 입력칸은 `MarkdownEditor`(서식 도구 줄, 편집·미리보기)다. 기업 쪽 보는 화면(문제 상세, `문제 · 평가 기준 보기` 창)도 `Markdown`으로 그려서 구직자 화면과 같게 보인다.
@@ -385,7 +386,7 @@ export function useProblems(params) {
 ### 로그인·회원가입 화면 틀
 
 - 로그인·회원가입·비밀번호 재설정은 공통 `AuthSplitLayout`을 쓴다. 왼쪽은 그림과 문구, 오른쪽은 폼이다.
-- `variant`로 왼쪽 모양이 갈린다. 구직자(`user`, 기본)는 메인과 같은 밝은 배경에 오리(`assets/duck/duck-poster.webp`), 기업(`corp`)은 메인과 같은 우주 배경(`assets/corp-home/nebula.webp`와 `SPACE_SHADE`)에 흰 글씨다. 기업 로그인·회원가입은 `variant="corp"`와 `homePath`를 넘긴다.
+- `variant`로 왼쪽 모양이 갈린다. 구직자(`user`, 기본)는 메인과 같은 밝은 배경에 오리(`assets/user-home/duck-poster.webp`), 기업(`corp`)은 메인과 같은 우주 배경(`assets/corp-home/nebula.webp`와 `SPACE_SHADE`)에 흰 글씨다. 기업 로그인·회원가입은 `variant="corp"`와 `homePath`를 넘긴다.
 - 왼쪽 제목(`풀이로`·`오롯이`)과 오른쪽 폼은 두 칸이 나란할 때(1040px 이상) 모두 위에서 260px에서 시작해 높이가 같다. 구직자의 오리는 제목 아래 남는 높이 안에서만 커지고 화면을 늘리지 않는다.
 - 왼쪽 위 로고는 헤더와 같은 `assets/orot-logo.svg`다. 기업의 어두운 배경에서는 흰색으로 뒤집는다.
 

@@ -10,7 +10,7 @@ import {
 } from '../../../hooks/usePractice.js'
 import Button from '../../../components/ui/Button.jsx'
 import EvaluationView from './components/EvaluationView.jsx'
-import duckPoster from '../../../assets/duck/duck-poster.webp'
+import duckPoster from '../../../assets/user-home/duck-poster.webp'
 import PracticeLayout from './components/PracticeLayout.jsx'
 import ProblemView from './components/ProblemView.jsx'
 import RewardNotice from './components/RewardNotice.jsx'

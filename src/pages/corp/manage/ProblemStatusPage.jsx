@@ -61,6 +61,11 @@ function StatusList({ column }) {
     setPage(0)
   }
 
+  // 문제를 삭제한 뒤. 이 쪽의 마지막 문제였다면 빈 쪽이 되지 않게 앞 쪽으로 돌아간다
+  const handleDeleted = () => {
+    if (data?.items.length === 1 && page > 0) setPage(page - 1)
+  }
+
   // 검색어나 분야를 걸었는데 결과가 없을 때는 다른 안내를 보여 준다
   const filtered = Boolean(keyword || field)
 
@@ -144,7 +149,7 @@ function StatusList({ column }) {
                 </p>
               </Message>
             ) : (
-              <ProblemTable items={data.items} isDraft={isDraft} />
+              <ProblemTable items={data.items} isDraft={isDraft} onDeleted={handleDeleted} />
             ))}
         </section>
       </div>
