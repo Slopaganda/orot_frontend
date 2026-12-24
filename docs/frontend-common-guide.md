@@ -161,7 +161,7 @@ src/
 ├── components/                # 여러 페이지가 같이 쓰는 것만
 │   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, Badge, FilterSelect,
 │   │   │                      # LoginButton, LogoutButton 등
-│   │   ├── auth/              # 로그인·회원가입 화면에서만 쓰는 것 (LoginForm, PasswordFields 등)
+│   │   ├── auth/              # 로그인·회원가입·비밀번호 재설정 공통 폼 (LoginForm, PasswordFields 등)
 │   │   └── guard/             # 403 접근 제한 처리 (ForbiddenBoundary, ForbiddenView)
 │   └── layout/                # UserLayout, CorpLayout, AdminLayout, UserHeader, CorpHeader, AdminHeader, AuthSplitLayout, WorkHeader
 │
@@ -318,6 +318,14 @@ export function useProblems(params) {
 
 **화면 접근 제한은 편의 기능이다.** 실제 보안은 백엔드가 401·403으로 지킨다.
 
+### 비밀번호 재설정
+
+- 개인은 `/forgot-password` → 메일의 `/reset-password?token=...` → `/login`으로 이동한다.
+- 기업은 `/corp/forgot-password` → 메일의 `/corp/reset-password?token=...` → `/corp/login`으로 이동한다. 기업 페이지는 기업 로그인과 같은 `AuthSplitLayout`의 `corp` 우주 배경과 기업 메인 로고 링크를 사용한다.
+- 메일 요청과 새 비밀번호 입력은 `ForgotPasswordForm`, `ResetPasswordForm`을 공유한다. `memberRole`에 따라 이메일 라벨, 로그인 복귀, 만료 시 재발송 링크를 선택한다.
+- API는 기존대로 메일 요청에 `{ email }`, 변경 요청에 `{ token, newPassword, newPasswordConfirm }`을 보낸다. 실제 메일의 개인·기업 경로는 백엔드가 DB의 회원 유형으로 결정한다.
+- 가입 여부와 관계없이 같은 메일 요청 안내를 표시한다. 링크가 만료됐거나 변경이 완료돼도 각 회원 유형의 화면 안에서 이동한다.
+
 ---
 
 ## 7. 화면 주소
@@ -421,6 +429,8 @@ export function useProblems(params) {
 | `SignupProgress`  | 회원가입 진행 표시 (막대형)       |
 | `EmailVerifyStep` | 가입의 이메일 인증 단계           |
 | `PasswordFields`  | 새 비밀번호와 확인 입력칸         |
+| `ForgotPasswordForm` | 개인·기업 공통 재설정 메일 요청. `memberRole`로 이메일 라벨과 로그인 복귀 경로 선택 |
+| `ResetPasswordForm` | 개인·기업 공통 새 비밀번호 입력. 성공·만료·로그인 복귀 링크를 유형별로 연결 |
 | `ChangePasswordSection` | 로그인한 상태의 비밀번호 변경 칸 (`ui/account/`, 마이페이지 '계정 관리'·기업 정보의 '계정 설정'). `compact`면 위아래 여백을 줄인다 |
 | `WithdrawSection` | 회원 탈퇴 칸. 확인 창에서 비밀번호·사유 입력 (`ui/account/`) |
 | `WithdrawDoneDialog` | 탈퇴 완료 창. 화면이 아니라 `App.jsx`에 하나 둔다. 탈퇴한 계정의 로그인만 정리한다 (`ui/account/`) |

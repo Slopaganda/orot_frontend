@@ -22,6 +22,8 @@ import UserSignupPage from '../pages/user/signup/UserSignupPage.jsx'
 import CorpSignupPage from '../pages/corp/signup/CorpSignupPage.jsx'
 import ForgotPasswordPage from '../pages/user/password/ForgotPasswordPage.jsx'
 import ResetPasswordPage from '../pages/user/password/ResetPasswordPage.jsx'
+import CorpForgotPasswordPage from '../pages/corp/password/CorpForgotPasswordPage.jsx'
+import CorpResetPasswordPage from '../pages/corp/password/CorpResetPasswordPage.jsx'
 import MyPage from '../pages/user/mypage/MyPage.jsx'
 import PracticeStartPage from '../pages/user/practice/PracticeStartPage.jsx'
 import PracticeSolvePage from '../pages/user/practice/PracticeSolvePage.jsx'
@@ -44,7 +46,7 @@ export default function AppRoutes() {
     <Routes>
       <Route path="/landing" element={<LandingPage />} />
 
-      {/* 개인·기업 회원이 함께 쓰는 비밀번호 재설정 */}
+      {/* 구직자 비밀번호 재설정 */}
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
 
@@ -102,6 +104,8 @@ export default function AppRoutes() {
       <Route path="/corp">
         <Route path="login" element={<CorpLoginPage />} />
         <Route path="signup" element={<CorpSignupPage />} />
+        <Route path="forgot-password" element={<CorpForgotPasswordPage />} />
+        <Route path="reset-password" element={<CorpResetPasswordPage />} />
 
         {/* 로그인한 기업만 들어올 수 있는 화면 */}
         <Route element={<RequireRole role="COMPANY" />}>

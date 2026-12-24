@@ -13,3 +13,9 @@ export const LOGIN_PATH = {
   COMPANY: PATH.CORP_LOGIN,
   ADMIN: PATH.ADMIN_LOGIN,
 }
+
+// 로그인 화면과 재설정 링크 오류 화면에서 사용할 회원 유형별 메일 요청 주소
+export const FORGOT_PASSWORD_PATH = {
+  USER: PATH.FORGOT_PASSWORD,
+  COMPANY: PATH.CORP_FORGOT_PASSWORD,
+}
