@@ -49,8 +49,8 @@ export default function OfferDetail({ offerId }) {
 
       {offer && !notFound && (
         <>
-          {/* 제안 내용. 길면 이 안만 스크롤한다 */}
-          <article className="min-h-0 rounded-2xl bg-surface px-5 py-5.5 sm:px-7 lg:overflow-y-auto lg:overscroll-contain">
+          {/* 제안 내용. 길면 이 안만 스크롤하고, 더 있는 것을 알도록 스크롤 막대를 늘 보여 준다 */}
+          <article className="min-h-0 rounded-2xl bg-surface px-5 py-5.5 scrollbar-card sm:px-7 lg:overflow-y-auto lg:overscroll-contain lg:pr-3.5 lg:[scrollbar-gutter:stable]">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <p className="text-sm font-bold text-muted">{offer.companyName}</p>

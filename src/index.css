@@ -7,6 +7,9 @@
   font-display: swap;
 }
 
+/* 낮은 PC 창(높이 832px 미만). 화면은 고정돼 있으므로, 카드가 보일 자리가 남도록 위쪽 칸을 줄일 때 쓴다 */
+@custom-variant short (@media (width >= 64rem) and (height < 52rem));
+
 @theme {
   --animate-blue-pulse: blue-pulse 2.2s ease-in-out infinite;
   --animate-float: float 3.4s ease-in-out infinite;
@@ -144,6 +147,23 @@ body {
   margin: 0;
   font: 16px/1.55 var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* 카드 안 스크롤 막대. 맥에서도 숨지 않아서 아래에 더 있다는 것을 알 수 있다 */
+@utility scrollbar-card {
+  &::-webkit-scrollbar {
+    width: 14px;
+  }
+  &::-webkit-scrollbar-track {
+    margin-block: 10px;
+  }
+  &::-webkit-scrollbar-thumb {
+    min-height: 36px;
+    border: 3px solid transparent;
+    border-block-width: 0;
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--color-muted) 75%, transparent) padding-box;
+  }
 }
 
 /* 파랑 강조 상자의 테두리 깜빡임. 모션 줄이기 설정이면 아래 규칙으로 멈추고 blue-line 테두리만 남는다 */

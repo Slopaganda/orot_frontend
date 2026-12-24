@@ -25,19 +25,19 @@ export default function TalentTable({ items, isFiltered }) {
   ]
 
   return (
-    <div>
-      {/* 표 머리 */}
+    <div className="lg:flex lg:min-h-0 lg:flex-col">
+      {/* 표 머리. 오른쪽에 스크롤 막대 자리(14px)를 더 비워 아래 칸과 맞춘다 */}
       <div
         aria-hidden="true"
-        className={`hidden gap-4 border-b border-line bg-canvas px-6 py-3 text-xs font-extrabold text-muted lg:grid ${COLUMNS}`}
+        className={`hidden flex-none gap-4 border-b border-line bg-canvas py-3 pr-9.5 pl-6 text-xs font-extrabold text-muted lg:grid ${COLUMNS}`}
       >
         {heads.map((head) => (
           <span key={head}>{head}</span>
         ))}
       </div>
 
-      {/* 인재 목록 */}
-      <ul>
+      {/* 인재 목록. 줄이 많으면 표 머리는 두고 줄만 스크롤한다. 막대 자리는 줄이 적어도 늘 둔다 */}
+      <ul className="relative scrollbar-card lg:min-h-0 lg:overflow-y-scroll">
         {items.map((talent) => (
           <li key={talent.userId} className="border-b border-corp-divider last:border-b-0">
             <TalentRow talent={talent} />
@@ -48,7 +48,7 @@ export default function TalentTable({ items, isFiltered }) {
   )
 }
 
-// 표의 한 줄. 줄 전체가 링크다
+// 표의 한 줄. 줄 전체가 링크다. 키보드 초점 테두리는 스크롤 칸에 잘리지 않게 줄 안쪽에 그린다
 function TalentRow({ talent }) {
   // 지금 목록 주소(분야·정렬·페이지 포함). 상세에서 돌아올 때 그대로 쓴다
   const { pathname, search } = useLocation()
@@ -59,7 +59,7 @@ function TalentRow({ talent }) {
     <Link
       to={corpTalentPath(userId)}
       state={{ from: `${pathname}${search}` }}
-      className={`group flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 text-[14.5px] hover:bg-corp-canvas lg:grid lg:px-6 lg:py-2.5 ${COLUMNS}`}
+      className={`group flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 text-[14.5px] hover:bg-corp-canvas focus-visible:-outline-offset-2 lg:grid lg:px-6 lg:py-2.5 ${COLUMNS}`}
     >
       {/* 닉네임과 우리가 보낸 제안의 상태 */}
       <span className="min-w-0 max-lg:w-full">

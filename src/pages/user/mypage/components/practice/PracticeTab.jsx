@@ -98,13 +98,13 @@ export default function PracticeTab() {
           <PracticeToolbar fieldId={fieldId} onFieldChange={handleFieldChange} />
         </div>
 
-        {/* 연습 기록 목록. 조건이나 페이지가 바뀌면 스크롤이 맨 위로 간다 */}
+        {/* 연습 기록 목록. 조건이나 페이지가 바뀌면 스크롤이 맨 위로 간다. 더 있는 것을 알도록 스크롤 막대를 늘 보여 준다 */}
         <div
           id="practice-list"
           role="tabpanel"
           aria-labelledby={`practice-passed-tab-${PASSED_TABS.find((tab) => tab.value === passed).label}`}
           key={`${passed}-${fieldId}-${page}`}
-          className="mt-3.5 flex min-h-0 flex-col lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl"
+          className={`mt-3.5 flex min-h-0 flex-col scrollbar-card lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl ${rows.length > 0 ? 'lg:bg-surface' : ''}`}
         >
           {rows.length === 0 ? (
             <Message>

@@ -37,7 +37,8 @@ export default function TalentDetailPage() {
   const selected = solutions.find((item) => toSolutionKey(item) === searchParams.get('solution')) ?? solutions[0]
 
   return (
-    <div className="flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-170">
+    // PC: 화면 높이에 맞추고(헤더·여백 8rem 제외), 풀이 목록과 고른 풀이는 각 카드 안에서만 스크롤한다
+    <div className="flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-110">
       {/* 인재 목록으로 돌아가기 */}
       <Link
         to={state?.from ?? PATH.CORP_TALENT}
@@ -53,9 +54,9 @@ export default function TalentDetailPage() {
 
       {talent && (
         <>
-          {/* 닉네임, 분야, 통과 기록(왼쪽)과 제안 보내기(오른쪽) */}
-          <div className="mt-1 flex flex-none flex-wrap items-end justify-between gap-x-6 gap-y-3">
-            <div>
+          {/* 닉네임, 분야, 통과 기록(왼쪽)과 제안 보내기(오른쪽). 낮은 창에서는 통과 기록도 닉네임과 한 줄에 둔다 */}
+          <div className="mt-1 flex flex-none flex-wrap items-end justify-between gap-x-6 gap-y-3 short:items-center">
+            <div className="short:flex short:flex-wrap short:items-center short:gap-x-4">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <h1 className="text-[28px] font-extrabold tracking-[-0.035em]">{talent.nickname}</h1>
                 <span className="flex flex-wrap gap-1.5">
@@ -64,7 +65,7 @@ export default function TalentDetailPage() {
                   ))}
                 </span>
               </div>
-              <p className="mt-1.5 text-[14.5px] font-semibold break-keep text-label tabular-nums">
+              <p className="mt-1.5 text-[14.5px] font-semibold break-keep text-label tabular-nums short:mt-0">
                 연습 통과 {talent.practiceCount}문제
                 {talent.averageScore !== null && ` · 연습 평균 ${talent.averageScore}점`} · 공개 실무 통과{' '}
                 {talent.submissionCount}문제

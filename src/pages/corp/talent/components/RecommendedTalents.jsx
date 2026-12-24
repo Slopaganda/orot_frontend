@@ -7,6 +7,7 @@ import { PRACTICE_FIELDS } from '../../../../constants/practice.js'
 import { useRecommendedTalents } from '../../../../hooks/useTalents.js'
 
 // 인재 목록 위의 추천. 우리가 가장 많이 낸 분야로 추천하고, 낸 문제가 없으면 분야를 먼저 고르게 한다
+// 낮은 PC 창(short)에서는 제목과 카드를 한 줄에 두고 설명을 숨겨, 아래 표가 보일 자리를 남긴다
 export default function RecommendedTalents() {
   // 직접 고른 분야. 고르기 전에는 undefined라서 서버가 분야를 정한다
   const [fieldId, setFieldId] = useState()
@@ -28,16 +29,16 @@ export default function RecommendedTalents() {
   return (
     <section
       aria-labelledby="recommended-talents"
-      className="mt-4 rounded-[20px] border border-violet-line bg-violet-bg px-4 pt-3 pb-4"
+      className="mt-4 flex-none rounded-[20px] border border-violet-line bg-violet-bg px-4 pt-3 pb-4 short:flex short:items-center short:gap-6 short:py-2.5"
     >
       {/* 제목과 추천 기준(왼쪽), 분야 다시 고르기(오른쪽) */}
-      <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-1 short:flex-none short:flex-col short:items-start short:justify-center short:gap-y-0">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h2 id="recommended-talents" className="text-[17px] font-extrabold tracking-[-0.03em]">
             {needsField ? '어떤 분야의 인재를 찾으세요?' : '우리 회사와 맞는 인재'}
           </h2>
           {(needsField || data) && (
-            <p className="text-[13.5px] break-keep text-label">
+            <p className="text-[13.5px] break-keep text-label short:hidden">
               {needsField
                 ? '분야를 고르면 맞는 인재를 추천해 드려요.'
                 : `${fieldId ? '' : '우리가 낸 문제와 같은 '}${data.fieldName} 문제를 많이 통과한 순서예요.`}
@@ -48,7 +49,7 @@ export default function RecommendedTalents() {
           <button
             type="button"
             onClick={() => setIsPicking(true)}
-            className="min-h-9 cursor-pointer rounded-lg px-2.5 text-[13.5px] font-bold text-corp-navy-hover hover:underline"
+            className="min-h-9 cursor-pointer rounded-lg px-2.5 text-[13.5px] font-bold text-corp-navy-hover hover:underline short:min-h-7 short:px-0"
           >
             분야 다시 고르기
           </button>
@@ -56,7 +57,7 @@ export default function RecommendedTalents() {
       </div>
 
       {needsField ? (
-        <div role="group" aria-label="추천받을 분야" className="mt-2 flex flex-wrap gap-2">
+        <div role="group" aria-label="추천받을 분야" className="mt-2 flex flex-wrap gap-2 short:mt-0">
           {PRACTICE_FIELDS.map(({ id, name }) => (
             <button
               key={id}
@@ -69,7 +70,7 @@ export default function RecommendedTalents() {
           ))}
         </div>
       ) : (
-        <div className="mt-2">
+        <div className="mt-2 short:mt-0 short:min-w-0 short:flex-1">
           {isPending && <p className="py-4 text-sm font-semibold text-muted">추천 인재를 불러오는 중이에요.</p>}
 
           {/* 추천만 실패하면 아래 목록은 그대로 쓸 수 있게 이 칸에서만 안내한다 */}
@@ -84,7 +85,7 @@ export default function RecommendedTalents() {
 
           {data?.items.length === 0 && (
             <p className="py-4 text-sm font-semibold break-keep text-muted">
-              이 분야에는 아직 추천할 인재가 없어요. 다른 분야를 골라 보세요.
+              {data.fieldName} 분야에는 아직 추천할 인재가 없어요. 다른 분야를 골라 보세요.
             </p>
           )}
 
@@ -119,7 +120,7 @@ function RecommendedCard({ talent, fieldName }) {
     <Link
       to={corpTalentPath(userId)}
       state={{ from: `${pathname}${search}` }}
-      className="flex h-full items-center justify-between gap-3 rounded-[14px] border border-violet-line bg-surface px-4.5 py-3.5 hover:border-corp-navy-hover"
+      className="flex h-full items-center justify-between gap-3 rounded-[14px] border border-violet-line bg-surface px-4.5 py-3.5 hover:border-corp-navy-hover short:py-2"
     >
       <span className="flex min-w-0 flex-col gap-0.75 tabular-nums">
         <b className="truncate text-base font-extrabold">{nickname}</b>
@@ -127,7 +128,7 @@ function RecommendedCard({ talent, fieldName }) {
           {fieldName} {practiceCount + submissionCount}문제 통과
           {practiceCount > 0 && `, 연습 평균 ${averageScore}점`}
         </span>
-        <span className="text-[13px] text-muted">{counts.filter(Boolean).join(' · ')}</span>
+        <span className="text-[13px] text-muted short:hidden">{counts.filter(Boolean).join(' · ')}</span>
       </span>
       <ArrowRight aria-hidden="true" size={17} className="flex-none text-corp-navy-hover" />
     </Link>

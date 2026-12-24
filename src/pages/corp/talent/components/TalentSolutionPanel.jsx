@@ -96,7 +96,7 @@ export default function TalentSolutionPanel({ userId, solution }) {
         role="tabpanel"
         aria-labelledby={`talent-tab-${tab}`}
         tabIndex={0}
-        className="flex flex-col px-5 py-5.5 sm:px-8 lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
+        className="flex flex-col px-5 py-5.5 scrollbar-card sm:px-8 lg:min-h-0 lg:flex-1 lg:overflow-y-auto"
       >
         {query.isPending && <Message>풀이를 불러오는 중이에요.</Message>}
         {!query.isPending && !data && <TalentError query={query} label="풀이를" />}

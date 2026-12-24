@@ -42,7 +42,7 @@ export default function PracticeSolvePage() {
   const exit = () => (exitRef.current ? exitRef.current() : navigate(PATH.PRACTICE))
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas font-sans text-[14px] text-ink lg:h-screen lg:min-h-[760px]">
+    <div className="flex min-h-screen flex-col bg-canvas font-sans text-[14px] text-ink lg:h-screen lg:min-h-140">
       <WorkHeader title="AI 연습 문제 풀이">
         <ExitButton onClick={exit} />
       </WorkHeader>
@@ -180,12 +180,12 @@ function SolveForm({ problem, exitRef }) {
         ))}
       </div>
 
-      {/* 문제 카드. 넓은 화면에서는 카드 안에서만 스크롤한다 */}
+      {/* 문제 카드. 넓은 화면에서는 카드 안에서만 스크롤하고, 더 있는 것을 알도록 스크롤 막대를 늘 보여 준다 */}
       <section
         aria-label="문제"
         className={`min-w-0 flex-col rounded-[26px] border border-line bg-surface p-3 lg:flex lg:min-h-0 ${tab === 'problem' ? 'flex' : 'hidden'}`}
       >
-        <div className="rounded-[20px] bg-canvas p-5.5 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">
+        <div className="rounded-[20px] bg-canvas p-5.5 scrollbar-card lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-2 lg:[scrollbar-gutter:stable]">
           <ProblemView problem={problem} />
         </div>
       </section>

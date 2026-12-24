@@ -28,12 +28,9 @@ export default function UserMainPage() {
   const { title, description, primary, secondary } = loggedIn ? getUserHero(isError ? undefined : data?.drafts, now) : GUEST_HERO
 
   return (
-    // 오리가 글과 겹치지 않도록 화면이 낮아도 높이를 남겨 둔다
+    // 좁은 화면에서는 오리가 글과 겹치지 않도록 화면이 낮아도 높이를 남겨 둔다. PC에서는 창 높이에 맞춰 화면이 스크롤되지 않는다
     // 여기에 relative를 두지 않는다. 배경, 오리, 물결이 본문 여백을 벗어나 UserLayout 전체를 채운다
-    <div className="min-h-189 sm:min-h-203 md:min-h-195.5">
-      {/* 메인만 쓰는 크림색 배경. 헤더 뒤까지 덮는다 */}
-      <div aria-hidden="true" className="absolute inset-0" style={{ background: USER_BACKDROP }} />
-
+    <div className="min-h-189 sm:min-h-203 md:min-h-195.5 lg:min-h-0">
       <section className="relative z-20 pt-13 text-center sm:pt-18.5 md:pt-13.5">
         <h1 className="text-[min(42px,10.7vw)] leading-[1.08] font-extrabold tracking-[-0.04em] sm:text-[72px]">
           {title[0]}
@@ -62,7 +59,14 @@ export default function UserMainPage() {
         </div>
       </section>
 
-      <SwimmingDuck />
+      {/* 배경과 오리. 낮은 PC 창에서도 910px보다 줄이지 않고 창 아래로 넘친 부분만 잘라서, 오리가 글 위로 올라오지 않는다 */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="relative h-full lg:min-h-227.5">
+          {/* 메인만 쓰는 크림색 배경. 헤더 뒤까지 덮는다 */}
+          <div aria-hidden="true" className="absolute inset-0" style={{ background: USER_BACKDROP }} />
+          <SwimmingDuck />
+        </div>
+      </div>
 
       {guideOpen && <EvaluationGuideDialog onClose={() => setGuideOpen(false)} />}
     </div>

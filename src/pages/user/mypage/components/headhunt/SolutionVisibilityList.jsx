@@ -73,8 +73,11 @@ export default function SolutionVisibilityList({ headhunt }) {
       )}
 
       {data?.items.length > 0 && (
-        // 종류나 페이지가 바뀌면 스크롤이 맨 위로 간다
-        <div key={`${solutionType}-${page}`} className="min-h-0 rounded-2xl lg:overflow-y-auto lg:overscroll-contain">
+        // 종류나 페이지가 바뀌면 스크롤이 맨 위로 간다. 더 있는 것을 알도록 스크롤 막대를 늘 보여 준다
+        <div
+          key={`${solutionType}-${page}`}
+          className="min-h-0 rounded-2xl bg-surface scrollbar-card lg:overflow-y-auto lg:overscroll-contain"
+        >
           <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-surface">
             {data.items.map((solution) => (
               <SolutionVisibilityRow key={`${solution.solutionType}-${solution.solutionId}`} solution={solution} />
