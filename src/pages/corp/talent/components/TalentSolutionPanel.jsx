@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Badge from '../../../../components/ui/Badge.jsx'
 import Markdown from '../../../../components/ui/Markdown.jsx'
 import Message from '../../../../components/ui/Message.jsx'
+import PlainText from '../../../../components/ui/PlainText.jsx'
 import { DIFFICULTY_LABEL, VERDICT_LABEL } from '../../../../constants/practice.js'
 import { useTalentSolution } from '../../../../hooks/useTalents.js'
 import { toDayText } from '../../../../utils/date.js'
@@ -100,7 +101,7 @@ export default function TalentSolutionPanel({ userId, solution }) {
       >
         {query.isPending && <Message>풀이를 불러오는 중이에요.</Message>}
         {!query.isPending && !data && <TalentError query={query} label="풀이를" />}
-        {data && tab === 'problem' && <ProblemText problem={data} />}
+        {data && tab === 'problem' && <ProblemText problem={data} isPractice={isPractice} />}
         {data && tab === 'content' && (
           <>
             <Markdown className={TEXT_STYLE}>{data.content}</Markdown>
@@ -115,14 +116,17 @@ export default function TalentSolutionPanel({ userId, solution }) {
   )
 }
 
-// 문제의 상황과 요구사항
-function ProblemText({ problem }) {
+// 문제의 상황과 요구사항. 연습 문제는 마크다운이 아닌 일반 글이라 구직자 화면처럼 적힌 그대로 보여 준다
+function ProblemText({ problem, isPractice }) {
+  const renderText = (text) =>
+    isPractice ? <PlainText>{text}</PlainText> : <Markdown className={TEXT_STYLE}>{text}</Markdown>
+
   return (
     <>
       <h3 className="mb-2 text-base font-extrabold">상황</h3>
-      <Markdown className={TEXT_STYLE}>{problem.situation}</Markdown>
+      {renderText(problem.situation)}
       <h3 className="mt-6 mb-2 text-base font-extrabold">요구사항</h3>
-      <Markdown className={TEXT_STYLE}>{problem.requirement}</Markdown>
+      {renderText(problem.requirement)}
     </>
   )
 }

@@ -1,4 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect } from 'react'
 import {
   drawPracticeProblem,
   getPracticeEvaluation,
@@ -22,6 +23,9 @@ const practiceKeys = {
 
 // 채점을 기다리는 동안 결과를 다시 물어보는 간격
 const POLL_INTERVAL_MS = 3000
+
+// 통과했는데 포인트 정보가 없을 때, 한 번 더 물어보기까지 기다리는 시간
+const REWARD_CHECK_MS = 1000
 
 // 서버 오류(500)나 연결 끊김일 때만 두 번까지 다시 시도한다. 400·404처럼 다시 해도 같은 오류는 바로 보여 준다
 const retryOnServerError = (failureCount, error) => {
@@ -66,12 +70,15 @@ export function useSubmitPracticeAnswer() {
 }
 
 // 내 풀이 목록. 페이지를 넘기는 동안 이전 목록을 그대로 보여 준다
+// 채점 중인 풀이가 있으면 3초마다 다시 물어보고, 모두 끝나면 멈춘다
 export function usePracticeSubmissions(params) {
   return useQuery({
     queryKey: practiceKeys.submissions(params),
     queryFn: () => getPracticeSubmissions(params),
     placeholderData: keepPreviousData,
     retry: retryOnServerError,
+    refetchInterval: (query) =>
+      query.state.data?.items.some(({ status }) => status === SUBMISSION_STATUS.EVALUATING) ? POLL_INTERVAL_MS : false,
   })
 }
 
@@ -89,7 +96,7 @@ export function usePracticeSubmission(practiceSubmissionId) {
 export function usePracticeEvaluation(practiceSubmissionId) {
   const queryClient = useQueryClient()
 
-  return useQuery({
+  const query = useQuery({
     queryKey: practiceKeys.evaluation(practiceSubmissionId),
     queryFn: async () => {
       const evaluation = await getPracticeEvaluation(practiceSubmissionId)
@@ -103,6 +110,20 @@ export function usePracticeEvaluation(practiceSubmissionId) {
     refetchInterval: (query) =>
       query.state.data?.status === SUBMISSION_STATUS.EVALUATING ? POLL_INTERVAL_MS : false,
   })
+
+  // 서버는 채점 결과를 저장한 바로 뒤에 포인트를 넣는다. 그 사이에 물으면 포인트 정보가 비어 있어서 한 번만 더 묻는다
+  // 전에 통과한 문제는 원래 비어 있으므로 계속 묻지 않는다
+  const { data, refetch } = query
+  const isRewardMissing = Boolean(data?.passed && !data.reward)
+
+  useEffect(() => {
+    if (!isRewardMissing) return
+
+    const timer = setTimeout(refetch, REWARD_CHECK_MS)
+    return () => clearTimeout(timer)
+  }, [practiceSubmissionId, isRewardMissing, refetch])
+
+  return query
 }
 
 // 다시 채점 요청. 성공하면 화면을 바로 '채점 중'으로 바꾸고 결과를 다시 기다린다

@@ -28,7 +28,7 @@ const REGRADE_ERROR_MESSAGES = {
   PRACTICE_REGRADE_NOT_ALLOWED: '이미 다시 채점하고 있거나 채점이 끝난 풀이예요. 화면을 새로고침해 주세요.',
 }
 
-// 채점이 이 시간보다 오래 걸리면 안내 문구를 더 보여 준다
+// 채점은 보통 1분 안에 끝난다. 이 시간보다 오래 걸리면 안내 문구를 바꾼다
 const SLOW_NOTICE_MS = 60_000
 
 // 연습 풀이 결과 화면 (/practice/submissions/:practiceSubmissionId)
@@ -123,7 +123,7 @@ export function EvaluationSection({ practiceSubmissionId, evaluation, query }) {
   const regrade = useRegradePracticeSubmission(practiceSubmissionId)
   const status = evaluation?.status
 
-  // 처음 통과했으면 받은 포인트와 레벨업을 점수 바로 아래에 같이 알린다
+  // 처음 통과했으면 받은 포인트와 레벨업을 점수 옆에 같이 알린다
   if (status === SUBMISSION_STATUS.DONE) {
     return (
       <EvaluationView evaluation={evaluation}>
@@ -176,7 +176,8 @@ export function EvaluationSection({ practiceSubmissionId, evaluation, query }) {
   return <WaitingView query={query} />
 }
 
-// 채점을 기다리는 화면. 오래 걸리면 나가도 괜찮다고 알려 주고, 확인 중 오류가 나면 다시 확인 버튼을 준다
+// 채점을 기다리는 화면. 보통 얼마나 걸리는지 알려 주고, 그보다 오래 걸리면 나가도 괜찮다고 안내를 바꾼다
+// 확인 중 오류가 나면 다시 확인 버튼을 준다
 function WaitingView({ query }) {
   const [isSlow, setIsSlow] = useState(false)
 
@@ -189,30 +190,36 @@ function WaitingView({ query }) {
   const stopped = query.isError && query.fetchStatus === 'idle'
 
   return (
+    // 낮은 PC 창에서는 오리를 글 왼쪽에 작게 두어, 카드를 내리지 않아도 안내가 보이게 한다
     <div
       role="status"
-      className="flex flex-col items-center rounded-[18px] border border-line bg-surface px-6 py-12 text-center"
+      className="flex flex-col items-center rounded-[18px] border border-line bg-surface px-6 py-8 text-center lg:[@media(max-height:52rem)]:flex-row lg:[@media(max-height:52rem)]:justify-center lg:[@media(max-height:52rem)]:gap-5 lg:[@media(max-height:52rem)]:py-5 lg:[@media(max-height:52rem)]:text-left"
     >
-      <img src={duckPoster} alt="" className="size-44 animate-float" />
-      <h2 className="mt-2 flex items-center gap-2 text-[20px] font-extrabold tracking-tight">
-        <LoaderCircle aria-hidden="true" size={20} className="animate-spin" />
-        AI가 채점하고 있어요</h2>
-      <p className="mt-1.5 max-w-[440px] text-[13.5px] leading-6 text-label">
-        평가 기준을 하나씩 확인하는 중이에요. 끝나면 이 화면에 바로 결과가 나와요.
-      </p>
-      {isSlow && (
-        <p className="mt-3 max-w-[440px] text-[13px] leading-6 text-muted">
-          평소보다 오래 걸리고 있어요. 이 화면을 나가도 채점은 계속되고, 마이페이지의 연습 기록에서 결과를 볼 수 있어요.
+      <img src={duckPoster} alt="" className="size-44 animate-float lg:[@media(max-height:52rem)]:size-28" />
+      <div className="flex flex-col items-center lg:[@media(max-height:52rem)]:items-start">
+        <h2 className="mt-2 flex items-center gap-2 text-[20px] font-extrabold tracking-tight">
+          <LoaderCircle aria-hidden="true" size={20} className="animate-spin" />
+          AI가 채점하고 있어요
+        </h2>
+        <p className="mt-1.5 max-w-[440px] text-[13.5px] leading-6 text-balance text-label">
+          {isSlow
+            ? '평소보다 조금 더 걸리고 있어요. 조금만 더 기다려 주세요.'
+            : '보통 1분 안에 끝나요. 결과는 이 화면에 바로 나와요.'}
         </p>
-      )}
-      {stopped && (
-        <div className="mt-4 flex flex-col items-center gap-2">
-          <p className="text-[13px] text-error">{getErrorMessage(query.error)}</p>
-          <Button variant="outline" onClick={() => query.refetch()}>
-            결과 다시 확인
-          </Button>
-        </div>
-      )}
+        {isSlow && (
+          <p className="mt-1 max-w-[440px] text-[13px] leading-6 text-balance text-muted">
+            이 화면을 나가도 채점은 계속되고, 마이페이지의 연습 기록에서 결과를 볼 수 있어요.
+          </p>
+        )}
+        {stopped && (
+          <div className="mt-4 flex flex-col items-center gap-2 lg:[@media(max-height:52rem)]:items-start">
+            <p className="text-[13px] text-error">{getErrorMessage(query.error)}</p>
+            <Button variant="outline" onClick={() => query.refetch()}>
+              결과 다시 확인
+            </Button>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

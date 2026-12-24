@@ -14,7 +14,7 @@ const VERDICT_TONES = {
 
 // 채점이 끝난(DONE) 평가 결과. 총점과 통과 여부, 한 줄 평, 항목별 점수와 이유를 보여 준다
 // - evaluation: 백엔드 PracticeEvaluationResponse
-// - children: 점수 카드 바로 아래, 항목별 결과 위에 둘 내용. 예) 받은 포인트 안내
+// - children: 점수 옆에 둘 내용. 예) 받은 포인트 안내
 export default function EvaluationView({ evaluation, children }) {
   const items = evaluation.items ?? []
   const maxScore = sumMaxScore(items)
@@ -32,22 +32,28 @@ export default function EvaluationView({ evaluation, children }) {
           )}
         </div>
 
-        <p className="mt-4 flex items-baseline gap-1.5">
-          <span className="text-[72px] leading-none font-extrabold tracking-[-0.04em]">{evaluation.totalScore ?? 0}</span>
-          <span className="text-[18px] font-bold text-muted">/ {maxScore}점</span>
-        </p>
-        <p className="mt-2 text-[13.5px] text-muted">
-          {evaluation.passed
-            ? `통과 점수 ${evaluation.passScore}점을 넘었어요.`
-            : `통과 점수 ${evaluation.passScore}점에 ${Math.max(0, (evaluation.passScore ?? 0) - (evaluation.totalScore ?? 0))}점 모자라요.`}
-        </p>
+        {/* 점수와 포인트 안내. 넓은 화면에서는 나란히 두어, 화면이 낮아도 스크롤하지 않고 함께 보이게 한다 */}
+        <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex-none">
+            <p className="flex items-baseline gap-1.5">
+              <span className="text-[72px] leading-none font-extrabold tracking-[-0.04em]">
+                {evaluation.totalScore ?? 0}
+              </span>
+              <span className="text-[18px] font-bold text-muted">/ {maxScore}점</span>
+            </p>
+            <p className="mt-2 text-[13.5px] text-muted">
+              {evaluation.passed
+                ? `통과 점수 ${evaluation.passScore}점을 넘었어요.`
+                : `통과 점수 ${evaluation.passScore}점에 ${Math.max(0, (evaluation.passScore ?? 0) - (evaluation.totalScore ?? 0))}점 모자라요.`}
+            </p>
+          </div>
+          {children}
+        </div>
 
         {evaluation.summary && (
           <p className="mt-4 whitespace-pre-wrap rounded-xl bg-canvas px-4 py-3 text-[14px] leading-7">{evaluation.summary}</p>
         )}
       </div>
-
-      {children}
 
       {items.length > 0 && (
         <ol className="mt-4 flex flex-col gap-3">

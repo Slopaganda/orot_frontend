@@ -1,6 +1,7 @@
 import { Clock, Scale, Search, Target } from 'lucide-react'
 import Badge from '../../../../components/ui/Badge.jsx'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
+import PlainText from '../../../../components/ui/PlainText.jsx'
 import { CRITERIA_TYPE_LABEL, DIFFICULTY_LABEL } from '../../../../constants/practice.js'
 import { sumMaxScore } from '../utils/practiceFormat.js'
 
@@ -23,7 +24,7 @@ function MetaTag({ children, tone = 'neutral' }) {
 }
 
 // 연습 문제 본문. 제목, 분야·난이도·예상 시간·통과 점수, 문제 상황, 요구사항, 평가 기준을 보여 준다
-// 문제 상황·요구사항은 마크다운일 수 있지만, 마크다운 보기 도구가 정해지기 전이라 줄바꿈만 살려 그대로 보여 준다
+// 문제 상황·요구사항은 마크다운이 아니라 서버가 만든 일반 글이라, 적힌 그대로 보여 준다
 // - problem: 백엔드 PracticeProblemResponse
 // - headingLevel: 제목 태그 단계. 화면의 큰 제목이면 1, 결과 화면 안에 넣으면 2
 export default function ProblemView({ problem, headingLevel = 1 }) {
@@ -106,26 +107,13 @@ export default function ProblemView({ problem, headingLevel = 1 }) {
 }
 
 // 제목 + 여러 줄 글. 글이 비어 있으면 그리지 않는다
-// 글은 마크다운이 아니라 서버가 만든 일반 글이다. 줄바꿈을 살려 그리고, 서버가 붙인 '■' 머리글 줄만 굵게 한다
 function Section({ title, children }) {
   if (!children) return null
 
   return (
     <section className="mt-6 rounded-2xl bg-surface px-5 py-4.5">
       <h3 className="text-base font-extrabold tracking-[-0.02em]">{title}</h3>
-      <div className="mt-2.5 text-[15px] leading-[1.78] wrap-anywhere text-label">
-        {children.split('\n').map((line, index) =>
-          line.startsWith('■') ? (
-            <p key={index} className="mt-1 font-extrabold text-ink first:mt-0">
-              {line}
-            </p>
-          ) : (
-            <p key={index} className="min-h-[1.78em]">
-              {line}
-            </p>
-          ),
-        )}
-      </div>
+      <PlainText className="mt-2.5">{children}</PlainText>
     </section>
   )
 }
