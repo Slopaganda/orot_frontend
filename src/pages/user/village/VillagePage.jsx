@@ -14,6 +14,7 @@ import StoragePanel from './components/StoragePanel.jsx'
 import SceneBoundary from './components/SceneBoundary.jsx'
 import VillageStatusCard from './components/VillageStatusCard.jsx'
 import useEditing from './hooks/useEditing.js'
+import useLeaving from './hooks/useLeaving.js'
 import usePlacing from './hooks/usePlacing.js'
 import { getDaylight } from './utils/daylight.js'
 import { VILLAGE_BACKDROP, VILLAGE_COLORS, VILLAGE_NIGHT_BACKDROP, VILLAGE_NIGHT_TEXT } from './utils/colors.js'
@@ -44,7 +45,7 @@ export default function VillagePage() {
   const edit = useEditing(village, refetch)
 
   // 나가기 확인 창이 열려 있는지. 저장하지 않은 꾸미기가 있을 때만 연다
-  const [isLeaving, setIsLeaving] = useState(false)
+  const [isLeaving, setIsLeaving] = useLeaving(edit.isChanged)
   const handleLeave = (e) => {
     if (!edit.isChanged) return
     e.preventDefault()

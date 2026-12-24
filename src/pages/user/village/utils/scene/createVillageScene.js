@@ -31,7 +31,9 @@ const LIGHT_INTERVAL = 20000
 // setCursor와 getStep으로 키보드로 칸을 옮겨 다니게 하고, 화면을 나갈 때 dispose로 모두 정리한다
 // - container: 3D 화면이 들어갈 요소
 // - landSize: 내 땅 한 변의 칸 수 (5, 7, 10, 14)
-export function createVillageScene(container, landSize) {
+// - onProgress: 처음 놓을 모델을 불러오는 동안 불러온 비율(0~1)로 부른다. 다 놓으면 1이다
+// - onPlaced: 아이템을 다 놓을 때마다 불러오지 못한 건물이 있는지로 부른다
+export function createVillageScene(container, landSize, { onProgress, onPlaced }) {
   const half = (landSize * CELL) / 2
   const isSmall = Math.min(container.clientWidth, container.clientHeight) < 600
   const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -193,6 +195,7 @@ export function createVillageScene(container, landSize) {
   // 아이템을 땅에 놓는다. 모델을 다 불러온 뒤에 전에 놓은 것과 바꾼다
   // - items: 서버에서 받은 아이템 목록, level: 내 레벨, fields: 분야별 포인트 목록
   let lastRequest = 0
+  let isPlaced = false
   const setItems = async (items, level, fields) => {
     const request = ++lastRequest
     isPlacing = true
@@ -200,12 +203,24 @@ export function createVillageScene(container, landSize) {
     const isRoad = createRoadFinder(items, landSize)
     const exits = getExits(items, landSize)
     setLand(exits)
-    const [nextGroup, nextBorder, nextCars, nextResidents] = await Promise.all([
+    const placing = Promise.all([
       createItems(items, landSize, level, isRoad, models),
       createBorder(landSize, level, exits, models),
       createCars(items, landSize, exits, isRoad, models),
       createResidents(items, fields, landSize, models),
     ])
+
+    // 처음 들어왔을 때만 얼마나 불러왔는지 알려 준다
+    if (!isPlaced) {
+      const loadings = [...models.values()]
+      let loaded = 0
+      loadings.forEach(async (loading) => {
+        await loading
+        loaded++
+        if (request === lastRequest && !isPlaced) onProgress(loaded / (loadings.length + 1))
+      })
+    }
+    const [nextGroup, nextBorder, nextCars, nextResidents] = await placing
 
     // 불러오는 동안 아이템이 또 바뀌었거나 화면을 나갔으면 그만둔다
     if (request !== lastRequest) return
@@ -238,6 +253,9 @@ export function createVillageScene(container, landSize) {
     // 새로 놓은 것의 불빛과 그림자도 지금 시각에 맞춘다
     litAt = -Infinity
     resize()
+    isPlaced = true
+    onProgress(1)
+    onPlaced(Boolean(itemGroup.userData.hasMissing))
   }
 
   // 화면을 계속 다시 그린다

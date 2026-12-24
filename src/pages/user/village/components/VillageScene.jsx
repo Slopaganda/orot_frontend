@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import useCellCursor from '../hooks/useCellCursor.js'
 import { createVillageScene } from '../utils/scene/createVillageScene.js'
-import { PANEL } from '../utils/villageStyle.js'
+import { LIGHT_BUTTON, PANEL } from '../utils/villageStyle.js'
+import LoadingBar from './LoadingBar.jsx'
 
 // 이 기기에서 3D를 그릴 수 있는지 확인한다. 확인에 쓴 자리는 바로 돌려준다
 function canShow3D() {
@@ -25,21 +26,31 @@ export default function VillageScene({ landSize, level, items, fields, picking, 
   // 이 기기에서 3D를 보여 줄 수 있는지. 들어올 때 한 번만 확인한다
   const [isSupported] = useState(canShow3D)
 
+  // 처음 놓을 건물을 불러온 비율(0~1). 다 놓으면 1이다
+  const [progress, setProgress] = useState(0)
+
+  // 불러오지 못한 건물이 있는지와, 다시 불러오기를 누른 횟수
+  const [hasMissing, setHasMissing] = useState(false)
+  const [retryCount, setRetryCount] = useState(0)
+
   // 들어올 때 3D 화면을 만들고, 나가거나 땅 크기가 바뀌면 정리한다
   // 화면에서 캔버스가 사라지기 전에 정리해야 메모리가 남지 않아서 useLayoutEffect를 쓴다
   useLayoutEffect(() => {
     if (!isSupported) return
-    sceneRef.current = createVillageScene(containerRef.current, landSize)
+    sceneRef.current = createVillageScene(containerRef.current, landSize, {
+      onProgress: setProgress,
+      onPlaced: setHasMissing,
+    })
     return () => {
       sceneRef.current?.dispose()
       sceneRef.current = null
     }
   }, [isSupported, landSize])
 
-  // 아이템이나 레벨이 바뀌면 다시 놓는다. 보던 방향은 그대로다
+  // 아이템이나 레벨이 바뀌거나 다시 불러오기를 누르면 다시 놓는다. 보던 방향은 그대로다
   useEffect(() => {
     sceneRef.current?.setItems(items, level, fields)
-  }, [landSize, level, items, fields])
+  }, [landSize, level, items, fields, retryCount])
 
   // 칸 고르기를 보여 준다. 마을이 바뀌면 이웃한 길과 호수의 모양도 다시 맞춘다
   useEffect(() => {
@@ -79,6 +90,29 @@ export default function VillageScene({ landSize, level, items, fields, picking, 
         className="absolute inset-0 cursor-grab outline-(--focus) focus-visible:outline-3 focus-visible:-outline-offset-4 active:cursor-grabbing"
         {...cursor.props}
       />
+
+      {/* 건물을 불러오는 동안 */}
+      {progress < 1 && <LoadingBar progress={progress} />}
+
+      {/* 불러오지 못한 건물이 있을 때 */}
+      {hasMissing && (
+        <div
+          role="alert"
+          className={`absolute top-24 left-1/2 flex w-max max-w-[calc(100vw-32px)] -translate-x-1/2 items-center gap-3 rounded-full py-1.25 pr-1.25 pl-5 text-sm ${PANEL}`}
+        >
+          불러오지 못한 건물이 있어요.
+          <button
+            type="button"
+            onClick={() => {
+              setHasMissing(false)
+              setRetryCount(retryCount + 1)
+            }}
+            className={LIGHT_BUTTON}
+          >
+            다시 불러오기
+          </button>
+        </div>
+      )}
 
       {/* 키보드로 보고 있는 칸 */}
       <p

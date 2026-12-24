@@ -5,7 +5,7 @@ import { PATH } from '../../../../constants/paths.js'
 import { useShopItems } from '../../../../hooks/useVillage.js'
 import { formatPoint } from '../utils/format.js'
 import { getItemImage } from '../utils/itemImages.js'
-import { DARK_BUTTON, FOCUS, ICON_BUTTON, PANEL } from '../utils/villageStyle.js'
+import { DARK_BUTTON, FOCUS, ICON_BUTTON, PANEL, SHORT_PANEL } from '../utils/villageStyle.js'
 
 // 포인트 상점. 탭을 골라 아이템을 보고, 짓기를 누르면 놓을 칸을 고르러 간다
 // - tab: 열어 둔 탭(BUILDING 등). 아직 고르지 않았으면 null, onTabChange: 탭을 바꿀 때 부른다
@@ -38,14 +38,16 @@ export default function ShopPanel({ tab, onTabChange, balance, isFull, onBuy, on
       role="dialog"
       aria-labelledby="shop-title"
       onKeyDown={(event) => event.key === 'Escape' && onClose()}
-      className={`fixed inset-x-2 bottom-2 flex max-h-[72dvh] flex-col overflow-hidden rounded-[26px] transition duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] starting:translate-y-2 starting:opacity-0 md:top-[clamp(16px,3vh,32px)] md:right-[clamp(16px,3vw,40px)] md:bottom-auto md:left-auto md:max-h-[calc(100dvh-130px)] md:w-107.5 ${PANEL}`}
+      className={`fixed inset-x-2 bottom-2 flex max-h-[72dvh] flex-col overflow-hidden rounded-[26px] transition duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] starting:translate-y-2 starting:opacity-0 md:top-[clamp(16px,3vh,32px)] md:right-[clamp(16px,3vw,40px)] md:bottom-auto md:left-auto md:max-h-[calc(100dvh-130px)] md:w-107.5 ${SHORT_PANEL} ${PANEL}`}
     >
-      <header className="flex justify-between gap-2 pt-5 pr-3 pb-3 pl-5.5">
+      <header className="flex justify-between gap-2 pt-5 pr-3 pb-3 pl-5.5 [@media(max-height:500px)]:pt-3 [@media(max-height:500px)]:pb-0">
         <div>
           <h2 id="shop-title" className="text-2xl font-bold tracking-tight">
             포인트 상점
           </h2>
-          <p className="mt-1 text-sm text-(--text-soft)">포인트만 있으면 어떤 건물이든 지을 수 있어요.</p>
+          <p className="mt-1 text-sm text-(--text-soft) [@media(max-height:500px)]:hidden">
+            포인트만 있으면 어떤 건물이든 지을 수 있어요.
+          </p>
         </div>
         <button
           type="button"
@@ -86,7 +88,7 @@ export default function ShopPanel({ tab, onTabChange, balance, isFull, onBuy, on
         })}
       </div>
 
-      <p className="mx-5.5 mt-3.5 mb-3 flex items-center gap-2 text-(--text-soft) tabular-nums">
+      <p className="mx-5.5 mt-3.5 mb-3 flex [@media(max-height:500px)]:my-1.5 items-center gap-2 text-(--text-soft) tabular-nums">
         내 포인트 <b className="text-lg font-bold text-(--text)">{formatPoint(balance)}</b>
         <Link
           to={PATH.PRACTICE}

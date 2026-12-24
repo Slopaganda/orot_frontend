@@ -19,6 +19,7 @@ export const createFinder = (items, modelNames) => {
 // - items: 서버에서 받은 아이템 목록, landSize: 땅 한 변의 칸 수, level: 내 레벨
 // - isRoad: 그 칸이 길인지 알려 주는 함수
 // - cache: 한 번 불러온 모델을 모아 둔 Map
+// 불러오지 못한 모델이 있으면 userData.hasMissing이 true다
 export async function createItems(items, landSize, level, isRoad, cache) {
   const group = new THREE.Group()
   const isLake = createFinder(items, LAKE_MODELS)
@@ -31,8 +32,8 @@ export async function createItems(items, landSize, level, isRoad, cache) {
       let turn = direction
       if (modelName === 'dock-lake') turn = 3 - DIRECTIONS.findIndex(([dx, dy]) => !isLake(x + dx, y + dy))
 
-      // 길과 호수는 바닥 조각을 먼저 깔고 그 위에 장식을 놓는다
-      const pieces = [{ modelName, turn }]
+      // 길과 호수는 바닥 조각을 깔고 그 위에 장식을 놓는다. 기본 호수(lake)는 장식 없이 바닥 조각만 있다
+      const pieces = modelName === 'lake' ? [] : [{ modelName, turn }]
       if (ROAD_MODELS.includes(modelName)) pieces.push(getRoadPiece(x, y, isRoad))
       if (LAKE_MODELS.includes(modelName)) pieces.push(...getLakePieces(x, y, isLake))
 
@@ -41,7 +42,10 @@ export async function createItems(items, landSize, level, isRoad, cache) {
       item.position.set(toPosition(x, landSize), 0, toPosition(y, landSize))
       const models = await Promise.all(pieces.map((piece) => loadModel(piece.modelName, level, cache)))
       models.forEach((model, i) => {
-        if (!model) return
+        if (!model) {
+          group.userData.hasMissing = true
+          return
+        }
         const part = model.clone()
         part.rotation.y = (pieces[i].turn * Math.PI) / 2
         item.add(part)

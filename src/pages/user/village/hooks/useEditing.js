@@ -43,6 +43,7 @@ export default function useEditing(village, refetch) {
   const selected = draft?.find(({ villageItemId }) => villageItemId === selectedId)
   const taking = draft?.find(({ villageItemId }) => villageItemId === takingId)
   const stored = draft?.filter(({ x }) => x === null) ?? []
+  const freeCells = draft ? getFreeCells(village.landSize, draft) : []
   const isChanged = draft !== null && JSON.stringify(draft.map(toSaved)) !== JSON.stringify(base.items.map(toSaved))
 
   // 저장하지 않고 새로고침하거나 창을 닫으면 브라우저가 한 번 더 묻는다
@@ -203,13 +204,18 @@ export default function useEditing(village, refetch) {
     bar: draft && getBar(),
 
     // 꾸미는 동안 보관함에서 꺼낼 아이템을 고르는 칸. 3D 화면에 노란 칸으로 보여 준다
-    picking: taking ? { cells: getFreeCells(village.landSize, draft), item: taking, chosen: null } : null,
+    picking: taking ? { cells: freeCells, item: taking, chosen: null } : null,
     place,
 
     // 보관함 판. 열려 있지 않으면 null
     storage: draft &&
       isStorageOpen &&
-      !isBusy && { items: stored, onTake: take, onClose: () => setIsStorageOpen(false) },
+      !isBusy && {
+        items: stored,
+        isFull: freeCells.length === 0,
+        onTake: take,
+        onClose: () => setIsStorageOpen(false),
+      },
     start,
   }
 }

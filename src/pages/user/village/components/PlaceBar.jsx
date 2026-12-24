@@ -3,7 +3,7 @@ import { DARK_BUTTON, LIGHT_BUTTON, PANEL } from '../utils/villageStyle.js'
 // 칸 고르기와 짓기를 안내하는 아래 막대. 글 하나와 버튼 한두 개가 있다
 // - text: 안내 글
 // - action: 진한 버튼 { label, onClick, disabled }. 없으면 감춘다
-// - cancel: 밝은 버튼 { label, onClick }
+// - cancel: 밝은 버튼 { label, onClick, disabled }
 export default function PlaceBar({ text, action, cancel }) {
   return (
     <div
@@ -12,7 +12,12 @@ export default function PlaceBar({ text, action, cancel }) {
     >
       <span className="text-center font-[650] md:text-left">{text}</span>
       <div className="flex gap-1">
-        <button type="button" onClick={cancel.onClick} className={`flex-1 md:flex-none ${LIGHT_BUTTON}`}>
+        <button
+          type="button"
+          onClick={cancel.onClick}
+          disabled={cancel.disabled}
+          className={`flex-1 disabled:opacity-60 md:flex-none ${LIGHT_BUTTON}`}
+        >
           {cancel.label}
         </button>
         {action && (
