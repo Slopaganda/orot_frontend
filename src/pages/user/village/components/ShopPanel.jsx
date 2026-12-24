@@ -117,9 +117,10 @@ export default function ShopPanel({ tab, onTabChange, balance, isFull, onBuy, on
         </div>
       )}
 
-      {/* 아이템 목록 */}
+      {/* 아이템 목록. 탭을 바꾸면 맨 위부터 보이게 key로 새로 그린다 */}
       {current && (
         <ul
+          key={current.tab}
           id="shop-goods"
           role="tabpanel"
           aria-labelledby={`shop-tab-${current.tab}`}

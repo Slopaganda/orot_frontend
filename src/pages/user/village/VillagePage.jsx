@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { LogOut, Paintbrush, ShoppingBag } from 'lucide-react'
+import { Coins, LogOut, Paintbrush, ShoppingBag } from 'lucide-react'
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { PATH } from '../../../constants/paths.js'
@@ -18,6 +18,7 @@ import useLeaving from './hooks/useLeaving.js'
 import usePlacing from './hooks/usePlacing.js'
 import { getDaylight } from './utils/daylight.js'
 import { VILLAGE_BACKDROP, VILLAGE_COLORS, VILLAGE_NIGHT_BACKDROP, VILLAGE_NIGHT_TEXT } from './utils/colors.js'
+import { formatPoint } from './utils/format.js'
 import { DARK_BUTTON, ICON_BUTTON, LIGHT_BUTTON, PANEL } from './utils/villageStyle.js'
 
 // 3D 라이브러리가 커서 마을에 들어올 때만 내려받는다
@@ -58,13 +59,13 @@ export default function VillagePage() {
   const storageButtonRef = useRef(null)
   const editButtonRef = useRef(null)
 
-  // 상점과 보관함 버튼은 판이 닫혀야 다시 보이므로, 바로 그린 뒤에 초점을 옮긴다
+  // 버튼은 판이 닫혀야 다시 보이므로, 바로 그린 뒤에 초점을 옮긴다
   const closeShop = () => {
     flushSync(() => setIsShopOpen(false))
     shopButtonRef.current?.focus()
   }
   const closeHistory = () => {
-    setIsHistoryOpen(false)
+    flushSync(() => setIsHistoryOpen(false))
     historyButtonRef.current?.focus()
   }
   const closeStorage = () => {
@@ -131,6 +132,7 @@ export default function VillagePage() {
         <VillageStatusCard
           village={village}
           historyButtonRef={historyButtonRef}
+          isCovered={isShopOpen || isHistoryOpen}
           onHistoryOpen={
             placing || edit.isEditing
               ? null
@@ -142,7 +144,7 @@ export default function VillagePage() {
         />
       )}
 
-      {/* 아래 가운데: 상점 열기와 꾸미기 */}
+      {/* 아래 가운데: 상점 열기와 꾸미기. 쓸 수 있는 포인트는 카드를 펼치지 않아도 보이게 상점 버튼에 적는다 */}
       {village && isIdle && (
         <div
           className={`absolute bottom-[max(24px,env(safe-area-inset-bottom))] left-1/2 flex -translate-x-1/2 gap-1 rounded-full p-1.25 ${PANEL}`}
@@ -156,6 +158,11 @@ export default function VillagePage() {
           >
             <ShoppingBag aria-hidden="true" size={20} />
             상점
+            <span className="flex items-center gap-1 text-(--leaf) tabular-nums">
+              <Coins aria-hidden="true" size={16} />
+              <span className="sr-only">쓸 수 있는 포인트</span>
+              {formatPoint(village.balance)}
+            </span>
           </button>
           <button ref={editButtonRef} type="button" onClick={edit.start} className={LIGHT_BUTTON}>
             <Paintbrush aria-hidden="true" size={20} />

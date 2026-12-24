@@ -14,7 +14,7 @@ export default function EditBar({ text, selected, storage, revert, finish, cance
     <div
       className={`fixed bottom-[max(24px,env(safe-area-inset-bottom))] left-1/2 flex w-[calc(100vw-32px)] -translate-x-1/2 flex-col items-stretch gap-2 rounded-3xl p-4 md:w-max md:max-w-[calc(100vw-32px)] md:flex-row md:items-center md:gap-4.5 md:rounded-full md:py-2 md:pr-2 md:pl-6 ${isCovered ? 'max-md:hidden [@media(max-height:500px)]:hidden' : ''} ${PANEL}`}
     >
-      <span role="status" className="text-center font-[650] md:text-left">
+      <span role="status" className="text-center font-[650] text-balance md:text-left">
         {text}
       </span>
       {cancel && (

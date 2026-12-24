@@ -10,7 +10,7 @@ export default function PlaceBar({ text, action, cancel }) {
       role="status"
       className={`fixed bottom-[max(24px,env(safe-area-inset-bottom))] left-1/2 flex w-[calc(100vw-32px)] -translate-x-1/2 flex-col items-stretch gap-2 rounded-3xl p-4 md:w-max md:max-w-[calc(100vw-32px)] md:flex-row md:items-center md:gap-4.5 md:rounded-full md:py-2 md:pr-2 md:pl-6 ${PANEL}`}
     >
-      <span className="text-center font-[650] md:text-left">{text}</span>
+      <span className="text-center font-[650] text-balance md:text-left">{text}</span>
       <div className="flex gap-1">
         <button
           type="button"
