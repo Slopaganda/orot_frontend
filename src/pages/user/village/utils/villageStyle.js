@@ -3,6 +3,11 @@
 // 마을 위에 떠 있는 판. 상태 카드와 버튼 묶음이 같이 쓴다
 export const PANEL = 'bg-(--paper) text-(--text) shadow-[0_10px_30px_-10px_var(--shadow)]'
 
+// 상점, 포인트 내역, 보관함이 눕힌 휴대폰처럼 낮은 화면에서 놓이는 자리. 오른쪽에 위아래로 꽉 채워 목록을 넓힌다
+export const SHORT_PANEL =
+  '[@media(max-height:500px)]:inset-y-2 [@media(max-height:500px)]:right-2 [@media(max-height:500px)]:left-auto ' +
+  '[@media(max-height:500px)]:max-h-none [@media(max-height:500px)]:w-107.5 [@media(max-height:500px)]:max-w-[calc(100vw-16px)]'
+
 // 키보드로 골랐을 때 테두리
 export const FOCUS = 'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(--focus)'
 
