@@ -6,7 +6,7 @@ export default function StatisticsControls({ label, value, options, onChange }) 
       {options.map(({ value: option, label: text }) => (
         <Button
           key={option}
-          variant={value === option ? 'outline' : 'text'}
+          variant={value === option ? 'primary' : 'text'}
           size="sm"
           aria-pressed={value === option}
           onClick={() => onChange(option)}
