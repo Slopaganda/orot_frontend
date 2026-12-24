@@ -175,7 +175,7 @@ export default function LandingPage() {
               <>
                 <Glass className="badge" height={30} backdrop={vidRef}>블라인드 실무 채용 플랫폼</Glass>
                 <Heading level={1} lines={['오롯이', '당신의 실력으로']} />
-                <p className="lead">이름·학교·나이 말고, 직접 푼 실무 문제로 보여 주세요. 기업은 풀이만 보고 먼저 연락합니다.</p>
+                <p className="lead">이름·학교·나이 말고, 직접 푼 실무 문제로 보여&nbsp;주세요. 기업은 풀이만 보고 먼저 연락합니다.</p>
                 <div className="two">
                   <SpecularButton size="md" radius={999} tint="#ffffff" tintOpacity={0.96} textColor="#111111" baseColor="#d9d9d9" lineColor="#ffffff" idleIntensity={0.5} autoAnimate onClick={() => navigate(PATH.PROBLEMS)}>
                     실무 문제 보러 가기
