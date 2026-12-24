@@ -254,8 +254,13 @@ function SolveForm({ problem, exitRef }) {
       {leaving && (
         <ConfirmDialog
           id="practice-leave-dialog"
-          title="작성한 답안이 있어요"
-          description={'쓴 답안은 자동으로 임시 저장됐어요.\n같은 문제를 다시 열면 이어서 작성할 수 있어요.'}
+          title={isSaved ? '작성한 답안이 있어요' : '답안을 저장하지 못했어요'}
+          // 저장하지 못했으면 나가면 답안이 사라질 수 있다고 알린다
+          description={
+            isSaved
+              ? '쓴 답안은 자동으로 임시 저장됐어요.\n같은 문제를 다시 열면 이어서 작성할 수 있어요.'
+              : '지금 나가면 쓴 답안이 사라질 수 있어요.\n필요하면 따로 복사해 둔 뒤 나가 주세요.'
+          }
           onCancel={() => setLeaving(false)}
         >
           <Button onClick={() => navigate(PATH.PRACTICE)}>나가기</Button>
