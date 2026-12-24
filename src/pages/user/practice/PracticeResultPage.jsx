@@ -123,7 +123,7 @@ export function EvaluationSection({ practiceSubmissionId, evaluation, query }) {
   const regrade = useRegradePracticeSubmission(practiceSubmissionId)
   const status = evaluation?.status
 
-  // 처음 통과했으면 받은 포인트와 레벨업을 점수 바로 아래에 같이 알린다
+  // 처음 통과했으면 받은 포인트와 레벨업을 점수 옆에 같이 알린다
   if (status === SUBMISSION_STATUS.DONE) {
     return (
       <EvaluationView evaluation={evaluation}>

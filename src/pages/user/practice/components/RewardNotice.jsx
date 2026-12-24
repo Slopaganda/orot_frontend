@@ -16,13 +16,13 @@ export default function RewardNotice({ reward }) {
   return (
     <section
       aria-labelledby="reward-title"
-      className="mt-4 flex flex-wrap items-center gap-4 rounded-[18px] border border-line bg-surface px-5.5 py-5"
+      className="flex flex-wrap items-center gap-4 rounded-xl bg-canvas px-4 py-3.5 lg:max-w-[480px]"
     >
       <Coins aria-hidden="true" size={28} className="flex-none text-duck" />
-      <div className="min-w-48 flex-1">
-        <h2 id="reward-title" className="text-lg font-extrabold tracking-tight">
+      <div className="min-w-0 flex-1">
+        <h3 id="reward-title" className="text-lg font-extrabold tracking-tight">
           {formatPoint(point)}포인트를 받았어요
-        </h2>
+        </h3>
         <p className="mt-1 text-[13.5px] text-muted break-keep">
           {levelUp
             ? `레벨 ${levelUp.level} ${withJosa(levelUp.title, '이', '가')} 됐어요.${landText}`
