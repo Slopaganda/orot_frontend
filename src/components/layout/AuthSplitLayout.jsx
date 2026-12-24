@@ -40,21 +40,28 @@ export default function AuthSplitLayout({ title, description, variant = 'user', 
           <img src={logo} alt="" className={`h-7.5 w-auto max-w-none ${style.logo}`} />
         </Link>
 
-        <div className="relative mt-32 text-center">
+        {/* 제목은 구직자·기업 모두 위에서 260px 지점에서 시작한다(위 여백 40 + 로고 30 + 이 간격 190) */}
+        <div className="relative mt-47.5 text-center">
           <p className="whitespace-pre-line text-[52px] font-extrabold leading-[1.12] tracking-[-0.045em]">{title}</p>
           <p className={`mt-4 font-medium ${style.description}`}>{description}</p>
         </div>
 
-        {/* 구직자: 메인과 같은 오리. 남는 높이 아래쪽에 놓는다 */}
+        {/* 구직자: 메인과 같은 오리. 남는 높이를 채우되 화면을 늘리지 않게 그림은 겹쳐 놓는다 */}
         {!isCorp && (
-          <div className="relative mt-6 flex min-h-48 flex-1 items-end justify-center">
-            <img src={duckPoster} alt="" className="-mb-6 h-full max-h-[520px] w-auto object-contain object-bottom" />
+          <div className="relative mt-6 min-h-48 flex-1">
+            <img
+              src={duckPoster}
+              alt=""
+              className="absolute inset-x-0 -bottom-6 mx-auto h-full max-h-[520px] w-auto object-contain object-bottom"
+            />
           </div>
         )}
       </section>
 
-      {/* 오른쪽: 폼 */}
-      <main className="flex flex-[1_1_480px] items-center justify-center px-8 py-12">{children}</main>
+      {/* 오른쪽: 폼. 두 칸이 나란할 때는 왼쪽 제목과 같은 높이(위에서 260px)에서 시작한다 */}
+      <main className="flex flex-[1_1_480px] items-center justify-center px-8 py-12 min-[1040px]:items-start min-[1040px]:pt-65">
+        {children}
+      </main>
     </div>
   )
 }
