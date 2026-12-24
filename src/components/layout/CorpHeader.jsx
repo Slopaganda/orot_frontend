@@ -7,6 +7,7 @@ import LogoutButton from '../ui/LogoutButton.jsx'
 const MENUS = [
   { label: '문제 관리', to: PATH.CORP_PROBLEM, end: false },
   { label: '답안 검토', to: PATH.CORP_ANSWER, end: false },
+  { label: '포지션 제안', to: PATH.CORP_TALENT, end: false },
   { label: '기업 관리', to: PATH.CORP_INFO, end: true },
 ]
 

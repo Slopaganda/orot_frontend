@@ -1,0 +1,58 @@
+import { DIFFICULTY_LABEL } from '../../../../constants/practice.js'
+
+// 왼쪽의 통과한 풀이 목록. 연습 풀이와 공개 실무 풀이를 나눠 보여 준다
+export default function TalentSolutionList({ practices, submissions, selected, onSelect }) {
+  return (
+    // 좁은 화면에서는 목록이 길면 이 칸 안에서 스크롤해서, 고른 풀이가 바로 아래에 보인다
+    <nav
+      aria-label="통과한 풀이"
+      className="max-h-80 overflow-y-auto rounded-3xl border border-gray-line bg-surface p-3 lg:max-h-full lg:self-start"
+    >
+      <Group title="연습 풀이" items={practices} emptyText="통과한 연습 풀이가 없어요" selected={selected} onSelect={onSelect} />
+      <div className="mt-3 border-t border-line pt-3">
+        <Group
+          title="공개 실무 풀이"
+          description="마감된 문제의 통과한 풀이만 보여요"
+          items={submissions}
+          emptyText="통과한 공개 실무 풀이가 없어요"
+          selected={selected}
+          onSelect={onSelect}
+        />
+      </div>
+    </nav>
+  )
+}
+
+// 종류별 묶음
+function Group({ title, description, items, emptyText, selected, onSelect }) {
+  return (
+    <>
+      <h2 className="px-2 pt-1 text-sm font-extrabold">
+        {title} <span className="text-muted tabular-nums">{items.length}</span>
+      </h2>
+      {description && <p className="px-2 pt-0.5 text-[13px] text-muted">{description}</p>}
+      {items.length === 0 && <p className="px-2 py-3 text-[13px] text-muted">{emptyText}</p>}
+      <ul className="mt-2 flex flex-col gap-1">
+        {items.map((item) => (
+          <li key={item.solutionId}>
+            <button
+              type="button"
+              aria-current={item === selected ? 'true' : undefined}
+              onClick={() => onSelect(item)}
+              className="w-full cursor-pointer rounded-2xl px-3.5 py-3 text-left hover:bg-corp-canvas aria-[current=true]:bg-corp-navy-soft"
+            >
+              <b className="block text-[14.5px] leading-snug font-bold break-keep">{item.title}</b>
+              {/* 연습은 난이도와 점수, 실무는 통과 표시 */}
+              <span className="mt-1 flex justify-between gap-2 text-[13px] text-label tabular-nums">
+                <span>{[...item.fieldNames, DIFFICULTY_LABEL[item.difficulty]].filter(Boolean).join(' · ')}</span>
+                <b className="flex-none text-ink">
+                  {item.solutionType === 'PRACTICE' ? `${item.totalScore}점` : '통과'}
+                </b>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}

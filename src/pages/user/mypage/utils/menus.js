@@ -1,4 +1,4 @@
-import { ChartNoAxesColumn, CircleCheck, Hexagon, Hourglass, Mail, Pencil, Send, User } from 'lucide-react'
+import { ChartNoAxesColumn, CircleCheck, Handshake, Hexagon, Hourglass, Inbox, Mail, Pencil, Send, User } from 'lucide-react'
 
 // 마이페이지 왼쪽 메뉴. 묶음마다 이름과 항목이 있고, 항목의 tab 값이 주소의 ?tab= 이 된다
 export const MENU_GROUPS = [
@@ -7,6 +7,13 @@ export const MENU_GROUPS = [
     items: [
       { tab: 'account', label: '계정 관리', icon: User },
       { tab: 'contact', label: '이메일 전달 내역', icon: Mail },
+    ],
+  },
+  {
+    label: '포지션 제안',
+    items: [
+      { tab: 'headhunt', label: '제안 받기 설정', icon: Handshake },
+      { tab: 'offers', label: '받은 제안', icon: Inbox },
     ],
   },
   {
