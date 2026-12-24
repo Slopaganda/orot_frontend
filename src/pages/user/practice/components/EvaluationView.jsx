@@ -13,7 +13,8 @@ const VERDICT_TONES = {
 
 // 채점이 끝난(DONE) 평가 결과. 총점과 통과 여부, 한 줄 평, 항목별 점수와 이유를 보여 준다
 // - evaluation: 백엔드 PracticeEvaluationResponse
-export default function EvaluationView({ evaluation }) {
+// - children: 점수 카드 바로 아래, 항목별 결과 위에 둘 내용. 예) 받은 포인트 안내
+export default function EvaluationView({ evaluation, children }) {
   const items = evaluation.items ?? []
   const maxScore = sumMaxScore(items)
 
@@ -44,6 +45,8 @@ export default function EvaluationView({ evaluation }) {
           <p className="mt-4 whitespace-pre-wrap rounded-xl bg-canvas px-4 py-3 text-[14px] leading-7">{evaluation.summary}</p>
         )}
       </div>
+
+      {children}
 
       {items.length > 0 && (
         <ol className="mt-4 flex flex-col gap-3">

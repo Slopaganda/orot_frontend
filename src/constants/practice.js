@@ -13,10 +13,11 @@ export const PRACTICE_FIELDS = [
 ]
 
 // 난이도. value는 백엔드 Difficulty 값과 철자가 같아야 한다
+// point는 그 난이도의 문제를 처음 통과하면 받는 마을 포인트. 백엔드 Difficulty의 point와 같아야 한다
 export const DIFFICULTIES = [
-  { value: 'BEGINNER', label: '초급' },
-  { value: 'INTERMEDIATE', label: '중급' },
-  { value: 'ADVANCED', label: '고급' },
+  { value: 'BEGINNER', label: '초급', point: 10 },
+  { value: 'INTERMEDIATE', label: '중급', point: 20 },
+  { value: 'ADVANCED', label: '고급', point: 30 },
 ]
 
 export const DIFFICULTY_LABEL = Object.fromEntries(DIFFICULTIES.map(({ value, label }) => [value, label]))

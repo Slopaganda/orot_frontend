@@ -172,16 +172,17 @@ function SolveForm({ problem }) {
           placeholder="문제 상황과 요구사항에 맞춰 풀이를 적어 주세요."
           className="h-[70vh] bg-surface lg:h-auto lg:min-h-0 lg:flex-1"
           empty={{ icon: PenLine, text: '평가 기준을 보고\n풀이를 적어 보세요.' }}
+          // 좁은 화면에서는 도구 버튼과 겹치지 않게 이름을 숨긴다. 위쪽 [답안] 탭이 이름을 대신한다
           lead={
-            <>
-              <label htmlFor="practice-answer" className="text-[13.5px] font-bold">
-                내 답안
-              </label>
-              <span aria-live="polite" className={`text-[12.5px] font-semibold ${isTooLong ? 'text-error' : 'text-muted'}`}>
-                {formatNumber(content.length)}
-                {maxAnswerLength != null && ` / ${formatNumber(maxAnswerLength)}자`}
-              </span>
-            </>
+            <label htmlFor="practice-answer" className="text-[13.5px] font-bold max-sm:sr-only">
+              내 답안
+            </label>
+          }
+          corner={
+            <span aria-live="polite" className={`text-[12.5px] font-semibold ${isTooLong ? 'text-error' : 'text-muted'}`}>
+              {formatNumber(content.length)}
+              {maxAnswerLength != null && ` / ${formatNumber(maxAnswerLength)}자`}
+            </span>
           }
         />
 

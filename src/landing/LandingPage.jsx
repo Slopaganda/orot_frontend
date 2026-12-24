@@ -78,7 +78,6 @@ export default function LandingPage() {
   const hintRef = useRef(null);
   const [active, setActive] = useState(() => SCENES.map((s, i) => i === 0));
   const [hiddenCount, setHiddenCount] = useState(0);
-  const [note, setNote] = useState('');
 
   useEffect(() => {
     const vid = vidRef.current;
@@ -150,14 +149,6 @@ export default function LandingPage() {
     };
   }, []);
 
-  const submit = e => {
-    e.preventDefault();
-    const input = e.currentTarget.elements.mail;
-    setNote(`${input.value} 로 오픈 소식을 보내 드릴게요. (시안이라 실제로 저장되지는 않아요)`);
-    input.value = '';
-  };
-
-
   return (
     <section className="hero" id="hero" ref={heroRef}>
       <div className="stage" ref={stageRef}>
@@ -185,16 +176,11 @@ export default function LandingPage() {
                 <Glass className="badge" height={30} backdrop={vidRef}>블라인드 실무 채용 플랫폼</Glass>
                 <Heading level={1} lines={['오롯이', '당신의 실력으로']} />
                 <p className="lead">이름·학교·나이 말고, 직접 푼 실무 문제로 보여 주세요. 기업은 풀이만 보고 먼저 연락합니다.</p>
-                <Glass className="ask" width="min(520px, 100%)" height={58} backdrop={vidRef} frost={0.2}>
-                  <form onSubmit={submit}>
-                    <label htmlFor="mail" style={{ position: 'absolute', left: -9999 }}>이메일</label>
-                    <input id="mail" name="mail" type="email" required placeholder="이메일을 입력하세요" autoComplete="email" />
-                    <SpecularButton type="submit" size="sm" radius={999} tint="#ffffff" tintOpacity={0.96} textColor="#111111" baseColor="#d9d9d9" lineColor="#ffffff" idleIntensity={0.5} autoAnimate>
-                      오픈 알림 받기
-                    </SpecularButton>
-                  </form>
-                </Glass>
-                <div className="note" aria-live="polite">{note}</div>
+                <div className="two">
+                  <SpecularButton size="md" radius={999} tint="#ffffff" tintOpacity={0.96} textColor="#111111" baseColor="#d9d9d9" lineColor="#ffffff" idleIntensity={0.5} autoAnimate onClick={() => navigate(PATH.PROBLEMS)}>
+                    실무 문제 보러 가기
+                  </SpecularButton>
+                </div>
               </>
             )}
           </div>
@@ -263,7 +249,7 @@ export default function LandingPage() {
                     기업으로 문제 내기
                   </SpecularButton>
                 </div>
-                <p className="note" style={{ marginTop: 22 }}>Orot · 팀 !Slopaganda · 서비스 준비 중</p>
+                <p className="note" style={{ marginTop: 22 }}>Orot · 팀 !Slopaganda</p>
               </>
             )}
           </div>

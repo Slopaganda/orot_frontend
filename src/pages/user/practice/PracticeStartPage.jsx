@@ -69,12 +69,14 @@ export default function PracticeStartPage() {
           <fieldset className="mt-6">
             <legend className="mb-2.5 text-base font-bold">난이도</legend>
             <div className="grid grid-cols-3 gap-2.5">
-              {DIFFICULTIES.map(({ value, label }) => (
+              {DIFFICULTIES.map(({ value, label, point }) => (
                 <ChoiceButton key={value} selected={difficulty === value} onClick={() => choose(setDifficulty)(value)}>
                   {label}
+                  <span className="block text-xs font-semibold opacity-70">{point}포인트</span>
                 </ChoiceButton>
               ))}
             </div>
+            <p className="mt-2 text-[12.5px] text-muted">문제를 처음 통과하면 마을에서 쓰는 포인트를 받아요.</p>
           </fieldset>
 
           <label className="mt-6 flex cursor-pointer items-center gap-2.5 text-[14px] font-semibold text-label">
