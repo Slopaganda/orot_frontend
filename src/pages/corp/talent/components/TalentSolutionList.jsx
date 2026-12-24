@@ -8,7 +8,13 @@ export default function TalentSolutionList({ practices, submissions, selected, o
       aria-label="통과한 풀이"
       className="max-h-80 overflow-y-auto rounded-3xl border border-gray-line bg-surface p-3 lg:max-h-full lg:self-start"
     >
-      <Group title="연습 풀이" items={practices} emptyText="통과한 연습 풀이가 없어요" selected={selected} onSelect={onSelect} />
+      <Group
+        title="연습 풀이"
+        items={practices}
+        emptyText="통과한 연습 풀이가 없어요"
+        selected={selected}
+        onSelect={onSelect}
+      />
       <div className="mt-3 border-t border-line pt-3">
         <Group
           title="공개 실무 풀이"

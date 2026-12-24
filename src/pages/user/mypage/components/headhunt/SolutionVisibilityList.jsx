@@ -27,7 +27,7 @@ export default function SolutionVisibilityList({ headhunt }) {
     size: PAGE_SIZE,
   })
 
-  // 거르지 않은 전체 개수. 보이는 것과 숨긴 것을 빼면 마감 전 풀이가 남는다. 첫 화면에서는 위와 같은 요청이다
+  // 거르지 않은 전체 개수. 보이는 것과 숨긴 것을 빼면 마감이나 평가를 기다리는 풀이가 남는다. 첫 화면에서는 위와 같은 요청이다
   const { data: all } = useMyHeadhuntSolutions({ page: 0, size: PAGE_SIZE })
   const waitingCount = all ? Math.max(0, all.totalElements - headhunt.visibleCount - headhunt.hiddenCount) : 0
 
@@ -44,7 +44,7 @@ export default function SolutionVisibilityList({ headhunt }) {
         <h3 className="text-[17px] font-extrabold tracking-[-0.02em] tabular-nums">
           기업에 보여 줄 풀이 <span className="text-blue-ink">{headhunt.visibleCount}개</span>
           <span className="ml-2 text-sm font-semibold text-muted">
-            숨김 {headhunt.hiddenCount}개 · 마감 전 {waitingCount}개
+            숨김 {headhunt.hiddenCount}개 · 대기 {waitingCount}개
           </span>
         </h3>
         <FilterChips
@@ -67,7 +67,9 @@ export default function SolutionVisibilityList({ headhunt }) {
       )}
 
       {data?.items.length === 0 && (
-        <Message>{solutionType ? '이 종류의 통과한 풀이가 없어요.' : '아직 통과한 풀이가 없어요. 통과하면 여기에 모여요.'}</Message>
+        <Message>
+          {solutionType ? '이 종류의 통과한 풀이가 없어요.' : '아직 통과한 풀이가 없어요. 통과하면 여기에 모여요.'}
+        </Message>
       )}
 
       {data?.items.length > 0 && (
@@ -87,33 +89,43 @@ export default function SolutionVisibilityList({ headhunt }) {
       )}
 
       <p className="mt-3 flex-none px-1 text-[13.5px] leading-6 break-keep text-muted">
-        기업에는 닉네임(<b className="text-ink">{headhunt.nickname}</b>)이 보여요. 공개 실무 풀이는 문제가 마감된 뒤부터
-        보이고, 그 전에도 미리 숨길 수 있어요.
+        기업에는 닉네임(<b className="text-ink">{headhunt.nickname}</b>)이 보여요. 공개 실무 풀이는 통과하고 문제가
+        마감되면 보이고, 그 전에도 미리 숨길 수 있어요.
       </p>
     </>
   )
 }
 
+// 언제 기업에 보이는지. 예) '12.30 마감 뒤에 보여요', '통과하면 12.30 마감 뒤에 보여요', '통과하면 보여요'
+function getWaitingText({ deadlineAt, passed }) {
+  const deadline = new Date(deadlineAt)
+  const isClosed = deadline <= new Date()
+  return [!passed && '통과하면', !isClosed && `${toDayText(deadline)} 마감 뒤에`, '보여요'].filter(Boolean).join(' ')
+}
+
 // 풀이 한 줄. 숨기기 요청은 줄마다 따로 보낸다
 function SolutionVisibilityRow({ solution }) {
   const { solutionType, solutionId, title, fieldNames, difficulty, companyName, totalScore, submittedAt } = solution
-  const { hidden, visible } = solution
+  const { deadlineAt, passed, hidden, visible } = solution
 
   // 숨기기·다시 보이기 요청
   const update = useUpdateSolutionHidden()
 
-  // 숨기지 않았는데 보이지 않으면 아직 마감되지 않은 문제다
+  // 숨기지 않았는데 보이지 않으면 마감이나 평가를 기다리는 실무 풀이다
   const isWaiting = !hidden && !visible
 
-  // 제목 아래 설명. 예) '연습 · 중급 · 12.22 제출', '공개 실무 · 모두상점 · 마감 뒤에 보여요'
+  // 점수 칸. 실무 풀이는 점수가 없고, 결과가 나오기 전이면 통과로 보이지 않게 한다
+  const result = passed ? '통과' : '평가 대기'
+
+  // 제목 아래 설명. 예) '연습 · 중급 · 12.22 제출', '공개 실무 · 모두상점 · 12.30 마감 뒤에 보여요'
   const meta = [
     SOLUTION_TYPE_LABEL[solutionType],
     companyName ?? DIFFICULTY_LABEL[difficulty],
-    isWaiting ? '마감 뒤에 보여요' : `${toDayText(new Date(submittedAt))} 제출`,
+    isWaiting ? getWaitingText({ deadlineAt, passed }) : `${toDayText(new Date(submittedAt))} 제출`,
   ].join(' · ')
 
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-5 py-3 lg:grid-cols-[minmax(0,1fr)_11.5rem_3.5rem_6.5rem]">
+    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-5 py-3 lg:grid-cols-[minmax(0,1fr)_11.5rem_4.5rem_6.5rem]">
       <div className="col-span-2 min-w-0 lg:col-span-1">
         <p className={`text-[15px] font-extrabold break-keep ${hidden ? 'text-muted' : ''}`}>{title}</p>
         <p className="mt-1 text-[13px] text-muted tabular-nums">{meta}</p>
@@ -131,7 +143,9 @@ function SolutionVisibilityRow({ solution }) {
             <FieldChip key={name} name={name} />
           ))}
         </span>
-        <b className="text-sm font-extrabold tabular-nums max-lg:ml-1">{totalScore === null ? '통과' : `${totalScore}점`}</b>
+        <b className="text-sm font-extrabold tabular-nums max-lg:ml-1">
+          {totalScore === null ? result : `${totalScore}점`}
+        </b>
       </div>
 
       <Button

@@ -1,6 +1,4 @@
-// 백엔드가 만들어지기 전이라 예시 서버로 보낸다. 백엔드가 준비되면 아래 줄을
-// import axiosInstance from '../axios/axiosInstance.js' 로 바꾸고 headhuntSample.js를 지운다
-import axiosInstance from './headhuntSample.js'
+import axiosInstance from '../axios/axiosInstance.js'
 
 // ---------- 구직자 ----------
 
@@ -17,6 +15,7 @@ export async function updateMyHeadhunt({ isOpen }) {
 }
 
 // GET: 기업에 보여 줄 내 풀이 목록. params는 { solutionType, page, size }
+// 실무 풀이는 결과가 나오기 전에도 오고, 그동안 passed가 false다
 export async function getMyHeadhuntSolutions(params) {
   const { data } = await axiosInstance.get('/api/users/me/headhunt/solutions', { params })
   return data

@@ -52,7 +52,8 @@ export default function TalentTable({ items, isFiltered }) {
 function TalentRow({ talent }) {
   // 지금 목록 주소(분야·정렬·페이지 포함). 상세에서 돌아올 때 그대로 쓴다
   const { pathname, search } = useLocation()
-  const { userId, nickname, fieldNames, practiceCount, averageScore, submissionCount, lastPassedAt, offerStatus } = talent
+  const { userId, nickname, fieldNames, practiceCount, averageScore, submissionCount, lastPassedAt, offerStatus } =
+    talent
 
   return (
     <Link

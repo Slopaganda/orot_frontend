@@ -110,7 +110,10 @@ function RecommendedCard({ talent, fieldName }) {
   const { userId, nickname, practiceCount, averageScore, submissionCount } = talent
 
   // 통과한 문제의 종류별 개수. 없는 종류는 뺀다
-  const counts = [practiceCount > 0 && `연습 ${practiceCount}문제`, submissionCount > 0 && `공개 실무 ${submissionCount}문제`]
+  const counts = [
+    practiceCount > 0 && `연습 ${practiceCount}문제`,
+    submissionCount > 0 && `공개 실무 ${submissionCount}문제`,
+  ]
 
   return (
     <Link

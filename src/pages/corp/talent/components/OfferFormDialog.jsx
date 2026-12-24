@@ -114,7 +114,13 @@ export default function OfferFormDialog({ talent, onClose }) {
             </Input>
           </Field>
           <Field label="고용 형태">
-            <Input as="select" className={SELECT_STYLE} name="employmentType" value={form.employmentType} onChange={handleChange}>
+            <Input
+              as="select"
+              className={SELECT_STYLE}
+              name="employmentType"
+              value={form.employmentType}
+              onChange={handleChange}
+            >
               {EMPLOYMENT_TYPES.map(({ value, label }) => (
                 <option key={value} value={value}>
                   {label}

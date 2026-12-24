@@ -21,7 +21,12 @@ export default function HeadhuntGuide({ nickname }) {
   return (
     <div className="mt-4 min-h-0 lg:overflow-y-auto lg:overscroll-contain">
       <div className="grid gap-4 sm:grid-cols-2">
-        <GuideCard title="켜면 기업에 보여요" items={getShownItems(nickname)} icon={Check} iconClass="text-success-ink" />
+        <GuideCard
+          title="켜면 기업에 보여요"
+          items={getShownItems(nickname)}
+          icon={Check}
+          iconClass="text-success-ink"
+        />
         <GuideCard title="켜도 안 보여요" items={HIDDEN_ITEMS} icon={X} iconClass="text-muted" />
       </div>
       <p className="mt-4 flex items-center gap-2 px-1 text-sm break-keep text-label">

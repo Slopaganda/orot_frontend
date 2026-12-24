@@ -3,8 +3,7 @@ import PageHeading from '../../../../components/ui/PageHeading.jsx'
 import { PATH } from '../../../../constants/paths.js'
 import { useSentOffers } from '../../../../hooks/useTalents.js'
 
-const DESCRIPTION =
-  '포지션 제안을 받겠다고 한 구직자예요. 이름은 보이지 않고, 이메일은 구직자가 수락하면 볼 수 있어요.'
+const DESCRIPTION = '포지션 제안을 받겠다고 한 구직자예요. 이름은 보이지 않고, 이메일은 구직자가 수락하면 볼 수 있어요.'
 
 // 포지션 제안의 제목과 탭(인재 목록, 보낸 제안). 두 화면이 같이 쓴다
 export default function TalentHeader() {

@@ -61,9 +61,7 @@ export default function TalentOffers({ nickname, offers }) {
         ))}
       </ul>
 
-      {canceling && (
-        <OfferCancelDialog offer={canceling} nickname={nickname} onClose={() => setCanceling(null)} />
-      )}
+      {canceling && <OfferCancelDialog offer={canceling} nickname={nickname} onClose={() => setCanceling(null)} />}
     </section>
   )
 }
