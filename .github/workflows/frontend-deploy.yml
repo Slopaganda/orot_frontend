@@ -1,0 +1,89 @@
+name: frontend-deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: frontend-deploy
+
+env:
+  AWS_REGION: ap-northeast-2
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
+
+      - uses: aws-actions/amazon-ecr-login@v2
+        id: ecr
+
+      - name: 이미지 빌드, push
+        run: |
+          TAG=${GITHUB_SHA::7}
+          IMAGE="${{ steps.ecr.outputs.registry }}/orot-frontend:$TAG"
+          docker build --provenance=false -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+      - name: 서버 교체
+        run: |
+          {
+          echo "TAG=$TAG"
+          cat <<'EOF'
+          set -Ee
+          export HOME=/root
+          OLD=$(docker inspect -f '{{.Config.Image}}' orot-frontend)
+          NEW="${OLD%:*}:$TAG"
+          aws ecr get-login-password --region ap-northeast-2 | docker login --username AWS --password-stdin "${OLD%%/*}"
+          docker tag "$(docker inspect -f '{{.Image}}' orot-frontend)" "${OLD%:*}:rollback"
+          timeout 240 docker pull "$NEW"
+          run() {
+            docker rm -f orot-frontend >/dev/null 2>&1 || true
+            docker run -d --name orot-frontend --restart unless-stopped -p 80:80 "$1"
+          }
+          rollback() {
+            echo "배포 실패: 이전 버전으로 되돌림"
+            docker logs --tail 20 orot-frontend || true
+            run "${OLD%:*}:rollback"
+          }
+          trap rollback ERR
+          run "$NEW"
+          for i in $(seq 1 12); do
+            if curl -fs -o /dev/null localhost; then
+              echo "배포 성공: $TAG"
+              exit 0
+            fi
+            sleep 5
+          done
+          false
+          EOF
+          } > remote.sh
+
+          ID=$(aws ec2 describe-instances --filters Name=tag:Name,Values=orot-frontend Name=instance-state-name,Values=running --query 'Reservations[0].Instances[0].InstanceId' --output text)
+          CMD=$(aws ssm send-command --instance-ids "$ID" --document-name AWS-RunShellScript --timeout-seconds 60 \
+            --parameters "commands=[\"echo $(base64 -w0 remote.sh) | base64 -d | bash\"],executionTimeout=[\"480\"]" \
+            --query 'Command.CommandId' --output text)
+
+          STATUS=InProgress
+          for i in $(seq 1 60); do
+            sleep 10
+            if ! STATUS=$(aws ssm get-command-invocation --command-id "$CMD" --instance-id "$ID" --query Status --output text 2>&1); then
+              case "$STATUS" in *InvocationDoesNotExist*) continue ;; esac
+              echo "$STATUS"; exit 1
+            fi
+            case "$STATUS" in Pending|InProgress|Delayed) ;; *) break ;; esac
+          done
+          aws ssm get-command-invocation --command-id "$CMD" --instance-id "$ID" --query StandardOutputContent --output text
+          test "$STATUS" = Success

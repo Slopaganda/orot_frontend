@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { LogOut, Paintbrush, ShoppingBag } from 'lucide-react'
+import { Coins, LogOut, Paintbrush, ShoppingBag, Users } from 'lucide-react'
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { PATH } from '../../../constants/paths.js'
@@ -12,12 +12,16 @@ import PlaceBar from './components/PlaceBar.jsx'
 import ShopPanel from './components/ShopPanel.jsx'
 import StoragePanel from './components/StoragePanel.jsx'
 import SceneBoundary from './components/SceneBoundary.jsx'
+import VisitPanel from './components/VisitPanel.jsx'
+import VisitView from './components/VisitView.jsx'
 import VillageStatusCard from './components/VillageStatusCard.jsx'
 import useEditing from './hooks/useEditing.js'
 import useLeaving from './hooks/useLeaving.js'
 import usePlacing from './hooks/usePlacing.js'
+import useVisiting from './hooks/useVisiting.js'
 import { getDaylight } from './utils/daylight.js'
 import { VILLAGE_BACKDROP, VILLAGE_COLORS, VILLAGE_NIGHT_BACKDROP, VILLAGE_NIGHT_TEXT } from './utils/colors.js'
+import { formatPoint } from './utils/format.js'
 import { DARK_BUTTON, ICON_BUTTON, LIGHT_BUTTON, PANEL } from './utils/villageStyle.js'
 
 // 3D 라이브러리가 커서 마을에 들어올 때만 내려받는다
@@ -44,6 +48,10 @@ export default function VillagePage() {
   // 꾸미기. 옮기고 돌린 것은 다 꾸민 뒤 한 번에 저장한다
   const edit = useEditing(village, refetch)
 
+  // 놀러 가기 창이 열려 있는지와 다른 마을 구경하기
+  const [isVisitOpen, setIsVisitOpen] = useState(false)
+  const visiting = useVisiting()
+
   // 나가기 확인 창이 열려 있는지. 저장하지 않은 꾸미기가 있을 때만 연다
   const [isLeaving, setIsLeaving] = useLeaving(edit.isChanged)
   const handleLeave = (e) => {
@@ -57,19 +65,29 @@ export default function VillagePage() {
   const historyButtonRef = useRef(null)
   const storageButtonRef = useRef(null)
   const editButtonRef = useRef(null)
+  const visitButtonRef = useRef(null)
 
-  // 상점과 보관함 버튼은 판이 닫혀야 다시 보이므로, 바로 그린 뒤에 초점을 옮긴다
+  // 버튼은 판이 닫혀야 다시 보이므로, 바로 그린 뒤에 초점을 옮긴다
   const closeShop = () => {
     flushSync(() => setIsShopOpen(false))
     shopButtonRef.current?.focus()
   }
   const closeHistory = () => {
-    setIsHistoryOpen(false)
+    flushSync(() => setIsHistoryOpen(false))
     historyButtonRef.current?.focus()
   }
   const closeStorage = () => {
     flushSync(edit.storage.onClose)
     storageButtonRef.current?.focus()
+  }
+
+  // 놀러 가기 창을 닫거나 구경을 마치고 내 마을로 돌아올 때
+  const closeVisit = () => {
+    flushSync(() => {
+      setIsVisitOpen(false)
+      visiting.leave()
+    })
+    visitButtonRef.current?.focus()
   }
 
   // 꾸미기는 저장이 끝난 뒤에 닫히므로, 닫힌 것을 보고 꾸미기 버튼으로 돌아간다
@@ -79,8 +97,15 @@ export default function VillagePage() {
     wasEditing.current = edit.isEditing
   }, [edit.isEditing])
 
-  // 상점, 포인트 내역, 칸 고르기, 꾸미기가 떠 있지 않을 때만 아래 버튼과 빈 마을 안내를 보여 준다
-  const isIdle = !isShopOpen && !isHistoryOpen && !placing && !edit.isEditing
+  // 상점, 포인트 내역, 놀러 가기, 칸 고르기, 꾸미기가 떠 있지 않을 때만 아래 버튼과 빈 마을 안내를 보여 준다
+  const isIdle = !isShopOpen && !isHistoryOpen && !isVisitOpen && !placing && !edit.isEditing
+
+  // 다른 마을을 구경하는 동안에는 내 마을 대신 보여 준다. 상점과 꾸미기는 나오지 않는다
+  if (visiting.village) {
+    return (
+      <VisitView {...visiting} isNight={isNight} loading={<VillageLoading isNight={isNight} />} onBack={closeVisit} />
+    )
+  }
 
   return (
     <main
@@ -131,18 +156,22 @@ export default function VillagePage() {
         <VillageStatusCard
           village={village}
           historyButtonRef={historyButtonRef}
+          isCovered={isShopOpen || isHistoryOpen || isVisitOpen}
           onHistoryOpen={
             placing || edit.isEditing
               ? null
               : () => {
                   setIsShopOpen(false)
+                  setIsVisitOpen(false)
+                  visiting.leave()
                   setIsHistoryOpen(true)
                 }
           }
         />
       )}
 
-      {/* 아래 가운데: 상점 열기와 꾸미기 */}
+      {/* 아래 가운데: 상점 열기, 꾸미기, 놀러 가기. 쓸 수 있는 포인트는 카드를 펼치지 않아도 보이게 상점 버튼에 적는다
+          휴대폰에서는 세 버튼이 한 줄에 들어가게 그림을 빼고 좁힌다 */}
       {village && isIdle && (
         <div
           className={`absolute bottom-[max(24px,env(safe-area-inset-bottom))] left-1/2 flex -translate-x-1/2 gap-1 rounded-full p-1.25 ${PANEL}`}
@@ -152,14 +181,29 @@ export default function VillagePage() {
             type="button"
             aria-expanded={false}
             onClick={() => setIsShopOpen(true)}
-            className={LIGHT_BUTTON}
+            className={`max-sm:px-3 ${LIGHT_BUTTON}`}
           >
-            <ShoppingBag aria-hidden="true" size={20} />
+            <ShoppingBag aria-hidden="true" size={20} className="max-sm:hidden" />
             상점
+            <span className="flex items-center gap-1 text-(--leaf) tabular-nums">
+              <Coins aria-hidden="true" size={16} />
+              <span className="sr-only">쓸 수 있는 포인트</span>
+              {formatPoint(village.balance)}
+            </span>
           </button>
-          <button ref={editButtonRef} type="button" onClick={edit.start} className={LIGHT_BUTTON}>
-            <Paintbrush aria-hidden="true" size={20} />
+          <button ref={editButtonRef} type="button" onClick={edit.start} className={`max-sm:px-3 ${LIGHT_BUTTON}`}>
+            <Paintbrush aria-hidden="true" size={20} className="max-sm:hidden" />
             꾸미기
+          </button>
+          <button
+            ref={visitButtonRef}
+            type="button"
+            aria-expanded={false}
+            onClick={() => setIsVisitOpen(true)}
+            className={`max-sm:px-3 ${LIGHT_BUTTON}`}
+          >
+            <Users aria-hidden="true" size={20} className="max-sm:hidden" />
+            놀러 가기
           </button>
         </div>
       )}
@@ -182,6 +226,9 @@ export default function VillagePage() {
       {/* 포인트 내역 */}
       {isHistoryOpen && <PointHistoryPanel onClose={closeHistory} />}
 
+      {/* 놀러 가기 */}
+      {village && isVisitOpen && <VisitPanel {...visiting} isPrivate={village.isPrivate} onClose={closeVisit} />}
+
       {/* 칸 고르기와 짓기 안내 */}
       {bar && <PlaceBar {...bar} />}
 
@@ -191,9 +238,9 @@ export default function VillagePage() {
       {/* 꾸미기 보관함 */}
       {edit.storage && <StoragePanel {...edit.storage} onClose={closeStorage} />}
 
-      {/* 오른쪽 위: 나가기. 글자 없이 그림만 보여 준다. 상점, 포인트 내역, 보관함이 같은 자리에 열리면 감춘다 */}
+      {/* 오른쪽 위: 나가기. 글자 없이 그림만 보여 준다. 상점, 포인트 내역, 놀러 가기, 보관함이 같은 자리에 열리면 감춘다 */}
       <div
-        hidden={isShopOpen || isHistoryOpen || Boolean(edit.storage)}
+        hidden={isShopOpen || isHistoryOpen || isVisitOpen || Boolean(edit.storage)}
         className={`absolute top-5 right-4 rounded-full p-1.25 md:top-[clamp(20px,4vh,44px)] md:right-[4vw] ${PANEL}`}
       >
         <Link to={PATH.HOME} onClick={handleLeave} aria-label="마을에서 나가기" title="나가기" className={ICON_BUTTON}>

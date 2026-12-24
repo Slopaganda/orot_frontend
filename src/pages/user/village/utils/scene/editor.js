@@ -8,24 +8,31 @@ import { toPosition } from './items.js'
 // 끄는 동안 아이템을 땅에서 띄우는 높이
 const LIFT = 0.7
 
-// 꾸미기. 칸 선을 긋고, 아이템을 눌러 고르고, 끌어서 다른 칸에 놓게 한다
+// 꾸미기. 칸마다 판을 깔고, 아이템을 눌러 고르고, 끌어서 다른 칸에 놓게 한다
 // - controls: 화면 돌리기. 아이템을 끄는 동안에는 끈다
 // - getItems: 땅에 놓인 3D 아이템 목록을 돌려주는 함수. 새로 놓는 중이면 null을 돌려준다
-export function createEditor(scene, camera, canvas, controls, landSize, getItems) {
+// - drawShadow: 그림자를 다시 그리게 하는 함수
+export function createEditor(scene, camera, canvas, controls, landSize, getItems, drawShadow) {
   const group = new THREE.Group()
   group.visible = false
   scene.add(group)
 
-  // 칸을 나누는 선
-  const half = (landSize * CELL) / 2
-  const points = []
-  for (let i = 0; i <= landSize; i++) {
-    const at = i * CELL - half
-    points.push(at, 0.22, -half, at, 0.22, half, -half, 0.22, at, half, 0.22, at)
+  // 칸마다 까는 하얀 판. 가는 선은 밝은 풀밭에서 보이지 않아서 판 사이의 틈으로 칸을 나눈다
+  // 밤에는 함께 어두워지도록 빛을 받는 재질을 쓴다
+  const gridGeometry = new THREE.PlaneGeometry(CELL - 0.5, CELL - 0.5).rotateX(-Math.PI / 2)
+  const gridMaterial = new THREE.MeshLambertMaterial({
+    color: GRID_COLOR,
+    transparent: true,
+    opacity: 0.6,
+    depthWrite: false,
+  })
+  for (let y = 0; y < landSize; y++) {
+    for (let x = 0; x < landSize; x++) {
+      const tile = new THREE.Mesh(gridGeometry, gridMaterial)
+      tile.position.set(toPosition(x, landSize), 0.15, toPosition(y, landSize))
+      group.add(tile)
+    }
   }
-  const gridGeometry = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(points, 3))
-  const gridMaterial = new THREE.LineBasicMaterial({ color: GRID_COLOR, transparent: true, opacity: 0.7 })
-  group.add(new THREE.LineSegments(gridGeometry, gridMaterial))
 
   // 고른 칸의 노란 테두리
   const selection = createFrame(scene, landSize, SELECT_COLOR, 0.3)
@@ -73,10 +80,26 @@ export function createEditor(scene, camera, canvas, controls, landSize, getItems
     }
   }
 
+  // 끄는 동안 그림자가 전 자리에 남지 않게 지운다. 놓으면 원래 그림자가 있던 부품만 되돌린다
+  let shadowParts = []
+  const hideShadow = (object) => {
+    if (shadowParts.length > 0) return
+    object.traverse((part) => part.castShadow && shadowParts.push(part))
+    shadowParts.forEach((part) => (part.castShadow = false))
+    drawShadow()
+  }
+  const showShadow = () => {
+    if (shadowParts.length === 0) return
+    shadowParts.forEach((part) => (part.castShadow = true))
+    shadowParts = []
+    drawShadow()
+  }
+
   const move = (event) => {
     if (event.pointerId !== drag?.pointerId) return
     if (Math.hypot(event.clientX - drag.at[0], event.clientY - drag.at[1]) >= TAP_DISTANCE) drag.isDragged = true
     if (!drag.object || !drag.isDragged) return
+    hideShadow(drag.object)
     const { cell, point } = findCell(event)
 
     // 땅 밖에서 놓으면 옮기지 않는다
@@ -94,6 +117,7 @@ export function createEditor(scene, camera, canvas, controls, landSize, getItems
   const putBack = () => {
     const { object, from } = drag
     object?.position.set(toPosition(from[0], landSize), 0, toPosition(from[1], landSize))
+    showShadow()
     selection.show(handlers?.selected)
   }
 
