@@ -1,15 +1,20 @@
 import { ArrowRight, Clock, Trash2, Users } from 'lucide-react'
+import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import FieldChip from '../../../../components/ui/FieldChip.jsx'
 import { corpProblemDetailPath, corpProblemEditPath } from '../../../../constants/paths.js'
 import { toFullDateText } from '../../../../utils/date.js'
+import DeleteProblemDialog from './DeleteProblemDialog.jsx'
 
 // 넓은 화면의 칸 너비. 임시 저장은 작성 현황이, 그 밖에는 분야와 답안 수가 들어간다
 const DRAFT_COLUMNS = 'lg:grid-cols-[minmax(0,4fr)_minmax(0,2fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'
 const OTHER_COLUMNS = 'lg:grid-cols-[minmax(0,4fr)_minmax(0,2fr)_minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]'
 
-// 상태별 전체 목록의 표. items는 목록의 문제들, isDraft는 임시 저장 목록인지다
-export default function ProblemTable({ items, isDraft }) {
+// 상태별 전체 목록의 표. items는 목록의 문제들, isDraft는 임시 저장 목록인지, onDeleted는 문제를 삭제한 뒤 실행할 동작이다
+export default function ProblemTable({ items, isDraft, onDeleted }) {
+  // 삭제를 묻고 있는 문제. 없으면 null
+  const [deleting, setDeleting] = useState(null)
+
   // 상태에 맞는 칸 너비 클래스
   const columns = isDraft ? DRAFT_COLUMNS : OTHER_COLUMNS
 
@@ -34,16 +39,18 @@ export default function ProblemTable({ items, isDraft }) {
       <ul>
         {items.map((problem) => (
           <li key={problem.problemId} className="border-b border-corp-divider last:border-b-0">
-            <ProblemRow problem={problem} isDraft={isDraft} columns={columns} />
+            <ProblemRow problem={problem} isDraft={isDraft} columns={columns} onDelete={() => setDeleting(problem)} />
           </li>
         ))}
       </ul>
+
+      {deleting && <DeleteProblemDialog problem={deleting} onClose={() => setDeleting(null)} onDeleted={onDeleted} />}
     </div>
   )
 }
 
 // 표의 한 줄. 줄 전체가 링크다. 임시 저장은 작성 화면으로, 모집 중·마감은 문제 상세로 간다
-function ProblemRow({ problem, isDraft, columns }) {
+function ProblemRow({ problem, isDraft, columns, onDelete }) {
   // 지금 보고 있는 전체 목록 주소. 문제 상세에서 뒤로 갈 때 이 목록으로 돌아오게 넘긴다
   const { pathname, search } = useLocation()
 
@@ -82,18 +89,20 @@ function ProblemRow({ problem, isDraft, columns }) {
         </span>
       )}
 
-      {/* 삭제 버튼. 임시 저장의 경우에만 보여 준다 */}
+      {/* 삭제 버튼. 임시 저장의 경우에만 보여 준다. 줄 전체가 링크라서 누를 때 이동하지 않게 막는다 */}
       {isDraft && (
-        <span
-          role="button"
-          aria-disabled="true"
-          aria-label="삭제"
-          onClick={(event) => event.preventDefault()}
-          className="inline-flex min-h-10 w-fit cursor-default items-center gap-1.5 text-[13px] font-bold text-corp-text-4 hover:text-red-ink max-lg:order-last max-lg:justify-self-end"
+        <button
+          type="button"
+          onClick={(event) => {
+            event.preventDefault()
+            event.stopPropagation()
+            onDelete()
+          }}
+          className="inline-flex min-h-10 w-fit cursor-pointer items-center gap-1.5 text-[13px] font-bold text-corp-text-4 hover:text-red-ink max-lg:order-last max-lg:justify-self-end"
         >
           <Trash2 aria-hidden="true" size={15} />
           삭제
-        </span>
+        </button>
       )}
 
       <span className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-lg border border-gray-line bg-surface px-4 text-[13px] font-extrabold whitespace-nowrap group-hover:text-corp-navy-hover lg:justify-self-start">

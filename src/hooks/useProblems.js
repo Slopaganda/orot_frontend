@@ -1,5 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { addBookmark, analyzeProblem, createProblem, getMyProblem, getMyProblems, getProblem, getProblems, publishProblem, removeBookmark, updateProblem } from '../api/problemAPI.js'
+import { addBookmark, analyzeProblem, createProblem, deleteProblem, getMyProblem, getMyProblems, getProblem, getProblems, publishProblem, removeBookmark, updateProblem } from '../api/problemAPI.js'
 import useAuthStore from '../stores/authStore.js'
 
 // ─────────── 기업 (출제·관리) ───────────
@@ -15,6 +15,16 @@ export function useCreateProblem() {
 export function useUpdateProblem() {
   return useMutation({
     mutationFn: ({ problemId, body }) => updateProblem(problemId, body)
+  })
+}
+
+// 임시 저장 문제 삭제하기. mutateAsync(problemId)로 부른다. 끝나면 내 문제 목록을 다시 불러온다
+export function useDeleteProblem() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: deleteProblem,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['my-problems'] }),
   })
 }
 
