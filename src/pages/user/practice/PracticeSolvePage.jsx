@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { CircleAlert, PenLine, Send } from 'lucide-react'
+import { CircleAlert, PenLine, Send, Trash2 } from 'lucide-react'
 import WorkHeader from '../../../components/layout/WorkHeader.jsx'
 import Button from '../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../components/ui/ConfirmDialog.jsx'
@@ -11,7 +11,14 @@ import NoticeBox from '../../../components/ui/NoticeBox.jsx'
 import { PATH, practiceResultPath } from '../../../constants/paths.js'
 import { usePracticeProblem, useSubmitPracticeAnswer } from '../../../hooks/usePractice.js'
 import useAuthStore from '../../../stores/authStore.js'
-import { currentMemberId, memberIdFromToken, newDraftRev, readDraft, saveDraft } from '../../../utils/practiceDraft.js'
+import {
+  currentMemberId,
+  memberIdFromToken,
+  newDraftRev,
+  readDraft,
+  removeDraft,
+  saveDraft,
+} from '../../../utils/practiceDraft.js'
 import ProblemView from './components/ProblemView.jsx'
 import { EmptyView, ErrorView, LoadingView } from './components/StatusView.jsx'
 import { formatNumber, getErrorMessage } from './utils/practiceFormat.js'
@@ -90,6 +97,8 @@ function SolveForm({ problem, exitRef }) {
   const [confirming, setConfirming] = useState(false)
   // 쓰던 답안이 있는 채로 나가려 할 때 띄우는 확인 창
   const [leaving, setLeaving] = useState(false)
+  // 쓰던 답안을 지울지 묻는 확인 창
+  const [removing, setRemoving] = useState(false)
   // 좁은 화면에서 보고 있는 탭. 넓은 화면에서는 문제와 답안을 함께 보여서 쓰지 않는다
   const [tab, setTab] = useState('problem')
 
@@ -144,6 +153,12 @@ function SolveForm({ problem, exitRef }) {
         onSettled: () => setConfirming(false),
       },
     )
+  }
+
+  // 쓰던 답안을 지우고 시작 화면으로 간다. 풀던 문제 목록에서도 빠진다
+  const handleRemove = () => {
+    removeDraft(draftOwnerId, practiceProblemId)
+    navigate(PATH.PRACTICE)
   }
 
   // 화면을 연 뒤 계정이 바뀌었으면, 앞 계정의 답안을 보여 주지도 내지도 않는다
@@ -238,15 +253,27 @@ function SolveForm({ problem, exitRef }) {
                 답안을 저장하지 못했어요. 창을 닫기 전에 따로 복사해 두세요.
               </p>
             )}
-            <Button
-              disabled={!canSubmit}
-              onClick={() => setConfirming(true)}
-              size="lg"
-              className="flex items-center justify-center gap-1.5"
-            >
-              <Send aria-hidden="true" size={16} />
-              제출하기
-            </Button>
+            <div className="ml-auto flex gap-2.5">
+              <Button
+                variant="outline"
+                disabled={submit.isPending}
+                onClick={() => setRemoving(true)}
+                size="lg"
+                className="flex items-center justify-center gap-1.5"
+              >
+                <Trash2 aria-hidden="true" size={16} />
+                답안 지우기
+              </Button>
+              <Button
+                disabled={!canSubmit}
+                onClick={() => setConfirming(true)}
+                size="lg"
+                className="flex items-center justify-center gap-1.5"
+              >
+                <Send aria-hidden="true" size={16} />
+                제출하기
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -266,6 +293,22 @@ function SolveForm({ problem, exitRef }) {
           <Button onClick={() => navigate(PATH.PRACTICE)}>나가기</Button>
           <Button variant="text" onClick={() => setLeaving(false)}>
             계속 작성하기
+          </Button>
+        </ConfirmDialog>
+      )}
+
+      {removing && (
+        <ConfirmDialog
+          id="practice-remove-dialog"
+          title="작성하던 풀이를 지울까요?"
+          description={'지우고 나면 되돌릴 수 없어요.\n이 문제는 풀던 문제 목록에서도 사라져요.'}
+          onCancel={() => setRemoving(false)}
+        >
+          <Button variant="danger" onClick={handleRemove}>
+            지우기
+          </Button>
+          <Button variant="text" onClick={() => setRemoving(false)}>
+            그대로 두기
           </Button>
         </ConfirmDialog>
       )}
