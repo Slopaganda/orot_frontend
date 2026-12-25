@@ -21,7 +21,7 @@ export default function EvaluationView({ evaluation, children }) {
 
   return (
     <section aria-labelledby="evaluation-title">
-      <div className="rounded-[18px] border border-line bg-surface px-5.5 py-5">
+      <div className="rounded-[18px] border border-line bg-surface px-4 py-5 sm:px-5.5">
         <div className="flex flex-wrap items-center gap-2">
           <h2 id="evaluation-title" className="text-lg font-extrabold tracking-tight">
             채점 결과
@@ -71,7 +71,7 @@ export default function EvaluationView({ evaluation, children }) {
 // 평가 기준 항목 하나의 결과
 function ScoreItem({ item, index }) {
   return (
-    <li className="rounded-[18px] border border-line bg-surface px-5.5 py-4">
+    <li className="rounded-[18px] border border-line bg-surface px-4 py-4 sm:px-5.5">
       <div className="flex items-start gap-3">
         <span className="mt-0.5 text-[13px] font-extrabold text-muted">{index + 1}</span>
         <div className="min-w-0 flex-1">
@@ -91,11 +91,13 @@ function ScoreItem({ item, index }) {
         </div>
       </div>
 
-      {item.reason && <p className="mt-3 whitespace-pre-wrap pl-6 text-[13.5px] leading-6 text-label">{item.reason}</p>}
+      {item.reason && (
+        <p className="mt-3 text-[13.5px] leading-6 whitespace-pre-wrap text-label sm:pl-6">{item.reason}</p>
+      )}
 
       {/* 조건 판단(JUDGE) 항목만 조건별 결과가 있다 */}
       {item.checks?.length > 0 && (
-        <ul className="mt-3 flex flex-col gap-2 pl-6">
+        <ul className="mt-3 flex flex-col gap-2 sm:pl-6">
           {item.checks.map((check) => (
             <ConditionCheck key={check.no} check={check} />
           ))}
