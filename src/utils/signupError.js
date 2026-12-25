@@ -13,6 +13,10 @@ const SIGNUP_ERROR_MESSAGES = {
   EMAIL_CODE_MISMATCH: '인증번호가 맞지 않아요. 다시 확인해 주세요.',
   EMAIL_CODE_ATTEMPTS_EXCEEDED: '인증번호를 여러 번 잘못 입력했어요. 인증번호를 다시 받아 주세요.',
   EMAIL_NOT_VERIFIED: '이메일 인증이 만료됐어요. 다시 인증해 주세요.',
+  SOCIAL_SIGNUP_EXPIRED: '가입할 수 있는 시간이 지났어요. 로그인 화면에서 다시 시작해 주세요.',
+  SOCIAL_LINK_ROLE_MISMATCH: '기업 회원으로 가입한 이메일이에요. 다른 이메일을 입력해 주세요.',
+  SOCIAL_ALREADY_LINKED: '이 계정에는 같은 서비스의 다른 계정이 이미 연결돼 있어요.',
+  INACTIVE_MEMBER: '탈퇴했거나 비활성화된 계정이에요.',
 }
 
 export function getSignupErrorMessage(error) {

@@ -1,11 +1,16 @@
 import { useMutation } from '@tanstack/react-query'
-import { changePassword, withdraw } from '../api/accountAPI.js'
+import { changePassword, sendWithdrawCode, withdraw } from '../api/accountAPI.js'
 import useAuthStore from '../stores/authStore.js'
 import { getTokenSubject } from '../utils/jwt.js'
 
 // 로그인한 상태에서 비밀번호 변경. 로그인은 유지된다
 export function useChangePassword() {
   return useMutation({ mutationFn: changePassword })
+}
+
+// 비밀번호가 없는 회원의 탈퇴 인증번호 메일 보내기
+export function useSendWithdrawCode() {
+  return useMutation({ mutationFn: sendWithdrawCode })
 }
 
 // 회원 탈퇴. 성공하면 탈퇴한 회원을 전역 상태에 남기고, 완료 창(WithdrawDoneDialog)이 뒤를 맡는다
