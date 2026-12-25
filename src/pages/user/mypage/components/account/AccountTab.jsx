@@ -7,6 +7,7 @@ import { toFullDateText, toShortDateText } from '../../../../../utils/date.js'
 import AccountInfoCard from './AccountInfoCard.jsx'
 import EmailConsentCard from './EmailConsentCard.jsx'
 import NicknameCard from './NicknameCard.jsx'
+import PasswordCreateCard from './PasswordCreateCard.jsx'
 
 // 서버가 주는 '2026-12-15T10:10:00' 모양의 시각을 정한 모양의 글자로 바꾼다. 읽을 수 없으면 빈 글자
 function formatDateTime(value, format) {
@@ -65,8 +66,8 @@ export default function AccountTab() {
           <AccountInfoCard email={data.email} joinedText={joinedText} />
           {/* 닉네임: 중복 확인 뒤 바꾼다 */}
           <NicknameCard profile={data} />
-          {/* 비밀번호 변경: 기업 계정 화면과 같은 공용 칸 */}
-          <ChangePasswordSection compact />
+          {/* 비밀번호 변경: 기업 계정 화면과 같은 공용 칸. 비밀번호가 없는 회원에게는 만드는 방법을 안내한다 */}
+          {data.hasPassword === false ? <PasswordCreateCard /> : <ChangePasswordSection compact />}
           {/* 이메일 제공 동의: 스위치로 동의·철회한다. 계정마다 상태를 따로 불러오려고 이메일을 넘긴다 */}
           <EmailConsentCard email={data.email} />
         </div>

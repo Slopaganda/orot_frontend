@@ -9,6 +9,8 @@ export const PATH = {
   LOGIN: '/login',
   // 구직자 회원가입
   SIGNUP: '/signup',
+  // 처음 간편 로그인한 구직자의 가입. 백엔드가 이 주소로 보낸다
+  SOCIAL_SIGNUP: '/signup/social',
   // 구직자 비밀번호 재설정 메일 요청
   FORGOT_PASSWORD: '/forgot-password',
   // 비밀번호 재설정. 메일 링크가 token을 붙여 연다 (백엔드 PASSWORD_RESET_LINK_BASE_URL과 같아야 한다)

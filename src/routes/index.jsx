@@ -19,6 +19,7 @@ import TalentListPage from '../pages/corp/talent/TalentListPage.jsx'
 import UserLoginPage from '../pages/user/login/UserLoginPage.jsx'
 import CorpLoginPage from '../pages/corp/login/CorpLoginPage.jsx'
 import UserSignupPage from '../pages/user/signup/UserSignupPage.jsx'
+import SocialSignupPage from '../pages/user/signup/SocialSignupPage.jsx'
 import CorpSignupPage from '../pages/corp/signup/CorpSignupPage.jsx'
 import ForgotPasswordPage from '../pages/user/password/ForgotPasswordPage.jsx'
 import ResetPasswordPage from '../pages/user/password/ResetPasswordPage.jsx'
@@ -53,6 +54,7 @@ export default function AppRoutes() {
       {/* 구직자 화면 */}
       <Route path="/login" element={<UserLoginPage />} />
       <Route path="/signup" element={<UserSignupPage />} />
+      <Route path="/signup/social" element={<SocialSignupPage />} />
 
       {/* 헤더가 있는 구직자 화면 */}
       <Route element={<UserLayout />}>

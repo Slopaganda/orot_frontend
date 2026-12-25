@@ -116,7 +116,8 @@ src/
 ├── api/                       # 서버 호출. 백엔드 domain 이름과 맞춘다
 │   ├── adminAPI.js            # 관리자 기능 (기업 승인, 연습 문제 생성만 실제 API. 나머지는 임시 데이터)
 │   ├── authAPI.js             # 로그인, 토큰 재발급, 로그아웃, 비밀번호 재설정 메일 요청·재설정
-│   ├── accountAPI.js          # 로그인한 회원의 비밀번호 변경, 탈퇴 (/api/members/me)
+│   ├── accountAPI.js          # 로그인한 회원의 비밀번호 변경, 탈퇴와 탈퇴 인증번호 (/api/members/me)
+│   ├── socialAuthAPI.js       # 간편 로그인 시작 주소, 소셜 가입·연결 (/api/auth/social)
 │   ├── memberAPI.js           # 회원가입, 중복 확인, 이메일·사업자 인증
 │   ├── userAPI.js             # 내 프로필, 닉네임 확인·수정
 │   ├── companyAPI.js          # 기업 정보, 대표 이미지
@@ -326,6 +327,14 @@ export function useProblems(params) {
 - API는 기존대로 메일 요청에 `{ email }`, 변경 요청에 `{ token, newPassword, newPasswordConfirm }`을 보낸다. 실제 메일의 개인·기업 경로는 백엔드가 DB의 회원 유형으로 결정한다.
 - 가입 여부와 관계없이 같은 메일 요청 안내를 표시한다. 링크가 만료됐거나 변경이 완료돼도 각 회원 유형의 화면 안에서 이동한다.
 
+### 간편 로그인 (AUTH-008)
+
+- 구글·카카오·네이버·깃허브 아이콘은 구직자 로그인 화면(`SocialLogin`)에만 둔다. 서비스의 로그인 화면으로 넘어가야 하므로 axios가 아니라 `getSocialLoginUrl(id)` 링크로 연다.
+- 이미 가입한 회원은 백엔드가 `/`로 보내고, 앱을 켤 때의 재발급으로 로그인된다. 처음 온 사람은 `/signup/social`로 보낸다. 실패하면 `/login?socialError=`로 돌아온다.
+- `/signup/social`(`SocialSignupPage`)은 서버가 준 `nextStep`에 따라 이메일 인증(`VERIFY_EMAIL`), 닉네임·동의(`SIGNUP`), 기존 계정 연결(`LINK`)을 보여 준다. 가입이나 연결이 끝나면 바로 로그인된다.
+- 간편 로그인으로만 가입한 회원은 비밀번호가 없다(내 프로필의 `hasPassword: false`). 탈퇴는 메일 인증번호로 확인하고, 계정 관리에는 비밀번호 변경 대신 `PasswordCreateCard`를 보여 준다.
+- 서비스 아이콘은 회사 로고라 `lucide-react`에 없어서 `src/assets/social/`의 이미지를 쓴다. 목록은 `constants/social.js`에 있다.
+
 ### 기업 회원가입
 
 - `/corp/signup`은 **이메일 인증 → 기업 정보 입력 → 계정 설정** 3단계다. `SignupProgress`, `EmailVerifyStep`, `Input`, `Button`, `Badge`, `NoticeBox`, `PasswordFields`, `SignupDoneDialog`를 재사용한다.
@@ -354,6 +363,7 @@ export function useProblems(params) {
 | `/login`                         | 참여자 로그인                                | 누구나 | (제안) |
 | `/corp/login`                    | 기업 로그인                                  | 누구나 | (제안) |
 | `/signup`                        | 참여자 회원가입                              | 누구나 | 있음 |
+| `/signup/social`                 | 간편 로그인 가입·기존 계정 연결 (백엔드가 보냄) | 누구나 | 있음 |
 | `/corp/signup`                   | 기업 회원가입                                | 누구나 | 있음 |
 | `/problems`                      | 실무 문제 목록. **참여자가 로그인하면 이동** | 참여자 | (제안) |
 | `/corp`                          | 기업 메인. **기업이 로그인하면 이동**        | 기업   | 있음 |
