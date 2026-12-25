@@ -1,4 +1,4 @@
-import { ArrowRight, Info } from 'lucide-react'
+import { ArrowRight, Building2, Inbox, Info } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Button from '../../../../../components/ui/Button.jsx'
@@ -9,7 +9,7 @@ import Pagination from '../../../../../components/ui/Pagination.jsx'
 import { OFFER_STATUS_OPTIONS } from '../../../../../constants/headhunt.js'
 import { PATH, receivedOfferPath } from '../../../../../constants/paths.js'
 import { useReceivedOffers } from '../../../../../hooks/useHeadhunt.js'
-import { toDayText } from '../../../../../utils/date.js'
+import { toFullDayText } from '../../../../../utils/date.js'
 import FilterChips from './FilterChips.jsx'
 import HeadhuntPanel from './HeadhuntPanel.jsx'
 import OfferDetail from './OfferDetail.jsx'
@@ -75,8 +75,8 @@ function OfferList() {
 
   return (
     <HeadhuntPanel label="받은 제안">
-      {/* 전체 개수(왼쪽)와 상태 칩(오른쪽) */}
-      <div className="mb-3.5 flex flex-none flex-wrap items-center justify-between gap-3">
+      {/* 전체 개수(왼쪽)와 상태 칩(오른쪽). 위를 맞춰서 제목이 풀이 내역 목록과 같은 자리에서 시작한다 */}
+      <div className="mb-3.5 flex flex-none flex-wrap items-start justify-between gap-3">
         <h2 className="flex items-baseline gap-2 text-lg font-extrabold tracking-[-0.02em]">
           받은 제안 <span className="tabular-nums">{data.counts.all}개</span>
         </h2>
@@ -112,13 +112,13 @@ function OfferList() {
 
 // 상태별 짧은 설명. 답변 대기는 기한, 만료는 끝난 날을 알려 준다
 function getStatusNote({ status, expiresAt }) {
-  const expiresText = toDayText(new Date(expiresAt))
+  const expiresText = toFullDayText(new Date(expiresAt))
   return {
     PENDING: `${expiresText}까지`,
-    ACCEPTED: '이메일 전달함',
-    REJECTED: '내가 거절함',
-    CANCELED: '기업이 취소함',
-    EXPIRED: `${expiresText}에 끝남`,
+    ACCEPTED: '이메일 전달 완료',
+    REJECTED: '이메일 전달 안 함',
+    CANCELED: '기업이 제안 취소함',
+    EXPIRED: `${expiresText} 만료`,
   }[status]
 }
 
@@ -128,14 +128,20 @@ function OfferRow({ offer }) {
     <li>
       <Link
         to={receivedOfferPath(offer.offerId)}
-        className="group flex flex-wrap items-center gap-x-4 gap-y-2.5 px-5 py-4 hover:bg-canvas lg:grid lg:grid-cols-[minmax(0,1fr)_7rem_5.5rem_7rem_auto]"
+        className="group grid gap-3 px-5 py-4 hover:bg-canvas xl:grid-cols-[minmax(0,27fr)_minmax(0,18fr)_minmax(0,15fr)_minmax(0,10fr)_minmax(0,15fr)_minmax(0,15fr)] xl:items-center xl:gap-6"
       >
-        {/* 포지션, 기업, 받은 날 */}
-        <span className="min-w-0 max-lg:w-full">
-          <b className="block text-base font-extrabold tracking-[-0.02em] break-keep">{offer.positionName}</b>
-          <span className="mt-1 block text-[13.5px] text-muted tabular-nums">
-            {offer.companyName} · {toDayText(new Date(offer.createdAt))} 받음
+        {/* 포지션, 받은 날 */}
+        <span className="min-w-0">
+          <b className="block text-[15.5px] font-extrabold break-keep">{offer.positionName}</b>
+          <span className="mt-1.5 flex items-center gap-1.5 text-[13px] text-muted tabular-nums">
+            <Inbox aria-hidden="true" size={13} />
+            {toFullDayText(new Date(offer.createdAt))} 받음
           </span>
+        </span>
+        {/* 기업 */}
+        <span className="flex min-w-0 items-center gap-1.5 text-[14px] font-bold">
+          <Building2 aria-hidden="true" size={14} className="flex-none text-muted" />
+          <span className="truncate">{offer.companyName}</span>
         </span>
         <span>
           <FieldChip name={offer.fieldName} />
@@ -143,14 +149,11 @@ function OfferRow({ offer }) {
         <span>
           <OfferStatusBadge status={offer.status} />
         </span>
-        <span
-          className={`text-[13.5px] tabular-nums ${offer.status === 'PENDING' ? 'font-extrabold text-notice-ink' : 'text-muted'}`}
-        >
-          {getStatusNote(offer)}
-        </span>
+        {/* 풀이 내역 목록의 일정 글씨와 같은 모양 */}
+        <span className="text-[14px] font-extrabold break-keep tabular-nums">{getStatusNote(offer)}</span>
 
         {/* 이동 버튼 모양. 줄이 링크라서 보이기만 한다 */}
-        <span className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-lg border border-line bg-surface px-4 text-[13px] font-extrabold whitespace-nowrap group-hover:text-blue-ink max-lg:ml-auto">
+        <span className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-lg border border-line bg-surface px-4 text-[13px] font-extrabold whitespace-nowrap group-hover:text-blue-ink xl:justify-self-end">
           제안 보기
           <ArrowRight aria-hidden="true" size={15} />
         </span>

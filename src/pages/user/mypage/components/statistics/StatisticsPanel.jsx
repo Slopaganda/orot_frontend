@@ -3,7 +3,7 @@ export default function StatisticsPanel({ label, header, children }) {
   return (
     <section
       aria-label={label}
-      className="flex min-w-0 flex-col gap-5 break-keep lg:[@media(min-height:30rem)]:max-h-[calc(100dvh-13.625rem)]"
+      className="flex min-w-0 flex-col gap-3 break-keep lg:[@media(min-height:30rem)]:max-h-[calc(100dvh-13.625rem)]"
     >
       {header && <div className="shrink-0">{header}</div>}
       <div

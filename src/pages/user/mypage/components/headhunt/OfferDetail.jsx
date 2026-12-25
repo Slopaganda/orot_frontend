@@ -7,7 +7,7 @@ import OfferStatusBadge from '../../../../../components/ui/OfferStatusBadge.jsx'
 import { EMPLOYMENT_TYPE_LABEL } from '../../../../../constants/headhunt.js'
 import { PATH } from '../../../../../constants/paths.js'
 import { useReceivedOffer } from '../../../../../hooks/useHeadhunt.js'
-import { toDayText } from '../../../../../utils/date.js'
+import { toFullDayText } from '../../../../../utils/date.js'
 import HeadhuntPanel from './HeadhuntPanel.jsx'
 import OfferAnswerDialog from './OfferAnswerDialog.jsx'
 
@@ -59,12 +59,12 @@ export default function OfferDetail({ offerId }) {
               <OfferStatusBadge status={offer.status} />
             </div>
 
-            <dl className="mt-5 grid grid-cols-2 gap-4 rounded-xl bg-canvas px-5 py-4 lg:grid-cols-5">
+            <dl className="mt-5 grid grid-cols-2 gap-4 rounded-xl bg-canvas px-5 py-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_minmax(0,2fr)_minmax(0,3fr)_minmax(0,3fr)]">
               <Info label="분야">{offer.fieldName}</Info>
               <Info label="고용 형태">{EMPLOYMENT_TYPE_LABEL[offer.employmentType]}</Info>
               <Info label="근무지">{offer.location}</Info>
-              <Info label="받은 날">{toDayText(new Date(offer.createdAt))}</Info>
-              <Info label="답변 기한">{toDayText(new Date(offer.expiresAt))}까지</Info>
+              <Info label="받은 날">{toFullDayText(new Date(offer.createdAt))}</Info>
+              <Info label="답변 마감">{toFullDayText(new Date(offer.expiresAt))}</Info>
             </dl>
 
             <h3 className="mt-6 text-sm font-extrabold text-muted">기업이 보낸 메시지</h3>
@@ -96,7 +96,7 @@ function Info({ label, children }) {
 // 제안 아래의 칸. 답변 대기면 버튼을, 답이 끝났으면 결과를 보여 준다
 function OfferResult({ offer, onAnswer }) {
   const { status, companyName, expiresAt, email } = offer
-  const expiresText = toDayText(new Date(expiresAt))
+  const expiresText = toFullDayText(new Date(expiresAt))
 
   if (status === 'PENDING') {
     return (

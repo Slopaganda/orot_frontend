@@ -1,5 +1,5 @@
 import { ArrowLeft, Lock } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import Button from '../../../../../components/ui/Button.jsx'
 import Message from '../../../../../components/ui/Message.jsx'
 import { PATH } from '../../../../../constants/paths.js'
@@ -16,6 +16,9 @@ export default function DetailTab() {
   // 주소에 있는 풀이 번호
   const { submissionId } = useParams()
 
+  // 제안 받기 설정에서 들어왔으면 '목록으로'가 그곳으로 돌아간다
+  const from = useLocation().state?.from
+
   // 풀이 상세 불러오기
   const { data, isPending, isError, error, refetch } = useSubmissionDetail(submissionId)
 
@@ -31,7 +34,7 @@ export default function DetailTab() {
       <div className="flex min-h-0 flex-1 flex-col gap-3.5 rounded-[20px] bg-canvas p-5.5">
         {/* 맨 위: 목록으로 돌아가기 */}
         <Link
-          to={`${PATH.MYPAGE}?tab=${backTab}`}
+          to={from === `${PATH.MYPAGE}?tab=headhunt` ? from : `${PATH.MYPAGE}?tab=${backTab}`}
           className="flex w-fit items-center gap-1.5 px-0.5 text-[13px] font-bold text-muted outline-ink hover:text-ink focus-visible:outline-2"
         >
           <ArrowLeft size={14} aria-hidden="true" />

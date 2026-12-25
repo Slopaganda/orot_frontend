@@ -11,7 +11,6 @@ import { useDrawPracticeProblem } from '../../../hooks/usePractice.js'
 import { readChoice, saveChoice } from '../../../utils/practiceChoice.js'
 import DraftList from './components/DraftList.jsx'
 import PracticeLayout from './components/PracticeLayout.jsx'
-import RecentPracticeCard from './components/RecentPracticeCard.jsx'
 import { getErrorMessage } from './utils/practiceFormat.js'
 
 // 문제를 받지 못했을 때 이 화면에서만 쓰는 문구
@@ -154,13 +153,9 @@ export default function PracticeStartPage() {
           )}
         </form>
 
-        {/* 오른쪽: 풀던 문제(있을 때만)와 최근 연습 기록. 좁은 화면에서는 풀던 문제가 맨 위에 온다 */}
-        <div className="max-lg:contents lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:gap-6">
-          {/* 풀던 문제 목록의 위쪽 여백은 이 칸의 간격으로 대신한다. PC에서 많으면 오른쪽 칸의 절반까지만 쓴다 */}
-          <div className="empty:hidden max-lg:order-first lg:flex lg:max-h-1/2 lg:flex-none lg:flex-col [&>section]:mt-0">
-            <DraftList />
-          </div>
-          <RecentPracticeCard />
+        {/* 오른쪽: 풀던 문제. 좁은 화면에서는 풀던 문제가 있을 때만 맨 위에 온다. PC에서 많으면 목록만 스크롤한다 */}
+        <div className="min-w-0 has-[li]:max-lg:order-first lg:flex lg:max-h-full lg:min-h-0 lg:flex-col">
+          <DraftList />
         </div>
       </div>
     </PracticeLayout>

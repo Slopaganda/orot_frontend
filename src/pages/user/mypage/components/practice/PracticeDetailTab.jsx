@@ -1,5 +1,5 @@
 import { ArrowLeft, ChevronDown, RotateCcw, Sparkles } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import Button from '../../../../../components/ui/Button.jsx'
 import FieldChip from '../../../../../components/ui/FieldChip.jsx'
 import Markdown from '../../../../../components/ui/Markdown.jsx'
@@ -21,6 +21,9 @@ export default function PracticeDetailTab() {
   // 주소에 있는 풀이 번호
   const { practiceSubmissionId } = useParams()
 
+  // 제안 받기 설정에서 들어왔으면 '목록으로'가 그곳으로 돌아간다
+  const from = useLocation().state?.from
+
   // 풀이와 채점 결과 불러오기. 채점 중이면 결과를 계속 확인한다
   const submission = usePracticeSubmission(practiceSubmissionId)
   const evaluation = usePracticeEvaluation(practiceSubmissionId)
@@ -35,7 +38,7 @@ export default function PracticeDetailTab() {
       <div className="flex min-h-0 flex-1 flex-col gap-3.5 rounded-[20px] bg-canvas p-3 sm:p-5.5">
         {/* 맨 위: 연습 기록으로 돌아가기 */}
         <Link
-          to={`${PATH.MYPAGE}?tab=practice`}
+          to={from === `${PATH.MYPAGE}?tab=headhunt` ? from : `${PATH.MYPAGE}?tab=practice`}
           className="flex w-fit items-center gap-1.5 px-0.5 text-[13px] font-bold text-muted outline-ink hover:text-ink focus-visible:outline-2"
         >
           <ArrowLeft size={14} aria-hidden="true" />

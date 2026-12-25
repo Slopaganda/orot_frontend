@@ -29,7 +29,7 @@ export default function GrowthSummaryCard() {
   return (
     <MyPageCard>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-lg font-extrabold">
+        <h2 className="flex items-center gap-2 text-xl font-extrabold">
           <Sparkles size={19} aria-hidden="true" className="text-point-ink" /> AI 성장 요약
         </h2>
         <Button
@@ -75,7 +75,7 @@ export default function GrowthSummaryCard() {
             </p>
           )}
           <div
-            className="mt-5 flex flex-wrap justify-between gap-2 border-t border-line pt-3 text-xs text-muted"
+            className="mt-5 flex flex-wrap justify-between gap-2 border-t border-line pt-3 text-[13px] text-muted"
             aria-live="polite"
           >
             <span>
