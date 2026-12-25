@@ -24,14 +24,14 @@ export default function CorpAccountStep({
 
   return (
     <form onSubmit={handleSubmit}>
-      <section aria-labelledby="account-summary-title" className="rounded-xl border border-line p-4 sm:p-5">
+      <section aria-labelledby="account-summary-title" className="rounded-xl border border-line px-4 py-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 id="account-summary-title" className="text-[15px] font-extrabold">가입 정보</h2>
+          <h2 id="account-summary-title" className="text-[13px] font-extrabold">가입 정보</h2>
           <Badge tone={isVerified ? 'success' : 'neutral'} className="rounded-full text-[11px]">
             {isVerified ? '사업자 확인 완료' : '사업자 확인 필요'}
           </Badge>
         </div>
-        <dl className="mt-4 space-y-3 text-[13px]">
+        <dl className="mt-2 space-y-1 text-[12.5px]">
           <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-3">
             <dt className="text-muted">기업명</dt>
             <dd className="break-words font-bold">{business.companyName}</dd>
@@ -47,7 +47,7 @@ export default function CorpAccountStep({
         </dl>
       </section>
 
-      <fieldset disabled={isBusy} className="mt-6 min-w-0">
+      <fieldset disabled={isBusy} className="mt-5 min-w-0">
         <legend className="mb-3 text-[15px] font-extrabold">비밀번호 설정</legend>
         <PasswordFields
           password={password} passwordConfirm={passwordConfirm}
@@ -69,8 +69,8 @@ export default function CorpAccountStep({
         </Button>
       )}
 
-      <div className="mt-[22px] flex gap-2">
-        <Button onClick={onBack} disabled={isBusy} variant="outline" className="min-w-[96px]">이전</Button>
+      <div className="mt-6 flex gap-2">
+        <Button onClick={onBack} disabled={isBusy} variant="outline" className="min-w-[112px] whitespace-nowrap">이전</Button>
         <Button type="submit" disabled={!canSubmit} className="flex-1 py-3.5">
           {isSubmitting ? '가입 중...' : '가입하기'}
         </Button>
