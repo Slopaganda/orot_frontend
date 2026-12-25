@@ -11,12 +11,15 @@ import FeedbackCard from './FeedbackCard.jsx'
 import ProblemCard from './ProblemCard.jsx'
 import { RESULT_STATUS, isEvaluated } from './detailStatus.js'
 
+// '목록으로'가 그대로 돌아갈 수 있는 곳
+const BACK_PATHS = [`${PATH.MYPAGE}?tab=headhunt`, `${PATH.MYPAGE}?tab=contact`]
+
 // 마이페이지 안의 풀이 결과 (/submissions/:submissionId). 문제 카드와 AI 피드백, 공개 문제면 제출한 답안을 보여 준다
 export default function DetailTab() {
   // 주소에 있는 풀이 번호
   const { submissionId } = useParams()
 
-  // 제안 받기 설정에서 들어왔으면 '목록으로'가 그곳으로 돌아간다
+  // 제안 받기 설정이나 이메일 전달 내역에서 들어왔으면 '목록으로'가 그곳으로 돌아간다
   const from = useLocation().state?.from
 
   // 풀이 상세 불러오기
@@ -34,7 +37,7 @@ export default function DetailTab() {
       <div className="flex min-h-0 flex-1 flex-col gap-3.5 rounded-[20px] bg-canvas p-5.5">
         {/* 맨 위: 목록으로 돌아가기 */}
         <Link
-          to={from === `${PATH.MYPAGE}?tab=headhunt` ? from : `${PATH.MYPAGE}?tab=${backTab}`}
+          to={BACK_PATHS.includes(from) ? from : `${PATH.MYPAGE}?tab=${backTab}`}
           className="flex w-fit items-center gap-1.5 px-0.5 text-[13px] font-bold text-muted outline-ink hover:text-ink focus-visible:outline-2"
         >
           <ArrowLeft size={14} aria-hidden="true" />

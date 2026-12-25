@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   checkNickname,
+  getEmailTransfers,
   getMyEmailConsent,
   getMyProfile,
   updateMyEmailConsent,
@@ -89,6 +90,17 @@ export function useMySolutions({ status, keyword, field, page, size } = {}) {
     queryKey: ['my-solutions', statusParam, keyword, field, page, size],
     queryFn: () => getMySubmissions({ status: statusParam, keyword, field, page, size }),
     // 검색 조건이나 페이지를 바꾸는 동안 이전 목록을 그대로 보여 준다
+    placeholderData: keepPreviousData,
+    retry: 1,
+  })
+}
+
+// 내 이메일 전달 내역. useEmailTransfers({ type, page, size })로 부른다
+export function useEmailTransfers(params) {
+  return useQuery({
+    queryKey: ['email-transfers', params],
+    queryFn: () => getEmailTransfers(params),
+    // 종류나 페이지를 바꾸는 동안 이전 목록을 그대로 보여 준다
     placeholderData: keepPreviousData,
     retry: 1,
   })
