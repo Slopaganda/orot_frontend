@@ -4,7 +4,7 @@ import { PATH } from '../../../../constants/paths.js'
 import { DARK_BUTTON, LIGHT_BUTTON } from '../utils/villageStyle.js'
 
 // 꾸민 것을 저장하지 않고 나가려고 할 때 묻는 확인 창. onCancel은 창만 닫고 계속 꾸미게 한다
-// 나가면 useLeaving이 넣어 둔 방문 기록을 메인으로 바꿔서 마을 기록이 두 번 남지 않게 한다
+// 나가면 useBackGuard가 넣어 둔 방문 기록을 메인으로 바꿔서 마을 기록이 두 번 남지 않게 한다
 export default function LeaveDialog({ onCancel }) {
   return (
     <ConfirmDialog

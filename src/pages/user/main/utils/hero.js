@@ -1,4 +1,4 @@
-import { PATH, submissionSolvePath } from '../../../../constants/paths.js'
+import { PATH, practiceProblemPath, submissionSolvePath } from '../../../../constants/paths.js'
 import { parseServerTime } from '../../submission/utils/time.js'
 
 // 메인 위쪽의 제목(두 줄), 설명, 버튼 두 개에 들어갈 내용을 정한다
@@ -23,7 +23,8 @@ function toLeftText(ms) {
 }
 
 // 로그인했을 때. drafts는 마감이 가까운 순서로 줄 세운 쓰다 멈춘 풀이(불러오지 못했으면 undefined), now는 지금 시각(ms)
-export function getUserHero(drafts, now) {
+// practiceDrafts는 마지막에 쓴 순서로 줄 세운 쓰다 멈춘 연습 풀이
+export function getUserHero(drafts, now, practiceDrafts) {
   const title = ['오늘은', '뭐부터 풀까요?']
 
   // 풀이가 있는데 없다고 말하지 않도록, 불러오지 못한 것과 정말 없는 것을 나눈다
@@ -38,6 +39,15 @@ export function getUserHero(drafts, now) {
 
   // 화면을 켜 둔 사이에 마감이 지난 풀이는 뺀다
   const openDrafts = drafts.filter((draft) => parseServerTime(draft.deadlineAt) > now)
+
+  if (openDrafts.length === 0 && practiceDrafts.length > 0) {
+    return {
+      title,
+      description: `쓰다 멈춘 연습 문제 풀이가 ${practiceDrafts.length}개 있어요. ${practiceDrafts.length > 1 ? '마지막에 쓰던 문제부터 ' : ''}이어서 풀어 보세요.`,
+      primary: { label: '이어서 풀기', to: practiceProblemPath(practiceDrafts[0].practiceProblemId) },
+      secondary: { label: '기업 문제 보기', to: PATH.PROBLEMS },
+    }
+  }
 
   if (openDrafts.length === 0) {
     return {

@@ -19,7 +19,8 @@ export default function RecommendedTalents() {
   const { data, isPending, refetch } = useRecommendedTalents(fieldId)
 
   // 분야가 정해지지 않았으면 고르는 버튼을 보여 준다
-  const needsField = isPicking || (data && data.fieldId === null)
+  const hasField = data?.fieldId != null
+  const needsField = isPicking || (data && !hasField)
 
   const handlePick = (id) => {
     setFieldId(id)
@@ -35,7 +36,7 @@ export default function RecommendedTalents() {
       <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-1 short:flex-none short:flex-col short:items-start short:justify-center short:gap-y-0">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h2 id="recommended-talents" className="text-[17px] font-extrabold tracking-[-0.03em]">
-            {needsField ? '어떤 분야의 인재를 찾으세요?' : '우리 회사와 맞는 인재'}
+            {needsField ? '어떤 분야의 인재를 추천할까요?' : '우리 회사와 맞는 인재'}
           </h2>
           {(needsField || data) && (
             <p className="text-[13.5px] break-keep text-label short:hidden">
@@ -45,13 +46,14 @@ export default function RecommendedTalents() {
             </p>
           )}
         </div>
-        {!needsField && data && (
+        {/* 다시 고르는 중이면 고르지 않고 되돌아갈 수 있게 취소로 바뀐다 */}
+        {hasField && (
           <button
             type="button"
-            onClick={() => setIsPicking(true)}
+            onClick={() => setIsPicking(!isPicking)}
             className="min-h-9 cursor-pointer rounded-lg px-2.5 text-[13.5px] font-bold text-corp-navy-hover hover:underline short:min-h-7 short:px-0"
           >
-            분야 다시 고르기
+            {isPicking ? '취소' : '분야 다시 고르기'}
           </button>
         )}
       </div>
@@ -62,8 +64,9 @@ export default function RecommendedTalents() {
             <button
               key={id}
               type="button"
+              aria-pressed={data?.fieldId === id}
               onClick={() => handlePick(id)}
-              className="min-h-11 cursor-pointer rounded-xl border border-violet-line bg-surface px-5 text-[14.5px] font-bold text-corp-navy-hover hover:border-corp-navy-hover"
+              className="min-h-11 cursor-pointer rounded-xl border border-violet-line bg-surface px-5 text-[14.5px] font-bold text-corp-navy-hover hover:border-corp-navy-hover aria-pressed:border-corp-navy aria-pressed:bg-corp-navy aria-pressed:text-surface"
             >
               {name}
             </button>
@@ -93,7 +96,7 @@ export default function RecommendedTalents() {
             <ul className="grid gap-3 md:grid-cols-3">
               {data.items.map((talent) => (
                 <li key={talent.userId}>
-                  <RecommendedCard talent={talent} fieldName={data.fieldName} />
+                  <RecommendedCard talent={talent} fieldId={data.fieldId} fieldName={data.fieldName} />
                 </li>
               ))}
             </ul>
@@ -105,7 +108,7 @@ export default function RecommendedTalents() {
 }
 
 // 추천 인재 카드 한 장. 카드 전체가 링크다
-function RecommendedCard({ talent, fieldName }) {
+function RecommendedCard({ talent, fieldId, fieldName }) {
   // 지금 목록 주소. 상세에서 돌아올 때 그대로 쓴다
   const { pathname, search } = useLocation()
   const { userId, nickname, practiceCount, averageScore, submissionCount } = talent
@@ -118,7 +121,8 @@ function RecommendedCard({ talent, fieldName }) {
 
   return (
     <Link
-      to={corpTalentPath(userId)}
+      // 상세에서도 추천한 분야의 풀이부터 보여 준다
+      to={`${corpTalentPath(userId)}?field=${fieldId}`}
       state={{ from: `${pathname}${search}` }}
       className="flex h-full items-center justify-between gap-3 rounded-[14px] border border-violet-line bg-surface px-4.5 py-3.5 hover:border-corp-navy-hover short:py-2"
     >

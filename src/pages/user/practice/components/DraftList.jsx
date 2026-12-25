@@ -8,10 +8,16 @@ import { DIFFICULTY_LABEL } from '../../../../constants/practice.js'
 import { toFullDateText } from '../../../../utils/date.js'
 import { currentMemberId, listDrafts } from '../../../../utils/practiceDraft.js'
 
+// 좁은 화면에서 접지 않고 보여 줄 개수. 많으면 문제 받기가 멀어진다
+const OPEN_COUNT = 3
+
 // 풀던 문제 목록. 이 브라우저에 보관한 답안을 이어서 푼다(지우기는 풀이 화면에서). 없으면 문제를 받아 보라는 안내를 보여 준다
 export default function DraftList() {
   const [ownerId] = useState(currentMemberId)
   const [drafts, setDrafts] = useState(() => listDrafts(ownerId))
+  // 좁은 화면에서 접어 둔 문제를 펼쳤는지
+  const [isExpanded, setIsExpanded] = useState(false)
+
   // 다른 탭에서 답안을 쓰거나 지우거나 로그아웃하면 목록을 다시 읽는다
   useEffect(() => {
     const refresh = () => setDrafts(listDrafts(ownerId))
@@ -42,10 +48,10 @@ export default function DraftList() {
           </div>
         ) : (
           <ul className="mt-3.5 divide-y divide-line overflow-hidden rounded-2xl bg-surface scrollbar-card lg:min-h-0 lg:overflow-y-auto">
-            {drafts.map((draft) => (
+            {drafts.map((draft, index) => (
               <li
                 key={draft.practiceProblemId}
-                className="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4 hover:bg-canvas xl:grid xl:grid-cols-[minmax(0,60fr)_minmax(0,20fr)_minmax(0,10fr)_minmax(max-content,10fr)]"
+                className={`flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4 hover:bg-canvas xl:grid xl:grid-cols-[minmax(0,60fr)_minmax(0,20fr)_minmax(0,10fr)_minmax(max-content,10fr)] ${!isExpanded && index >= OPEN_COUNT ? 'max-lg:hidden' : ''}`}
               >
                 {/* 제목, 저장 시각. 저장 시각은 마이페이지 임시 저장과 같은 모양 */}
                 <div className="min-w-48 flex-1 xl:min-w-0">
@@ -73,6 +79,18 @@ export default function DraftList() {
               </li>
             ))}
           </ul>
+        )}
+
+        {drafts.length > OPEN_COUNT && (
+          <Button
+            variant="outline"
+            size="sm"
+            aria-expanded={isExpanded}
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="mt-3 w-full lg:hidden"
+          >
+            {isExpanded ? '접기' : `풀던 문제 ${drafts.length - OPEN_COUNT}개 더 보기`}
+          </Button>
         )}
       </div>
     </section>

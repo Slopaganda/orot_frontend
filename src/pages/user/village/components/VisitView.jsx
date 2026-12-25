@@ -73,11 +73,11 @@ export default function VisitView({ village, goRandom, isPending, error, isNight
         </div>
       </div>
 
-      {/* 오른쪽 위: 나가기 */}
+      {/* 오른쪽 위: 나가기. 뒤로 가기를 막으려고 넣어 둔 방문 기록을 메인으로 바꾼다 */}
       <div
         className={`absolute top-5 right-4 rounded-full p-1.25 md:top-[clamp(20px,4vh,44px)] md:right-[4vw] ${PANEL}`}
       >
-        <Link to={PATH.HOME} aria-label="마을에서 나가기" title="나가기" className={ICON_BUTTON}>
+        <Link to={PATH.HOME} replace aria-label="마을에서 나가기" title="나가기" className={ICON_BUTTON}>
           <LogOut aria-hidden="true" size={22} />
         </Link>
       </div>

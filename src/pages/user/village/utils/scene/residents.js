@@ -80,9 +80,10 @@ export async function createResidents(items, fields, landSize, cache) {
   const companies = findPlaces(({ modelName }) => COMPANIES.includes(modelName))
   const sights = findPlaces(({ tab, modelName }) => SIGHT_TABS.includes(tab) && !NOT_SIGHTS.includes(modelName))
 
-  // 산책하러 갈 아무 칸이나 고른다. 호수에 막혀 걸어갈 수 없는 칸이면 null이다
+  // 산책하러 갈 아무 칸이나 고른다. 호수이거나 호수에 막혀 걸어갈 수 없는 칸이면 null이다
   const chooseWalk = (resident) => {
     const [x, y, direction] = [landSize, landSize, 4].map((count) => Math.floor(Math.random() * count))
+    if (blocked.has(`${x},${y}`)) return null
     const place = createPlace({ x, y, direction })
     return place.steps.has(resident.node.join()) ? { place, isInside: false } : null
   }

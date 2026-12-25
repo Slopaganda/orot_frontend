@@ -39,7 +39,7 @@ export default function VillageScene({
   // 처음 놓을 건물을 불러온 비율(0~1). 다 놓으면 1이다
   const [progress, setProgress] = useState(0)
 
-  // 불러오지 못한 건물이 있는지와, 다시 불러오기를 누른 횟수
+  // 불러오지 못한 건물이나 담이 있는지와, 다시 불러오기를 누른 횟수
   const [hasMissing, setHasMissing] = useState(false)
   const [retryCount, setRetryCount] = useState(0)
 
@@ -104,13 +104,13 @@ export default function VillageScene({
       {/* 건물을 불러오는 동안 */}
       {progress < 1 && <LoadingBar progress={progress} />}
 
-      {/* 불러오지 못한 건물이 있을 때 */}
+      {/* 불러오지 못한 건물이나 담이 있을 때 */}
       {hasMissing && (
         <div
           role="alert"
           className={`absolute top-24 left-1/2 flex w-max max-w-[calc(100vw-32px)] -translate-x-1/2 items-center gap-3 rounded-full py-1.25 pr-1.25 pl-5 text-sm ${PANEL}`}
         >
-          불러오지 못한 건물이 있어요.
+          마을 일부를 불러오지 못했어요.
           <button
             type="button"
             onClick={() => {

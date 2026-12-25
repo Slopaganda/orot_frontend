@@ -33,8 +33,9 @@ export default function PracticeDetailTab() {
 
   return (
     // 넓은 화면에서는 남은 화면 높이(화면 - 헤더·제목 줄·여백 13.625rem)에 딱 맞추고, 내용이 더 길면 카드 안만 스크롤한다
-    <div className="flex flex-col rounded-[22px] bg-surface p-3 shadow-md ring-1 ring-ink/5 lg:h-[max(24rem,calc(100dvh-13.625rem))]">
-      <div className="flex min-h-0 flex-1 flex-col gap-3.5 rounded-[20px] bg-canvas p-5.5">
+    // 휴대폰에서는 칸이 여러 겹이라 글이 좁아지지 않게 바깥 칸부터 여백을 줄인다
+    <div className="flex flex-col rounded-[22px] bg-surface p-1.5 shadow-md ring-1 ring-ink/5 sm:p-3 lg:h-[max(24rem,calc(100dvh-13.625rem))]">
+      <div className="flex min-h-0 flex-1 flex-col gap-3.5 rounded-[20px] bg-canvas p-3 sm:p-5.5">
         {/* 맨 위: 연습 기록으로 돌아가기 */}
         <Link
           to={from === `${PATH.MYPAGE}?tab=headhunt` ? from : `${PATH.MYPAGE}?tab=practice`}
@@ -86,7 +87,7 @@ function DetailBody({ practiceSubmissionId, submission, evaluation }) {
   return (
     <>
       {/* 문제 카드: 분야·제출 시각, 제목, 다시 풀기 버튼 */}
-      <section className="shrink-0 rounded-[18px] border border-line bg-surface px-5.5 py-5">
+      <section className="shrink-0 rounded-[18px] border border-line bg-surface px-4 py-5 sm:px-5.5">
         <p className="flex items-center gap-2 text-[14px] font-semibold text-muted">
           <FieldChip name={problem.fieldName} />
           {formatDateTime(submittedAt)} 제출
@@ -98,6 +99,8 @@ function DetailBody({ practiceSubmissionId, submission, evaluation }) {
           <Button
             as={Link}
             to={practiceProblemPath(problem.practiceProblemId)}
+            // 풀이 화면에서 이 답안을 불러올 수 있게 번호를 넘긴다
+            state={{ lastSubmissionId: practiceSubmissionId }}
             variant="outline"
             size="sm"
             className="gap-1.5 whitespace-nowrap"
@@ -122,22 +125,22 @@ function DetailBody({ practiceSubmissionId, submission, evaluation }) {
 
       {/* 제출한 답안 */}
       <details className="group shrink-0 rounded-[18px] border border-line bg-surface">
-        <summary className="flex cursor-pointer list-none items-center justify-between px-5.5 py-3.5 text-[15px] font-extrabold">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-[15px] font-extrabold sm:px-5.5">
           제출한 답안 보기
           <ChevronDown aria-hidden="true" size={18} className="text-muted transition group-open:rotate-180" />
         </summary>
-        <div className="border-t border-line px-5.5 py-4">
+        <div className="border-t border-line px-4 py-4 sm:px-5.5">
           <Markdown className="text-[15px] leading-[1.78] wrap-anywhere text-label">{content}</Markdown>
         </div>
       </details>
 
       {/* 문제 다시 보기 */}
       <details className="group shrink-0 rounded-[18px] border border-line bg-surface">
-        <summary className="flex cursor-pointer list-none items-center justify-between px-5.5 py-3.5 text-[15px] font-extrabold">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-[15px] font-extrabold sm:px-5.5">
           문제 다시 보기
           <ChevronDown aria-hidden="true" size={18} className="text-muted transition group-open:rotate-180" />
         </summary>
-        <div className="border-t border-line px-5.5 py-4">
+        <div className="border-t border-line px-4 py-4 sm:px-5.5">
           <ProblemView problem={problem} headingLevel={2} />
         </div>
       </details>

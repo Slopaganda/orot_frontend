@@ -15,9 +15,11 @@ import SceneBoundary from './components/SceneBoundary.jsx'
 import VisitPanel from './components/VisitPanel.jsx'
 import VisitView from './components/VisitView.jsx'
 import VillageStatusCard from './components/VillageStatusCard.jsx'
+import useBackGuard from './hooks/useBackGuard.js'
 import useEditing from './hooks/useEditing.js'
 import useLeaving from './hooks/useLeaving.js'
 import usePlacing from './hooks/usePlacing.js'
+import useTapGuard from './hooks/useTapGuard.js'
 import useVisiting from './hooks/useVisiting.js'
 import { getDaylight } from './utils/daylight.js'
 import { VILLAGE_BACKDROP, VILLAGE_COLORS, VILLAGE_NIGHT_BACKDROP, VILLAGE_NIGHT_TEXT } from './utils/colors.js'
@@ -31,6 +33,9 @@ const VillageScene = lazy(() => import('./components/VillageScene.jsx'))
 // 사이트와 별개인 게임 화면이라 헤더 없이 화면 전체를 쓰고, 나가기 버튼으로 메인에 돌아간다
 export default function VillagePage() {
   const { data: village, isPending, isError, refetch } = useMyVillage()
+
+  // 빠르게 두 번 눌렀을 때 뒤이어 나온 다른 버튼이 눌리지 않게 한다
+  useTapGuard()
 
   // 들어왔을 때 밤인지. 3D를 불러오는 동안의 배경을 3D 하늘과 맞춘다
   const [isNight] = useState(() => getDaylight(new Date()).night > 0.66)
@@ -89,6 +94,9 @@ export default function VillagePage() {
     })
     visitButtonRef.current?.focus()
   }
+
+  // 구경하다 브라우저의 뒤로 가기를 눌러도 내 마을로 돌아온다
+  useBackGuard(visiting.village !== null, closeVisit)
 
   // 꾸미기는 저장이 끝난 뒤에 닫히므로, 닫힌 것을 보고 꾸미기 버튼으로 돌아간다
   const wasEditing = useRef(false)

@@ -11,7 +11,7 @@ export default function ModelAnswer({ modelAnswer }) {
 
   if (!modelAnswer) {
     return (
-      <p className="mt-4 flex items-start gap-2 rounded-[18px] border border-line bg-surface px-5.5 py-4 text-[13.5px] leading-6 break-keep text-label">
+      <p className="mt-4 flex items-start gap-2 rounded-[18px] border border-line bg-surface px-4 py-4 text-[13.5px] leading-6 break-keep text-label sm:px-5.5">
         <Lock aria-hidden="true" size={16} className="mt-1 flex-none text-muted" />
         정답과 해설은 이 문제를 통과하면 볼 수 있어요. 부족한 항목을 보고 다시 풀어 보세요.
       </p>
@@ -20,12 +20,12 @@ export default function ModelAnswer({ modelAnswer }) {
 
   return (
     <details className="group mt-4 rounded-[18px] border border-line bg-surface">
-      <summary className="cursor-pointer list-none px-5.5 py-4 text-[15px] font-extrabold">
+      <summary className="cursor-pointer list-none px-4 py-4 text-[15px] font-extrabold sm:px-5.5">
         정답과 해설 보기
         <span className="ml-2 text-[12.5px] font-semibold text-muted group-open:hidden">펼치기</span>
       </summary>
 
-      <div className="flex flex-col gap-5 border-t border-line px-5.5 py-5">
+      <div className="flex flex-col gap-5 border-t border-line px-4 py-5 sm:px-5.5">
         <ol className="flex flex-col gap-4">
           {modelAnswer.items.map((item, index) => (
             <li key={item.practiceCriteriaId} className="flex items-start gap-3">

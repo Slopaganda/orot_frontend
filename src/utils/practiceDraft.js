@@ -123,6 +123,15 @@ export function removeDraft(ownerId, practiceProblemId) {
   }
 }
 
+// 다른 탭에서 이 문제의 답안을 고치거나 지우면 onChange를 부른다. 고쳤으면 그 답안 { rev, content }, 없어졌으면 null을 넘긴다
+// 돌려주는 함수를 부르면 그만 지켜본다
+export function watchDraft(ownerId, practiceProblemId, onChange) {
+  const key = `${DRAFT_PREFIX}${ownerId}.${practiceProblemId}`
+  const handleStorage = (e) => e.key === key && onChange(parseDraft(e.newValue))
+  window.addEventListener('storage', handleStorage)
+  return () => window.removeEventListener('storage', handleStorage)
+}
+
 // 제출한 화면(rev)이 마지막으로 보관한 답안이고, 글도 제출한 답안과 같을 때만 지운다
 // 제출이 끝나기 전에 같은 문제를 다시 열어 초안을 만들었다면, 글이 같아도 다른 화면 것이라 남겨 둔다
 export function removeSubmittedDraft(ownerId, practiceProblemId, submittedContent, rev) {

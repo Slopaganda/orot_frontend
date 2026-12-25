@@ -5,6 +5,7 @@ import { USER_BACKDROP } from '../../../constants/backdrop.js'
 import { PATH } from '../../../constants/paths.js'
 import { useDraftSubmissions } from '../../../hooks/useSubmission.js'
 import useAuthStore from '../../../stores/authStore.js'
+import { listDrafts, memberIdFromToken } from '../../../utils/practiceDraft.js'
 import EvaluationGuideDialog from './components/EvaluationGuideDialog.jsx'
 import SwimmingDuck from './components/SwimmingDuck.jsx'
 import useNow from './hooks/useNow.js'
@@ -22,10 +23,17 @@ export default function UserMainPage() {
   // - isPending: 처음 불러오는 중, isError: 실패. 다시 불러오기만 실패하면 data에 예전 목록이 남으므로 isError로 가른다
   const { data, isPending, isError } = useDraftSubmissions({ enabled: loggedIn })
 
+  // 이 브라우저에 보관된 쓰다 멈춘 연습 풀이. 받기만 하고 쓰지 않은 문제는 뺀다
+  // 아래의 useNow가 1초마다 화면을 다시 그리므로, 다른 탭에서 쓰거나 제출한 것도 바로 반영된다
+  const memberId = useAuthStore((state) => memberIdFromToken(state.accessToken))
+  const practiceDrafts = listDrafts(memberId).filter(({ content }) => content)
+
   // 컴퓨터 시계가 틀려도 남은 시간이 맞도록 서버 시각으로 맞춘다
   const now = useNow() + (data?.serverOffset ?? 0)
 
-  const { title, description, primary, secondary } = loggedIn ? getUserHero(isError ? undefined : data?.drafts, now) : GUEST_HERO
+  const { title, description, primary, secondary } = loggedIn
+    ? getUserHero(isError ? undefined : data?.drafts, now, practiceDrafts)
+    : GUEST_HERO
 
   return (
     // 좁은 화면에서는 오리가 글과 겹치지 않도록 화면이 낮아도 높이를 남겨 둔다. PC에서는 창 높이에 맞춰 화면이 스크롤되지 않는다

@@ -23,7 +23,7 @@ export default function EditBar({ text, selected, storage, revert, finish, cance
         </button>
       )}
       {!cancel && (
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-1 md:shrink-0 md:flex-nowrap">
           {selected?.canTurn && (
             <button type="button" onClick={selected.onTurn} className={`flex-1 md:flex-none ${LIGHT_BUTTON}`}>
               <RotateCw aria-hidden="true" size={18} />

@@ -23,7 +23,7 @@ export default function VillageStatusCard({ village, onHistoryOpen, historyButto
     // 휴대폰에서는 오른쪽 나가기 버튼 자리를 비워 둔다. 화면이 낮으면 아래 버튼과 겹치지 않게 줄이고 카드 안에서 스크롤한다
     <section
       aria-label="내 상태"
-      className={`absolute top-5 left-4 max-h-[calc(100svh-40px)] max-w-[calc(100vw-108px)] overflow-y-auto rounded-[27px] p-1.25 tabular-nums md:top-[clamp(20px,4vh,44px)] md:left-[4vw] [@media(max-height:500px)]:max-h-[calc(100svh-108px)] ${isOpen ? 'w-78.5' : ''} ${isCovered ? 'max-md:hidden' : ''} ${PANEL}`}
+      className={`absolute top-5 left-4 max-h-[calc(100svh-40px)] max-w-[calc(100vw-108px)] overflow-y-auto rounded-[27px] p-1.25 tabular-nums md:top-[clamp(20px,4vh,44px)] md:left-[4vw] [@media(max-height:500px)]:max-h-[calc(100svh-108px)] ${isOpen ? 'w-78.5' : ''} ${isCovered ? 'max-[800px]:hidden' : ''} ${PANEL}`}
     >
       {/* 칭호와 레벨. 누르면 펼치고 접는다. 레벨 0은 아직 칭호가 없다 */}
       <button

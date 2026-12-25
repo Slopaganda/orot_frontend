@@ -22,6 +22,12 @@ export function useMyVillage() {
   })
 }
 
+// 사거나 저장한 뒤 서버가 돌려준 마을을 넣는다. 먼저 보낸 조회의 답이 늦게 와서 덮어쓰지 않게 그 조회는 취소한다
+const setMyVillage = async (queryClient, village) => {
+  await queryClient.cancelQueries({ queryKey: ['my-village'] })
+  queryClient.setQueryData(['my-village'], village)
+}
+
 // 상점의 탭과 아이템 불러오기. 상점을 열 때만 부르도록 enabled로 정한다
 export function useShopItems(enabled) {
   return useQuery({
@@ -41,8 +47,8 @@ export function useBuyVillageItem() {
     // 인터넷이 끊기면 기다리지 않고 바로 실패를 알린다
     networkMode: 'always',
     // 서버가 바뀐 마을을 돌려줘서 다시 조회하지 않고 바로 넣는다. 포인트 내역은 다시 불러오게 한다
-    onSuccess: (village) => {
-      queryClient.setQueryData(['my-village'], village)
+    onSuccess: async (village) => {
+      await setMyVillage(queryClient, village)
       void queryClient.invalidateQueries({ queryKey: ['point-history'] })
     },
   })
@@ -56,7 +62,7 @@ export function useSaveVillageItems() {
     // 인터넷이 끊기면 기다리지 않고 바로 실패를 알린다
     networkMode: 'always',
     // 서버가 바뀐 마을을 돌려줘서 다시 조회하지 않고 바로 넣는다
-    onSuccess: (village) => queryClient.setQueryData(['my-village'], village),
+    onSuccess: (village) => setMyVillage(queryClient, village),
   })
 }
 
