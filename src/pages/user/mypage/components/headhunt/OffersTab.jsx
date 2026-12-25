@@ -9,7 +9,7 @@ import Pagination from '../../../../../components/ui/Pagination.jsx'
 import { OFFER_STATUS_OPTIONS } from '../../../../../constants/headhunt.js'
 import { PATH, receivedOfferPath } from '../../../../../constants/paths.js'
 import { useReceivedOffers } from '../../../../../hooks/useHeadhunt.js'
-import { toFullDateText, toFullDayText } from '../../../../../utils/date.js'
+import { toFullDayText } from '../../../../../utils/date.js'
 import FilterChips from './FilterChips.jsx'
 import HeadhuntPanel from './HeadhuntPanel.jsx'
 import OfferDetail from './OfferDetail.jsx'
@@ -128,14 +128,14 @@ function OfferRow({ offer }) {
     <li>
       <Link
         to={receivedOfferPath(offer.offerId)}
-        className="group grid gap-3 px-5 py-4 hover:bg-canvas lg:grid-cols-[minmax(0,25fr)_minmax(0,18fr)_minmax(0,12fr)_minmax(0,10fr)_minmax(0,20fr)_minmax(0,15fr)] lg:items-center lg:gap-6"
+        className="group grid gap-3 px-5 py-4 hover:bg-canvas lg:grid-cols-[minmax(0,27fr)_minmax(0,18fr)_minmax(0,15fr)_minmax(0,10fr)_minmax(0,15fr)_minmax(0,15fr)] lg:items-center lg:gap-6"
       >
         {/* 포지션, 받은 날 */}
         <span className="min-w-0">
           <b className="block text-[15.5px] font-extrabold break-keep">{offer.positionName}</b>
           <span className="mt-1.5 flex items-center gap-1.5 text-[13px] text-muted tabular-nums">
             <Inbox aria-hidden="true" size={13} />
-            {toFullDateText(new Date(offer.createdAt))} 받음
+            {toFullDayText(new Date(offer.createdAt))} 받음
           </span>
         </span>
         {/* 기업 */}

@@ -7,7 +7,7 @@ import OfferStatusBadge from '../../../../../components/ui/OfferStatusBadge.jsx'
 import { EMPLOYMENT_TYPE_LABEL } from '../../../../../constants/headhunt.js'
 import { PATH } from '../../../../../constants/paths.js'
 import { useReceivedOffer } from '../../../../../hooks/useHeadhunt.js'
-import { toFullDateText, toFullDayText } from '../../../../../utils/date.js'
+import { toFullDayText } from '../../../../../utils/date.js'
 import HeadhuntPanel from './HeadhuntPanel.jsx'
 import OfferAnswerDialog from './OfferAnswerDialog.jsx'
 
@@ -63,7 +63,7 @@ export default function OfferDetail({ offerId }) {
               <Info label="분야">{offer.fieldName}</Info>
               <Info label="고용 형태">{EMPLOYMENT_TYPE_LABEL[offer.employmentType]}</Info>
               <Info label="근무지">{offer.location}</Info>
-              <Info label="받은 날">{toFullDateText(new Date(offer.createdAt))}</Info>
+              <Info label="받은 날">{toFullDayText(new Date(offer.createdAt))}</Info>
               <Info label="답변 마감">{toFullDayText(new Date(offer.expiresAt))}</Info>
             </dl>
 
