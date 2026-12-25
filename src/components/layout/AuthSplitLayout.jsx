@@ -16,16 +16,25 @@ const VARIANTS = {
 // - title: 왼쪽의 큰 문구(줄바꿈은 \n), description: 그 아래 설명
 // - variant: 'user'(구직자, 기본) 또는 'corp'(기업). 왼쪽 그림과 글자 색이 달라진다
 // - homePath: 왼쪽 위 로고를 눌렀을 때 갈 곳. 기본은 구직자 메인이다
+// - isSignup: 회원가입 화면. 입력칸이 많아 폼을 460px로 넓힌다. 그 밖에는 400px이다
 // - children: 오른쪽에 들어갈 폼
-export default function AuthSplitLayout({ title, description, variant = 'user', homePath = PATH.HOME, children }) {
+export default function AuthSplitLayout({
+  title,
+  description,
+  variant = 'user',
+  homePath = PATH.HOME,
+  isSignup = false,
+  children,
+}) {
   const isCorp = variant === 'corp'
   const style = VARIANTS[variant]
 
   return (
-    <div className="flex min-h-screen flex-wrap break-keep bg-surface font-sans text-ink">
-      {/* 왼쪽: 그림과 문구 */}
+    // --auth-top: 두 칸이 시작하는 높이. 창 높이 900px에서 200px이다. 모든 화면이 같아서 화면을 옮겨 다녀도 제목이 움직이지 않는다
+    <div className="flex min-h-screen flex-wrap break-keep bg-surface font-sans text-ink [--auth-top:max(112px,calc(50vh-250px))]">
+      {/* 왼쪽: 그림과 문구. 두 칸이 나란할 때는 창 높이로 고정해, 폼이 길어 스크롤해도 그림과 문구가 그대로다 */}
       <section
-        className={`relative flex min-h-[280px] flex-[1_1_560px] flex-col overflow-hidden px-12 py-10 ${style.panel}`}
+        className={`relative flex min-h-[280px] flex-[1_1_560px] flex-col overflow-hidden px-12 py-10 min-[1040px]:sticky min-[1040px]:top-0 min-[1040px]:h-screen min-[1040px]:self-start ${style.panel}`}
         style={isCorp ? undefined : { background: USER_BACKDROP }}
       >
         {/* 기업: 우주 배경과 왼쪽 그림자 */}
@@ -40,8 +49,8 @@ export default function AuthSplitLayout({ title, description, variant = 'user', 
           <img src={logo} alt="" className={`h-7.5 w-auto max-w-none ${style.logo}`} />
         </Link>
 
-        {/* 제목은 구직자·기업 모두 위에서 260px 지점에서 시작한다(위 여백 40 + 로고 30 + 이 간격 190) */}
-        <div className="relative mt-47.5 text-center">
+        {/* 제목. 두 칸이 나란할 때는 --auth-top에서 시작한다(위 여백 40 + 로고 30을 뺀다). 위아래로 쌓일 때는 로고 아래 190px */}
+        <div className="relative mt-47.5 text-center min-[1040px]:mt-[calc(var(--auth-top)-70px)]">
           <p className="whitespace-pre-line text-[52px] font-extrabold leading-[1.12] tracking-[-0.045em]">{title}</p>
           <p className={`mt-4 font-medium ${style.description}`}>{description}</p>
         </div>
@@ -58,9 +67,9 @@ export default function AuthSplitLayout({ title, description, variant = 'user', 
         )}
       </section>
 
-      {/* 오른쪽: 폼. 두 칸이 나란할 때는 왼쪽 제목과 같은 높이(위에서 260px)에서 시작한다 */}
-      <main className="flex flex-[1_1_480px] items-center justify-center px-8 py-12 min-[1040px]:items-start min-[1040px]:pt-65">
-        {children}
+      {/* 오른쪽: 폼. 두 칸이 나란할 때는 왼쪽 제목과 같은 높이에서 시작한다. 폼 너비는 회원가입이 460px, 그 밖에는 400px이다 */}
+      <main className="flex flex-[1_1_480px] items-center justify-center px-8 py-12 min-[1040px]:items-start min-[1040px]:pt-[var(--auth-top)]">
+        <div className={`w-full ${isSignup ? 'max-w-[460px]' : 'max-w-[400px]'}`}>{children}</div>
       </main>
     </div>
   )

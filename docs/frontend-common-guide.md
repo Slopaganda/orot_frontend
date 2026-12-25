@@ -337,9 +337,9 @@ export function useProblems(params) {
 
 ### 기업 회원가입
 
-- `/corp/signup`은 **이메일 인증 → 기업 정보 입력 → 계정 설정** 3단계다. `SignupProgress`, `EmailVerifyStep`, `Input`, `Button`, `Badge`, `NoticeBox`, `PasswordFields`, `SignupDoneDialog`를 재사용한다.
-- 기업 정보 단계의 `CorpInfoStep`은 기업명·사업자등록번호·대표자명·개업일자를 받는다. `useVerifyBusiness`가 `POST /api/auth/business/verify`를 호출하며, 국세청 진위·영업 상태와 가입 중복을 모두 통과해야 다음으로 이동한다.
-- `CorpAccountStep`은 확인한 기업·사업자번호·로그인 이메일을 요약하고 비밀번호와 약관 동의를 받는다. 최종 가입 요청에도 대표자명과 개업일자를 보내며 서버가 다시 검증한다.
+- `/corp/signup`은 **이메일 인증 → 기업 정보 입력 → 계정 설정** 3단계다. `SignupProgress`, `EmailVerifyStep`, `Input`, `Button`, `Badge`, `PasswordFields`, `SignupDoneDialog`를 재사용한다.
+- 기업 정보 단계의 `CorpInfoStep`은 기업명·사업자등록번호·대표자명·개업연월일을 받는다. `useVerifyBusiness`가 `POST /api/auth/business/verify`를 호출하며, 국세청 진위·영업 상태와 가입 중복을 모두 통과해야 다음으로 이동한다.
+- `CorpAccountStep`은 확인한 기업·사업자번호·로그인 이메일을 요약하고 비밀번호와 약관 동의를 받는다. 최종 가입 요청에도 대표자명과 개업연월일을 보내며 서버가 다시 검증한다.
 - 이전 단계로 돌아가도 입력을 유지한다. 사업자 정보나 이메일 인증 정보가 바뀌면 확인 결과를 초기화한다. 이메일 인증 만료는 1단계로 돌아가 재인증하도록 안내한다.
 - 국세청 인증키는 백엔드에만 설정한다. 로컬 UI 테스트를 위해 바꾼 단계·이메일·토큰 초기값은 커밋하지 않는다.
 
@@ -413,7 +413,7 @@ export function useProblems(params) {
 
 - 로그인·회원가입·비밀번호 재설정은 공통 `AuthSplitLayout`을 쓴다. 왼쪽은 그림과 문구, 오른쪽은 폼이다.
 - `variant`로 왼쪽 모양이 갈린다. 구직자(`user`, 기본)는 메인과 같은 밝은 배경에 오리(`assets/user-home/duck-poster.webp`), 기업(`corp`)은 메인과 같은 우주 배경(`assets/corp-home/nebula.webp`와 `SPACE_SHADE`)에 흰 글씨다. 기업 로그인·회원가입은 `variant="corp"`와 `homePath`를 넘긴다.
-- 왼쪽 제목(`풀이로`·`오롯이`)과 오른쪽 폼은 두 칸이 나란할 때(1040px 이상) 모두 위에서 260px에서 시작해 높이가 같다. 구직자의 오리는 제목 아래 남는 높이 안에서만 커지고 화면을 늘리지 않는다.
+- 왼쪽 제목(`풀이로`·`오롯이`)과 오른쪽 폼은 두 칸이 나란할 때(1040px 이상) 로그인·회원가입·비밀번호 화면 모두 같은 높이(`--auth-top`, 창 높이 900px에서 200px)에서 시작한다. 두 칸이 나란할 때 왼쪽 칸은 창 높이로 고정(`sticky`)돼, 긴 폼을 스크롤해도 그대로다. 폼 너비(회원가입 `isSignup` 460px, 그 밖에 400px)는 `AuthSplitLayout`이 정하므로 화면에서 따로 주지 않는다. 구직자의 오리는 제목 아래 남는 높이 안에서만 커지고 화면을 늘리지 않는다.
 - 왼쪽 위 로고는 헤더와 같은 `assets/orot-logo.svg`다. 기업의 어두운 배경에서는 흰색으로 뒤집는다.
 
 ### 화면 크기 (제안)

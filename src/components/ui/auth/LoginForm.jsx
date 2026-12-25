@@ -48,7 +48,7 @@ export default function LoginForm({ description, emailLabel, memberRole }) {
   if (role) return <Navigate to={HOME_PATH[role] ?? PATH.HOME} replace />
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-[400px]">
+    <form onSubmit={handleSubmit}>
       <h1 className="text-2xl font-extrabold tracking-tight">로그인</h1>
       <p className="mb-6 mt-1.5 text-[13.5px] text-muted">{description}</p>
 

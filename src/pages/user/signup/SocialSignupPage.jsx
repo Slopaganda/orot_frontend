@@ -86,10 +86,11 @@ export default function SocialSignupPage() {
 
   return (
     <AuthSplitLayout
+      isSignup
       title={'오롯이\n당신의 실력으로'}
       description="이름·학교·나이 말고, 직접 푼 실무 문제로 보여 주세요."
     >
-      <div className="w-full max-w-[460px]">{renderContent()}</div>
+      {renderContent()}
     </AuthSplitLayout>
   )
 }

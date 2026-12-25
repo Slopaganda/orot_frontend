@@ -25,7 +25,7 @@ export default function ForgotPasswordForm({ memberRole = 'USER' }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-[400px]">
+    <form onSubmit={handleSubmit}>
       <h1 className="text-2xl font-extrabold tracking-tight">비밀번호 재설정</h1>
       <p className="mb-6 mt-1.5 text-[13.5px] text-muted">링크는 15분 동안만 쓸 수 있어요.</p>
 
@@ -59,7 +59,7 @@ export default function ForgotPasswordForm({ memberRole = 'USER' }) {
         </p>
       )}
 
-      <Button type="submit" disabled={request.isPending} className="mt-5 w-full">
+      <Button type="submit" size="lg" disabled={request.isPending} className="mt-5 w-full">
         {request.isPending ? '보내는 중...' : request.isSuccess ? '다시 보내기' : '재설정 메일 보내기'}
       </Button>
 

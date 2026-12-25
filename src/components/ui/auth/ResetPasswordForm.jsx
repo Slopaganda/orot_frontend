@@ -39,7 +39,7 @@ export default function ResetPasswordForm({ memberRole = 'USER' }) {
   }
 
   return (
-    <div className="w-full max-w-[400px]">
+    <div>
       <h1 className="text-2xl font-extrabold tracking-tight">비밀번호 재설정</h1>
 
       {reset.isSuccess && (
@@ -47,7 +47,7 @@ export default function ResetPasswordForm({ memberRole = 'USER' }) {
           <p role="status" className="mt-6 text-[13px] font-bold text-success-ink">
             비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.
           </p>
-          <Button as={Link} to={LOGIN_PATH[memberRole]} className="mt-5 w-full">
+          <Button as={Link} to={LOGIN_PATH[memberRole]} size="lg" className="mt-5 w-full">
             로그인하러 가기
           </Button>
         </>
@@ -58,7 +58,7 @@ export default function ResetPasswordForm({ memberRole = 'USER' }) {
           <p role="alert" className="mt-6 text-[13px] text-error-ink">
             재설정 링크가 만료됐거나 올바르지 않아요. 새 링크를 받아 주세요.
           </p>
-          <Button as={Link} to={FORGOT_PASSWORD_PATH[memberRole]} className="mt-5 w-full">
+          <Button as={Link} to={FORGOT_PASSWORD_PATH[memberRole]} size="lg" className="mt-5 w-full">
             재설정 메일 다시 받기
           </Button>
         </>
@@ -85,7 +85,7 @@ export default function ResetPasswordForm({ memberRole = 'USER' }) {
             </p>
           )}
 
-          <Button type="submit" disabled={!canSubmit || reset.isPending} className="mt-5 w-full">
+          <Button type="submit" size="lg" disabled={!canSubmit || reset.isPending} className="mt-5 w-full">
             {reset.isPending ? '바꾸는 중...' : '비밀번호 바꾸기'}
           </Button>
         </form>
