@@ -62,6 +62,8 @@ export function useSubmitPracticeAnswer() {
 
   return useMutation({
     mutationFn: submitPracticeAnswer,
+    // 인터넷이 끊기면 기다리지 않고 바로 실패를 알린다
+    networkMode: 'always',
     onSuccess: (_, { practiceProblemId, content, draftOwnerId, draftRev }) => {
       removeSubmittedDraft(draftOwnerId, practiceProblemId, content, draftRev)
       queryClient.invalidateQueries({ queryKey: practiceKeys.allSubmissions })
