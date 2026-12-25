@@ -7,7 +7,7 @@ import OfferStatusBadge from '../../../../../components/ui/OfferStatusBadge.jsx'
 import { EMPLOYMENT_TYPE_LABEL } from '../../../../../constants/headhunt.js'
 import { PATH } from '../../../../../constants/paths.js'
 import { useReceivedOffer } from '../../../../../hooks/useHeadhunt.js'
-import { toFullDateText } from '../../../../../utils/date.js'
+import { toFullDateText, toFullDayText } from '../../../../../utils/date.js'
 import HeadhuntPanel from './HeadhuntPanel.jsx'
 import OfferAnswerDialog from './OfferAnswerDialog.jsx'
 
@@ -64,7 +64,7 @@ export default function OfferDetail({ offerId }) {
               <Info label="고용 형태">{EMPLOYMENT_TYPE_LABEL[offer.employmentType]}</Info>
               <Info label="근무지">{offer.location}</Info>
               <Info label="받은 날">{toFullDateText(new Date(offer.createdAt))}</Info>
-              <Info label="답변 마감">{toFullDateText(new Date(offer.expiresAt))}</Info>
+              <Info label="답변 마감">{toFullDayText(new Date(offer.expiresAt))}</Info>
             </dl>
 
             <h3 className="mt-6 text-sm font-extrabold text-muted">기업이 보낸 메시지</h3>
@@ -96,7 +96,7 @@ function Info({ label, children }) {
 // 제안 아래의 칸. 답변 대기면 버튼을, 답이 끝났으면 결과를 보여 준다
 function OfferResult({ offer, onAnswer }) {
   const { status, companyName, expiresAt, email } = offer
-  const expiresText = toFullDateText(new Date(expiresAt))
+  const expiresText = toFullDayText(new Date(expiresAt))
 
   if (status === 'PENDING') {
     return (

@@ -9,7 +9,7 @@ import Pagination from '../../../../../components/ui/Pagination.jsx'
 import { OFFER_STATUS_OPTIONS } from '../../../../../constants/headhunt.js'
 import { PATH, receivedOfferPath } from '../../../../../constants/paths.js'
 import { useReceivedOffers } from '../../../../../hooks/useHeadhunt.js'
-import { toFullDateText } from '../../../../../utils/date.js'
+import { toFullDateText, toFullDayText } from '../../../../../utils/date.js'
 import FilterChips from './FilterChips.jsx'
 import HeadhuntPanel from './HeadhuntPanel.jsx'
 import OfferDetail from './OfferDetail.jsx'
@@ -112,7 +112,7 @@ function OfferList() {
 
 // 상태별 짧은 설명. 답변 대기는 기한, 만료는 끝난 날을 알려 준다
 function getStatusNote({ status, expiresAt }) {
-  const expiresText = toFullDateText(new Date(expiresAt))
+  const expiresText = toFullDayText(new Date(expiresAt))
   return {
     PENDING: `${expiresText}까지`,
     ACCEPTED: '이메일 전달 완료',

@@ -12,6 +12,11 @@ export function toDayText(date) {
   return `${pad(date.getMonth() + 1)}.${pad(date.getDate())}`
 }
 
+// '2026.12.08'
+export function toFullDayText(date) {
+  return `${date.getFullYear()}.${toDayText(date)}`
+}
+
 // '12.08 18:00'
 export function toShortDateText(date) {
   return `${pad(date.getMonth() + 1)}.${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`
