@@ -1,12 +1,14 @@
 import { lazy, Suspense } from 'react'
-import { useParams, useSearchParams } from 'react-router-dom'
+import { useLocation, useParams, useSearchParams } from 'react-router-dom'
 import Message from '../../../components/ui/Message.jsx'
 import PageHeading from '../../../components/ui/PageHeading.jsx'
 import { useMyProfile } from '../../../hooks/useUser.js'
+import { PATH } from '../../../constants/paths.js'
 import { useSubmissionDetail } from '../../../hooks/useSubmission.js'
 import AccountTab from './components/account/AccountTab.jsx'
 import MyPageSidebar from './components/MyPageSidebar.jsx'
 import { RESULT_STATUS } from './components/detail/detailStatus.js'
+import EmailTransferTab from './components/contact/EmailTransferTab.jsx'
 import DetailTab from './components/detail/DetailTab.jsx'
 import HeadhuntTab from './components/headhunt/HeadhuntTab.jsx'
 import OffersTab from './components/headhunt/OffersTab.jsx'
@@ -43,6 +45,12 @@ export default function MyPage() {
   // 풀이 결과에서는 상태를 읽기 전까지 아무 메뉴도 선택하지 않는다
   const resultTab = submission && (RESULT_STATUS[submission.status]?.tab ?? 'draft')
 
+  // 이메일 전달 내역의 카드에서 연 상세인지. 그러면 상세를 보는 동안에도 그 메뉴를 선택해 둔다
+  const isFromContact = useLocation().state?.from === `${PATH.MYPAGE}?tab=contact`
+  const isDetail = Boolean(submissionId) || (item.tab === 'offers' && searchParams.has('offer'))
+  const detailTab = submissionId ? resultTab : item.tab
+  const sidebarTab = practiceSubmissionId ? 'practice' : isFromContact && isDetail ? 'contact' : detailTab
+
   // 왼쪽 메뉴 : 본문 = 2.2 : 7.8. 왼쪽은 실무 문제 목록의 필터 패널과 같은 비율이다
   return (
     <div>
@@ -58,7 +66,7 @@ export default function MyPage() {
         <div
           className={`${submissionId || practiceSubmissionId ? 'hidden lg:block' : ''} scrollbar-card lg:[@media(min-height:30rem)]:max-h-[calc(100dvh-13.625rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-[22px] lg:bg-surface lg:shadow-md lg:ring-1 lg:ring-ink/5`}
         >
-          <MyPageSidebar currentTab={practiceSubmissionId ? 'practice' : submissionId ? resultTab : item.tab} />
+          <MyPageSidebar currentTab={sidebarTab} />
         </div>
 
         <div className="min-w-0">
@@ -76,6 +84,7 @@ export default function MyPage() {
             ) : (
               <>
                 {item.tab === 'account' && <AccountTab />}
+                {item.tab === 'contact' && <EmailTransferTab />}
                 {item.tab === 'headhunt' && <HeadhuntTab />}
                 {item.tab === 'offers' && <OffersTab />}
                 {item.tab === 'draft' && <DraftTab />}

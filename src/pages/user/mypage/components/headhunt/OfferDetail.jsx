@@ -1,6 +1,6 @@
 import { ArrowLeft, MailCheck } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import Button from '../../../../../components/ui/Button.jsx'
 import Message from '../../../../../components/ui/Message.jsx'
 import OfferStatusBadge from '../../../../../components/ui/OfferStatusBadge.jsx'
@@ -19,6 +19,9 @@ export default function OfferDetail({ offerId }) {
   // 열려 있는 확인 창. 'ACCEPTED'(수락), 'REJECTED'(거절), 닫혀 있으면 null
   const [answer, setAnswer] = useState(null)
 
+  // 이메일 전달 내역에서 들어왔으면 '목록으로'가 그곳으로 돌아간다
+  const isFromContact = useLocation().state?.from === `${PATH.MYPAGE}?tab=contact`
+
   // 없는 제안인지. 다시 불러와도 같은 결과라서 따로 가른다
   const notFound = error?.response?.status === 404
 
@@ -26,11 +29,11 @@ export default function OfferDetail({ offerId }) {
     <HeadhuntPanel label="받은 제안 상세">
       {/* 맨 위: 목록으로 돌아가기 */}
       <Link
-        to={`${PATH.MYPAGE}?tab=offers`}
+        to={isFromContact ? `${PATH.MYPAGE}?tab=contact` : `${PATH.MYPAGE}?tab=offers`}
         className="mb-3 flex w-fit flex-none items-center gap-1.5 px-0.5 text-[13px] font-bold text-muted outline-ink hover:text-ink focus-visible:outline-2"
       >
         <ArrowLeft aria-hidden="true" size={14} />
-        받은 제안 목록
+        {isFromContact ? '이메일 전달 내역' : '받은 제안 목록'}
       </Link>
 
       {isPending && <Message>제안을 불러오는 중이에요.</Message>}

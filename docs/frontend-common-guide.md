@@ -217,6 +217,7 @@ pages/user/mypage/
 - AI 연습 문제 시작 화면(`/practice`, `PracticeStartPage`)은 `PracticeLayout wide`로 `UserLayout`의 최대 너비(`max-w-340`)를 그대로 쓰고, 맨 위에 공통 `PageHeading`을 둔다. 1280px 이상에서는 왼쪽에 분야·난이도를 고르는 카드, 오른쪽에 `DraftList`(이 브라우저에 저장된 풀던 문제, 없으면 안내 문구)를 1 : 1로 놓고, 그보다 좁으면 위아래로 쌓는다(풀던 문제가 있으면 위, 없으면 아래). 좁은 화면(1024px 미만)에서는 최근 3개만 보이고 `풀던 문제 N개 더 보기`로 펼친다. 지난 풀이 기록은 마이페이지 `연습 기록`에서 본다. 분야 타일 아이콘은 실무 문제와 같은 `constants/fields.js`를 쓴다.
 - 분야 칩 순서는 실무 문제와 같게 `백엔드·프론트엔드·데이터·DevOps·AI·보안`이다(`PRACTICE_FIELDS`).
 - 마이페이지 맨 위 제목 줄은 공통 `PageHeading`(실무 문제 목록과 같은 모양)이다. 제목은 `{닉네임}님의 마이페이지`, 오른쪽 두 칸은 같은 비율(2.2 : 7.8)이라 목록과 높이가 맞는다.
+- `이메일 전달 내역`(`?tab=contact`, `components/contact/EmailTransferTab`)은 `GET /api/users/me/email-transfers`의 결과를 카드로 보여 준다(한 줄에 1·2·3장, 한 쪽 9건, 이메일 주소는 보여 주지 않는다). 카드에서 연 제안 상세와 풀이 상세의 `목록으로`는 이 탭으로 돌아온다(`state.from`).
 - 풀이 상세는 위에서부터 문제 카드(`ProblemCard`) → AI 피드백(평가 완료만) → 내 답안(`AnswerCard`)이다. 문제 내용(상황·요구사항)은 `문제 보기` 창(공통 `ProblemDialog`)에서 보고, 태그는 풀이 상세 응답의 `tags`를 쓴다. 긴 글은 바깥 큰 카드 하나만 스크롤한다.
 - 풀이 화면(`/submissions/:id/solve`)에서 나가기는 들어온 곳으로 돌아간다. 들어가는 링크가 `state={{ from: 주소 }}`를 넘기고, 풀이 화면이 `toExitPath(from)`(`pages/user/submission/utils/exitPath.js`)으로 안전한 주소만 골라 쓴다. 없거나 이상하면 실무 문제 목록으로 간다.
 - 제안 받기 설정의 풀이 목록에서 풀이 상세를 열면 `state={{ from: 주소 }}`를 넘긴다. 상세의 `목록으로`는 그때만 제안 받기 설정으로 돌아가고, 그 밖에는 풀이 상태의 내역 탭이나 연습 기록으로 간다.
