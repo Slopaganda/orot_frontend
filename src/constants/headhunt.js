@@ -4,7 +4,7 @@
 export const OFFER_STATUS = {
   PENDING: { label: '답변 대기', tone: 'notice' },
   ACCEPTED: { label: '수락', tone: 'success' },
-  REJECTED: { label: '거절', tone: 'gray' },
+  REJECTED: { label: '거절', tone: 'error' },
   CANCELED: { label: '취소', tone: 'gray' },
   EXPIRED: { label: '만료', tone: 'gray' },
 }
@@ -27,14 +27,14 @@ export const EMPLOYMENT_TYPE_LABEL = Object.fromEntries(EMPLOYMENT_TYPES.map(({ 
 
 // 풀이 종류
 export const SOLUTION_TYPE_LABEL = {
-  PRACTICE: '연습',
+  PRACTICE: '연습 문제',
   SUBMISSION: '공개 실무',
 }
 
-// 풀이 숨기기 목록의 종류 칩
+// 풀이 숨기기 목록의 종류 칩. 공개 실무를 먼저 보여 준다
 export const SOLUTION_TYPE_OPTIONS = [
   { label: '전체', value: '' },
-  ...Object.entries(SOLUTION_TYPE_LABEL).map(([value, label]) => ({ label, value })),
+  ...['SUBMISSION', 'PRACTICE'].map((value) => ({ label: SOLUTION_TYPE_LABEL[value], value })),
 ]
 
 // 인재 목록의 정렬

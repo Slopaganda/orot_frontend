@@ -6,17 +6,18 @@ import ConfirmDialog from '../../../../../components/ui/ConfirmDialog.jsx'
 const CONSENT_ITEMS = [
   {
     title: '통과한 풀이가 보여요',
-    description: '연습 풀이는 문제, 답안, 채점 결과까지, 공개 실무 풀이는 문제가 마감된 뒤부터 문제와 답안이 보여요.',
+    // 풀이 종류마다 보이는 범위가 달라서 한 줄씩 나눠 보여 준다
+    lines: ['연습 풀이: 문제, 답안, 채점 결과', '공개 실무 풀이: 문제, 답안 (마감 후)'],
   },
   {
     title: '내 닉네임이 보여요',
     description:
-      '이름과 이메일은 보이지 않아요. 답안에 적은 이메일과 휴대폰 번호는 가려지지만, 이름이나 학교는 그대로 보이니 확인해 주세요.',
+      '이메일은 보이지 않고 닉네임만 보여요. 답안에 이름이나 학교처럼 나를 알 수 있는 내용을 적으면 기업에도 그대로 보이니 한 번 확인해 주세요.',
   },
   {
-    title: '제안을 수락하면 그 기업에 이메일이 가요',
+    title: '제안을 수락하면 그 기업에 이메일이 전달돼요',
     description:
-      '거절하거나 답하지 않은 제안으로는 가지 않아요. 이메일 제공 동의를 켜 두면, 내가 통과한 실무 문제를 낸 기업은 제안과 상관없이 이메일을 요청해 받을 수 있어요.',
+      '제안을 수락했을 때만 그 기업에 전달돼요. 다만 계정 관리에서 이메일 제공에 동의해 두면, 내가 통과한 실무 문제를 낸 기업은 제안을 보내지 않아도 이메일을 요청해 바로 받을 수 있어요.',
   },
 ]
 
@@ -28,16 +29,24 @@ export default function ConsentDialog({ update, onAgree, onClose }) {
   return (
     <ConfirmDialog
       id="headhunt-consent-dialog"
+      wide
       title="다른 기업도 내 풀이를 볼 수 있어요"
       description="제안을 받으려면 아래 내용에 동의해 주세요."
       dismissible={!update.isPending}
       onCancel={onClose}
     >
       <ul className="flex flex-col gap-3.5 rounded-2xl bg-canvas p-4.5 break-keep">
-        {CONSENT_ITEMS.map(({ title, description }) => (
+        {CONSENT_ITEMS.map(({ title, description, lines }) => (
           <li key={title}>
             <b className="block text-[14.5px] leading-6 font-bold">{title}</b>
-            <span className="block text-[13px] leading-5.5 text-muted">{description}</span>
+            {description && <span className="block text-[13px] leading-5.5 text-muted">{description}</span>}
+            {lines && (
+              <ul className="list-disc pl-4.5 text-[13px] leading-5.5 text-muted">
+                {lines.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ul>
@@ -51,7 +60,7 @@ export default function ConsentDialog({ update, onAgree, onClose }) {
         />
         기업이 내 닉네임과 통과한 풀이를 보는 데 동의해요
       </label>
-      <p className="mb-2 text-[13px] break-keep text-muted">언제든 끌 수 있고, 끄면 바로 보이지 않아요.</p>
+      <p className="mb-2 text-[13px] break-keep text-muted">언제든 끌 수 있고, 끄는 즉시 기업에 보이지 않아요.</p>
 
       {update.isError && (
         <p role="alert" className="text-[13px] font-semibold break-keep text-error-ink">

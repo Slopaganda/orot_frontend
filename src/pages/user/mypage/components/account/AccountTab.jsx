@@ -49,9 +49,9 @@ export default function AccountTab() {
   return (
     // 넓은 화면에서는 남은 화면 높이(화면 - 헤더·제목 줄·여백 13.625rem)를 넘지 않게 하고, 넘치면 칸들만 스크롤한다
     <div className="flex flex-col rounded-[22px] bg-surface p-3 shadow-md ring-1 ring-ink/5 lg:max-h-[max(24rem,calc(100dvh-13.625rem))]">
-      <div className="flex min-h-0 flex-col gap-3.5 rounded-[20px] bg-canvas p-5.5">
+      <div className="flex min-h-0 flex-col gap-3.5 rounded-[20px] bg-canvas p-5">
         {/* 제목 줄: 왼쪽에 제목, 오른쪽에 마지막 수정 시각(읽을 수 없으면 숨긴다) */}
-        <div className="flex items-center justify-between gap-3 px-0.5">
+        <div className="flex items-center justify-between gap-3">
           <h2 className="text-lg font-extrabold tracking-[-0.02em]">내 계정</h2>
           {updatedText && (
             <p className="flex items-center gap-1.5 text-[13px] font-semibold text-muted tabular-nums">

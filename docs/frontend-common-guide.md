@@ -218,6 +218,7 @@ pages/user/mypage/
 - 마이페이지 맨 위 제목 줄은 공통 `PageHeading`(실무 문제 목록과 같은 모양)이다. 제목은 `{닉네임}님의 마이페이지`, 오른쪽 두 칸은 같은 비율(2.2 : 7.8)이라 목록과 높이가 맞는다.
 - 풀이 상세는 위에서부터 문제 카드(`ProblemCard`) → AI 피드백(평가 완료만) → 내 답안(`AnswerCard`)이다. 문제 내용(상황·요구사항)은 `문제 보기` 창(공통 `ProblemDialog`)에서 보고, 태그는 풀이 상세 응답의 `tags`를 쓴다. 긴 글은 바깥 큰 카드 하나만 스크롤한다.
 - 풀이 화면(`/submissions/:id/solve`)에서 나가기는 들어온 곳으로 돌아간다. 들어가는 링크가 `state={{ from: 주소 }}`를 넘기고, 풀이 화면이 `toExitPath(from)`(`pages/user/submission/utils/exitPath.js`)으로 안전한 주소만 골라 쓴다. 없거나 이상하면 실무 문제 목록으로 간다.
+- 제안 받기 설정의 풀이 목록에서 풀이 상세를 열면 `state={{ from: 주소 }}`를 넘긴다. 상세의 `목록으로`는 그때만 제안 받기 설정으로 돌아가고, 그 밖에는 풀이 상태의 내역 탭이나 연습 기록으로 간다.
 - 풀이 작성 화면(`SolveWorkspace`)은 기업 출제 화면과 같은 틀이다. 헤더(공통 `WorkHeader`: 가운데 제목, 오른쪽에 저장 문구 12.5px와 공통 `ExitButton`), 본문 3 : 1, 카드(`border`, 바깥 모서리 26px·안쪽 20px)가 같고, 풀이 입력칸(`SolutionEditor`)은 공통 `MarkdownEditor`를 쓴다. 문제 카드(`ProblemCard`)는 분야·제목·태그와 `출제 기업`·`문제 보기` 버튼만 두고 기업 정보와 문제 내용은 각각 `ProblemCompanyDialog`·`ProblemDialog` 창으로 보며, 공개·비공개는 위쪽 시간 표시줄(`SolveTimer`) 안에서 알린다. 글자 수는 입력칸 오른쪽 아래에(`MarkdownEditor`의 `corner`), 풀이 취소는 `풀이` 이름 줄 오른쪽 끝에(`FieldLabel`의 `right`) 둔다. 제출·취소한 풀이는 `풀이` 옆에 자물쇠가 붙은 빨간 알약(`제출됨 · 수정 불가`)으로 알리고, 저장 상태 문구는 `임시 저장됨`이다. 오른쪽 안내 상자(`Notice`)는 상태와 관계없이 보인다. 첨부 영역(`AttachmentList`)은 점선 상자, 안내 문구, 올린 파일 목록 순서이고, 프롬프트 칸도 같은 점선 테두리다.
 - 날짜는 공통 `utils/date.js`가 `2026.12.21 14:10`처럼 요일 없이 보여 준다.
 
@@ -433,7 +434,7 @@ export function useProblems(params) {
 | `ProblemDialog` | 문제 보기 창 (상황·요구사항 탭, 분야 알약, 태그). 마이페이지 풀이 상세와 풀이 작성 화면이 쓴다 |
 | `ProblemCompanyDialog` | 출제 기업 정보 창 (대표 이미지, 기업명, 업종, 소개). 문제 상세와 풀이 작성 화면이 쓴다 |
 | `Markdown`      | 마크다운 글을 그리는 곳 (이미지는 그리지 않는다. `plugins`로 remark 플러그인을 더한다). 구직자 풀이 작성·마이페이지·기업 출제와 문제 상세가 쓴다 |
-| `ConfirmDialog` | 확인 창                           |
+| `ConfirmDialog` | 확인 창 (내용이 길면 `wide`)     |
 | `PageHeading`   | PC 화면 맨 위 제목 줄 (제목·설명·오른쪽 칸). 실무 문제 목록·마이페이지가 쓴다 |
 | `Badge`         | 상태 알약 (테두리 있음. `tone`: `gray`, `neutral`, `plain`, `point`, `blue`, `violet`, `success`, `error`, `rust`, `notice`, `orange`로 색을 고름) |
 | `FilterSelect`  | 목록 위의 걸러 보기 드롭다운      |

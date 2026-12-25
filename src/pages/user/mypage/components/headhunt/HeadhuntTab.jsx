@@ -54,7 +54,7 @@ export default function HeadhuntTab() {
           <p className="mt-1 text-sm leading-6 break-keep text-muted">
             {isOpen
               ? '승인된 기업이 통과한 풀이를 보고 제안을 보낼 수 있어요. 끄면 바로 보이지 않아요.'
-              : '켜면 승인된 기업이 통과한 풀이를 보고 먼저 제안을 보낼 수 있어요.'}
+              : '설정을 켜 두면 승인된 기업이 통과한 풀이를 보고 먼저 제안을 보낼 수 있어요.'}
           </p>
         </div>
         <div className="flex flex-none items-center gap-2.5">

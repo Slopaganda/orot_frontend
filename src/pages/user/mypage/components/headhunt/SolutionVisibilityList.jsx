@@ -1,16 +1,23 @@
+import { Building2, Send } from 'lucide-react'
 import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import Badge from '../../../../../components/ui/Badge.jsx'
 import Button from '../../../../../components/ui/Button.jsx'
 import FieldChip from '../../../../../components/ui/FieldChip.jsx'
 import Message from '../../../../../components/ui/Message.jsx'
 import Pagination from '../../../../../components/ui/Pagination.jsx'
 import { SOLUTION_TYPE_LABEL, SOLUTION_TYPE_OPTIONS } from '../../../../../constants/headhunt.js'
+import { practiceResultPath, submissionResultPath } from '../../../../../constants/paths.js'
 import { DIFFICULTY_LABEL } from '../../../../../constants/practice.js'
 import { useMyHeadhuntSolutions, useUpdateSolutionHidden } from '../../../../../hooks/useHeadhunt.js'
-import { toDayText } from '../../../../../utils/date.js'
+import { toFullDateText } from '../../../../../utils/date.js'
 import FilterChips from './FilterChips.jsx'
 
 // 화면의 한 쪽에 보여 줄 줄 수
 const PAGE_SIZE = 10
+
+// 풀이 종류마다 다른 알약 색
+const SOLUTION_TYPE_TONE = { SUBMISSION: 'orange', PRACTICE: 'notice' }
 
 // 기업에 보여 줄 풀이 목록. 풀이마다 숨기거나 다시 보이게 한다. headhunt는 내 포지션 제안 설정이다
 export default function SolutionVisibilityList({ headhunt }) {
@@ -99,39 +106,48 @@ export default function SolutionVisibilityList({ headhunt }) {
   )
 }
 
-// 언제 기업에 보이는지. 예) '12.30 마감 뒤에 보여요', '통과하면 12.30 마감 뒤에 보여요', '통과하면 보여요'
-function getWaitingText({ deadlineAt, passed }) {
-  const deadline = new Date(deadlineAt)
-  const isClosed = deadline <= new Date()
-  return [!passed && '통과하면', !isClosed && `${toDayText(deadline)} 마감 뒤에`, '보여요'].filter(Boolean).join(' ')
-}
-
 // 풀이 한 줄. 숨기기 요청은 줄마다 따로 보낸다
 function SolutionVisibilityRow({ solution }) {
   const { solutionType, solutionId, title, fieldNames, difficulty, companyName, totalScore, submittedAt } = solution
-  const { deadlineAt, passed, hidden, visible } = solution
+  const { passed, hidden } = solution
 
   // 숨기기·다시 보이기 요청
   const update = useUpdateSolutionHidden()
 
-  // 숨기지 않았는데 보이지 않으면 마감이나 평가를 기다리는 실무 풀이다
-  const isWaiting = !hidden && !visible
+  // 지금 목록 주소. 상세의 '목록으로'가 이곳으로 돌아온다
+  const { pathname, search } = useLocation()
+
+  // 줄을 누르면 갈 풀이 상세
+  const detailPath = solutionType === 'PRACTICE' ? practiceResultPath(solutionId) : submissionResultPath(solutionId)
 
   // 점수 칸. 실무 풀이는 점수가 없고, 결과가 나오기 전이면 통과로 보이지 않게 한다
   const result = passed ? '통과' : '평가 대기'
 
-  // 제목 아래 설명. 예) '연습 · 중급 · 12.22 제출', '공개 실무 · 모두상점 · 12.30 마감 뒤에 보여요'
-  const meta = [
-    SOLUTION_TYPE_LABEL[solutionType],
-    companyName ?? DIFFICULTY_LABEL[difficulty],
-    isWaiting ? getWaitingText({ deadlineAt, passed }) : `${toDayText(new Date(submittedAt))} 제출`,
-  ].join(' · ')
-
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-5 py-3 lg:grid-cols-[minmax(0,1fr)_11.5rem_4.5rem_6.5rem]">
+    <li className="relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-5 py-4 hover:bg-canvas lg:grid-cols-[minmax(0,45fr)_minmax(0,10fr)_minmax(0,25fr)_minmax(0,10fr)_minmax(0,10fr)]">
       <div className="col-span-2 min-w-0 lg:col-span-1">
-        <p className={`text-[15px] font-extrabold break-keep ${hidden ? 'text-muted' : ''}`}>{title}</p>
-        <p className="mt-1 text-[13px] text-muted tabular-nums">{meta}</p>
+        <p className={`truncate text-[15.5px] font-extrabold ${hidden ? 'text-muted' : ''}`}>
+          {/* 링크를 줄 전체로 넓힌다. 숨기기 버튼은 링크 위에 올려서 따로 눌리게 한다 */}
+          <Link to={detailPath} state={{ from: `${pathname}${search}` }} className="after:absolute after:inset-0">
+            {title}
+          </Link>
+        </p>
+
+        {/* 기업(연습은 난이도), 제출 시각 */}
+        <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-muted tabular-nums">
+          {companyName ? (
+            <span className="flex items-center gap-1.5">
+              <Building2 aria-hidden="true" size={13} />
+              {companyName}
+            </span>
+          ) : (
+            <span>{DIFFICULTY_LABEL[difficulty]}</span>
+          )}
+          <span className="flex items-center gap-1.5">
+            <Send aria-hidden="true" size={13} />
+            {toFullDateText(new Date(submittedAt))} 제출
+          </span>
+        </p>
         {update.isError && (
           <p role="alert" className="mt-1 text-[13px] font-semibold text-error-ink">
             바꾸지 못했어요. 잠시 후 다시 시도해 주세요.
@@ -139,8 +155,11 @@ function SolutionVisibilityRow({ solution }) {
         )}
       </div>
 
-      {/* 좁은 화면에서는 분야와 점수가 한 칸에 같이 놓인다 */}
+      {/* 좁은 화면에서는 종류와 분야, 점수가 한 칸에 같이 놓인다 */}
       <div className="flex flex-wrap items-center gap-1.5 lg:contents">
+        <span className="max-lg:mr-1">
+          <Badge tone={SOLUTION_TYPE_TONE[solutionType]}>{SOLUTION_TYPE_LABEL[solutionType]}</Badge>
+        </span>
         <span className="flex flex-wrap gap-1.5">
           {fieldNames.map((name) => (
             <FieldChip key={name} name={name} />
@@ -157,7 +176,7 @@ function SolutionVisibilityRow({ solution }) {
         aria-label={`${title} ${hidden ? '다시 보이기' : '숨기기'}`}
         disabled={update.isPending}
         onClick={() => update.mutate({ solutionType, solutionId, hidden: !hidden })}
-        className="min-w-24 justify-self-end whitespace-nowrap"
+        className="relative min-w-24 justify-self-end whitespace-nowrap"
       >
         {hidden ? '다시 보이기' : '숨기기'}
       </Button>
