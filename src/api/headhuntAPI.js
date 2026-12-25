@@ -47,7 +47,7 @@ export async function answerOffer({ offerId, status }) {
 
 // ---------- 기업 ----------
 
-// GET: 인재 목록. params는 { fieldId, sort, page, size }
+// GET: 인재 목록. params는 { fieldId, nickname, sort, page, size }
 export async function getTalents(params) {
   const { data } = await axiosInstance.get('/api/companies/me/talents', { params })
   return data
@@ -88,6 +88,7 @@ export async function sendOffer({ userId, positionName, fieldId, employmentType,
 }
 
 // GET: 보낸 제안 목록. params는 { status, page, size }
+// 상태별 개수(counts)도 함께 온다
 export async function getSentOffers(params) {
   const { data } = await axiosInstance.get('/api/companies/me/headhunt-offers', { params })
   return data

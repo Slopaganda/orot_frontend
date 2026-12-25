@@ -12,11 +12,11 @@ const COLUMNS =
 // 닉네임 아래에 보일 제안 상태의 글자색. 없는 상태는 회색이다
 const OFFER_COLOR = { PENDING: 'text-notice-ink', ACCEPTED: 'text-success-ink' }
 
-// 인재 목록의 표. 줄을 누르면 그 인재의 풀이로 간다. isFiltered는 분야를 골랐는지다
-export default function TalentTable({ items, isFiltered }) {
+// 인재 목록의 표. 줄을 누르면 그 인재의 풀이로 간다. field는 고른 분야의 번호이고, 전체면 빈 글자다
+export default function TalentTable({ items, field }) {
   const heads = [
     '닉네임',
-    isFiltered ? '분야' : '통과한 분야',
+    field ? '분야' : '통과한 분야',
     '연습 통과',
     '연습 평균 점수',
     '공개 실무 통과',
@@ -40,7 +40,7 @@ export default function TalentTable({ items, isFiltered }) {
       <ul className="relative scrollbar-card lg:min-h-0 lg:overflow-y-scroll">
         {items.map((talent) => (
           <li key={talent.userId} className="border-b border-corp-divider last:border-b-0">
-            <TalentRow talent={talent} />
+            <TalentRow talent={talent} field={field} />
           </li>
         ))}
       </ul>
@@ -49,7 +49,7 @@ export default function TalentTable({ items, isFiltered }) {
 }
 
 // 표의 한 줄. 줄 전체가 링크다. 키보드 초점 테두리는 스크롤 칸에 잘리지 않게 줄 안쪽에 그린다
-function TalentRow({ talent }) {
+function TalentRow({ talent, field }) {
   // 지금 목록 주소(분야·정렬·페이지 포함). 상세에서 돌아올 때 그대로 쓴다
   const { pathname, search } = useLocation()
   const { userId, nickname, fieldNames, practiceCount, averageScore, submissionCount, lastPassedAt, offerStatus } =
@@ -57,7 +57,8 @@ function TalentRow({ talent }) {
 
   return (
     <Link
-      to={corpTalentPath(userId)}
+      // 분야를 골랐으면 상세에서도 그 분야의 풀이부터 보여 준다
+      to={`${corpTalentPath(userId)}${field ? `?field=${field}` : ''}`}
       state={{ from: `${pathname}${search}` }}
       className={`group flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 text-[14.5px] hover:bg-corp-canvas focus-visible:-outline-offset-2 lg:grid lg:px-6 lg:py-2.5 ${COLUMNS}`}
     >

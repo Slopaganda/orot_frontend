@@ -9,7 +9,7 @@ export const OFFER_STATUS = {
   EXPIRED: { label: '만료', tone: 'gray' },
 }
 
-// 받은 제안 목록의 상태 칩. value가 빈 글자면 거르지 않는다
+// 받은 제안과 보낸 제안 목록의 상태 칩. value가 빈 글자면 거르지 않는다
 export const OFFER_STATUS_OPTIONS = [
   { label: '전체', value: '' },
   ...Object.entries(OFFER_STATUS).map(([value, { label }]) => ({ label, value })),

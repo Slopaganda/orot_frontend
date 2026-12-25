@@ -17,7 +17,7 @@ const talentKeys = {
   recommendations: (fieldId) => ['talents', 'recommendations', fieldId ?? null],
   detail: (userId) => ['talents', 'detail', String(userId)],
   solution: (params) => ['talents', 'solution', params],
-  sentOffers: (page) => ['talents', 'sent-offers', page],
+  sentOffers: (params) => ['talents', 'sent-offers', params],
 }
 
 // 보낸 제안의 한 쪽에 보여 줄 줄 수
@@ -26,7 +26,7 @@ const SENT_PAGE_SIZE = 10
 // 승인되지 않은 기업(403)이나 없는 인재(404)는 다시 불러도 같아서 재시도하지 않는다
 const retryUnlessRefused = (count, error) => ![403, 404].includes(error.response?.status) && count < 1
 
-// 인재 목록. useTalents({ fieldId, sort, page, size })로 부른다
+// 인재 목록. useTalents({ fieldId, nickname, sort, page, size })로 부른다
 export function useTalents(params) {
   return useQuery({
     queryKey: talentKeys.list(params),
@@ -63,11 +63,11 @@ export function useTalentSolution(params) {
   })
 }
 
-// 보낸 제안 목록. 탭 옆의 개수도 첫 쪽의 totalElements를 쓴다
-export function useSentOffers(page = 0) {
+// 보낸 제안 목록. status가 없으면 전체다. 탭 옆의 개수와 새 답 표시도 전체의 첫 쪽을 쓴다
+export function useSentOffers({ status, page = 0 } = {}) {
   return useQuery({
-    queryKey: talentKeys.sentOffers(page),
-    queryFn: () => getSentOffers({ page, size: SENT_PAGE_SIZE }),
+    queryKey: talentKeys.sentOffers({ status, page }),
+    queryFn: () => getSentOffers({ status, page, size: SENT_PAGE_SIZE }),
     placeholderData: keepPreviousData,
     retry: retryUnlessRefused,
   })
