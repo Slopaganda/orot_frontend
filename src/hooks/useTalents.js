@@ -8,6 +8,7 @@ import {
   getTalents,
   sendOffer,
 } from '../api/headhuntAPI.js'
+import { removeOfferDraft } from '../utils/offerDraft.js'
 
 // 기업 포지션 제안의 캐시 이름
 const talentKeys = {
@@ -72,9 +73,10 @@ export function useSentOffers(page = 0) {
   })
 }
 
-// 제안 보내기. mutate({ userId, positionName, fieldId, employmentType, location, message })로 부른다
+// 제안 보내기. 보냈으면 보관해 둔 글을 지운다
+// mutate({ userId, positionName, fieldId, employmentType, location, message })로 부른다
 export function useSendOffer() {
-  return useTalentMutation(sendOffer)
+  return useTalentMutation(sendOffer, { onSuccess: (_, { userId }) => removeOfferDraft(userId) })
 }
 
 // 보낸 제안 취소. mutate(offerId)로 부른다
@@ -84,10 +86,13 @@ export function useCancelOffer() {
 
 // 바꾸는 요청의 공통 틀. 목록, 추천, 상세에 제안 상태가 함께 보여서 끝나면 모두 다시 불러온다
 // 실패해도 불러온다. 구직자가 먼저 답했으면 화면의 상태가 실제와 맞아진다
-function useTalentMutation(mutationFn) {
+function useTalentMutation(mutationFn, options) {
   const queryClient = useQueryClient()
   return useMutation({
+    ...options,
     mutationFn,
+    // 인터넷이 끊기면 기다리지 않고 바로 실패를 알린다
+    networkMode: 'always',
     onSettled: () => queryClient.invalidateQueries({ queryKey: talentKeys.all }),
   })
 }
