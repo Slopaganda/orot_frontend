@@ -32,7 +32,7 @@ const LIGHT_INTERVAL = 20000
 // - container: 3D 화면이 들어갈 요소
 // - landSize: 내 땅 한 변의 칸 수 (5, 7, 10, 14)
 // - onProgress: 처음 놓을 모델을 불러오는 동안 불러온 비율(0~1)로 부른다. 다 놓으면 1이다
-// - onPlaced: 아이템을 다 놓을 때마다 불러오지 못한 건물이 있는지로 부른다
+// - onPlaced: 아이템을 다 놓을 때마다 불러오지 못한 건물이나 담이 있는지로 부른다
 export function createVillageScene(container, landSize, { onProgress, onPlaced }) {
   const half = (landSize * CELL) / 2
   const isSmall = Math.min(container.clientWidth, container.clientHeight) < 600
@@ -53,13 +53,25 @@ export function createVillageScene(container, landSize, { onProgress, onPlaced }
   const scene = new THREE.Scene()
   const night = { value: 0 }
   const light = createLight(scene, half + 17, isSmall, night)
-  const pmrem = new THREE.PMREMGenerator(renderer)
-  // 빛을 계산할 때만 쓰는 방 모양이라 다 만든 뒤 바로 정리한다
-  const room = new RoomEnvironment()
-  const environment = pmrem.fromScene(room, 0.04)
-  pmrem.dispose()
-  room.dispose()
-  scene.environment = environment.texture
+
+  // 사방에서 은은하게 비치는 빛
+  let environment = null
+  const setEnvironment = () => {
+    const pmrem = new THREE.PMREMGenerator(renderer)
+    // 빛을 계산할 때만 쓰는 방 모양이라 다 만든 뒤 바로 정리한다
+    const room = new RoomEnvironment()
+    environment = pmrem.fromScene(room, 0.04)
+    pmrem.dispose()
+    room.dispose()
+    scene.environment = environment.texture
+  }
+  setEnvironment()
+
+  // 브라우저가 그래픽을 껐다 켜면 이 빛과 그림자가 지워져서 마을이 어두워진다. 다시 만든다
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    setEnvironment()
+    renderer.shadowMap.needsUpdate = true
+  })
 
   // 흐른 시간(초). 풀과 물결을 움직일 때 쓴다
   const time = { value: 0 }
@@ -116,14 +128,8 @@ export function createVillageScene(container, landSize, { onProgress, onPlaced }
   // 내 땅과 둘레의 담이 화면을 채우는 거리
   let fitDistance = 1
 
-  // 화면 크기에 맞춘다. 보던 방향과 확대한 정도는 그대로 둔다
-  const resize = () => {
-    const { clientWidth: width, clientHeight: height } = container
-    if (!width || !height) return
-    renderer.setSize(width, height)
-    camera.aspect = width / height
-    camera.updateProjectionMatrix()
-
+  // 내 땅이 화면을 채우는 거리로 옮긴다. 보던 방향과 확대한 정도는 그대로 둔다
+  const fit = () => {
     const zoom = camera.position.distanceTo(controls.target) / fitDistance
     fitDistance = getFitDistance(half + 2.5, itemGroup.children, camera.aspect, camera.fov)
     controls.minDistance = fitDistance * 0.35
@@ -133,7 +139,22 @@ export function createVillageScene(container, landSize, { onProgress, onPlaced }
       .setLength(fitDistance * zoom)
       .add(controls.target)
   }
-  const observer = new ResizeObserver(resize)
+
+  // 화면 크기에 맞춘다
+  const resize = () => {
+    const { clientWidth: width, clientHeight: height } = container
+    if (!width || !height) return
+    renderer.setSize(width, height)
+    camera.aspect = width / height
+    camera.updateProjectionMatrix()
+    fit()
+  }
+
+  // 크기를 바꾸면 그린 것이 지워져서, 깜빡이지 않게 바로 다시 그린다
+  const observer = new ResizeObserver(() => {
+    resize()
+    renderer.render(scene, camera)
+  })
   observer.observe(container)
   resize()
 
@@ -258,10 +279,10 @@ export function createVillageScene(container, landSize, { onProgress, onPlaced }
 
     // 새로 놓은 것의 불빛과 그림자도 지금 시각에 맞춘다
     litAt = -Infinity
-    resize()
+    fit()
     isPlaced = true
     onProgress(1)
-    onPlaced(Boolean(itemGroup.userData.hasMissing))
+    onPlaced(Boolean(itemGroup.userData.hasMissing || border.userData.hasMissing))
   }
 
   // 화면을 계속 다시 그린다

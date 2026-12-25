@@ -41,7 +41,7 @@ export function createEditor(scene, camera, canvas, controls, landSize, getItems
 
   // 누른 자리의 아이템과 그 칸. 건물의 지붕을 눌러도 그 건물을 고르고, 아이템이 없으면 땅의 칸을 돌려준다
   const ray = new THREE.Raycaster()
-  const toCell = (value) => Math.round(value / CELL + (landSize - 1) / 2)
+  const toCell = ({ position }) => [position.x, position.z].map((at) => Math.round(at / CELL + (landSize - 1) / 2))
   const findItem = (event) => {
     const { left, top, width, height } = canvas.getBoundingClientRect()
     ray.setFromCamera(
@@ -52,8 +52,11 @@ export function createEditor(scene, camera, canvas, controls, landSize, getItems
     const [hit] = ray.intersectObjects(items, true)
     let object = hit?.object
     while (object && !items.includes(object)) object = object.parent
-    if (object) return { object, cell: [toCell(object.position.x), toCell(object.position.z)] }
-    return { object: null, cell: findCell(event).cell }
+
+    // 나무는 바닥 판이 없어서, 나무 옆의 잔디를 누르면 그 칸에 있는 아이템을 고른다
+    const { cell } = findCell(event)
+    object ??= items.find((item) => toCell(item).join() === cell?.join())
+    return object ? { object, cell: toCell(object) } : { object: null, cell }
   }
 
   // 꾸미는 중인지와, 고르거나 옮기면 부를 함수
