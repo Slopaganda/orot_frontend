@@ -32,15 +32,16 @@ function getLevelProgress({ evaluated, level, nextLevel, nextLevelScore, profici
 
 function Metric({ label, icon: Icon, children, description, valueSize = 'text-2xl' }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4">
-      <div className="min-w-0">
-        <p className="flex items-center gap-1.5 text-base font-extrabold text-ink">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-line bg-surface p-4">
+      {/* 제목은 줄이지 않는다. 제목과 값이 한 줄에 안 들어가면 값이 아랫줄로 내려간다 */}
+      <div className="flex-1">
+        <p className="flex items-center gap-1.5 text-base font-extrabold whitespace-nowrap text-ink">
           <Icon aria-hidden="true" size={17} className="flex-none" />
           {label}
         </p>
         <p className="mt-2 text-[13px] break-keep text-muted">{description}</p>
       </div>
-      <p className={`flex-none text-right font-extrabold whitespace-nowrap tabular-nums ${valueSize}`}>{children}</p>
+      <p className={`ml-auto text-right font-extrabold whitespace-nowrap tabular-nums ${valueSize}`}>{children}</p>
     </div>
   )
 }

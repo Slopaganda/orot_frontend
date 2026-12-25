@@ -99,21 +99,23 @@ export default function GrowthTab() {
                 </div>
               </div>
               <div className="min-w-0">
-                <div aria-hidden="true" className="mb-2 flex text-xs font-bold text-muted">
-                  <span className="flex-1">분야별 변화</span>
-                  <span className="w-16 text-right">{previousLabel}</span>
-                  <span className="w-14 text-right">현재</span>
-                  <span className="w-16 pr-5 text-right">변화</span>
-                </div>
-                {/* 내 육각형의 분야별 점수처럼 한 분야를 테두리 있는 한 칸으로 보여 준다 */}
+                {/* 내 육각형의 분야별 점수처럼 한 분야를 테두리 있는 한 칸으로 보여 준다. 머리글도 같은 표에 두어야 열이 맞는다 */}
                 <table className="-my-2 w-full border-separate border-spacing-x-0 border-spacing-y-2 text-[15px] tabular-nums">
                   <caption className="sr-only">분야별 {name} 변화</caption>
-                  <thead className="sr-only">
-                    <tr>
-                      <th scope="col">분야</th>
-                      <th scope="col">{previousLabel}</th>
-                      <th scope="col">현재</th>
-                      <th scope="col">변화</th>
+                  <thead className="text-xs text-muted">
+                    <tr className="*:font-bold">
+                      <th scope="col" className="text-left">
+                        분야별 변화
+                      </th>
+                      <th scope="col" className="w-16 text-right">
+                        {previousLabel}
+                      </th>
+                      <th scope="col" className="w-14 text-right">
+                        현재
+                      </th>
+                      <th scope="col" className="w-16 pr-5 text-right">
+                        변화
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
