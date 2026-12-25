@@ -31,7 +31,11 @@ export function useVerifySocialEmailCode() {
 
   return useMutation({
     mutationFn: verifySocialEmailCode,
-    onSuccess: (data) => queryClient.setQueryData(SOCIAL_SIGNUP_KEY, data),
+    onSuccess: async (data) => {
+      // 인증 전에 시작된 조회가 늦게 끝나 이전 단계로 되돌리지 않게 먼저 취소한다
+      await queryClient.cancelQueries({ queryKey: SOCIAL_SIGNUP_KEY })
+      queryClient.setQueryData(SOCIAL_SIGNUP_KEY, data)
+    },
   })
 }
 

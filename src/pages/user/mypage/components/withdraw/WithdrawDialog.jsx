@@ -28,8 +28,11 @@ export default function WithdrawDialog({ onClose }) {
   const [code, setCode] = useState('')
 
   // 간편 로그인으로 가입해 비밀번호가 없는 회원인지
-  const { data: profile } = useMyProfile()
+  const { data: profile, isError, isFetching, error, refetch } = useMyProfile()
   const needsCode = profile?.hasPassword === false
+
+  // 확인 방법을 정할 수 있는지. 참여자 정보가 없는 계정(404)은 다시 불러도 같아서 비밀번호로 확인한다
+  const isReady = Boolean(profile) || error?.response?.status === 404
 
   // 탈퇴 사유(선택)
   const [reason, setReason] = useState('')
@@ -56,6 +59,25 @@ export default function WithdrawDialog({ onClose }) {
 
   // 탈퇴가 끝나면 이 창은 지우고, 전역 완료 창이 이어서 뜬다
   if (withdraw.isSuccess) return null
+
+  // 내 정보를 불러오는 중이거나 불러오지 못했을 때
+  if (!isReady) {
+    const isFailed = isError && !isFetching
+
+    return (
+      <ConfirmDialog
+        id="withdraw-dialog"
+        title="정말 탈퇴할까요?"
+        description={isFailed ? '내 정보를 불러오지 못했어요.' : '내 정보를 불러오는 중이에요.'}
+        onCancel={close}
+      >
+        {isFailed && <Button onClick={() => refetch()}>다시 불러오기</Button>}
+        <Button variant="outline" onClick={close}>
+          취소
+        </Button>
+      </ConfirmDialog>
+    )
+  }
 
   return (
     <ConfirmDialog
