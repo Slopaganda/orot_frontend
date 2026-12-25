@@ -27,10 +27,11 @@ export default function UserSignupPage() {
 
   return (
     <AuthSplitLayout
+      isSignup
       title={'오롯이\n당신의 실력으로'}
       description="이름·학교·나이 말고, 직접 푼 실무 문제로 보여 주세요."
     >
-      <div className="w-full max-w-[460px]">
+      <div>
         <h1 className="text-2xl font-extrabold tracking-tight">회원가입</h1>
         <p className="mb-5 mt-1.5 text-[13.5px] text-muted">
           이름·학교·나이는 묻지 않아요. 이메일과 닉네임만 있으면 바로 시작할 수 있어요.

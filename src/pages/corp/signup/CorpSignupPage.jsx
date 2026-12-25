@@ -78,12 +78,13 @@ export default function CorpSignupPage() {
 
   return (
     <AuthSplitLayout
+      isSignup
       title={'풀이로\n인재를 만나요'}
       description="우리 팀이 겪은 문제를 내고, 스펙 대신 풀이를 보고 먼저 연락하세요."
       variant="corp"
       homePath={PATH.CORP_HOME}
     >
-      <div className={`w-full ${step === 1 ? 'max-w-[460px]' : 'max-w-[520px]'}`}>
+      <div>
         <h1 className="text-2xl font-extrabold tracking-tight">기업 회원가입</h1>
         <p className="mb-5 mt-1.5 text-[13.5px] text-muted">
           회사 이메일과 사업자 정보를 확인하고 계정을 만들어 주세요.
