@@ -19,7 +19,8 @@ const HIDDEN_ITEMS = [
 // 포지션 제안 받기가 꺼져 있을 때의 안내. 켜면 무엇이 보이고 무엇이 안 보이는지 알려 준다
 export default function HeadhuntGuide({ nickname }) {
   return (
-    <div className="mt-4 min-h-0 lg:overflow-y-auto lg:overscroll-contain">
+    // 낮은 창에서 길면 이 안만 스크롤한다. 스크롤 막대는 카드 오른쪽 여백에 늘 보여 준다
+    <div className="mt-4 min-h-0 scrollbar-card lg:-mr-4.5 lg:overflow-y-scroll lg:overscroll-contain lg:pr-1">
       <div className="grid gap-4 sm:grid-cols-2">
         <GuideCard
           title="켜면 기업에 보여요"

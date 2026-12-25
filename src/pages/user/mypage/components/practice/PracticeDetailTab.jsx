@@ -41,8 +41,8 @@ export default function PracticeDetailTab() {
           목록으로
         </Link>
 
-        {/* 내용. 목록으로 링크는 고정하고 이 안만 스크롤한다 */}
-        <div className="flex min-h-0 flex-1 flex-col gap-3.5 lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl">
+        {/* 내용. 목록으로 링크는 고정하고 이 안만 스크롤한다. 스크롤 막대는 카드 오른쪽 여백에 늘 보여 준다 */}
+        <div className="flex min-h-0 flex-1 flex-col gap-3.5 scrollbar-card lg:-mr-4.5 lg:overflow-y-scroll lg:overscroll-contain lg:pr-1">
           {/* 처음 불러오는 중 */}
           {submission.isPending && <Message>풀이를 불러오는 중이에요.</Message>}
 
