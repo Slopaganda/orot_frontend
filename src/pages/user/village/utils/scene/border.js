@@ -35,6 +35,7 @@ function createCopies(model, spots) {
 
 // 담과 성문, 마을 밖으로 이어지는 찻길을 만든다
 // - level: 내 레벨, exits: 마을을 드나드는 곳 목록, cache: 한 번 불러온 모델을 모아 둔 Map
+// 불러오지 못한 모델이 있으면 userData.hasMissing이 true다
 export async function createBorder(landSize, level, exits, cache) {
   const half = (landSize * CELL) / 2
   const reach = half + CELL / 2
@@ -77,8 +78,10 @@ export async function createBorder(landSize, level, exits, cache) {
       ['border-road', outer],
       ['border-bridge', bridges],
     ].map(async ([modelName, spots]) => {
-      const model = spots.length && (await loadModel(modelName, level, cache))
+      if (!spots.length) return
+      const model = await loadModel(modelName, level, cache)
       if (model) group.add(createCopies(model, spots))
+      else group.userData.hasMissing = true
     }),
   )
   return group
