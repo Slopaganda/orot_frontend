@@ -1,17 +1,44 @@
 import { DIFFICULTY_LABEL } from '../../../../constants/practice.js'
+import FilterChips from './FilterChips.jsx'
 
 // 왼쪽의 통과한 풀이 목록. 연습 풀이와 공개 실무 풀이를 나눠 보여 준다
-export default function TalentSolutionList({ practices, submissions, selected, onSelect }) {
+// - fields: 이 인재가 통과한 분야들, field: 그중 고른 분야. 전체면 없다
+export default function TalentSolutionList({
+  fields,
+  field,
+  practices,
+  submissions,
+  selected,
+  onFieldChange,
+  onSelect,
+}) {
+  // 분야 칩. value가 빈 글자면 거르지 않는다
+  const fieldOptions = [
+    { value: '', label: '전체' },
+    ...fields.map(({ id, name }) => ({ value: String(id), label: name })),
+  ]
+
   return (
     // 좁은 화면에서는 목록이 길면 이 칸 안에서 스크롤해서, 고른 풀이가 바로 아래에 보인다
     <nav
       aria-label="통과한 풀이"
       className="max-h-80 overflow-y-auto rounded-3xl border border-gray-line bg-surface p-3 scrollbar-card lg:max-h-full lg:self-start"
     >
+      {/* 통과한 분야가 하나뿐이면 고를 것이 없어 두지 않는다 */}
+      {fields.length > 1 && (
+        <div className="px-1 pt-1 pb-3">
+          <FilterChips
+            label="분야"
+            options={fieldOptions}
+            value={field ? String(field.id) : ''}
+            onChange={onFieldChange}
+          />
+        </div>
+      )}
       <Group
         title="연습 풀이"
         items={practices}
-        emptyText="통과한 연습 풀이가 없어요"
+        emptyText={field ? '이 분야에는 연습 풀이가 없어요' : '통과한 연습 풀이가 없어요'}
         selected={selected}
         onSelect={onSelect}
       />
@@ -20,7 +47,7 @@ export default function TalentSolutionList({ practices, submissions, selected, o
           title="공개 실무 풀이"
           description="마감된 문제의 통과한 풀이만 보여요"
           items={submissions}
-          emptyText="통과한 공개 실무 풀이가 없어요"
+          emptyText={field ? '이 분야에는 공개 실무 풀이가 없어요' : '통과한 공개 실무 풀이가 없어요'}
           selected={selected}
           onSelect={onSelect}
         />
