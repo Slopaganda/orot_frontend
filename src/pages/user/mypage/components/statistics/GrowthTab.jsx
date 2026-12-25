@@ -38,6 +38,7 @@ export default function GrowthTab() {
         <div className="flex flex-wrap justify-between gap-3">
           <StatisticsControls
             label="비교 기간"
+            onCanvas
             value={period}
             onChange={setPeriod}
             options={[
@@ -45,7 +46,7 @@ export default function GrowthTab() {
               { value: 'MONTH', label: '월간' },
             ]}
           />
-          <StatisticsControls label="역량 변화 지표" value={metric} onChange={setMetric} options={METRICS} />
+          <StatisticsControls onCanvas label="역량 변화 지표" value={metric} onChange={setMetric} options={METRICS} />
         </div>
       }
     >
@@ -197,7 +198,7 @@ export default function GrowthTab() {
                 </LineChart>
               </ResponsiveContainer>
             </div>
-            <details className="mt-3 text-xs text-muted">
+            <details className="mt-3 text-[13px] text-muted">
               <summary className="cursor-pointer">추이 수치 보기</summary>
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full whitespace-nowrap text-right tabular-nums">

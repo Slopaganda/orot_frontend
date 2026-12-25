@@ -1,7 +1,10 @@
 import { useState } from 'react'
+import { CircleCheck, Target, TrendingUp } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import Badge from '../../../../../components/ui/Badge.jsx'
 import Button from '../../../../../components/ui/Button.jsx'
 import Message from '../../../../../components/ui/Message.jsx'
+import { FIELDS } from '../../../../../constants/fields.js'
 import { PATH } from '../../../../../constants/paths.js'
 import { useMyStatistics } from '../../../../../hooks/useStatistics.js'
 import MyPageCard from '../MyPageCard.jsx'
@@ -15,12 +18,29 @@ const SERIES = [
   { key: 'interestScore', name: '관심도', color: 'var(--color-success-ink)', dashed: true },
 ]
 
-function Metric({ label, children, description }) {
+// 요약 카드 한 칸. 왼쪽에 아이콘 제목과 설명, 오른쪽에 값을 놓는다. 값이 글자(분야 이름)면 valueSize로 작게 한다
+// 레벨별 시작 숙련도. Lv.1부터 차례로이고, 백엔드 CompetencyScale의 기준과 같아야 한다
+const LEVEL_FLOORS = [0, 10, 20, 30, 40, 50, 60, 75, 90, 100]
+
+// 지금 레벨에서 다음 레벨까지 얼마나 왔는지(0~100). 최고 레벨이면 100
+function getLevelProgress({ evaluated, level, nextLevel, nextLevelScore, proficiencyScore }) {
+  if (!evaluated) return 0
+  if (nextLevel === null) return 100
+  const floor = LEVEL_FLOORS[level - 1]
+  return Math.min(100, Math.max(0, ((proficiencyScore - floor) / (nextLevelScore - floor)) * 100))
+}
+
+function Metric({ label, icon: Icon, children, description, valueSize = 'text-2xl' }) {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-4">
-      <p className="text-xs font-bold text-muted">{label}</p>
-      <p className="my-1 text-2xl font-extrabold tabular-nums">{children}</p>
-      <p className="text-xs text-muted">{description}</p>
+    <div className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4">
+      <div className="min-w-0">
+        <p className="flex items-center gap-1.5 text-base font-extrabold text-ink">
+          <Icon aria-hidden="true" size={17} className="flex-none" />
+          {label}
+        </p>
+        <p className="mt-2 text-[13px] break-keep text-muted">{description}</p>
+      </div>
+      <p className={`flex-none text-right font-extrabold whitespace-nowrap tabular-nums ${valueSize}`}>{children}</p>
     </div>
   )
 }
@@ -49,44 +69,49 @@ export default function HexagonTab() {
   const series = SERIES.filter((item) => filter === 'all' || filter === item.key)
   const count = data.evaluationCounts
   const growth = Math.trunc(data.primaryFieldGrowth30Days)
+  // 주력 분야 아이콘. 주력 분야가 없으면 과녁 모양
+  const PrimaryIcon = FIELDS.find((field) => field.name === primary?.fieldName)?.icon ?? Target
   const remainingScore =
     selected?.nextLevelScore == null
       ? 0
       : Math.max(0, Math.trunc(selected.nextLevelScore) - Math.trunc(selected.proficiencyScore))
 
   return (
-    <StatisticsPanel
-      label="내 육각형"
-      header={
-        <div className="grid gap-3 sm:grid-cols-3">
-          <Metric label="평가 완료" description={`연습 ${count.practiceCount} · 실무 ${count.companyCount}`}>
-            {count.evaluatedCount}
-            <span className="ml-1 text-sm text-muted">건</span>
-          </Metric>
-          <Metric
-            label="주력 분야"
-            description={primary ? `숙련도 ${Math.trunc(primary.proficiencyScore)}점` : '첫 평가를 완료해 보세요.'}
-          >
-            {primary ? (
-              <>
-                {primary.fieldName} <span className="text-sm text-muted">Lv.{primary.level}</span>
-              </>
-            ) : (
-              '아직 없어요'
-            )}
-          </Metric>
-          <Metric
-            label="최근 30일 성장"
-            description={primary ? `${primary.fieldName} 숙련도 기준` : '평가가 반영되면 확인할 수 있어요.'}
-          >
-            {growth > 0 ? '+' : ''}
-            {growth}
-            <span className="ml-1 text-sm text-muted">점</span>
-          </Metric>
-        </div>
-      }
-    >
-
+    <StatisticsPanel label="내 육각형">
+      {/* 요약 카드는 본문과 함께 스크롤한다. 아래 카드와는 카드끼리와 같은 12px 간격이다 */}
+      <div className="mb-3 grid gap-3 sm:grid-cols-3">
+        <Metric
+          label="평가 완료"
+          icon={CircleCheck}
+          description={`연습 ${count.practiceCount} · 실무 ${count.companyCount}`}
+        >
+          {count.evaluatedCount}
+          <span className="ml-1 text-sm text-muted">건</span>
+        </Metric>
+        <Metric
+          label="주력 분야"
+          icon={PrimaryIcon}
+          valueSize="text-lg"
+          description={primary ? `숙련도 ${Math.trunc(primary.proficiencyScore)}점` : '첫 평가를 완료해 보세요.'}
+        >
+          {primary ? (
+            <>
+              {primary.fieldName} <span className="text-sm text-muted">Lv.{primary.level}</span>
+            </>
+          ) : (
+            '아직 없어요'
+          )}
+        </Metric>
+        <Metric
+          label="최근 30일 성장"
+          icon={TrendingUp}
+          description={primary ? `${primary.fieldName} 숙련도 기준` : '평가가 반영되면 확인할 수 있어요.'}
+        >
+          {growth > 0 ? '+' : ''}
+          {growth}
+          <span className="ml-1 text-sm text-muted">점</span>
+        </Metric>
+      </div>
       {count.evaluatedCount === 0 && (
         <Message>
           아직 정상 평가가 완료된 풀이가 없어요. 연습 문제부터 시작해 보세요.
@@ -157,29 +182,42 @@ export default function HexagonTab() {
           </div>
         </div>
         {selected && (
-          <div className="mt-5 rounded-xl border border-line bg-canvas p-4">
-            <h3 className="font-extrabold">
-              {selected.fieldName} <span className="ml-1 text-sm text-muted">Lv.{selected.level}</span>
-            </h3>
-            <p className="mt-2 text-sm text-label">
-              연습 {selected.practiceCount}회 · 실무 {selected.companyCount}회 · 통과 {selected.passedCount}회
-            </p>
-            <p className="mt-2 text-sm text-muted">
-              {!selected.evaluated
-                ? '첫 정상 평가를 완료하면 Lv.1이 돼요.'
-                : selected.nextLevel === null
-                  ? '최고 레벨에 도달했어요.'
-                  : `Lv.${selected.nextLevel}까지 숙련도 ${remainingScore}점이 더 필요해요.`}
-            </p>
-            <div
-              role="progressbar"
-              aria-label={`${selected.fieldName} 숙련도`}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.trunc(selected.proficiencyScore)}
-              className="mt-3 h-2 overflow-hidden rounded-full bg-field"
-            >
-              <div className="h-full rounded-full bg-point-ink" style={{ width: `${selected.proficiencyScore}%` }} />
+          // 왼쪽에 분야와 푼 횟수, 오른쪽에 다음 레벨까지의 진행. 좁으면 위아래로 쌓는다
+          <div className="mt-5 grid gap-x-6 gap-y-3 rounded-xl border border-line bg-canvas p-4 sm:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] sm:items-center">
+            <div>
+              <h3 className="flex items-center gap-2 font-extrabold">
+                {selected.fieldName}
+                <Badge tone="blue">Lv.{selected.level}</Badge>
+              </h3>
+              <p className="mt-2 text-sm text-label">
+                연습 {selected.practiceCount}회 · 실무 {selected.companyCount}회 · 통과 {selected.passedCount}회
+              </p>
+            </div>
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm text-muted">
+                <p>
+                  {!selected.evaluated
+                    ? '첫 정상 평가를 완료하면 Lv.1이 돼요.'
+                    : selected.nextLevel === null
+                      ? '최고 레벨에 도달했어요.'
+                      : `Lv.${selected.nextLevel}까지 숙련도 ${remainingScore}점이 더 필요해요.`}
+                </p>
+                {selected.evaluated && selected.nextLevel !== null && (
+                  <span className="ml-auto tabular-nums">
+                    {Math.trunc(selected.proficiencyScore)} / {Math.trunc(selected.nextLevelScore)}
+                  </span>
+                )}
+              </div>
+              <div
+                role="progressbar"
+                aria-label={`${selected.fieldName} 다음 레벨까지의 진행`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.trunc(getLevelProgress(selected))}
+                className="mt-2 h-2 overflow-hidden rounded-full bg-field"
+              >
+                <div className="h-full rounded-full bg-point-ink" style={{ width: `${getLevelProgress(selected)}%` }} />
+              </div>
             </div>
           </div>
         )}
