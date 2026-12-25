@@ -128,7 +128,7 @@ function OfferRow({ offer }) {
     <li>
       <Link
         to={receivedOfferPath(offer.offerId)}
-        className="group grid gap-3 px-5 py-4 hover:bg-canvas lg:grid-cols-[minmax(0,27fr)_minmax(0,18fr)_minmax(0,15fr)_minmax(0,10fr)_minmax(0,15fr)_minmax(0,15fr)] lg:items-center lg:gap-6"
+        className="group grid gap-3 px-5 py-4 hover:bg-canvas xl:grid-cols-[minmax(0,27fr)_minmax(0,18fr)_minmax(0,15fr)_minmax(0,10fr)_minmax(0,15fr)_minmax(0,15fr)] xl:items-center xl:gap-6"
       >
         {/* 포지션, 받은 날 */}
         <span className="min-w-0">
@@ -153,7 +153,7 @@ function OfferRow({ offer }) {
         <span className="text-[14px] font-extrabold break-keep tabular-nums">{getStatusNote(offer)}</span>
 
         {/* 이동 버튼 모양. 줄이 링크라서 보이기만 한다 */}
-        <span className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-lg border border-line bg-surface px-4 text-[13px] font-extrabold whitespace-nowrap group-hover:text-blue-ink lg:justify-self-end">
+        <span className="inline-flex min-h-10 w-fit items-center gap-1.5 rounded-lg border border-line bg-surface px-4 text-[13px] font-extrabold whitespace-nowrap group-hover:text-blue-ink xl:justify-self-end">
           제안 보기
           <ArrowRight aria-hidden="true" size={15} />
         </span>

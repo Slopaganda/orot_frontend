@@ -66,6 +66,9 @@ export default function PracticeSolvePage() {
             <Button as={Link} to={PATH.PRACTICE} variant="outline">
               새 문제 풀기
             </Button>
+            {problem.error.response?.data?.code === 'PRACTICE_PROBLEM_NOT_FOUND' && (
+              <RemoveLostDraft key={practiceProblemId} practiceProblemId={practiceProblemId} />
+            )}
           </ErrorView>
         ) : (
           // 문제가 바뀌면(key) 답안 입력 상태를 새로 만든다
@@ -73,6 +76,46 @@ export default function PracticeSolvePage() {
         )}
       </div>
     </div>
+  )
+}
+
+// 내려간 문제는 풀이 화면이 열리지 않아, 남은 초안은 여기서 지운다. 초안이 없으면 아무것도 보여 주지 않는다
+function RemoveLostDraft({ practiceProblemId }) {
+  const navigate = useNavigate()
+  const [ownerId] = useState(currentMemberId)
+  const [hasDraft] = useState(() => {
+    const draft = readDraft(ownerId, practiceProblemId)
+    return draft.rev !== null || draft.content !== ''
+  })
+  const [confirming, setConfirming] = useState(false)
+
+  if (!hasDraft) return null
+
+  const remove = () => {
+    removeDraft(ownerId, practiceProblemId)
+    navigate(PATH.PRACTICE, { replace: true })
+  }
+
+  return (
+    <>
+      <Button variant="dangerOutline" onClick={() => setConfirming(true)}>
+        풀던 답안 지우기
+      </Button>
+      {confirming && (
+        <ConfirmDialog
+          title="작성하던 풀이를 지울까요?"
+          description={'지우고 나면 되돌릴 수 없어요.\n이 문제는 풀던 문제 목록에서도 사라져요.'}
+          onCancel={() => setConfirming(false)}
+        >
+          <Button variant="danger" onClick={remove}>
+            지우기
+          </Button>
+          <Button variant="text" onClick={() => setConfirming(false)}>
+            그대로 두기
+          </Button>
+        </ConfirmDialog>
+      )}
+    </>
   )
 }
 
