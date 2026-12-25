@@ -11,7 +11,7 @@ const BUY_ERRORS = {
   VILLAGE_POSITION_TAKEN: '이미 쓰고 있는 칸이에요. 다른 칸을 골라 주세요.',
   VILLAGE_OUT_OF_BOUNDS: '땅 밖이에요. 노란 칸을 골라 주세요.',
   VILLAGE_FULL: '빈칸이 없어요.',
-  VILLAGE_VERSION_CONFLICT: '다른 곳에서 마을이 바뀌어서 새로 불러왔어요. 다시 골라 주세요.',
+  VILLAGE_VERSION_CONFLICT: '다른 곳에서 마을이 바뀌었어요. 칸을 다시 골라 주세요.',
 }
 
 // 상점에서 고른 아이템을 놓을 칸을 고르고 짓는다
@@ -26,6 +26,9 @@ export default function usePlacing(village, refetch, onShopOpen) {
   const [placing, setPlacing] = useState(null)
 
   const cells = village ? getFreeCells(village.landSize, village.items) : []
+
+  // 다른 탭에서 계정을 바꾸면 불러온 마을이 지워진다. 전 계정에서 고르던 것도 그만둔다
+  if (!village && placing) setPlacing(null)
 
   // 상점에서 짓기를 눌렀을 때. 상점을 닫고 노란 칸을 보여 준다
   const start = (item) => setPlacing({ step: 'pick', item, chosen: null, error: null })
@@ -55,7 +58,7 @@ export default function usePlacing(village, refetch, onShopOpen) {
           const code = errorCode(error)
           if (code === 'VILLAGE_VERSION_CONFLICT') void refetch()
           const message = BUY_ERRORS[code] ?? '짓지 못했어요. 잠시 후 다시 시도해 주세요.'
-          setPlacing({ step: 'pick', item, chosen: null, error: message })
+          setPlacing((current) => current && { step: 'pick', item, chosen: null, error: message })
         },
       },
     )
@@ -92,7 +95,7 @@ export default function usePlacing(village, refetch, onShopOpen) {
 
   return {
     placing,
-    bar: placing && getBar(),
+    bar: village && placing && getBar(),
 
     // 3D 화면에 보여 줄 칸 고르기. 다 지은 뒤에는 노란 칸을 치운다
     picking: placing && placing.step !== 'done' ? { cells, item: placing.item, chosen: placing.chosen } : null,

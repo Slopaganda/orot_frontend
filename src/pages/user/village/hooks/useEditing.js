@@ -9,10 +9,13 @@ const TURNABLE_TABS = ['BUILDING', 'SHOP', 'PROP']
 
 // 저장에 실패했을 때 보여 줄 글. 서버의 에러 코드로 고른다
 const SAVE_ERRORS = {
-  VILLAGE_VERSION_CONFLICT: '다른 곳에서 마을이 바뀌어서 새로 불러왔어요. 다시 꾸며 주세요.',
   VILLAGE_POSITION_TAKEN: '한 칸에 둘을 놓을 수 없어요.',
   VILLAGE_OUT_OF_BOUNDS: '땅 밖에 놓은 아이템이 있어요.',
 }
+
+// 다른 곳에서 마을이 바뀌어 저장하지 못했을 때 보여 줄 글. 바뀐 마을을 불러왔는지에 따라 고른다
+const RELOADED = '다른 곳에서 마을이 바뀌어서 새로 불러왔어요. 다시 꾸며 주세요.'
+const NOT_RELOADED = '다른 곳에서 마을이 바뀌어서 저장하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'
 
 // 서버에 보낼 자리와 방향만 남긴다
 const toSaved = ({ villageItemId, x, y, direction }) => ({ villageItemId, x, y, direction })
@@ -43,7 +46,7 @@ export default function useEditing(village, refetch) {
   const selected = draft?.find(({ villageItemId }) => villageItemId === selectedId)
   const taking = draft?.find(({ villageItemId }) => villageItemId === takingId)
   const stored = draft?.filter(({ x }) => x === null) ?? []
-  const freeCells = draft ? getFreeCells(village.landSize, draft) : []
+  const freeCells = village && draft ? getFreeCells(village.landSize, draft) : []
   const isChanged = draft !== null && JSON.stringify(draft.map(toSaved)) !== JSON.stringify(base.items.map(toSaved))
 
   // 저장하지 않고 새로고침하거나 창을 닫으면 브라우저가 한 번 더 묻는다
@@ -68,6 +71,9 @@ export default function useEditing(village, refetch) {
     setTakingId(null)
     setIsStorageOpen(false)
   }
+
+  // 다른 탭에서 계정을 바꾸면 불러온 마을이 지워진다. 전 계정의 마을을 꾸미던 것도 끝낸다
+  if (!village && draft) stop()
 
   // 아이템 하나를 바꾼다
   const update = (villageItemId, change) =>
@@ -128,15 +134,17 @@ export default function useEditing(village, refetch) {
     setMessage(null)
   }
 
-  // 다른 곳에서 바뀐 마을을 받아 처음부터 다시 꾸미게 한다
+  // 다른 곳에서 바뀐 마을을 받아 처음부터 다시 꾸미게 한다. 받지 못하면 꾸미던 것을 그대로 둔다
   const reload = async () => {
     setSelectedId(null)
     setIsReloading(true)
-    const { data } = await refetch()
-    if (data) {
+    const { data, isSuccess } = await refetch()
+    if (isSuccess) {
       setBase(data)
-      setDraft(data.items)
+      // 그사이에 계정이 바뀌어 꾸미기가 끝났으면 다시 켜지 않는다
+      setDraft((items) => items && data.items)
     }
+    setMessage(isSuccess ? RELOADED : NOT_RELOADED)
     setIsReloading(false)
   }
 
@@ -149,9 +157,7 @@ export default function useEditing(village, refetch) {
         onSuccess: stop,
         onError: (error) => {
           const code = errorCode(error)
-          if (code === 'VILLAGE_VERSION_CONFLICT') {
-            reload()
-          }
+          if (code === 'VILLAGE_VERSION_CONFLICT') return reload()
           setMessage(SAVE_ERRORS[code] ?? '저장하지 못했어요. 잠시 후 다시 시도해 주세요.')
         },
       },
@@ -181,7 +187,7 @@ export default function useEditing(village, refetch) {
         },
       storage: { count: stored.length, onOpen: () => setIsStorageOpen(true), disabled: isBusy },
       revert: { onClick: revert, disabled: !isChanged || isBusy },
-      finish: { label: save.isPending ? '저장하는 중' : '다 꾸몄어요', onClick: finish, disabled: isBusy },
+      finish: { label: isBusy ? '저장하는 중' : '다 꾸몄어요', onClick: finish, disabled: isBusy },
     }
   }
 
