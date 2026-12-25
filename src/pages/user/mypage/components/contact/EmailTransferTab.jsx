@@ -52,11 +52,11 @@ export default function EmailTransferTab() {
     size: PAGE_SIZE,
   })
 
-  if (isPending) return <Message>전달 내역을 불러오는 중이에요.</Message>
-
-  // 받아 둔 목록이 있으면 다시 불러오기가 실패해도 그대로 보여 준다
-  if (!data) {
-    return (
+  // 받아 둔 목록이 없을 때의 안내. 받아 둔 목록이 있으면 다시 불러오기가 실패해도 그대로 보여 준다
+  const notice = isPending ? (
+    <Message>전달 내역을 불러오는 중이에요.</Message>
+  ) : (
+    !data && (
       <Message>
         <p>전달 내역을 불러오지 못했어요.</p>
         <Button variant="outline" onClick={() => refetch()}>
@@ -64,10 +64,13 @@ export default function EmailTransferTab() {
         </Button>
       </Message>
     )
-  }
+  )
+
+  // 처음 들어왔을 때는 안내만 보여 준다. 종류나 페이지를 바꾼 뒤에는 칩이 남아야 하므로 목록 자리에 둔다
+  if (notice && type === '' && page === 0) return notice
 
   // 한 번도 전달된 적이 없을 때. 고른 종류에만 없는 것과 따로 안내한다
-  if (type === '' && !isPlaceholderData && data.totalElements === 0) {
+  if (type === '' && !isPlaceholderData && data?.totalElements === 0) {
     return (
       <Message>
         <p className="text-base font-extrabold text-ink">아직 전달된 이메일이 없어요</p>
@@ -87,26 +90,29 @@ export default function EmailTransferTab() {
       {/* 개수(왼쪽)와 종류 칩(오른쪽) */}
       <div className="mb-3.5 flex flex-none flex-wrap items-start justify-between gap-3">
         <h2 className="flex items-baseline gap-2 text-lg font-extrabold tracking-[-0.02em]">
-          이메일 전달 내역 <span className="tabular-nums">{data.totalElements}건</span>
+          이메일 전달 내역 {data && <span className="tabular-nums">{data.totalElements}건</span>}
         </h2>
         <FilterChips label="전달 종류" options={TYPE_OPTIONS} value={type} onChange={handleTypeChange} />
       </div>
 
-      {data.items.length === 0 ? (
-        <Message>이 종류의 전달 내역이 없어요.</Message>
-      ) : (
-        // 종류나 페이지가 바뀌면 스크롤이 맨 위로 간다
-        <div key={`${type}-${page}`} className="min-h-0 scrollbar-card lg:overflow-y-auto lg:overscroll-contain">
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {data.items.map((item) => (
-              <TransferCard key={`${item.type}-${item.offerId ?? item.submissionId}`} item={item} />
-            ))}
-          </ul>
-        </div>
-      )}
+      {notice ||
+        (data.items.length === 0 ? (
+          <Message>이 종류의 전달 내역이 없어요.</Message>
+        ) : (
+          // 종류나 페이지가 바뀌면 스크롤이 맨 위로 간다
+          <div key={`${type}-${page}`} className="min-h-0 scrollbar-card lg:overflow-y-auto lg:overscroll-contain">
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {data.items.map((item) => (
+                <TransferCard key={`${item.type}-${item.offerId ?? item.submissionId}`} item={item} />
+              ))}
+            </ul>
+          </div>
+        ))}
 
       {/* 페이지 번호. 이전 목록을 보여 주는 동안에는 눌러도 무시한다 */}
-      <Pagination page={page} totalPages={data.totalPages} onChange={(next) => !isPlaceholderData && setPage(next)} />
+      {data && (
+        <Pagination page={page} totalPages={data.totalPages} onChange={(next) => !isPlaceholderData && setPage(next)} />
+      )}
 
       <p className="mt-3.5 flex flex-none items-center gap-2 px-1 text-[13.5px] leading-6 break-keep text-muted">
         <Info aria-hidden="true" size={16} className="flex-none" />
