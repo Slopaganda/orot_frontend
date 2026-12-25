@@ -207,6 +207,7 @@ pages/user/mypage/
 - 목록 탭 네 개는 `SolutionList`가 검색·분야·페이지를 맡고, 탭은 불러올 상태와 한 줄의 모양만 정한다.
 - 연습 기록(`PracticeTab`)은 `SolutionRow`를 같이 쓰고, 난이도는 `extra` 칸으로 넘겨 제목·분야·난이도·결과·버튼 5칸(40 : 20 : 10 : 15 : 15)으로 그린다. `extra`가 없으면 4칸(37 : 22 : 28 : 15)이다.
 - 계정 관리 탭(`AccountTab`)은 가입 정보(이메일·가입 일시를 넓은 화면에서 한 줄에 나란히) → 닉네임 → 비밀번호 변경(공용 `ChangePasswordSection`에 `compact`) → 이메일 제공 동의 순서다. 넓은 화면에서는 남은 화면 높이를 넘으면 제목 줄을 두고 칸들만 카드 안에서 스크롤한다. 칸의 위아래 여백은 `compact`로 줄인다.
+- 밑줄 탭은 공통 `components/ui/UnderlineTabs.jsx`를 쓴다(연습 기록의 통과 여부, 내 역량 변화의 주간·월간). 아래 선은 부모 줄이 긋는다.
 - 연습 기록 위 한 줄은 왼쪽에 통과 여부 밑줄 탭(`PASSED_TABS`: 전체·통과·미달·오류), 오른쪽에 분야 칩이다. 칩 크기와 줄 높이(46px)는 실무 풀이 목록과 같다. 서버가 `평가 오류`를 거르지 못해 오류 탭은 받은 한 쪽 안에서만 거른다.
 - 연습 풀이 결과(`/practice/submissions/:id`)도 `MyPage`가 보여 주는 탭(`PracticeDetailTab`)이고 왼쪽 메뉴는 `연습 기록`이 선택된다. 문제 카드 → 채점 결과(채점 중·평가 오류·결과) → 제출한 답안 → 문제 다시 보기 순서이고, 카드 모양은 실무 풀이 상세와 같게 `rounded-[18px] border border-line`이다. 채점 로직은 `practice/PracticeResultPage.jsx`의 `EvaluationSection`을 쓴다.
 - AI 연습 문제 풀이 화면(`/practice/problems/:id`, `PracticeSolvePage`)은 실무 풀이처럼 `UserLayout` 밖의 헤더 없는 전체 화면이다(`ForbiddenBoundary fullScreen`). 위에 `WorkHeader`(제목 `AI 연습 문제 풀이`, 오른쪽 `ExitButton`)를 두고, 넓은 화면에서는 화면 높이를 꽉 채워 왼쪽 문제 카드와 오른쪽 답안 카드를 1 : 1로 놓는다. 두 카드는 실무 풀이와 같은 이중 테두리이고 길면 카드 안에서만 스크롤한다. 좁은 화면은 `문제`·`답안` 탭이다. 답안 입력칸 위에는 공통 `FieldLabel`로 `내 답안`을 두고 글자 수는 입력칸 오른쪽 아래(`corner`)에 둔다. 답안 카드 아래 `답안 지우기`는 확인 창을 거쳐 브라우저에 보관한 답안을 지우고 시작 화면으로 간다(풀던 문제 목록에서는 지우지 않는다).
