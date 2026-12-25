@@ -10,10 +10,15 @@ import { currentMemberId, listDrafts, removeDraft } from '../../../../utils/prac
 import { formatDateTime, formatNumber } from '../utils/practiceFormat.js'
 import { SECONDARY_BUTTON } from '../utils/practiceStyle.js'
 
+// 좁은 화면에서 접지 않고 보여 줄 개수. 많으면 아래의 [문제 받기]가 멀어진다
+const OPEN_COUNT = 3
+
 // 풀던 문제 목록. 이 브라우저에 보관한 답안을 이어서 풀거나 지운다. 없으면 아무것도 그리지 않는다
 export default function DraftList() {
   const [ownerId] = useState(currentMemberId)
   const [drafts, setDrafts] = useState(() => listDrafts(ownerId))
+  // 좁은 화면에서 접어 둔 문제를 펼쳤는지
+  const [isExpanded, setIsExpanded] = useState(false)
   // 지울지 묻고 있는 초안. 없으면 null
   const [removing, setRemoving] = useState(null)
 
@@ -44,10 +49,13 @@ export default function DraftList() {
         이 브라우저에 저장된 답안이에요. 로그아웃하거나 14일 동안 쓰지 않으면 지워져요.
       </p>
 
-      {/* PC에서 많으면 이 목록만 스크롤한다 */}
+      {/* PC에서 많으면 이 목록만 스크롤하고, 좁은 화면에서는 최근 3개만 보여 준다 */}
       <ul className="mt-3 flex flex-col divide-y divide-line scrollbar-card lg:min-h-0 lg:overflow-y-auto short:mt-1.5">
-        {drafts.map((draft) => (
-          <li key={draft.practiceProblemId} className="flex flex-col gap-3 py-4 last:pb-0 sm:flex-row sm:items-center">
+        {drafts.map((draft, index) => (
+          <li
+            key={draft.practiceProblemId}
+            className={`flex flex-col gap-3 py-4 last:pb-0 sm:flex-row sm:items-center ${!isExpanded && index >= OPEN_COUNT ? 'max-lg:hidden' : ''}`}
+          >
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <FieldChip name={draft.fieldName} />
@@ -74,6 +82,18 @@ export default function DraftList() {
           </li>
         ))}
       </ul>
+
+      {drafts.length > OPEN_COUNT && (
+        <Button
+          variant="outline"
+          size="sm"
+          aria-expanded={isExpanded}
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="mt-3 w-full lg:hidden"
+        >
+          {isExpanded ? '접기' : `풀던 문제 ${drafts.length - OPEN_COUNT}개 더 보기`}
+        </Button>
+      )}
 
       {removing && (
         <ConfirmDialog

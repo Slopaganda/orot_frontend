@@ -8,6 +8,7 @@ import { FIELDS } from '../../../constants/fields.js'
 import { practiceProblemPath } from '../../../constants/paths.js'
 import { DIFFICULTIES, PRACTICE_FIELDS } from '../../../constants/practice.js'
 import { useDrawPracticeProblem } from '../../../hooks/usePractice.js'
+import { readChoice, saveChoice } from '../../../utils/practiceChoice.js'
 import DraftList from './components/DraftList.jsx'
 import PracticeLayout from './components/PracticeLayout.jsx'
 import RecentPracticeCard from './components/RecentPracticeCard.jsx'
@@ -30,8 +31,10 @@ export default function PracticeStartPage() {
   const navigate = useNavigate()
   const draw = useDrawPracticeProblem()
 
-  const [fieldId, setFieldId] = useState(null)
-  const [difficulty, setDifficulty] = useState(null)
+  // 고른 분야와 난이도. 지난번에 받은 것이 있으면 골라 놓고 시작한다
+  const [lastChoice] = useState(readChoice)
+  const [fieldId, setFieldId] = useState(lastChoice.fieldId)
+  const [difficulty, setDifficulty] = useState(lastChoice.difficulty)
   const [excludeSolved, setExcludeSolved] = useState(true)
 
   const canDraw = fieldId !== null && difficulty !== null && !draw.isPending
@@ -45,6 +48,7 @@ export default function PracticeStartPage() {
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!canDraw) return
+    saveChoice(fieldId, difficulty)
     draw.mutate(
       { fieldId, difficulty, excludeSolved },
       { onSuccess: (problem) => navigate(practiceProblemPath(problem.practiceProblemId)) },
