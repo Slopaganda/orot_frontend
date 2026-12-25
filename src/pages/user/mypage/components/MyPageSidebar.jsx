@@ -16,13 +16,14 @@ export default function MyPageSidebar({ currentTab }) {
   const pendingOfferCount = headhunt?.pendingOfferCount ?? 0
 
   return (
+    // PC에서는 메뉴를 감싸는 스크롤 칸이 테두리와 그림자를 그린다
     <aside
       aria-label="마이페이지 메뉴"
-      className="rounded-[22px] bg-surface px-3.5 pt-3.5 pb-3 shadow-md ring-1 ring-ink/5"
+      className="rounded-[22px] bg-surface px-3.5 pt-3.5 pb-3 ring-ink/5 max-lg:shadow-md max-lg:ring-1"
     >
-      {/* 메뉴 묶음. 첫 묶음을 뺀 나머지는 위에 구분선이 생긴다 */}
+      {/* 메뉴 묶음. 첫 묶음을 뺀 나머지는 위에 구분선이 생긴다. PC에서는 큰 모니터에 메뉴가 다 들어오게 묶음 사이를 조금 좁힌다 */}
       {MENU_GROUPS.map(({ label, items }) => (
-        <div key={label} className="border-line py-3 not-first:border-t">
+        <div key={label} className="border-line py-3 not-first:border-t lg:py-2">
           <p className="mb-1.5 ml-2 text-[12.5px] font-extrabold text-muted">{label}</p>
           <ul className="flex flex-col">
             {items.map(({ tab, label: itemLabel, icon: Icon }) => {

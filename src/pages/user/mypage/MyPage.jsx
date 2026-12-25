@@ -54,9 +54,9 @@ export default function MyPage() {
 
       <div className="grid gap-6 lg:grid-cols-[2.2fr_7.8fr] lg:items-start lg:gap-8">
         {/* 풀이 결과는 좁은 화면에서 메뉴를 숨겨 바로 보이게 한다 */}
-        {/* PC에서 메뉴가 남은 화면보다 길면, 화면 전체가 내려가지 않게 메뉴 안만 스크롤한다 */}
+        {/* PC에서 메뉴가 남은 화면보다 길면, 화면 전체가 내려가지 않게 메뉴 안만 스크롤하고 스크롤 막대를 늘 보여 준다 */}
         <div
-          className={`${submissionId || practiceSubmissionId ? 'hidden lg:block' : ''} lg:[@media(min-height:30rem)]:max-h-[calc(100dvh-13.625rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-[22px] lg:shadow-md lg:ring-1 lg:ring-ink/5`}
+          className={`${submissionId || practiceSubmissionId ? 'hidden lg:block' : ''} scrollbar-card lg:[@media(min-height:30rem)]:max-h-[calc(100dvh-13.625rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-[22px] lg:bg-surface lg:shadow-md lg:ring-1 lg:ring-ink/5`}
         >
           <MyPageSidebar currentTab={practiceSubmissionId ? 'practice' : submissionId ? resultTab : item.tab} />
         </div>
