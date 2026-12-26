@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { useChatMessages, useSendChatMessage } from '../../../hooks/useChatbot.js'
+import { useChatMessages, useSaveConsult, useSendChatMessage } from '../../../hooks/useChatbot.js'
 import { errorMessage } from '../../../utils/apiError.js'
 import { readChatDraft, saveChatDraft } from '../utils/chatDraft.js'
-import { findField, getConsultResult, STEPS } from '../utils/consult.js'
-import { GUIDE_QUESTIONS, PROBLEM_QUESTIONS } from '../utils/questions.js'
+import { findField, getConsultResult, restoreConsults, RESULT_MESSAGE, STEPS } from '../utils/consult.js'
+import { GUIDE_QUESTIONS } from '../utils/questions.js'
 
 const FAIL_MESSAGE = '지금은 답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.'
 
@@ -25,6 +25,10 @@ const askStep = (step, text = STEPS[step].question) => ({
 
 const toRetry = (question) => [{ label: '다시 물어보기', action: { type: 'retry', question } }]
 
+// 서버의 대화 내용을 화면의 entries로 바꾼다
+const toEntries = (messages = []) =>
+  restoreConsults(messages.map(({ role, content }) => ({ role: role === 'USER' ? 'user' : 'bot', text: content })))
+
 // 보관해 둔 대화를 이어서 시작한다. 답을 기다리다 화면이 새로 열렸으면 그 답은 받을 수 없으므로 다시 물어보게 한다
 function restore(memberId) {
   const saved = memberId && readChatDraft(memberId)
@@ -41,11 +45,12 @@ function restore(memberId) {
 }
 
 // 대화 한 개의 상태와 동작. 회원(memberId)이 바뀌면 그 회원의 대화로 바꾸고, 로그인하지 않았으면 null이다
-// entries는 { role: 'user' | 'bot', text, sources, result, options } 목록이다
+// entries는 { role: 'user' | 'bot', text, sources, result, unsaved, options } 목록이다
 export default function useChatConversation(memberId) {
   const [chat, setChat] = useState(() => restore(memberId))
   const [owner, setOwner] = useState(memberId)
   const { mutateAsync: sendMessage } = useSendChatMessage()
+  const { mutateAsync: saveConsult } = useSaveConsult()
   const history = useChatMessages(chat.resumedId)
 
   if (owner !== memberId) {
@@ -56,19 +61,19 @@ export default function useChatConversation(memberId) {
   // 대화를 새로 시작하거나 회원이 바뀔 때마다 늘린다. 이전 대화에서 늦게 온 답을 버리는 데 쓴다
   const conversationRef = useRef(0)
 
+  // 저장 중인 상담. 끝나면 이어서 쓸 대화 번호를 준다(없으면 null). 바로 이어서 물어도 같은 대화에 남게 기다리는 데 쓴다
+  const savingRef = useRef(null)
+
   // 답을 기다리는 중이거나 지난 대화를 불러오지 못했으면 새 말을 보낼 수 없다
   const busy = chat.waiting || (chat.resumedId !== null && !history.data)
 
-  const pastEntries = (history.data ?? []).map(({ messageId, role, content }) => ({
-    key: `past-${messageId}`,
-    role: role === 'USER' ? 'user' : 'bot',
-    text: content,
-  }))
-  const entries = [...pastEntries, ...chat.entries.map((entry, index) => ({ key: `new-${index}`, ...entry }))]
+  const past = toEntries(history.data)
+  const entries = [...past, ...chat.entries].map((entry, index) => ({ key: index, ...entry }))
 
   useEffect(
     () => () => {
       conversationRef.current += 1
+      savingRef.current = null
     },
     [memberId],
   )
@@ -76,8 +81,10 @@ export default function useChatConversation(memberId) {
   // 다시 연 지난 대화는 불러온 내용까지 보관한다. 나중에 또 불러오면 이어서 나눈 말과 겹친다
   useEffect(() => {
     if (!memberId) return
-    const past = history.data?.map(({ role, content }) => ({ role: role === 'USER' ? 'user' : 'bot', text: content }))
-    saveChatDraft(memberId, past ? { ...chat, entries: [...past, ...chat.entries], resumedId: null } : chat)
+    saveChatDraft(
+      memberId,
+      history.data ? { ...chat, entries: [...toEntries(history.data), ...chat.entries], resumedId: null } : chat,
+    )
   }, [memberId, chat, history.data])
 
   const add = (newEntries, patch = {}) =>
@@ -87,7 +94,10 @@ export default function useChatConversation(memberId) {
     const conversation = conversationRef.current
     let reply
     try {
-      const { sessionId, content, sources } = await sendMessage({ sessionId: chat.sessionId, content: question })
+      const { sessionId, content, sources } = await sendMessage({
+        sessionId: (await savingRef.current) ?? chat.sessionId,
+        content: question,
+      })
       const isGuide = sources.some(({ type }) => type === 'GUIDE')
       const isField = sources.some(({ type }) => type === 'FIELD')
       const asked = [question, ...entries.filter(({ role }) => role === 'user').map(({ text }) => text)]
@@ -133,13 +143,34 @@ export default function useChatConversation(memberId) {
     add([{ role: 'user', text }, askStep(0)], { view: 'consult', picks: [] })
   }
 
+  // 끝난 상담을 지난 대화에 남긴다. 저장하지 못해도 결과는 그대로 두고 알려만 준다
+  const save = async (picks, result) => {
+    const conversation = conversationRef.current
+    const previousId = (await savingRef.current) ?? chat.sessionId
+    try {
+      const answers = picks.map(([content, field]) => ({ content, field }))
+      const { sessionId } = await saveConsult({ sessionId: previousId, answers })
+      if (conversation === conversationRef.current) setChat((prev) => ({ ...prev, sessionId }))
+      return sessionId
+    } catch {
+      if (conversation === conversationRef.current) {
+        setChat((prev) => ({
+          ...prev,
+          entries: prev.entries.map((entry) => (entry.result === result ? { ...entry, unsaved: true } : entry)),
+        }))
+      }
+      return previousId
+    }
+  }
+
   const pick = (choice) => {
     const picks = [...chat.picks, choice]
-    const next =
-      picks.length < STEPS.length
-        ? askStep(picks.length)
-        : { role: 'bot', text: '고르신 답을 따라 헤엄쳐 보니 여기에 도착했어요.', result: getConsultResult(picks) }
-    add([{ role: 'user', text: choice[0] }, next], { picks })
+    const answer = { role: 'user', text: choice[0] }
+    if (picks.length < STEPS.length) return add([answer, askStep(picks.length)], { picks })
+
+    const result = getConsultResult(picks)
+    add([answer, { role: 'bot', text: RESULT_MESSAGE, result }], { picks })
+    savingRef.current = save(picks, result)
   }
 
   // 입력칸에 직접 쓴 글. 상담 중이면 답으로 보고, 아니면 서버에 물어본다
@@ -154,31 +185,8 @@ export default function useChatConversation(memberId) {
     ])
   }
 
-  const showGuide = () =>
-    add(
-      [
-        { role: 'user', text: '이용 방법이 궁금해요' },
-        {
-          role: 'bot',
-          text: '이용 방법을 알려 드릴게요. 아래에서 고르거나 직접 물어보세요.',
-          options: toOptions(GUIDE_QUESTIONS),
-        },
-      ],
-      { view: 'chat' },
-    )
-
-  const showProblems = () =>
-    add(
-      [
-        { role: 'user', text: '풀 만한 문제 찾아 줘' },
-        {
-          role: 'bot',
-          text: '어떤 문제를 풀어 보고 싶어요? 기술 이름이나 상황을 편하게 말해 주세요.',
-          options: toOptions(PROBLEM_QUESTIONS),
-        },
-      ],
-      { view: 'chat' },
-    )
+  // 첫 화면의 메뉴('guide' | 'problems')를 연다. 고를 질문만 보여 주므로 대화에 남기지 않는다
+  const showMenu = (menu) => setChat((prev) => ({ ...prev, view: menu }))
 
   const runAction = (action) => {
     if (action.type === 'ask') ask(action.question)
@@ -190,6 +198,7 @@ export default function useChatConversation(memberId) {
   // 지금 대화를 접고 다른 화면으로 간다. 서버에 저장된 대화는 지난 대화에 남는다
   const moveTo = (next) => {
     conversationRef.current += 1
+    savingRef.current = null
     setChat((prev) => ({ ...EMPTY, ...next, draft: prev.draft }))
   }
 
@@ -208,8 +217,7 @@ export default function useChatConversation(memberId) {
     submit,
     ask,
     startConsult,
-    showGuide,
-    showProblems,
+    showMenu,
     runAction,
     reset: () => moveTo({ view: 'home' }),
     showHistory: () => moveTo({ view: 'history' }),

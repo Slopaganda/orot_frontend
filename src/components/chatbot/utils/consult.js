@@ -1,4 +1,5 @@
-// 분야 상담의 질문 3개. 보기는 [문구, 분야 이름]이고, 분야 이름은 constants/fields.js와 같아야 한다
+// 분야 상담의 질문 3개. 서버도 같은 문구로 저장하고 restoreConsults가 이 문구로 상담을 찾으므로, 바꿀 때는 백엔드와 함께 바꾼다
+// 보기는 [문구, 분야 이름]이고, 분야 이름은 constants/fields.js와 같아야 한다
 export const STEPS = [
   {
     question: '어떤 일을 할 때 가장 재미있어요?',
@@ -81,4 +82,24 @@ export function getConsultResult(picks) {
     second,
     secondWhy: FIELD_INFO[second].why,
   }
+}
+
+export const RESULT_MESSAGE = '고르신 답을 따라 헤엄쳐 보니 여기에 도착했어요.'
+
+// 서버에 글로 저장된 지난 대화에서 상담(질문 3개와 답, 결과)을 찾아, 결과 글을 결과 카드로 바꾼다
+// 질문 문구가 다르거나 답의 분야를 알 수 없으면 저장된 글을 그대로 둔다
+export function restoreConsults(entries) {
+  return entries.map((entry, index) => {
+    const start = index - STEPS.length * 2
+    if (start < 0 || entry.role !== 'bot') return entry
+
+    const picks = STEPS.map(({ question }, step) => {
+      const [asked, answer] = entries.slice(start + step * 2)
+      const isAnswer = asked.role === 'bot' && asked.text === question && answer.role === 'user'
+      return [answer.text, isAnswer ? findField(answer.text, step) : undefined]
+    })
+    return picks.every(([, field]) => field)
+      ? { ...entry, text: RESULT_MESSAGE, result: getConsultResult(picks) }
+      : entry
+  })
 }

@@ -11,7 +11,7 @@ const CHIP =
 
 // 말 하나. 질문은 오른쪽 말풍선, 답은 글과 출처·문제 카드·상담 결과·고를 수 있는 다음 질문으로 보여 준다
 export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction, onNavigate }) {
-  const { role, text, sources = [], result, options = [] } = entry
+  const { role, text, sources = [], result, unsaved, options = [] } = entry
 
   if (role === 'user') {
     return (
@@ -59,6 +59,11 @@ export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction
       )}
 
       {result && <ConsultResult result={result} onAction={onAction} onNavigate={onNavigate} />}
+      {unsaved && (
+        <p role="status" className="text-[13px] text-muted">
+          이 상담은 지난 대화에 저장하지 못했어요.
+        </p>
+      )}
 
       {showOptions && options.length > 0 && (
         <div className="flex flex-wrap gap-2">

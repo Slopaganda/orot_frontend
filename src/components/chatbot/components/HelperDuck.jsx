@@ -35,6 +35,7 @@ export default function HelperDuck({
 }) {
   const canvasRef = useRef(null)
   const sceneRef = useRef(null)
+  const bubbleRef = useRef(null)
   const replyCountRef = useRef(replyCount)
   const [ready, setReady] = useState(false)
   const [taps, setTaps] = useState(0)
@@ -97,8 +98,14 @@ export default function HelperDuck({
 
   useEffect(() => {
     if (taps === 0) return
-    const timer = setTimeout(() => setTipOpen(false), TIP_TIME)
-    return () => clearTimeout(timer)
+    const close = () => setTipOpen(false)
+    const closeOutside = ({ target }) => !bubbleRef.current?.contains(target) && close()
+    const timer = setTimeout(close, TIP_TIME)
+    document.addEventListener('pointerdown', closeOutside)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('pointerdown', closeOutside)
+    }
   }, [taps])
 
   const handleTap = () => {
@@ -130,6 +137,7 @@ export default function HelperDuck({
       <button
         type="button"
         aria-label={`${CHATBOT_NAME} 오리. 누르면 말을 걸어요`}
+        onMouseDown={(event) => event.preventDefault()}
         onClick={handleTap}
         className="absolute top-[17%] left-[24.5%] h-[52.5%] w-[50.5%] cursor-pointer rounded-[45%] focus-visible:outline-2 focus-visible:outline-point"
       />
@@ -138,15 +146,16 @@ export default function HelperDuck({
 
   const bubble = (
     <div
+      ref={bubbleRef}
       role="status"
-      className={`absolute ${large ? 'bottom-60 left-5 z-10 w-61' : 'right-4 bottom-84 w-53 [@media(height<44rem)]:bottom-44'}`}
+      className={`absolute ${large ? 'inset-x-3 bottom-50 z-10 flex justify-center' : 'right-4 bottom-84 w-53 [@media(height<44rem)]:bottom-44'}`}
     >
       {tipOpen && (
         <button
           type="button"
           disabled={busy}
           onClick={handleAsk}
-          className="min-h-13 w-full cursor-pointer rounded-2xl rounded-bl-sm bg-surface px-3.5 py-2 text-left text-sm leading-snug font-semibold tracking-tight shadow-lg transition duration-300 hover:bg-point-light focus-visible:outline-2 focus-visible:outline-point disabled:cursor-default starting:translate-y-2 starting:opacity-0"
+          className="relative cursor-pointer rounded-2xl bg-surface px-4 py-2 text-center text-sm leading-snug font-semibold tracking-tight text-balance break-keep drop-shadow-md transition after:absolute after:top-full after:left-1/2 after:-mt-1.5 after:size-3 after:-translate-x-1/2 after:rotate-45 after:rounded-br-xs after:bg-inherit duration-300 hover:bg-point-light focus-visible:outline-2 focus-visible:outline-point disabled:cursor-default starting:translate-y-2 starting:opacity-0"
         >
           {tip.text}
         </button>
