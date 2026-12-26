@@ -55,8 +55,11 @@ const FIELD_HINTS = [
   ['보안', /보안|공격|해킹|취약|허점/],
 ]
 
-// 직접 쓴 답에 맞는 분야 이름. 알 수 없으면 undefined
-export const findField = (text) => FIELD_HINTS.find(([, pattern]) => pattern.test(text))?.[0]
+// 직접 쓴 답에 맞는 분야 이름. 지금 질문(step)의 보기와 같은 문구면 그 분야로 보고, 알 수 없으면 undefined
+export function findField(text, step) {
+  const option = STEPS[step].options.find(([label]) => label === text)
+  return option?.[1] ?? FIELD_HINTS.find(([, pattern]) => pattern.test(text))?.[0]
+}
 
 // 고른 답(picks: [문구, 분야 이름] 목록)으로 어울리는 분야를 정한다. 수가 같으면 나중에 고른 쪽이 앞선다
 export function getConsultResult(picks) {

@@ -106,7 +106,7 @@ export default function useChatConversation() {
   const submit = (text) => {
     if (chat.view !== 'consult' || chat.picks.length >= STEPS.length) return ask(text)
 
-    const field = findField(text)
+    const field = findField(text, chat.picks.length)
     if (field) return pick([text, field])
     add([
       { role: 'user', text },

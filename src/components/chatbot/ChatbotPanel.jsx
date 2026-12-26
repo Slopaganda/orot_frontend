@@ -14,7 +14,7 @@ const ICON_BUTTON =
   'grid size-11 flex-none cursor-pointer place-items-center rounded-full text-label hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-point'
 
 // 이 폭(sm)보다 좁으면 창이 화면을 가득 채운다
-const FLOATING_QUERY = '(min-width: 40rem)'
+const isFloating = () => window.matchMedia('(min-width: 40rem)').matches
 
 // 챗봇 창. chat은 useChatConversation이 돌려준 대화 상태와 동작
 export default function ChatbotPanel({ chat, onClose }) {
@@ -33,7 +33,23 @@ export default function ChatbotPanel({ chat, onClose }) {
   // 다른 화면으로 이동한다. 창이 화면을 가득 채우고 있으면 가려지지 않게 닫는다
   const goTo = (path) => {
     navigate(path)
-    if (!window.matchMedia(FLOATING_QUERY).matches) onClose()
+    if (!isFloating()) onClose()
+  }
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Escape' && !e.nativeEvent.isComposing) onClose()
+
+    // 창이 화면을 가득 채우면 Tab이 가려진 페이지로 나가지 않게 창 안에서 돌린다
+    if (e.key !== 'Tab' || isFloating()) return
+    const targets = panelRef.current.querySelectorAll('button:enabled, input, [tabindex="0"]')
+    const first = targets[0]
+    const last = targets[targets.length - 1]
+    const atStart = document.activeElement === first || document.activeElement === panelRef.current
+    if (e.shiftKey ? atStart : document.activeElement === last) {
+      e.preventDefault()
+      const target = e.shiftKey ? last : first
+      target.focus()
+    }
   }
 
   return (
@@ -42,7 +58,7 @@ export default function ChatbotPanel({ chat, onClose }) {
       role="dialog"
       aria-label={CHATBOT_NAME}
       tabIndex={-1}
-      onKeyDown={(e) => e.key === 'Escape' && !e.nativeEvent.isComposing && onClose()}
+      onKeyDown={handleKeyDown}
       className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-canvas font-sans break-keep text-ink shadow-2xl ring-1 ring-ink/8 outline-none transition duration-300 starting:translate-y-2 starting:opacity-0 sm:inset-auto sm:top-19 sm:right-[max(1rem,calc((100%-81rem)/2))] sm:h-[min(730px,calc(100dvh-5.75rem))] sm:w-105 sm:rounded-[28px]"
     >
       {view === 'home' && <ChatHome chat={chat} />}
