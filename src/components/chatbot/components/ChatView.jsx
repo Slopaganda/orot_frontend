@@ -3,6 +3,7 @@ import helperFace from '../../../assets/chatbot/helper-face.webp'
 import { CHATBOT_NAME } from '../../../constants/chatbot.js'
 import useChatbotContext from '../hooks/useChatbotContext.js'
 import { STEPS } from '../utils/consult.js'
+import { MENUS } from '../utils/questions.js'
 import ChatHeaderButton from './ChatHeaderButton.jsx'
 import ChatHistory from './ChatHistory.jsx'
 import ChatHome from './ChatHome.jsx'
@@ -17,13 +18,20 @@ export default function ChatView({ large = false, onNavigate, children }) {
   const { chat, duckPaused, setDuckPaused } = useChatbotContext()
   const { picks } = chat
   const view = large && chat.view === 'history' ? 'home' : chat.view
+  const isHome = view === 'home' || view in MENUS
   const consulting = view === 'consult'
   const consultDone = picks.length >= STEPS.length
 
   return (
     <div className="@container relative flex min-h-0 min-w-0 flex-1 flex-col">
-      {view === 'home' && (
-        <ChatHome chat={chat} large={large} duckPaused={duckPaused} onDuckPausedChange={setDuckPaused} />
+      {isHome && (
+        <ChatHome
+          chat={chat}
+          menu={MENUS[view]}
+          large={large}
+          duckPaused={duckPaused}
+          onDuckPausedChange={setDuckPaused}
+        />
       )}
 
       <header className="relative z-10 order-first flex h-16 flex-none items-center gap-2.5 pr-2.5 pl-4.5">
@@ -38,7 +46,7 @@ export default function ChatView({ large = false, onNavigate, children }) {
           {!large && view !== 'history' && (
             <ChatHeaderButton icon={MessageSquareText} label="지난 대화" onClick={chat.showHistory} />
           )}
-          {!large && view !== 'home' && <ChatHeaderButton icon={RotateCcw} label="처음으로" onClick={chat.reset} />}
+          {!large && !isHome && <ChatHeaderButton icon={RotateCcw} label="처음으로" onClick={chat.reset} />}
           {children}
         </div>
       </header>

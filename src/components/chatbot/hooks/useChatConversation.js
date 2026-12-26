@@ -3,7 +3,7 @@ import { useChatMessages, useSaveConsult, useSendChatMessage } from '../../../ho
 import { errorMessage } from '../../../utils/apiError.js'
 import { readChatDraft, saveChatDraft } from '../utils/chatDraft.js'
 import { findField, getConsultResult, restoreConsults, RESULT_MESSAGE, STEPS } from '../utils/consult.js'
-import { GUIDE_QUESTIONS, PROBLEM_QUESTIONS } from '../utils/questions.js'
+import { GUIDE_QUESTIONS } from '../utils/questions.js'
 
 const FAIL_MESSAGE = '지금은 답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.'
 
@@ -185,31 +185,8 @@ export default function useChatConversation(memberId) {
     ])
   }
 
-  const showGuide = () =>
-    add(
-      [
-        { role: 'user', text: '이용 방법이 궁금해요' },
-        {
-          role: 'bot',
-          text: '이용 방법을 알려 드릴게요. 아래에서 고르거나 직접 물어보세요.',
-          options: toOptions(GUIDE_QUESTIONS),
-        },
-      ],
-      { view: 'chat' },
-    )
-
-  const showProblems = () =>
-    add(
-      [
-        { role: 'user', text: '풀 만한 문제 찾아 줘' },
-        {
-          role: 'bot',
-          text: '어떤 문제를 풀어 보고 싶어요? 기술 이름이나 상황을 편하게 말해 주세요.',
-          options: toOptions(PROBLEM_QUESTIONS),
-        },
-      ],
-      { view: 'chat' },
-    )
+  // 첫 화면의 메뉴('guide' | 'problems')를 연다. 고를 질문만 보여 주므로 대화에 남기지 않는다
+  const showMenu = (menu) => setChat((prev) => ({ ...prev, view: menu }))
 
   const runAction = (action) => {
     if (action.type === 'ask') ask(action.question)
@@ -240,8 +217,7 @@ export default function useChatConversation(memberId) {
     submit,
     ask,
     startConsult,
-    showGuide,
-    showProblems,
+    showMenu,
     runAction,
     reset: () => moveTo({ view: 'home' }),
     showHistory: () => moveTo({ view: 'history' }),

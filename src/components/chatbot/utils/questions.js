@@ -8,6 +8,20 @@ export const GUIDE_QUESTIONS = [
 
 export const PROBLEM_QUESTIONS = ['느린 API 고치는 문제 있어요?', '트랜잭션 연습하고 싶어요', '처음인데 뭐부터 풀까요?']
 
+// 첫 화면에서 여는 메뉴. title은 좁은 창에서 두 줄로 나눠 쓴다
+export const MENUS = {
+  guide: {
+    title: ['이용 방법', '안내'],
+    description: ['아래에서 고르거나', '직접 물어보세요.'],
+    questions: GUIDE_QUESTIONS,
+  },
+  problems: {
+    title: ['어떤 문제를', '찾아요?'],
+    description: ['기술 이름이나 상황을', '편하게 말해 주세요.'],
+    questions: PROBLEM_QUESTIONS,
+  },
+}
+
 // 오리를 누르면 차례로 하는 말. question은 말풍선을 누르면 대신 물어볼 질문이고, 없으면 분야 상담을 시작한다
 export const TIPS = [
   { text: '비공개 문제가 뭐가 다른지 알려 드릴까요?', question: '비공개 문제는 뭐가 달라요?' },
