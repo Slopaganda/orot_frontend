@@ -99,7 +99,11 @@ function ConsultResult({ result: { field, why, second, secondWhy }, onAction, on
         <ArrowRight aria-hidden="true" size={18} />
       </button>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => onNavigate(`${PATH.PROBLEMS}?field=${encodeURIComponent(field)}`)} className={CHIP}>
+        <button
+          type="button"
+          onClick={() => onNavigate(`${PATH.PROBLEMS}?field=${encodeURIComponent(field)}`)}
+          className={CHIP}
+        >
           {field} 실무 문제 보기
         </button>
         <button type="button" onClick={() => onAction({ type: 'consult', text: '다시 상담할래요' })} className={CHIP}>

@@ -1,12 +1,16 @@
 import { ArrowRight } from 'lucide-react'
 import HelperDuck from './HelperDuck.jsx'
 
-// 챗봇 첫 화면. 시작 버튼 세 개를 보여 준다. 큰 창(large)에서는 오리가 왼쪽 칸에 있어 여기 두지 않는다
+// 챗봇 첫 화면. 시작 버튼 세 개를 보여 준다. 크게 보기 페이지(large)에서는 오리가 왼쪽 칸에 있어 여기 두지 않는다
 export default function ChatHome({ chat, large, duckPaused, onDuckPausedChange }) {
   const starts = [
     { title: '이용 방법이 궁금해요', description: '제출, 비공개 문제, 포인트', onClick: chat.showGuide },
     { title: '풀 만한 문제 찾기', description: '하고 싶은 걸 말하면 골라 드려요', onClick: chat.showProblems },
-    { title: '나에게 맞는 분야 상담', description: '질문 3개로 6개 분야 중에 찾아요', onClick: () => chat.startConsult() },
+    {
+      title: '나에게 맞는 분야 상담',
+      description: '질문 3개로 6개 분야 중에 찾아요',
+      onClick: () => chat.startConsult(),
+    },
   ]
 
   const list = (

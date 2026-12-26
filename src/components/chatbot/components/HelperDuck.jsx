@@ -24,8 +24,15 @@ const fetchParts = async (url, signal) => {
 
 // 마이크를 쓴 3D 오리. 누르면 질문을 건네고, 말풍선을 누르면 onAsk(질문)을 부른다. 3D를 쓸 수 없으면 그림이 남는다
 // 작은 창(기본)에서는 고개로 커서를 보고, 기업 홈의 배경처럼 되돌리기와 정지 버튼이 있다
-// 큰 창(large)에서는 가만히 있다가 누르거나 답이 올 때(replyCount가 늘 때) 부리만 움직인다
-export default function HelperDuck({ large = false, busy = false, replyCount = 0, paused = false, onPausedChange, onAsk }) {
+// 크게 보기 페이지(large)에서는 가만히 있다가 누르거나 답이 올 때(replyCount가 늘 때) 부리만 움직인다
+export default function HelperDuck({
+  large = false,
+  busy = false,
+  replyCount = 0,
+  paused = false,
+  onPausedChange,
+  onAsk,
+}) {
   const canvasRef = useRef(null)
   const sceneRef = useRef(null)
   const replyCountRef = useRef(replyCount)
@@ -113,7 +120,9 @@ export default function HelperDuck({ large = false, busy = false, replyCount = 0
   const duck = (
     <div
       className={`absolute ${
-        large ? '-bottom-10 left-3.5 size-68' : '-right-19 -bottom-8 size-106.5 origin-bottom-right [@media(height<44rem)]:scale-65'
+        large
+          ? '-bottom-10 left-3.5 size-68'
+          : '-right-19 -bottom-8 size-106.5 origin-bottom-right [@media(height<44rem)]:scale-65'
       }`}
     >
       <img src={duckShadow} alt="" className={`absolute inset-0 size-full ${hidden}`} />
@@ -128,7 +137,10 @@ export default function HelperDuck({ large = false, busy = false, replyCount = 0
   )
 
   const bubble = (
-    <div role="status" className={`absolute ${large ? 'bottom-60 left-5 z-10 w-61' : 'right-4 bottom-84 w-53 [@media(height<44rem)]:bottom-44'}`}>
+    <div
+      role="status"
+      className={`absolute ${large ? 'bottom-60 left-5 z-10 w-61' : 'right-4 bottom-84 w-53 [@media(height<44rem)]:bottom-44'}`}
+    >
       {tipOpen && (
         <button
           type="button"
@@ -182,7 +194,13 @@ export default function HelperDuck({ large = false, busy = false, replyCount = 0
           >
             <RotateCcw aria-hidden="true" className="size-4" />
           </button>
-          <button type="button" aria-label={pauseLabel} title={pauseLabel} onClick={() => onPausedChange(!paused)} className={CONTROL}>
+          <button
+            type="button"
+            aria-label={pauseLabel}
+            title={pauseLabel}
+            onClick={() => onPausedChange(!paused)}
+            className={CONTROL}
+          >
             <PauseIcon aria-hidden="true" className="size-4" fill="currentColor" />
           </button>
         </div>

@@ -6,11 +6,7 @@ export const GUIDE_QUESTIONS = [
   '평가 결과는 언제 나와요?',
 ]
 
-export const PROBLEM_QUESTIONS = [
-  '느린 API 고치는 문제 있어요?',
-  '트랜잭션 연습하고 싶어요',
-  '처음인데 뭐부터 풀까요?',
-]
+export const PROBLEM_QUESTIONS = ['느린 API 고치는 문제 있어요?', '트랜잭션 연습하고 싶어요', '처음인데 뭐부터 풀까요?']
 
 // 오리를 누르면 차례로 하는 말. question은 말풍선을 누르면 대신 물어볼 질문이고, 없으면 분야 상담을 시작한다
 export const TIPS = [

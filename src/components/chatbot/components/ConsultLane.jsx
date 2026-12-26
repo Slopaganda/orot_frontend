@@ -21,7 +21,7 @@ const REST_TIME = 120
 
 const WAKES = ['top-0 left-0', 'top-1.5 left-4', 'top-3 left-2']
 
-// 큰 창의 분야 연못. 답을 고를 때마다 참여자 오리가 옆으로 돌아 그 분야의 이름표로 헤엄쳐 가고, 닿으면 앞을 본다
+// 크게 보기 페이지의 분야 연못. 답을 고를 때마다 참여자 오리가 옆으로 돌아 그 분야의 이름표로 헤엄쳐 가고, 닿으면 앞을 본다
 export default function ConsultLane({ picks }) {
   const current = getCurrentField(picks)
   const left = toLeft(current)
@@ -44,7 +44,7 @@ export default function ConsultLane({ picks }) {
   return (
     <section
       aria-label="분야 연못"
-      className="relative h-38 flex-none overflow-hidden bg-pond bg-cover bg-center"
+      className="relative h-38 flex-none overflow-hidden rounded-[22px] bg-pond bg-cover bg-center"
       style={{ backgroundImage: `url(${pond})` }}
     >
       {TAGS.map(({ name, line, fill }) => (
@@ -69,7 +69,10 @@ export default function ConsultLane({ picks }) {
             className={`absolute top-11 right-8.5 h-4 w-15 transition-opacity duration-400 ${swim.moving ? '' : 'opacity-0'}`}
           >
             {WAKES.map((place) => (
-              <span key={place} className={`absolute right-0 h-0.5 rounded-full bg-linear-to-r from-transparent to-surface/80 ${place}`} />
+              <span
+                key={place}
+                className={`absolute right-0 h-0.5 rounded-full bg-linear-to-r from-transparent to-surface/80 ${place}`}
+              />
             ))}
           </div>
           <div

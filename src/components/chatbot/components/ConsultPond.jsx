@@ -7,12 +7,54 @@ const WIDTH = 420
 const HEIGHT = 176
 
 const PADS = [
-  { name: '프론트엔드', x: 74, y: 78, color: 'fill-job-frontend-bg stroke-job-frontend-line', picked: 'fill-job-frontend-ink stroke-job-frontend-ink', ink: 'text-job-frontend-ink' },
-  { name: '백엔드', x: 210, y: 78, color: 'fill-job-backend-bg stroke-job-backend-line', picked: 'fill-job-backend-ink stroke-job-backend-ink', ink: 'text-job-backend-ink' },
-  { name: 'DevOps', x: 346, y: 78, color: 'fill-job-devops-bg stroke-job-devops-line', picked: 'fill-job-devops-ink stroke-job-devops-ink', ink: 'text-job-devops-ink' },
-  { name: '데이터', x: 74, y: 142, color: 'fill-job-data-bg stroke-job-data-line', picked: 'fill-job-data-ink stroke-job-data-ink', ink: 'text-job-data-ink' },
-  { name: '보안', x: 210, y: 142, color: 'fill-job-security-bg stroke-job-security-line', picked: 'fill-job-security-ink stroke-job-security-ink', ink: 'text-job-security-ink' },
-  { name: 'AI', x: 346, y: 142, color: 'fill-job-ai-bg stroke-job-ai-line', picked: 'fill-job-ai-ink stroke-job-ai-ink', ink: 'text-job-ai-ink' },
+  {
+    name: '프론트엔드',
+    x: 74,
+    y: 78,
+    color: 'fill-job-frontend-bg stroke-job-frontend-line',
+    picked: 'fill-job-frontend-ink stroke-job-frontend-ink',
+    ink: 'text-job-frontend-ink',
+  },
+  {
+    name: '백엔드',
+    x: 210,
+    y: 78,
+    color: 'fill-job-backend-bg stroke-job-backend-line',
+    picked: 'fill-job-backend-ink stroke-job-backend-ink',
+    ink: 'text-job-backend-ink',
+  },
+  {
+    name: 'DevOps',
+    x: 346,
+    y: 78,
+    color: 'fill-job-devops-bg stroke-job-devops-line',
+    picked: 'fill-job-devops-ink stroke-job-devops-ink',
+    ink: 'text-job-devops-ink',
+  },
+  {
+    name: '데이터',
+    x: 74,
+    y: 142,
+    color: 'fill-job-data-bg stroke-job-data-line',
+    picked: 'fill-job-data-ink stroke-job-data-ink',
+    ink: 'text-job-data-ink',
+  },
+  {
+    name: '보안',
+    x: 210,
+    y: 142,
+    color: 'fill-job-security-bg stroke-job-security-line',
+    picked: 'fill-job-security-ink stroke-job-security-ink',
+    ink: 'text-job-security-ink',
+  },
+  {
+    name: 'AI',
+    x: 346,
+    y: 142,
+    color: 'fill-job-ai-bg stroke-job-ai-line',
+    picked: 'fill-job-ai-ink stroke-job-ai-ink',
+    ink: 'text-job-ai-ink',
+  },
 ]
 
 const PAD_SHAPE = 'M90 32 L95.5 40.3 A56 22 0 1 1 108.8 33.3 Z'
@@ -32,7 +74,12 @@ export default function ConsultPond({ picks }) {
       style={{ height: HEIGHT, backgroundImage: `url(${pond})` }}
     >
       {route.length > 1 && (
-        <svg aria-hidden="true" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className="absolute inset-0 size-full">
+        <svg
+          aria-hidden="true"
+          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          preserveAspectRatio="none"
+          className="absolute inset-0 size-full"
+        >
           <polyline
             points={route.map(({ x, y }) => `${x},${y}`).join(' ')}
             fill="none"
@@ -50,9 +97,16 @@ export default function ConsultPond({ picks }) {
           <div key={name} className="absolute grid -translate-1/2 place-items-center" style={position(x, y)}>
             <svg aria-hidden="true" width="116" height="50" viewBox="0 0 116 50" className="overflow-visible">
               <path d={PAD_SHAPE} transform="translate(0 5)" className="fill-point/15" />
-              <path d={PAD_SHAPE} strokeWidth="1.5" strokeLinejoin="round" className={`transition-colors duration-500 ${isPicked ? picked : color}`} />
+              <path
+                d={PAD_SHAPE}
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+                className={`transition-colors duration-500 ${isPicked ? picked : color}`}
+              />
             </svg>
-            <span className={`absolute text-sm font-extrabold tracking-tight whitespace-nowrap ${isPicked ? 'text-surface' : ink}`}>
+            <span
+              className={`absolute text-sm font-extrabold tracking-tight whitespace-nowrap ${isPicked ? 'text-surface' : ink}`}
+            >
               {name}
             </span>
           </div>

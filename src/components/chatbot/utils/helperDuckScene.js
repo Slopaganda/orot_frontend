@@ -2,7 +2,7 @@ import { createDuckRenderer } from '../../../pages/user/main/utils/duckRenderer.
 import { around, chain, rotateX, rotateY, rotateZ } from '../../../pages/user/main/utils/matrix.js'
 
 // 마이크를 쓴 오리. 제자리에서 고개로만 커서를 보고, talk()을 부르면 부리를 움직인다
-// 큰 창(still)에서는 고개와 물에 비친 모습도 멈추고, 말할 때만 부리를 조금 움직인다
+// 크게 보기 페이지(still)에서는 고개와 물에 비친 모습도 멈추고, 말할 때만 부리를 조금 움직인다
 // 메인 화면의 오리(duckScene.js)와 그리는 코드를 같이 쓰고, 움직임만 따로 둔다
 
 // 캔버스 위쪽에서 오리 얼굴까지의 거리(px). 이 점을 기준으로 커서의 위아래를 본다
@@ -83,10 +83,7 @@ export function startHelperDuckScene(canvas, parts, { still = false } = {}) {
     const body = rotateZ(BODY_YAW)
     const head = chain(
       body,
-      around(
-        [0, -0.05, 1.16],
-        chain(rotateZ(yaw.value - BODY_YAW), rotateY(roll.value), rotateX(pitch.value)),
-      ),
+      around([0, -0.05, 1.16], chain(rotateZ(yaw.value - BODY_YAW), rotateY(roll.value), rotateX(pitch.value))),
     )
     const matrices = {
       body,

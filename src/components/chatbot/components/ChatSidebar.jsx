@@ -5,7 +5,7 @@ import { useChatSessions } from '../../../hooks/useChatbot.js'
 import { toWhenText } from '../utils/when.js'
 import HelperDuck from './HelperDuck.jsx'
 
-// 큰 창의 왼쪽 칸. 새 대화 버튼과 지난 대화, 오리를 보여 주고 지금 보는 대화는 흰색으로 표시한다
+// 크게 보기 페이지의 왼쪽 칸. 새 대화 버튼과 지난 대화, 오리를 보여 주고 지금 보는 대화는 흰색으로 표시한다
 export default function ChatSidebar({ chat }) {
   const { data = [], isError, refetch } = useChatSessions()
   const { view, sessionId, entries } = chat
@@ -20,7 +20,7 @@ export default function ChatSidebar({ chat }) {
   ]
 
   return (
-    <aside className="relative flex w-75 flex-none flex-col overflow-hidden border-r border-line bg-point-light pb-60">
+    <aside className="relative flex w-75 flex-none flex-col overflow-hidden rounded-[22px] bg-point-light pb-60 ring-1 ring-ink/5">
       <HelperDuck
         large
         busy={chat.busy}
@@ -53,7 +53,9 @@ export default function ChatSidebar({ chat }) {
                 className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-[14px] px-3 py-1.5 text-left hover:bg-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-point aria-[current]:bg-surface"
               >
                 <span className="min-w-0 flex-1 truncate text-sm font-semibold tracking-tight">{session.title}</span>
-                <span className="flex-none text-xs text-label">{session.createdAt ? toWhenText(session.createdAt) : '방금'}</span>
+                <span className="flex-none text-xs text-label">
+                  {session.createdAt ? toWhenText(session.createdAt) : '방금'}
+                </span>
               </button>
             </li>
           )

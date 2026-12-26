@@ -21,6 +21,8 @@ export const PATH = {
   PROBLEMS: '/problems',
   // 연습 문제 시작
   PRACTICE: '/practice',
+  // 챗봇 크게 보기
+  CHAT: '/chat',
   // 내 마을
   VILLAGE: '/village',
 

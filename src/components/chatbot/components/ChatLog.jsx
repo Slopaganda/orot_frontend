@@ -3,7 +3,7 @@ import Button from '../../ui/Button.jsx'
 import Message from '../../ui/Message.jsx'
 import ChatEntry from './ChatEntry.jsx'
 
-// 대화 내용. 새 말이 생기거나 창 크기(large)가 바뀌면 마지막 질문이 위에 오도록 내린다
+// 대화 내용. 새 말이 생기거나 넓은 화면(large)으로 바뀌면 마지막 질문이 위에 오도록 내린다
 export default function ChatLog({ chat, large, onNavigate }) {
   const logRef = useRef(null)
   const { entries, waiting, busy, history } = chat

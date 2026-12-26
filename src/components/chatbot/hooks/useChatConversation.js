@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useChatMessages, useSendChatMessage } from '../../../hooks/useChatbot.js'
 import { errorMessage } from '../../../utils/apiError.js'
+import { readChatDraft, saveChatDraft } from '../utils/chatDraft.js'
 import { findField, getConsultResult, STEPS } from '../utils/consult.js'
 import { GUIDE_QUESTIONS, PROBLEM_QUESTIONS } from '../utils/questions.js'
 
@@ -8,8 +9,9 @@ const FAIL_MESSAGE = '지금은 답을 가져오지 못했어요. 잠시 뒤에 
 
 // 새 대화의 처음 상태
 // - view: 'home'(첫 화면) | 'chat'(대화) | 'consult'(분야 상담) | 'history'(지난 대화), picks: 상담에서 고른 답
+// - draft: 입력칸에 쓰던 글
 // - sessionId: 서버의 대화 번호, resumedId: 다시 연 지난 대화의 번호 (새 대화면 null)
-const EMPTY = { view: 'home', entries: [], picks: [], sessionId: null, resumedId: null, waiting: false }
+const EMPTY = { view: 'home', entries: [], picks: [], sessionId: null, resumedId: null, waiting: false, draft: '' }
 
 const toOptions = (questions) => questions.map((question) => ({ label: question, action: { type: 'ask', question } }))
 
@@ -21,13 +23,37 @@ const askStep = (step, text = STEPS[step].question) => ({
   options: STEPS[step].options.map((pick) => ({ label: pick[0], action: { type: 'pick', pick } })),
 })
 
-// 대화 한 개의 상태와 동작. entries는 { role: 'user' | 'bot', text, sources, result, options } 목록이다
-export default function useChatConversation() {
-  const [chat, setChat] = useState(EMPTY)
+const toRetry = (question) => [{ label: '다시 물어보기', action: { type: 'retry', question } }]
+
+// 보관해 둔 대화를 이어서 시작한다. 답을 기다리다 화면이 새로 열렸으면 그 답은 받을 수 없으므로 다시 물어보게 한다
+function restore(memberId) {
+  const saved = memberId && readChatDraft(memberId)
+  if (!saved) return EMPTY
+  if (!saved.waiting) return { ...EMPTY, ...saved }
+
+  const question = saved.entries.findLast(({ role }) => role === 'user')?.text
+  const notice = {
+    role: 'bot',
+    text: '화면이 새로 열려서 답을 받지 못했어요. 다시 물어봐 주세요.',
+    options: toRetry(question),
+  }
+  return { ...EMPTY, ...saved, waiting: false, entries: [...saved.entries, notice] }
+}
+
+// 대화 한 개의 상태와 동작. 회원(memberId)이 바뀌면 그 회원의 대화로 바꾸고, 로그인하지 않았으면 null이다
+// entries는 { role: 'user' | 'bot', text, sources, result, options } 목록이다
+export default function useChatConversation(memberId) {
+  const [chat, setChat] = useState(() => restore(memberId))
+  const [owner, setOwner] = useState(memberId)
   const { mutateAsync: sendMessage } = useSendChatMessage()
   const history = useChatMessages(chat.resumedId)
 
-  // 대화를 새로 시작할 때마다 늘린다. 이전 대화에서 늦게 온 답을 버리는 데 쓴다
+  if (owner !== memberId) {
+    setOwner(memberId)
+    setChat(restore(memberId))
+  }
+
+  // 대화를 새로 시작하거나 회원이 바뀔 때마다 늘린다. 이전 대화에서 늦게 온 답을 버리는 데 쓴다
   const conversationRef = useRef(0)
 
   // 답을 기다리는 중이거나 지난 대화를 불러오지 못했으면 새 말을 보낼 수 없다
@@ -39,6 +65,20 @@ export default function useChatConversation() {
     text: content,
   }))
   const entries = [...pastEntries, ...chat.entries.map((entry, index) => ({ key: `new-${index}`, ...entry }))]
+
+  useEffect(
+    () => () => {
+      conversationRef.current += 1
+    },
+    [memberId],
+  )
+
+  // 다시 연 지난 대화는 불러온 내용까지 보관한다. 나중에 또 불러오면 이어서 나눈 말과 겹친다
+  useEffect(() => {
+    if (!memberId) return
+    const past = history.data?.map(({ role, content }) => ({ role: role === 'USER' ? 'user' : 'bot', text: content }))
+    saveChatDraft(memberId, past ? { ...chat, entries: [...past, ...chat.entries], resumedId: null } : chat)
+  }, [memberId, chat, history.data])
 
   const add = (newEntries, patch = {}) =>
     setChat((prev) => ({ ...prev, ...patch, entries: [...prev.entries, ...newEntries] }))
@@ -68,7 +108,7 @@ export default function useChatConversation() {
         entry: {
           role: 'bot',
           text: errorMessage(error, FAIL_MESSAGE),
-          options: [{ label: '다시 물어보기', action: { type: 'retry', question } }],
+          options: toRetry(question),
         },
       }
     }
@@ -150,7 +190,7 @@ export default function useChatConversation() {
   // 지금 대화를 접고 다른 화면으로 간다. 서버에 저장된 대화는 지난 대화에 남는다
   const moveTo = (next) => {
     conversationRef.current += 1
-    setChat({ ...EMPTY, ...next })
+    setChat((prev) => ({ ...EMPTY, ...next, draft: prev.draft }))
   }
 
   return {
@@ -162,6 +202,8 @@ export default function useChatConversation() {
     waiting: chat.waiting,
     busy,
     entries,
+    draft: chat.draft,
+    setDraft: (draft) => setChat((prev) => ({ ...prev, draft })),
     history,
     submit,
     ask,
