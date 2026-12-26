@@ -8,7 +8,7 @@ const MENUS = [
   { label: '기업 승인', to: PATH.ADMIN_COMPANIES },
   { label: 'AI 평가', to: PATH.ADMIN_EVALUATIONS },
   { label: '연습 문제', to: PATH.ADMIN_PRACTICE },
-  { label: '회원·문제', to: PATH.ADMIN_MEMBERS },
+  { label: '회원·문제관리', to: PATH.ADMIN_MEMBERS },
   { label: '신고', to: PATH.ADMIN_REPORTS },
   { label: '통계', to: PATH.ADMIN_STATS },
 ]

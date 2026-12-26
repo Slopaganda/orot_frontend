@@ -31,10 +31,10 @@ const PROBLEM_STATE_OPTIONS = toOptions(
 )
 
 // 탭마다 다른 검색어 최대 길이 (서버 제한)
-const SEARCH_MAX_LENGTH = { members: 20, problems: 50 }
+const SEARCH_MAX_LENGTH = { members: 100, problems: 50 }
 
 // 탭마다 다른 검색칸 글
-const SEARCH_LABEL = { members: '회원 ID 검색', problems: '문제 ID·기업명 검색' }
+const SEARCH_LABEL = { members: '이메일·회원 ID 검색', problems: '문제 ID·기업명 검색' }
 
 // 회원·문제 관리 (ADMIN-004)
 export default function MemberPage() {
