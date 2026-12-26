@@ -122,13 +122,13 @@ export default function useChatConversation(memberId) {
   const add = (newEntries, patch = {}) =>
     setChat((prev) => ({ ...prev, ...patch, entries: [...prev.entries, ...newEntries] }))
 
-  const request = async (question, purpose) => {
+  const request = async (question, purpose, currentId = chat.sessionId) => {
     const conversation = conversationRef.current
     const purposeRevision = purposeRevisionRef.current
     let reply
     try {
       const { sessionId, content, sources, purpose: resolvedPurpose = purpose } = await sendMessage({
-        sessionId: (await savingRef.current) ?? chat.sessionId,
+        sessionId: (await savingRef.current) ?? currentId,
         content: question,
         purpose,
       })
@@ -162,8 +162,28 @@ export default function useChatConversation(memberId) {
     }
   }
 
+  // 첫 화면과 그 메뉴에서 시작한 말은 이전 대화에 붙이지 않고 새 대화로 보낸다. 이어서 쓰려면 '대화로 돌아가기'로 간다
+  const atStart = chat.view === 'home' || chat.view in MENUS
+
+  // 새 대화를 열면서 첫 질문을 보낸다
+  const askInNew = (question, purpose) => {
+    conversationRef.current += 1
+    purposeRevisionRef.current += 1
+    savingRef.current = null
+    setChat((prev) => ({
+      ...EMPTY, draft: prev.draft, view: 'chat', waiting: true, purpose, conversationPurpose: purpose,
+      entries: [{ role: 'user', text: question }],
+    }))
+    void request(question, purpose, null)
+  }
+
   const ask = (question, purpose = chat.purpose) => {
     if (busy) return
+    if (atStart) {
+      if (chat.consultDirty) setPendingNavigation({ question, purpose })
+      else askInNew(question, purpose)
+      return
+    }
     purposeRevisionRef.current += 1
     add([{ role: 'user', text: question }], {
       view: 'chat', conversationView: 'chat', waiting: true, purpose, conversationPurpose: purpose,
@@ -185,10 +205,18 @@ export default function useChatConversation(memberId) {
       setChat((prev) => ({ ...prev, view: 'consult', conversationView: 'consult', purpose: 'FIELD', conversationPurpose: 'FIELD' }))
       return
     }
+    if (atStart) {
+      conversationRef.current += 1
+      savingRef.current = null
+    }
     purposeRevisionRef.current += 1
-    add([{ role: 'user', text }, askStep(0)], {
-      view: 'consult', conversationView: 'consult', picks: [], consultDirty: false,
-      purpose: 'FIELD', conversationPurpose: 'FIELD',
+    setChat((prev) => {
+      const base = atStart ? { ...EMPTY, draft: prev.draft } : prev
+      return {
+        ...base, view: 'consult', conversationView: 'consult', picks: [], consultDirty: false,
+        purpose: 'FIELD', conversationPurpose: 'FIELD',
+        entries: [...base.entries, { role: 'user', text }, askStep(0)],
+      }
     })
   }
 
@@ -251,6 +279,12 @@ export default function useChatConversation(memberId) {
     setChat((prev) => ({ ...prev, view: menu, purpose: MENUS[menu].purpose }))
   }
 
+  // 첫 화면에서는 앞 대화의 목적을 쓰지 않는다. '대화로 돌아가기'를 누르면 원래 목적으로 되돌린다
+  const showHome = () => {
+    purposeRevisionRef.current += 1
+    setChat((prev) => ({ ...prev, view: 'home', purpose: 'AUTO' }))
+  }
+
   const runAction = (action) => {
     if (action.type === 'ask') ask(action.question)
     if (action.type === 'retry') retry(action.question, action.purpose)
@@ -293,7 +327,7 @@ export default function useChatConversation(memberId) {
     ask,
     startConsult,
     showMenu,
-    showHome: () => setChat((prev) => ({ ...prev, view: 'home' })),
+    showHome,
     continueConversation,
     runAction,
     reset: () => requestMove({ view: 'home' }),
@@ -307,7 +341,8 @@ export default function useChatConversation(memberId) {
       continueConversation()
     },
     confirmNavigation: () => {
-      if (pendingNavigation) moveTo(pendingNavigation)
+      if (pendingNavigation?.question) askInNew(pendingNavigation.question, pendingNavigation.purpose)
+      else if (pendingNavigation) moveTo(pendingNavigation)
       setPendingNavigation(null)
     },
     sessionDeleted: (sessionId) => {
