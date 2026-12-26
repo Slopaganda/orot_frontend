@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import AdminTabs from '../../../components/ui/AdminTabs.jsx'
 import AdminHeading from '../../../components/ui/AdminHeading.jsx'
 import FilterSelect from '../../../components/ui/FilterSelect.jsx'
 import Input from '../../../components/ui/Input.jsx'
@@ -8,8 +9,8 @@ import { MEMBER_STATE, ROLE_LABEL } from './utils/memberState.js'
 import { PROBLEM_STATUS } from './utils/problemStatus.js'
 
 const TABS = [
-  { id: 'members', label: '회원' },
-  { id: 'problems', label: '문제' },
+  { value: 'members', label: '회원' },
+  { value: 'problems', label: '문제' },
 ]
 
 // 드롭다운 항목. 빈 글자는 전체. 회원의 '전체 상태'에는 서버가 탈퇴 계정을 넣지 않는다
@@ -63,21 +64,7 @@ export default function MemberPage() {
 
       <section className="rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5">
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex gap-0.5 rounded-xl bg-canvas p-1">
-            {TABS.map(({ id, label }) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={tab === id}
-                onClick={() => changeTab(id)}
-                className={`cursor-pointer rounded-[9px] px-3.5 py-1.5 text-[13px] font-bold ${
-                  tab === id ? 'bg-surface text-ink shadow-sm' : 'text-muted'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <AdminTabs tabs={TABS} value={tab} onChange={changeTab} />
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="w-56">

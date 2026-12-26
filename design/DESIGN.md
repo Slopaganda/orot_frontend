@@ -147,6 +147,7 @@ design/
 - `NoticeBox`: 아이콘이 붙은 안내 상자 (출제 화면, 문제 상세 참여 칸 등). `tone`은 `notice`(기본), `success`, `error`, `size`는 `md`, `lg`, `icon`은 기본이 전구예요. 여러 줄이면 `<p>`를 나란히 넣어요
 - `ConfirmDialog`: 확인 창의 껍데기 (출제 나가기 확인, 게시 확인, 기업 정보 저장 확인·완료, 회원 탈퇴 확인). 문구와 버튼은 쓰는 쪽이 정해요
 - `AdminHeading`: 관리자 화면의 제목 줄. `PageHeading`과 같은 글자 모양이고 좁은 화면에서도 보여요
+- `AdminTabs`: 관리자 목록 위의 알약 탭 (기업 승인, 연습 문제, 회원·문제)
 - `Message`: 로딩·에러·빈 목록을 알리는 안내 칸 (실무 문제 목록, 상세). 글자와 버튼은 쓰는 쪽이 정해요
 - `ForbiddenView`: 접근할 수 없는 페이지 안내 (서버가 403을 줄 때). 직접 쓰지 않고 `ForbiddenBoundary`가 보여 줘요 (`ui/guard/`)
 - `ForbiddenBoundary`: 403 오류를 받아 `ForbiddenView`를 보여 주는 틀. 화면 틀이나 보호 화면을 감싸요 (`ui/guard/`)

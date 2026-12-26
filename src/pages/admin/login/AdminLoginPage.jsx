@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
+import logo from '../../../assets/orot-logo.svg'
 import Button from '../../../components/ui/Button.jsx'
 import Input from '../../../components/ui/Input.jsx'
 import NoticeBox from '../../../components/ui/NoticeBox.jsx'
@@ -45,10 +46,7 @@ export default function AdminLoginPage() {
         className="w-full max-w-[420px] rounded-[22px] bg-surface p-9 shadow-sm ring-1 ring-ink/5"
       >
         <div className="flex items-center gap-2 text-lg font-extrabold">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs font-black text-surface">
-            O
-          </span>
-          Orot
+          <img src={logo} alt="Orot" className="h-7.5 w-auto" />
           <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] text-surface">관리자</span>
         </div>
 

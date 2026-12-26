@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import FieldLabel from '../../../../components/ui/FieldLabel.jsx'
 import AdminHeading from '../../../../components/ui/AdminHeading.jsx'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
@@ -14,8 +15,7 @@ import CriteriaTable from './CriteriaTable.jsx'
 
 const CARD_STYLE = 'min-w-0 rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5'
 const LABEL_STYLE = 'mt-3.5 mb-1.5 block text-[12.5px] font-bold text-muted'
-const TEXTAREA_STYLE =
-  'w-full resize-y rounded-[10px] border border-field bg-surface px-3.5 py-3 text-[14px] leading-6 outline-none focus:border-ink'
+const TEXTAREA_STYLE = 'resize-y py-3 leading-6'
 const READONLY_STYLE = 'whitespace-pre-wrap wrap-anywhere rounded-xl bg-canvas px-3.5 py-2.5 text-[13.5px] text-label'
 
 // 연습 문제 검토·수정 양식. 제목·상황·요구사항만 고칠 수 있다
@@ -82,9 +82,9 @@ export default function ReviewForm({ problem }) {
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_420px]">
         <section className={CARD_STYLE}>
-          <label htmlFor="practice-title" className={LABEL_STYLE}>
-            제목
-          </label>
+          <div className="mt-4">
+            <FieldLabel id="practice-title" title="제목" />
+          </div>
           <Input
             id="practice-title"
             maxLength={200}
@@ -93,10 +93,11 @@ export default function ReviewForm({ problem }) {
             readOnly={isPublished}
           />
 
-          <label htmlFor="practice-situation" className={LABEL_STYLE}>
-            문제 상황
-          </label>
-          <textarea
+          <div className="mt-4">
+            <FieldLabel id="practice-situation" title="문제 상황" />
+          </div>
+          <Input
+            as="textarea"
             id="practice-situation"
             rows={12}
             maxLength={4000}
@@ -106,10 +107,11 @@ export default function ReviewForm({ problem }) {
             className={TEXTAREA_STYLE}
           />
 
-          <label htmlFor="practice-requirement" className={LABEL_STYLE}>
-            요구사항
-          </label>
-          <textarea
+          <div className="mt-4">
+            <FieldLabel id="practice-requirement" title="요구사항" />
+          </div>
+          <Input
+            as="textarea"
             id="practice-requirement"
             rows={5}
             maxLength={4000}

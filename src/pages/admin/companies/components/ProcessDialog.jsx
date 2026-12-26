@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Input from '../../../../components/ui/Input.jsx'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import { useProcessCompany } from '../../../../hooks/useAdmin.js'
@@ -42,14 +43,15 @@ export default function ProcessDialog({ company, status, onClose }) {
       <label htmlFor="process-reason" className="text-[13px] font-bold text-label">
         {label}
       </label>
-      <textarea
+      <Input
+        as="textarea"
         id="process-reason"
         rows={4}
         maxLength={500}
         value={reason}
         onChange={(e) => setReason(e.target.value)}
         readOnly={processCompany.isPending}
-        className="w-full resize-none rounded-xl border border-field px-3.5 py-3 text-sm outline-none focus:border-ink"
+        className="resize-none py-3"
       />
 
       {processCompany.isError && (
