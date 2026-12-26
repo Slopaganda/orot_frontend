@@ -2,21 +2,23 @@ import { Link } from 'react-router-dom'
 import logo from '../../assets/orot-logo.svg'
 import nebula from '../../assets/corp-home/nebula.webp'
 import duckPoster from '../../assets/user-home/duck-poster.webp'
-import { USER_BACKDROP } from '../../constants/backdrop.js'
+import { BACKDROP, USER_BACKDROP } from '../../constants/backdrop.js'
 import { PATH } from '../../constants/paths.js'
 import { SPACE_SHADE } from '../../pages/corp/main/utils/spaceColors.js'
 
-// 화면 종류별 왼쪽 영역 모양. 구직자는 메인과 같은 밝은 배경에 오리, 기업은 메인과 같은 우주 배경이다
+// 화면 종류별 왼쪽 영역 모양. 구직자는 메인과 같은 밝은 배경에 오리, 기업은 메인과 같은 우주 배경, 관리자는 관리자 화면과 같은 배경이다
 const VARIANTS = {
   user: { panel: 'text-ink', description: 'text-label', logo: '' },
   corp: { panel: 'bg-space text-space-ink', description: 'text-space-desc', logo: 'brightness-0 invert' },
+  admin: { panel: 'text-ink', description: 'text-label', logo: '' },
 }
 
 // 로그인·회원가입 화면의 틀. 왼쪽에 그림과 문구, 오른쪽에 폼을 놓는다
 // - title: 왼쪽의 큰 문구(줄바꿈은 \n), description: 그 아래 설명
-// - variant: 'user'(구직자, 기본) 또는 'corp'(기업). 왼쪽 그림과 글자 색이 달라진다
+// - variant: 'user'(구직자, 기본), 'corp'(기업), 'admin'(관리자). 왼쪽 그림과 글자 색이 달라진다
 // - homePath: 왼쪽 위 로고를 눌렀을 때 갈 곳. 기본은 구직자 메인이다
 // - isSignup: 회원가입 화면. 입력칸이 많아 폼을 460px로 넓힌다. 그 밖에는 400px이다
+// - panelContent: 왼쪽 설명 아래에 더 놓을 내용(선택). 남는 높이를 채운다
 // - children: 오른쪽에 들어갈 폼
 export default function AuthSplitLayout({
   title,
@@ -24,9 +26,11 @@ export default function AuthSplitLayout({
   variant = 'user',
   homePath = PATH.HOME,
   isSignup = false,
+  panelContent,
   children,
 }) {
   const isCorp = variant === 'corp'
+  const isUser = variant === 'user'
   const style = VARIANTS[variant]
 
   return (
@@ -35,7 +39,7 @@ export default function AuthSplitLayout({
       {/* 왼쪽: 그림과 문구. 두 칸이 나란할 때는 창 높이로 고정해, 폼이 길어 스크롤해도 그림과 문구가 그대로다 */}
       <section
         className={`relative flex min-h-[280px] flex-[1_1_560px] flex-col overflow-hidden px-12 py-10 min-[1040px]:sticky min-[1040px]:top-0 min-[1040px]:h-screen min-[1040px]:self-start ${style.panel}`}
-        style={isCorp ? undefined : { background: USER_BACKDROP }}
+        style={isCorp ? undefined : { background: isUser ? USER_BACKDROP : BACKDROP }}
       >
         {/* 기업: 우주 배경과 왼쪽 그림자 */}
         {isCorp && (
@@ -55,8 +59,10 @@ export default function AuthSplitLayout({
           <p className={`mt-4 font-medium ${style.description}`}>{description}</p>
         </div>
 
+        {panelContent}
+
         {/* 구직자: 메인과 같은 오리. 남는 높이를 채우되 화면을 늘리지 않게 그림은 겹쳐 놓는다 */}
-        {!isCorp && (
+        {isUser && (
           <div className="relative mt-6 min-h-48 flex-1">
             <img
               src={duckPoster}

@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import logo from '../../../assets/orot-logo.svg'
+import AuthSplitLayout from '../../../components/layout/AuthSplitLayout.jsx'
 import Button from '../../../components/ui/Button.jsx'
 import Input from '../../../components/ui/Input.jsx'
 import NoticeBox from '../../../components/ui/NoticeBox.jsx'
-import { BACKDROP } from '../../../constants/backdrop.js'
 import { PATH } from '../../../constants/paths.js'
 import { HOME_PATH } from '../../../constants/role.js'
 import { useLogin } from '../../../hooks/useAuth.js'
 import useAuthStore from '../../../stores/authStore.js'
+import AdminMenuCards from './components/AdminMenuCards.jsx'
 
 // 서버가 보낸 오류 코드에 맞는 안내 문구를 고른다
 function getErrorMessage(error) {
@@ -37,21 +37,16 @@ export default function AdminLoginPage() {
   if (role) return <Navigate to={HOME_PATH[role] ?? PATH.HOME} replace />
 
   return (
-    <main
-      className="flex min-h-screen items-center justify-center break-keep px-4 py-12 font-sans text-ink"
-      style={{ background: BACKDROP }}
+    <AuthSplitLayout
+      variant="admin"
+      title={'OROT\n관리자 센터입니다'}
+      description="기업 승인부터 회원 관리까지 한곳에서 확인해요."
+      homePath={PATH.ADMIN_HOME}
+      panelContent={<AdminMenuCards />}
     >
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-[420px] rounded-[22px] bg-surface p-9 shadow-sm ring-1 ring-ink/5"
-      >
-        <div className="flex items-center gap-2 text-lg font-extrabold">
-          <img src={logo} alt="Orot" className="h-7.5 w-auto" />
-          <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] text-surface">관리자</span>
-        </div>
-
-        <h1 className="mt-6 text-[28px] font-extrabold tracking-tight">관리자 로그인</h1>
-        <p className="mb-5 mt-1.5 text-sm text-muted">관리자 계정만 접속할 수 있어요.</p>
+      <form onSubmit={handleSubmit}>
+        <h1 className="text-2xl font-extrabold tracking-tight">로그인</h1>
+        <p className="mb-6 mt-1.5 text-[13.5px] text-muted">관리자 계정만 접속할 수 있어요.</p>
 
         <label htmlFor="email" className="mb-2 block text-[13px] font-bold text-label">
           이메일
@@ -85,12 +80,12 @@ export default function AdminLoginPage() {
         )}
 
         {/* 요청하는 동안에는 두 번 누르지 못하게 막는다 */}
-        <Button type="submit" disabled={login.isPending} className="mt-5 w-full">
+        <Button type="submit" size="lg" disabled={login.isPending} className="mt-5 w-full">
           {login.isPending ? '로그인 중...' : '로그인'}
         </Button>
 
         <NoticeBox className="mt-4">회원가입은 없어요. 관리자 계정은 따로 발급해요.</NoticeBox>
       </form>
-    </main>
+    </AuthSplitLayout>
   )
 }
