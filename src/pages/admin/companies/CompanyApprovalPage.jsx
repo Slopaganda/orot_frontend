@@ -9,6 +9,7 @@ import CompanyDetail from './components/CompanyDetail.jsx'
 import HistoryTable from './components/HistoryTable.jsx'
 import PendingList from './components/PendingList.jsx'
 import ProcessDialog from './components/ProcessDialog.jsx'
+import { LIST_CARD, PAGE_FRAME } from '../utils/listLayout.js'
 
 // 인증 상태 탭
 const TABS = [
@@ -45,11 +46,13 @@ export default function CompanyApprovalPage() {
   const columns = showDetail ? 'lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_420px]' : ''
 
   return (
-    <>
+    <div className={PAGE_FRAME}>
       <AdminHeading title="기업 승인" description="인증을 신청한 기업을 확인하고 승인하거나 반려해요." />
 
-      <div className={`grid items-start gap-5 ${columns}`}>
-        <section className="min-w-0 rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5">
+      <div
+        className={`grid items-start gap-5 lg:min-h-0 lg:flex-1 lg:grid-rows-[minmax(0,1fr)] lg:items-stretch ${columns}`}
+      >
+        <section className={`min-w-0 ${LIST_CARD}`}>
           <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
             <AdminTabs tabs={TABS} value={status} onChange={setStatus} />
             <Input
@@ -85,11 +88,16 @@ export default function CompanyApprovalPage() {
             ))}
         </section>
         {showDetail && (
-          <CompanyDetail company={selected} onProcess={(next) => setDialog({ company: selected, status: next })} />
+          <CompanyDetail
+            // 다른 기업을 고르면 새로 그려 스크롤이 맨 위에서 시작하게 한다
+            key={selected.companyId}
+            company={selected}
+            onProcess={(next) => setDialog({ company: selected, status: next })}
+          />
         )}
       </div>
       {/* 목록이 바뀌어도 창이 사라지지 않게 목록 밖에 둔다 */}
       {dialog && <ProcessDialog company={dialog.company} status={dialog.status} onClose={() => setDialog(null)} />}
-    </>
+    </div>
   )
 }

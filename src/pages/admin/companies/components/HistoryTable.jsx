@@ -1,13 +1,14 @@
 import { toFullDateText } from '../../../../utils/date.js'
 import { toBusinessNumberText } from '../../../corp/info/utils/businessNumber.js'
 import StatusBadge from './StatusBadge.jsx'
+import { TABLE_HEAD, TABLE_SCROLL } from '../../utils/listLayout.js'
 
 // 승인·반려한 기업의 처리 이력 표
 export default function HistoryTable({ companies }) {
   return (
-    <div className="overflow-x-auto">
+    <div className={TABLE_SCROLL}>
       <table className="w-full text-left text-[13.5px]">
-        <thead className="border-b border-line bg-canvas text-[12.5px] whitespace-nowrap text-muted">
+        <thead className={TABLE_HEAD}>
           <tr>
             <th className="px-3 py-2.5">기업명</th>
             <th className="px-3 py-2.5">사업자등록번호</th>

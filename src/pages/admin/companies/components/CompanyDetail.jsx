@@ -1,4 +1,5 @@
 import { Building2 } from 'lucide-react'
+import FieldLabel from '../../../../components/ui/FieldLabel.jsx'
 import Button from '../../../../components/ui/Button.jsx'
 import { toFullDateText } from '../../../../utils/date.js'
 import { toImageUrl } from '../../../../utils/imageUrl.js'
@@ -19,30 +20,35 @@ export default function CompanyDetail({ company, onProcess }) {
   ]
 
   return (
-    <aside className="rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5">
+    <aside className="flex min-w-0 flex-col rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5 lg:min-h-0">
       <div className="flex items-center justify-between gap-3">
         <h2 className="min-w-0 text-[19px] font-extrabold">{companyName}</h2>
         <StatusBadge status={company.verificationStatus} />
       </div>
 
-      <div className="mt-3.5 flex h-30 items-center justify-center overflow-hidden rounded-2xl bg-canvas text-muted">
-        {imageUrl ? (
-          <img src={toImageUrl(imageUrl)} alt={`${companyName} 대표 이미지`} className="h-full w-full object-cover" />
-        ) : (
-          <Building2 aria-hidden="true" size={40} strokeWidth={1.5} />
-        )}
-      </div>
+      {/* 이름과 버튼은 두고 이 안만 스크롤한다 */}
+      <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain scrollbar-card">
+        <div className="mt-3.5 flex h-30 items-center justify-center overflow-hidden rounded-2xl bg-canvas text-muted">
+          {imageUrl ? (
+            <img src={toImageUrl(imageUrl)} alt={`${companyName} 대표 이미지`} className="h-full w-full object-cover" />
+          ) : (
+            <Building2 aria-hidden="true" size={40} strokeWidth={1.5} />
+          )}
+        </div>
 
-      <dl>
-        {fields.map(({ label, value }) => (
-          <div key={label}>
-            <dt className="mt-3.5 mb-1.5 text-[12.5px] font-bold text-muted">{label}</dt>
-            <dd className="whitespace-pre-wrap wrap-anywhere rounded-xl bg-canvas px-3.5 py-2.5 font-bold text-label">
-              {value || '-'}
-            </dd>
-          </div>
-        ))}
-      </dl>
+        <dl>
+          {fields.map(({ label, value }) => (
+            <div key={label}>
+              <dt className="mt-4">
+                <FieldLabel title={label} />
+              </dt>
+              <dd className="whitespace-pre-wrap wrap-anywhere rounded-xl bg-canvas px-3.5 py-2.5 font-bold text-label">
+                {value || '-'}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
 
       <div className="mt-4.5 flex gap-2">
         <Button variant="dangerOutline" className="flex-1" onClick={() => onProcess('REJECTED')}>

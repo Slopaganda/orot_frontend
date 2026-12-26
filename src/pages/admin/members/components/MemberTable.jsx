@@ -6,6 +6,7 @@ import Pagination from '../../../../components/ui/Pagination.jsx'
 import { useAdminMembers } from '../../../../hooks/useAdmin.js'
 import { MEMBER_STATE, ROLE_LABEL } from '../utils/memberState.js'
 import MemberStatusDialog from './MemberStatusDialog.jsx'
+import { TABLE_HEAD, TABLE_SCROLL } from '../../utils/listLayout.js'
 
 // 회원 목록. 검색어와 유형·상태로 걸러서 보여 준다 (빈 글자는 전체)
 export default function MemberTable({ keyword, role, state, page, onPageChange }) {
@@ -46,9 +47,10 @@ export default function MemberTable({ keyword, role, state, page, onPageChange }
       )}
 
       {members.length > 0 && (
-        <div className="overflow-x-auto">
+        // 다른 쪽을 받으면 맨 위부터 보여 준다
+        <div key={data.page} className={TABLE_SCROLL}>
           <table className="w-full whitespace-nowrap text-left text-[13.5px]">
-            <thead className="border-b border-line bg-canvas text-[12.5px] text-muted">
+            <thead className={TABLE_HEAD}>
               <tr>
                 <th className="px-3 py-2.5">회원 ID</th>
                 <th className="px-3 py-2.5">유형</th>

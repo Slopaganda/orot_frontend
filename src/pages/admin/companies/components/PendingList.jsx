@@ -1,13 +1,14 @@
 import { toShortDateText } from '../../../../utils/date.js'
 import { toBusinessNumberText } from '../../../corp/info/utils/businessNumber.js'
 import StatusBadge from './StatusBadge.jsx'
+import { TABLE_HEAD, TABLE_SCROLL } from '../../utils/listLayout.js'
 
 // 심사 중인 기업 표. 행을 누르면 오른쪽에 상세가 보인다
 export default function PendingList({ companies, selectedId, onSelect }) {
   return (
-    <div className="overflow-x-auto">
+    <div className={TABLE_SCROLL}>
       <table className="w-full whitespace-nowrap text-left text-[13.5px]">
-        <thead className="border-b border-line bg-canvas text-[12.5px] text-muted">
+        <thead className={TABLE_HEAD}>
           <tr>
             <th className="px-3 py-2.5">기업명</th>
             <th className="px-3 py-2.5">사업자등록번호</th>
