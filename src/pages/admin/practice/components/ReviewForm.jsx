@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import AdminHeading from '../../../../components/ui/AdminHeading.jsx'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import Input from '../../../../components/ui/Input.jsx'
@@ -71,10 +72,10 @@ export default function ReviewForm({ problem }) {
       >
         ← 목록으로
       </Button>
-      <h1 className="text-[28px] font-extrabold tracking-tight">연습 문제 검토·수정</h1>
-      <p className="mt-1.5 mb-5 text-sm text-muted">
-        {problem.fieldName} · {DIFFICULTY_LABEL[problem.difficulty]} · {isPublished ? '공개' : '확인 필요'}
-      </p>
+      <AdminHeading
+        title="연습 문제 검토·수정"
+        description={`${problem.fieldName} · ${DIFFICULTY_LABEL[problem.difficulty]} · ${isPublished ? '공개' : '확인 필요'}`}
+      />
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_420px]">
         <section className={CARD_STYLE}>

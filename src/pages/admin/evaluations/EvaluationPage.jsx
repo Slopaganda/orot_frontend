@@ -1,3 +1,4 @@
+import AdminHeading from '../../../components/ui/AdminHeading.jsx'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
 import { useFailedEvaluations, useRetryEvaluation } from '../../../hooks/useAdmin.js'
@@ -11,8 +12,7 @@ export default function EvaluationPage() {
 
   return (
     <>
-      <h1 className="text-[28px] font-extrabold tracking-tight">AI 평가 관리</h1>
-      <p className="mt-1.5 mb-5 text-sm text-muted">실패한 평가 작업만 모아 다시 시도해요.</p>
+      <AdminHeading title="AI 평가 관리" description="실패한 평가 작업만 모아 다시 시도해요." />
 
       <section className="rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5">
         {retry.isError && (

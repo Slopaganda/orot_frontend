@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import AdminHeading from '../../../components/ui/AdminHeading.jsx'
 import FilterSelect from '../../../components/ui/FilterSelect.jsx'
 import Input from '../../../components/ui/Input.jsx'
 import MemberTable from './components/MemberTable.jsx'
@@ -46,8 +47,7 @@ export default function MemberPage() {
 
   return (
     <>
-      <h1 className="text-[28px] font-extrabold tracking-tight">회원·문제 관리</h1>
-      <p className="mt-1.5 mb-5 text-sm text-muted">계정 상태와 문제 공개 여부를 관리해요.</p>
+      <AdminHeading title="회원·문제 관리" description="계정 상태와 문제 공개 여부를 관리해요." />
 
       <section className="rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5">
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
