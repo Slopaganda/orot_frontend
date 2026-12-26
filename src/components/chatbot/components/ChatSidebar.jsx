@@ -20,7 +20,7 @@ export default function ChatSidebar({ chat }) {
   ]
 
   return (
-    <aside className="relative flex w-75 flex-none flex-col overflow-hidden rounded-[22px] bg-point-light pb-60 ring-1 ring-ink/5">
+    <aside className="relative flex w-75 flex-none flex-col overflow-hidden rounded-[22px] bg-point-light pb-66 ring-1 ring-ink/5">
       <HelperDuck
         large
         busy={chat.busy}
