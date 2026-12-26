@@ -12,7 +12,7 @@ const TABS = [
   { id: 'problems', label: '문제' },
 ]
 
-// 드롭다운 항목. 빈 글자는 전체
+// 드롭다운 항목. 빈 글자는 전체. 회원의 '전체 상태'에는 서버가 탈퇴 계정을 넣지 않는다
 const toOptions = (allLabel, labels) => [
   { value: '', label: allLabel },
   ...Object.entries(labels).map(([value, label]) => ({ value, label })),
@@ -27,6 +27,9 @@ const PROBLEM_STATE_OPTIONS = toOptions(
   Object.fromEntries(Object.entries(PROBLEM_STATUS).map(([value, { label }]) => [value, label])),
 )
 
+// 탭마다 다른 검색어 최대 길이 (서버 제한)
+const SEARCH_MAX_LENGTH = { members: 20, problems: 50 }
+
 // 탭마다 다른 검색칸 글
 const SEARCH_LABEL = { members: '회원 ID 검색', problems: '문제 ID·기업명 검색' }
 
@@ -36,6 +39,14 @@ export default function MemberPage() {
   const [keyword, setKeyword] = useState('')
   const [role, setRole] = useState('')
   const [state, setState] = useState('')
+  // 화면의 페이지 번호는 0부터 센다
+  const [page, setPage] = useState(0)
+
+  // 검색 조건을 바꾸면 첫 쪽부터 다시 본다
+  const changeFilter = (setter) => (value) => {
+    setter(value)
+    setPage(0)
+  }
 
   // 탭마다 상태 항목이 달라서 바꿀 때 검색어와 선택값을 비운다
   const changeTab = (id) => {
@@ -43,6 +54,7 @@ export default function MemberPage() {
     setKeyword('')
     setRole('')
     setState('')
+    setPage(0)
   }
 
   return (
@@ -73,24 +85,27 @@ export default function MemberPage() {
                 type="search"
                 aria-label={SEARCH_LABEL[tab]}
                 placeholder={SEARCH_LABEL[tab]}
+                maxLength={SEARCH_MAX_LENGTH[tab]}
                 value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
+                onChange={(e) => changeFilter(setKeyword)(e.target.value)}
               />
             </div>
-            {tab === 'members' && <FilterSelect label="유형" options={ROLE_OPTIONS} value={role} onChange={setRole} />}
+            {tab === 'members' && (
+              <FilterSelect label="유형" options={ROLE_OPTIONS} value={role} onChange={changeFilter(setRole)} />
+            )}
             <FilterSelect
               label="상태"
               options={tab === 'members' ? MEMBER_STATE_OPTIONS : PROBLEM_STATE_OPTIONS}
               value={state}
-              onChange={setState}
+              onChange={changeFilter(setState)}
             />
           </div>
         </div>
 
         {tab === 'members' ? (
-          <MemberTable keyword={keyword} role={role} state={state} />
+          <MemberTable keyword={keyword} role={role} state={state} page={page} onPageChange={setPage} />
         ) : (
-          <ProblemTable keyword={keyword} state={state} />
+          <ProblemTable keyword={keyword} state={state} page={page} onPageChange={setPage} />
         )}
       </section>
     </>

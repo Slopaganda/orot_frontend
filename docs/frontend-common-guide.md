@@ -114,7 +114,7 @@ src/
 │   └── axiosInstance.js       # 공유 axios, 토큰 붙이기, 401 재발급
 │
 ├── api/                       # 서버 호출. 백엔드 domain 이름과 맞춘다
-│   ├── adminAPI.js            # 관리자 기능 (기업 승인, 연습 문제 생성만 실제 API. 나머지는 임시 데이터)
+│   ├── adminAPI.js            # 관리자 기능 (기업 승인, AI 평가, 연습 문제, 회원·문제)
 │   ├── authAPI.js             # 로그인, 토큰 재발급, 로그아웃, 비밀번호 재설정 메일 요청·재설정
 │   ├── accountAPI.js          # 로그인한 회원의 비밀번호 변경, 탈퇴와 탈퇴 인증번호 (/api/members/me)
 │   ├── socialAuthAPI.js       # 간편 로그인 시작 주소, 소셜 가입·연결 (/api/auth/social)
@@ -374,9 +374,9 @@ export function useProblems(params) {
 | `/admin`                         | 기업 승인 화면으로 이동                      | 관리자 | 있음 |
 | `/admin/companies`               | 기업 승인                                    | 관리자 | 있음 |
 | `/admin/evaluations`             | 실패한 AI 평가                               | 관리자 | 있음 |
-| `/admin/practice-problems`       | 연습 문제 관리 (지금은 임시 데이터)          | 관리자 | 있음 |
+| `/admin/practice-problems`       | 연습 문제 관리          | 관리자 | 있음 |
 | `/admin/practice-problems/:practiceProblemId` | 연습 문제 검토·수정             | 관리자 | 있음 |
-| `/admin/members`                 | 회원·문제 관리 (지금은 임시 데이터)          | 관리자 | 있음 |
+| `/admin/members`                 | 회원·문제 관리          | 관리자 | 있음 |
 | `/admin/reports`                 | 신고 관리                                    | 관리자 | 임시 화면 |
 | `/admin/stats`                   | 서비스 통계                                  | 관리자 | 임시 화면 |
 

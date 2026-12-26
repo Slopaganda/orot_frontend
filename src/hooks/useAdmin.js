@@ -1,4 +1,4 @@
-import { useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   generateAdminPracticeProblem,
   getAdminCompanies,
@@ -104,11 +104,13 @@ export function useLastPracticeGeneration() {
   return useMutationState({ filters: { mutationKey: GENERATE_KEY } }).at(-1)
 }
 
-// 관리자용 회원 목록
-export function useAdminMembers() {
+// 관리자용 회원 목록. useAdminMembers({ role, status, keyword, page, size })로 부른다
+export function useAdminMembers(params) {
   return useQuery({
-    queryKey: ['admin', 'members'],
-    queryFn: getAdminMembers,
+    queryKey: ['admin', 'members', params],
+    queryFn: () => getAdminMembers(params),
+    // 쪽이나 조건을 바꿀 때 이전 목록을 남겨 화면이 깜빡이지 않게 한다
+    placeholderData: keepPreviousData,
   })
 }
 
@@ -123,11 +125,12 @@ export function useChangeMemberStatus() {
   })
 }
 
-// 관리자용 실무 문제 목록
-export function useAdminProblems() {
+// 관리자용 실무 문제 목록. useAdminProblems({ status, keyword, page, size })로 부른다
+export function useAdminProblems(params) {
   return useQuery({
-    queryKey: ['admin', 'problems'],
-    queryFn: getAdminProblems,
+    queryKey: ['admin', 'problems', params],
+    queryFn: () => getAdminProblems(params),
+    placeholderData: keepPreviousData,
   })
 }
 

@@ -10,13 +10,13 @@ export default function MemberStatusDialog({ member, onClose }) {
   return (
     <ReasonDialog
       title={`회원 #${member.memberId} 계정을 ${verb}할까요?`}
-      description={`${deactivate ? '로그인과 토큰 재발급이 차단돼요.' : '다시 로그인할 수 있게 돼요.'}\n사유와 일시가 기록돼요.`}
+      description={`${deactivate ? '로그인과 토큰 재발급이 차단돼요.' : '다시 로그인할 수 있게 돼요.'}`}
       confirmText={verb}
       isPending={change.isPending}
       error={change.error}
       onConfirm={(reason) =>
         change.mutate(
-          { memberId: member.memberId, status: deactivate ? 'INACTIVE' : 'ACTIVE', reason },
+          { memberId: member.memberId, status: deactivate ? 'SUSPENDED' : 'ACTIVE', reason },
           { onSuccess: onClose },
         )
       }
