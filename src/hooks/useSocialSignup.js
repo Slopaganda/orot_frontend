@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   getSocialSignup,
-  linkSocial,
   sendSocialEmailCode,
   signupSocial,
   verifySocialEmailCode,
@@ -44,11 +43,4 @@ export function useSignupSocial() {
   const setAuth = useAuthStore((state) => state.setAuth)
 
   return useMutation({ mutationFn: signupSocial, onSuccess: (data) => setAuth(data) })
-}
-
-// 기존 회원에 연결 + 로그인
-export function useLinkSocial() {
-  const setAuth = useAuthStore((state) => state.setAuth)
-
-  return useMutation({ mutationFn: linkSocial, onSuccess: (data) => setAuth(data) })
 }
