@@ -2,14 +2,16 @@ import { useChatSessions } from '../../../hooks/useChatbot.js'
 import Button from '../../ui/Button.jsx'
 import Message from '../../ui/Message.jsx'
 import { toWhenText } from '../utils/when.js'
+import ChatSessionActions from './ChatSessionActions.jsx'
 
 // 지난 대화 목록. 고르면 onSelect(sessionId)를 부른다
-export default function ChatHistory({ onSelect }) {
+export default function ChatHistory({ chat }) {
   const { data, isPending, isError, refetch } = useChatSessions()
 
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 pt-3.5 pb-2">
       <h2 className="mx-2 text-[26px] leading-tight font-extrabold tracking-[-0.04em]">지난 대화</h2>
+      {chat.entries.length > 0 && <Button variant="text" onClick={chat.continueConversation}>대화로 돌아가기</Button>}
 
       {isPending && <Message>지난 대화를 불러오는 중이에요.</Message>}
       {isError && (
@@ -30,17 +32,18 @@ export default function ChatHistory({ onSelect }) {
         </Message>
       )}
       {data?.length > 0 && (
-        <ul className="mt-4 flex-none overflow-hidden rounded-[22px] bg-surface shadow-lg ring-1 ring-ink/5">
+        <ul className="mt-4 flex-none rounded-[22px] bg-surface shadow-lg ring-1 ring-ink/5">
           {data.map(({ sessionId, title, createdAt }) => (
-            <li key={sessionId} className="border-b border-line last:border-b-0">
+            <li key={sessionId} className="flex items-center border-b border-line pr-2 last:border-b-0">
               <button
                 type="button"
-                onClick={() => onSelect(sessionId)}
-                className="flex min-h-15 w-full cursor-pointer items-center gap-3.5 px-5 py-2.5 text-left hover:bg-point-light focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-point"
+                onClick={() => chat.resume(sessionId)}
+                className="flex min-h-15 min-w-0 flex-1 cursor-pointer items-center gap-3.5 px-5 py-2.5 text-left hover:bg-point-light focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-point"
               >
                 <span className="min-w-0 flex-1 truncate text-[15px] font-semibold tracking-tight">{title}</span>
                 <span className="flex-none text-[13px] text-muted">{toWhenText(createdAt)}</span>
               </button>
+              <ChatSessionActions session={{ sessionId, title, createdAt }} chat={chat} />
             </li>
           ))}
         </ul>

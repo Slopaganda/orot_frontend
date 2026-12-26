@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Plus } from 'lucide-react'
 import HelperDuck from './HelperDuck.jsx'
 
 // 챗봇 첫 화면. 시작 버튼 세 개를 보여 주고, 메뉴(menu)를 열면 그 자리에 고를 질문을 보여 준다
@@ -23,19 +23,32 @@ export default function ChatHome({ chat, menu, large, duckPaused, onDuckPausedCh
   ]
   const title = menu?.title ?? ['무엇이', '궁금해요?']
   const description = menu?.description ?? ['골라도 되고,', '편하게 물어봐도 돼요.']
-  const rows = menu
+  const rows = menu?.questions
     ? menu.questions.map((question) => ({ title: question, onClick: () => chat.ask(question) }))
     : starts
 
-  const back = menu && (
-    <button
-      type="button"
-      onClick={chat.reset}
-      className="pointer-events-auto mx-0.5 inline-flex min-h-11 flex-none cursor-pointer items-center gap-1.5 self-start rounded-full px-1.5 text-sm font-bold text-label hover:text-ink focus-visible:outline-2 focus-visible:outline-point"
-    >
-      <ArrowLeft aria-hidden="true" size={17} />
-      처음으로
-    </button>
+  const back = (menu || chat.entries.length > 0) && (
+    <div className="pointer-events-auto flex flex-none flex-wrap gap-x-4">
+      {menu && (
+        <button
+          type="button"
+          onClick={chat.showHome}
+          className="mx-0.5 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-1.5 text-sm font-bold text-label hover:text-ink focus-visible:outline-2 focus-visible:outline-point"
+        >
+          <ArrowLeft aria-hidden="true" size={17} />처음으로
+        </button>
+      )}
+      {chat.entries.length > 0 && (
+        <button type="button" onClick={chat.continueConversation} className="min-h-11 cursor-pointer px-1.5 text-sm font-bold text-label hover:text-ink focus-visible:outline-2 focus-visible:outline-point">
+          대화로 돌아가기
+        </button>
+      )}
+      {!large && chat.entries.length > 0 && (
+        <button type="button" onClick={chat.reset} className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-1.5 text-sm font-bold text-label hover:text-ink focus-visible:outline-2 focus-visible:outline-point">
+          <Plus size={16} aria-hidden="true" />새 대화
+        </button>
+      )}
+    </div>
   )
 
   const list = (

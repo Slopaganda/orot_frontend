@@ -20,7 +20,16 @@ export async function getChatSessions() {
   return data
 }
 
-// 지난 대화 하나의 내용 (오래된 순). [{ messageId, role: 'USER' | 'ASSISTANT', content, createdAt }]
+export async function renameChatSession({ sessionId, title }) {
+  const { data } = await axiosInstance.patch(`/api/chatbot/sessions/${sessionId}`, { title })
+  return data
+}
+
+export async function deleteChatSession(sessionId) {
+  await axiosInstance.delete(`/api/chatbot/sessions/${sessionId}`)
+}
+
+// 지난 대화 하나의 내용 (오래된 순). 각 메시지는 content와 sources 스냅샷을 함께 반환한다.
 export async function getChatMessages(sessionId) {
   const { data } = await axiosInstance.get(`/api/chatbot/sessions/${sessionId}/messages`)
   return data

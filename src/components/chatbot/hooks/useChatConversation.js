@@ -3,7 +3,6 @@ import { useChatMessages, useSaveConsult, useSendChatMessage } from '../../../ho
 import { errorMessage } from '../../../utils/apiError.js'
 import { readChatDraft, saveChatDraft } from '../utils/chatDraft.js'
 import { findField, getConsultResult, restoreConsults, RESULT_MESSAGE, STEPS } from '../utils/consult.js'
-import { GUIDE_QUESTIONS } from '../utils/questions.js'
 
 const FAIL_MESSAGE = '지금은 답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.'
 
@@ -11,9 +10,18 @@ const FAIL_MESSAGE = '지금은 답을 가져오지 못했어요. 잠시 뒤에 
 // - view: 'home'(첫 화면) | 'chat'(대화) | 'consult'(분야 상담) | 'history'(지난 대화), picks: 상담에서 고른 답
 // - draft: 입력칸에 쓰던 글
 // - sessionId: 서버의 대화 번호, resumedId: 다시 연 지난 대화의 번호 (새 대화면 null)
-const EMPTY = { view: 'home', entries: [], picks: [], sessionId: null, resumedId: null, waiting: false, draft: '' }
-
-const toOptions = (questions) => questions.map((question) => ({ label: question, action: { type: 'ask', question } }))
+const EMPTY = {
+  view: 'home',
+  conversationView: 'chat',
+  entries: [],
+  picks: [],
+  sessionId: null,
+  resumedId: null,
+  waiting: false,
+  draft: '',
+  consultDirty: false,
+  consultSaving: false,
+}
 
 const CONSULT_OPTION = { label: '분야 상담 시작하기', action: { type: 'consult' } }
 
@@ -27,12 +35,28 @@ const toRetry = (question) => [{ label: '다시 물어보기', action: { type: '
 
 // 서버의 대화 내용을 화면의 entries로 바꾼다
 const toEntries = (messages = []) =>
-  restoreConsults(messages.map(({ role, content }) => ({ role: role === 'USER' ? 'user' : 'bot', text: content })))
+  restoreConsults(
+    messages.map(({ role, content, sources = [] }) => ({
+      role: role === 'USER' ? 'user' : 'bot',
+      text: content,
+      sources,
+    })),
+  )
 
 // 보관해 둔 대화를 이어서 시작한다. 답을 기다리다 화면이 새로 열렸으면 그 답은 받을 수 없으므로 다시 물어보게 한다
 function restore(memberId) {
   const saved = memberId && readChatDraft(memberId)
   if (!saved) return EMPTY
+  // 이전 버전에서 보관한 진행 중 상담도 메뉴를 다녀온 뒤 이어갈 수 있다.
+  saved.conversationView ??= saved.view === 'consult' ? 'consult' : 'chat'
+  if (saved.consultSaving) {
+    saved.consultSaving = false
+    saved.consultDirty = true
+    saved.entries = saved.entries.map((entry) => (entry.result ? { ...entry, unsaved: true } : entry))
+  }
+  if (saved.conversationView === 'consult' && saved.picks.length > 0 && saved.picks.length < STEPS.length) {
+    saved.consultDirty = true
+  }
   if (!saved.waiting) return { ...EMPTY, ...saved }
 
   const question = saved.entries.findLast(({ role }) => role === 'user')?.text
@@ -49,6 +73,7 @@ function restore(memberId) {
 export default function useChatConversation(memberId) {
   const [chat, setChat] = useState(() => restore(memberId))
   const [owner, setOwner] = useState(memberId)
+  const [pendingNavigation, setPendingNavigation] = useState(null)
   const { mutateAsync: sendMessage } = useSendChatMessage()
   const { mutateAsync: saveConsult } = useSaveConsult()
   const history = useChatMessages(chat.resumedId)
@@ -56,6 +81,7 @@ export default function useChatConversation(memberId) {
   if (owner !== memberId) {
     setOwner(memberId)
     setChat(restore(memberId))
+    setPendingNavigation(null)
   }
 
   // 대화를 새로 시작하거나 회원이 바뀔 때마다 늘린다. 이전 대화에서 늦게 온 답을 버리는 데 쓴다
@@ -65,7 +91,7 @@ export default function useChatConversation(memberId) {
   const savingRef = useRef(null)
 
   // 답을 기다리는 중이거나 지난 대화를 불러오지 못했으면 새 말을 보낼 수 없다
-  const busy = chat.waiting || (chat.resumedId !== null && !history.data)
+  const busy = chat.waiting || chat.consultSaving || (chat.resumedId !== null && !history.data)
 
   const past = toEntries(history.data)
   const entries = [...past, ...chat.entries].map((entry, index) => ({ key: index, ...entry }))
@@ -98,19 +124,14 @@ export default function useChatConversation(memberId) {
         sessionId: (await savingRef.current) ?? chat.sessionId,
         content: question,
       })
-      const isGuide = sources.some(({ type }) => type === 'GUIDE')
       const isField = sources.some(({ type }) => type === 'FIELD')
-      const asked = [question, ...entries.filter(({ role }) => role === 'user').map(({ text }) => text)]
       reply = {
         patch: { sessionId },
         entry: {
           role: 'bot',
           text: content,
           sources,
-          options: [
-            ...(isField ? [CONSULT_OPTION] : []),
-            ...(isGuide ? toOptions(GUIDE_QUESTIONS.filter((item) => !asked.includes(item)).slice(0, 3)) : []),
-          ],
+          options: isField ? [CONSULT_OPTION] : [],
         },
       }
     } catch (error) {
@@ -127,7 +148,7 @@ export default function useChatConversation(memberId) {
 
   const ask = (question) => {
     if (busy) return
-    add([{ role: 'user', text: question }], { view: 'chat', waiting: true })
+    add([{ role: 'user', text: question }], { view: 'chat', conversationView: 'chat', waiting: true })
     void request(question)
   }
 
@@ -140,7 +161,13 @@ export default function useChatConversation(memberId) {
 
   const startConsult = (text = '나에게 맞는 분야가 궁금해요') => {
     if (busy) return
-    add([{ role: 'user', text }, askStep(0)], { view: 'consult', picks: [] })
+    if (chat.consultDirty) {
+      setChat((prev) => ({ ...prev, view: 'consult', conversationView: 'consult' }))
+      return
+    }
+    add([{ role: 'user', text }, askStep(0)], {
+      view: 'consult', conversationView: 'consult', picks: [], consultDirty: false,
+    })
   }
 
   // 끝난 상담을 지난 대화에 남긴다. 저장하지 못해도 결과는 그대로 두고 알려만 준다
@@ -150,12 +177,16 @@ export default function useChatConversation(memberId) {
     try {
       const answers = picks.map(([content, field]) => ({ content, field }))
       const { sessionId } = await saveConsult({ sessionId: previousId, answers })
-      if (conversation === conversationRef.current) setChat((prev) => ({ ...prev, sessionId }))
+      if (conversation === conversationRef.current) {
+        setChat((prev) => ({ ...prev, sessionId, consultDirty: false, consultSaving: false }))
+      }
       return sessionId
     } catch {
       if (conversation === conversationRef.current) {
         setChat((prev) => ({
           ...prev,
+          consultDirty: true,
+          consultSaving: false,
           entries: prev.entries.map((entry) => (entry.result === result ? { ...entry, unsaved: true } : entry)),
         }))
       }
@@ -166,26 +197,33 @@ export default function useChatConversation(memberId) {
   const pick = (choice) => {
     const picks = [...chat.picks, choice]
     const answer = { role: 'user', text: choice[0] }
-    if (picks.length < STEPS.length) return add([answer, askStep(picks.length)], { picks })
+    if (picks.length < STEPS.length) {
+      return add([answer, askStep(picks.length)], { picks, view: 'consult', consultDirty: true })
+    }
 
     const result = getConsultResult(picks)
-    add([answer, { role: 'bot', text: RESULT_MESSAGE, result }], { picks })
+    add([answer, { role: 'bot', text: RESULT_MESSAGE, result }], {
+      picks, view: 'consult', consultDirty: true, consultSaving: true,
+    })
     savingRef.current = save(picks, result)
   }
 
   // 입력칸에 직접 쓴 글. 상담 중이면 답으로 보고, 아니면 서버에 물어본다
   const submit = (text) => {
-    if (chat.view !== 'consult' || chat.picks.length >= STEPS.length) return ask(text)
+    if (chat.conversationView !== 'consult' || chat.picks.length >= STEPS.length) return ask(text)
 
     const field = findField(text, chat.picks.length)
     if (field) return pick([text, field])
-    add([
-      { role: 'user', text },
-      askStep(chat.picks.length, '조금만 더 알려 주세요. 아래에서 가장 가까운 걸 골라도 좋아요.'),
-    ])
+    add(
+      [
+        { role: 'user', text },
+        askStep(chat.picks.length, '조금만 더 알려 주세요. 아래에서 가장 가까운 걸 골라도 좋아요.'),
+      ],
+      { view: 'consult', consultDirty: true },
+    )
   }
 
-  // 첫 화면의 메뉴('guide' | 'problems')를 연다. 고를 질문만 보여 주므로 대화에 남기지 않는다
+  // 메뉴와 목록은 현재 대화를 유지한 채 열고, 대화 기록에는 남기지 않는다.
   const showMenu = (menu) => setChat((prev) => ({ ...prev, view: menu }))
 
   const runAction = (action) => {
@@ -199,8 +237,15 @@ export default function useChatConversation(memberId) {
   const moveTo = (next) => {
     conversationRef.current += 1
     savingRef.current = null
-    setChat((prev) => ({ ...EMPTY, ...next, draft: prev.draft }))
+    setChat({ ...EMPTY, ...next })
   }
+
+  const requestMove = (next) => {
+    if (chat.consultDirty || chat.consultSaving) setPendingNavigation(next)
+    else moveTo(next)
+  }
+
+  const continueConversation = () => setChat((prev) => ({ ...prev, view: prev.conversationView }))
 
   return {
     view: chat.view,
@@ -218,9 +263,28 @@ export default function useChatConversation(memberId) {
     ask,
     startConsult,
     showMenu,
+    showHome: () => setChat((prev) => ({ ...prev, view: 'home' })),
+    continueConversation,
     runAction,
-    reset: () => moveTo({ view: 'home' }),
-    showHistory: () => moveTo({ view: 'history' }),
-    resume: (sessionId) => moveTo({ view: 'chat', sessionId, resumedId: sessionId }),
+    reset: () => requestMove({ view: 'home' }),
+    showHistory: () => setChat((prev) => ({ ...prev, view: 'history' })),
+    resume: (sessionId) => sessionId === chat.sessionId
+      ? continueConversation()
+      : requestMove({ view: 'chat', sessionId, resumedId: sessionId }),
+    pendingNavigation,
+    cancelNavigation: () => {
+      setPendingNavigation(null)
+      continueConversation()
+    },
+    confirmNavigation: () => {
+      if (pendingNavigation) moveTo(pendingNavigation)
+      setPendingNavigation(null)
+    },
+    sessionDeleted: (sessionId) => {
+      if (sessionId === chat.sessionId) {
+        setPendingNavigation(null)
+        moveTo({ view: 'home' })
+      }
+    },
   }
 }

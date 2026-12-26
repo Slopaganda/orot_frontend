@@ -14,7 +14,7 @@ import FavoriteError from './components/FavoriteError.jsx'
 
 const PAGE_SIZE = 10
 const COLUMNS =
-  'lg:grid-cols-[minmax(0,12fr)_minmax(0,34fr)_minmax(0,20fr)_minmax(0,14fr)_minmax(0,10fr)_minmax(0,10fr)]'
+  'lg:grid-cols-[minmax(0,12fr)_minmax(0,34fr)_minmax(0,20fr)_minmax(0,14fr)_minmax(7.5rem,10fr)_minmax(0,10fr)]'
 const HEADS = ['답안', '문제', '분야', '담은 날', '이메일', '이동']
 
 // 기업 관심 풀이. 여러 문제에서 담은 풀이를 최근에 담은 순서로 보여 준다. 페이지는 주소에 둔다

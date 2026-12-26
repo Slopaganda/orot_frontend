@@ -46,14 +46,14 @@ export default function ChatView({ large = false, onNavigate, children }) {
           {!large && view !== 'history' && (
             <ChatHeaderButton icon={MessageSquareText} label="지난 대화" onClick={chat.showHistory} />
           )}
-          {!large && !isHome && <ChatHeaderButton icon={RotateCcw} label="처음으로" onClick={chat.reset} />}
+          {!large && !isHome && <ChatHeaderButton icon={RotateCcw} label="처음으로" onClick={chat.showHome} />}
           {children}
         </div>
       </header>
 
       {consulting && (large ? <ConsultLane picks={picks} /> : <ConsultPond picks={picks} />)}
       {(view === 'chat' || consulting) && <ChatLog chat={chat} large={large} onNavigate={onNavigate} />}
-      {view === 'history' && <ChatHistory onSelect={chat.resume} />}
+      {view === 'history' && <ChatHistory chat={chat} />}
 
       <ChatInput
         placeholder={consulting && !consultDone ? '직접 써도 돼요' : '무엇이든 물어보세요'}

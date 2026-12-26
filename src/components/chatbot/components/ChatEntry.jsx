@@ -9,7 +9,7 @@ const CARD = 'rounded-[18px] border border-line bg-surface p-4 shadow-sm'
 const CHIP =
   'min-h-11 cursor-pointer rounded-[22px] border border-field bg-surface px-4 py-2 text-left text-sm leading-snug font-semibold hover:border-ink/40 focus-visible:outline-2 focus-visible:outline-point'
 
-// 말 하나. 질문은 오른쪽 말풍선, 답은 글과 출처·문제 카드·상담 결과·고를 수 있는 다음 질문으로 보여 준다
+// 말 하나. 질문은 오른쪽 말풍선, 답은 글과 출처·문제 카드·상담 결과로 보여 준다
 export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction, onNavigate }) {
   const { role, text, sources = [], result, unsaved, options = [] } = entry
 
@@ -17,7 +17,7 @@ export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction
     return (
       <p
         data-last-question={isLastQuestion || undefined}
-        className={`max-w-[82%] self-end rounded-[20px] rounded-br-md bg-pond px-4 py-2.5 text-[15px] leading-normal @xl:text-base font-semibold wrap-anywhere whitespace-pre-wrap ${APPEAR}`}
+        className={`max-w-[82%] self-end rounded-[20px] rounded-br-md bg-pond px-4 py-2.5 text-[15px] leading-normal @xl:text-base font-normal wrap-anywhere whitespace-pre-wrap ${APPEAR}`}
       >
         {text}
       </p>
@@ -26,10 +26,12 @@ export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction
 
   const guides = sources.filter(({ type }) => type === 'GUIDE').map(({ title }) => title)
   const problems = sources.filter(({ type, problemId }) => type === 'PROBLEM' && problemId)
+  // 예시 질문은 첫 화면에서만 보여 준다. 이전 버전에서 보관한 대화의 예시 질문도 숨긴다.
+  const actions = options.filter(({ action }) => action.type !== 'ask')
 
   return (
     <div className={`flex flex-col gap-3 ${APPEAR}`}>
-      <Markdown disableLinks className="text-[15px] leading-[1.65] wrap-anywhere @xl:text-base @xl:leading-[1.65]">
+      <Markdown disableLinks className="text-[15px] leading-[1.65] font-normal wrap-anywhere @xl:text-base @xl:leading-[1.65] [&_strong]:font-normal">
         {text}
       </Markdown>
 
@@ -65,9 +67,9 @@ export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction
         </p>
       )}
 
-      {showOptions && options.length > 0 && (
+      {showOptions && actions.length > 0 && (
         <div className="flex flex-wrap gap-2">
-          {options.map(({ label, action }) => (
+          {actions.map(({ label, action }) => (
             <button key={label} type="button" onClick={() => onAction(action)} className={CHIP}>
               {label}
             </button>
