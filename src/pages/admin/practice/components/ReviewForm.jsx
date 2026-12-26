@@ -30,7 +30,10 @@ export default function ReviewForm({ problem }) {
   const save = useSaveAdminPracticeProblem()
   const navigate = useNavigate()
 
+  // 공개한 문제는 서버가 수정을 받지 않는다
   const isPublished = problem.status === 'PUBLISHED'
+  // 공개를 요청했는데 서버의 숫자 검사에 걸려 저장만 된 경우
+  const isHeld = save.variables?.publish && save.data?.status === 'NEEDS_CHECK'
   const isBlank = Object.values(form).some((value) => !value.trim())
   const isDirty = Object.entries(form).some(([key, value]) => value.trim() !== problem[key].trim())
 
@@ -82,7 +85,13 @@ export default function ReviewForm({ problem }) {
           <label htmlFor="practice-title" className={LABEL_STYLE}>
             제목
           </label>
-          <Input id="practice-title" maxLength={200} value={form.title} onChange={handleChange('title')} />
+          <Input
+            id="practice-title"
+            maxLength={200}
+            value={form.title}
+            onChange={handleChange('title')}
+            readOnly={isPublished}
+          />
 
           <label htmlFor="practice-situation" className={LABEL_STYLE}>
             문제 상황
@@ -90,6 +99,8 @@ export default function ReviewForm({ problem }) {
           <textarea
             id="practice-situation"
             rows={12}
+            maxLength={4000}
+            readOnly={isPublished}
             value={form.situation}
             onChange={handleChange('situation')}
             className={TEXTAREA_STYLE}
@@ -101,6 +112,8 @@ export default function ReviewForm({ problem }) {
           <textarea
             id="practice-requirement"
             rows={5}
+            maxLength={4000}
+            readOnly={isPublished}
             value={form.requirement}
             onChange={handleChange('requirement')}
             className={TEXTAREA_STYLE}
@@ -133,20 +146,22 @@ export default function ReviewForm({ problem }) {
           )}
           {save.isSuccess && (
             <p role="status" className="mt-3 text-[13px] font-semibold text-success">
-              저장했어요.
+              {isHeld ? '저장했지만 공개하지 못했어요. 확인 필요 이유를 확인해 주세요.' : '저장했어요.'}
             </p>
           )}
 
-          <div className="mt-4.5 flex gap-2">
-            <Button variant="outline" className="flex-1" disabled={isBlank} onClick={() => openConfirm('save')}>
-              저장
-            </Button>
-            {!isPublished && (
+          {isPublished ? (
+            <p className="mt-4.5 text-[13px] text-muted">공개한 문제는 수정할 수 없어요.</p>
+          ) : (
+            <div className="mt-4.5 flex gap-2">
+              <Button variant="outline" className="flex-1" disabled={isBlank} onClick={() => openConfirm('save')}>
+                저장
+              </Button>
               <Button className="flex-1" disabled={isBlank} onClick={() => openConfirm('publish')}>
                 저장 후 공개
               </Button>
-            )}
-          </div>
+            </div>
+          )}
         </section>
       </div>
 
@@ -156,10 +171,8 @@ export default function ReviewForm({ problem }) {
           title={confirm === 'publish' ? '저장하고 공개할까요?' : '수정한 내용을 저장할까요?'}
           description={
             confirm === 'publish'
-              ? '참여자에게 출제되기 시작해요. 확인 필요 이유는 지워져요.'
-              : isPublished
-                ? '공개 중인 문제라 참여자에게 바로 반영돼요.'
-                : '상태는 확인 필요로 남아요.'
+              ? '숫자 검사를 통과하면 참여자에게 출제되기 시작해요. 공개한 뒤에는 수정할 수 없어요.'
+              : '상태는 확인 필요로 남아요.'
           }
           onCancel={() => setConfirm(null)}
           dismissible={!save.isPending}

@@ -90,9 +90,6 @@ function GenerationNotice({ generation }) {
       {target}를 ‘확인 필요’로 저장했어요. (문제 번호 {data.practiceProblemId})
       <br />
       {data.checkReason}
-      {/* TODO: 목록이 서버와 연결되면 아래 문구를 지우고, 성공했을 때 목록을 다시 받는다 */}
-      <br />
-      아래 목록은 아직 서버와 연결되지 않아 이 문제가 보이지 않아요.
     </NoticeBox>
   )
 }

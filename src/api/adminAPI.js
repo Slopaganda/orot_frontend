@@ -1,7 +1,7 @@
 import axiosInstance from '../axios/axiosInstance.js'
 
 // 관리자 서버 호출. 아직 연결하지 않은 기능은 아래 임시 데이터를 돌려준다.
-// TODO: ADMIN-003, ADMIN-004도 함수 안을 axiosInstance 호출로 바꾼다
+// TODO: ADMIN-004도 함수 안을 axiosInstance 호출로 바꾼다
 
 // 서버처럼 잠깐 기다리게 해서 '불러오는 중' 화면을 확인할 수 있게 함
 const wait = () => new Promise((resolve) => setTimeout(resolve, 300))
@@ -30,138 +30,23 @@ export async function retryEvaluation(evaluationId) {
   await axiosInstance.post(`/api/admin/evaluations/${evaluationId}/retry`)
 }
 
-// 연습 문제의 평가 기준 예시. 배점 합계는 100점
-const sampleCriteria = (baseId) => [
-  {
-    practiceCriteriaId: baseId + 1,
-    itemType: 'FIND',
-    item: '원인이 되는 설정값을 찾았는가',
-    expectedValue: '45',
-    conditions: null,
-    maxScore: 30,
-  },
-  {
-    practiceCriteriaId: baseId + 2,
-    itemType: 'JUDGE',
-    item: '원인 설명',
-    expectedValue: null,
-    conditions: ['설정값과 지연의 관계를 설명한다', '자료의 수치를 근거로 든다'],
-    maxScore: 30,
-  },
-  {
-    practiceCriteriaId: baseId + 3,
-    itemType: 'JUDGE',
-    item: '해결 방법 결정',
-    expectedValue: null,
-    conditions: ['바꿀 설정과 값을 정한다', '그렇게 정한 이유를 쓴다'],
-    maxScore: 20,
-  },
-  {
-    practiceCriteriaId: baseId + 4,
-    itemType: 'JUDGE',
-    item: '이후 계획',
-    expectedValue: null,
-    conditions: ['다시 생기지 않게 할 방법을 쓴다', '확인할 지표를 정한다'],
-    maxScore: 20,
-  },
-]
-
-// 연습 문제 임시 데이터에 공통으로 들어가는 값
-const sampleProblem = (practiceProblemId) => ({
-  practiceProblemId,
-  situation: '■ 상황\n배포 시간이 늘어났어요.\n\n■ 자료 1. 설정\nhealthcheck.interval = 45',
-  requirement: '원인을 찾고 해결 방법과 이후 계획을 작성해 주세요.',
-  intent: '- 확인 간격이 길어 배포가 늦어진다 (자료: "healthcheck.interval = 45")',
-  formula: '45 * 4 = 180',
-  passScore: 60,
-  criteria: sampleCriteria(practiceProblemId * 10),
-})
-
-let practiceProblems = [
-  {
-    ...sampleProblem(4),
-    title: '배포 지연 원인 분석',
-    fieldId: 5,
-    fieldName: 'DevOps',
-    difficulty: 'INTERMEDIATE',
-    estimatedMinutes: 90,
-    status: 'NEEDS_CHECK',
-    checkReason: '계산식의 숫자 4가 문제 자료에 없습니다: 45 * 4 = 180',
-    createdAt: '2026-12-16T10:00:00',
-  },
-  {
-    ...sampleProblem(3),
-    title: '토큰 관리',
-    fieldId: 6,
-    fieldName: '보안',
-    difficulty: 'BEGINNER',
-    estimatedMinutes: 60,
-    status: 'NEEDS_CHECK',
-    checkReason: '출제 의도의 단서가 문제 자료에 없습니다: "만료 시간 없음"',
-    createdAt: '2026-12-15T10:00:00',
-  },
-  {
-    ...sampleProblem(2),
-    title: '이상치 처리',
-    fieldId: 3,
-    fieldName: '데이터',
-    difficulty: 'ADVANCED',
-    estimatedMinutes: 120,
-    status: 'NEEDS_CHECK',
-    checkReason: '계산식이 맞지 않습니다: 45 * 4 = 200 (왼쪽 180, 오른쪽 200)',
-    createdAt: '2026-12-14T10:00:00',
-  },
-  {
-    ...sampleProblem(1),
-    title: '느린 조회 개선',
-    fieldId: 1,
-    fieldName: '백엔드',
-    difficulty: 'INTERMEDIATE',
-    estimatedMinutes: 90,
-    status: 'PUBLISHED',
-    checkReason: null,
-    createdAt: '2026-12-13T10:00:00',
-  },
-]
-
-// 연습 문제 전체 목록. 최근에 만든 문제가 앞에 온다
+// GET: 연습 문제 전체 목록. 최근에 만든 문제가 앞에 온다
 export async function getAdminPracticeProblems() {
-  await wait()
-
-  // 화면에서 값을 바꿔도 원본이 변하지 않게 복사해서 준다
-  return structuredClone(practiceProblems).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const { data } = await axiosInstance.get('/api/admin/practice-problems')
+  return data
 }
 
-// 없는 문제를 요청했을 때 axios의 404 오류와 같은 모양
-const practiceNotFound = () => ({
-  response: { status: 404, data: { code: 'PRACTICE_PROBLEM_NOT_FOUND', message: '연습 문제를 찾을 수 없습니다.' } },
-})
-
-// 연습 문제 하나
+// GET: 연습 문제 하나 (평가 기준 포함)
 export async function getAdminPracticeProblem(practiceProblemId) {
-  await wait()
-  const target = practiceProblems.find((problem) => problem.practiceProblemId === practiceProblemId)
-  if (!target) throw practiceNotFound()
-  return structuredClone(target)
+  const { data } = await axiosInstance.get(`/api/admin/practice-problems/${practiceProblemId}`)
+  return data
 }
 
-// 연습 문제 저장. publish가 true면 공개까지 한다
+// PUT: 연습 문제 저장. publish가 true면 공개까지 요청한다. 저장한 뒤의 문제를 돌려준다
 export async function saveAdminPracticeProblem({ practiceProblemId, title, situation, requirement, publish }) {
-  await wait()
-  if (!practiceProblems.some((problem) => problem.practiceProblemId === practiceProblemId)) throw practiceNotFound()
-
-  practiceProblems = practiceProblems.map((problem) =>
-    problem.practiceProblemId === practiceProblemId
-      ? {
-          ...problem,
-          title: title.trim(),
-          situation: situation.trim(),
-          requirement: requirement.trim(),
-          // 공개하면 확인 필요 이유를 지운다
-          ...(publish && { status: 'PUBLISHED', checkReason: null }),
-        }
-      : problem,
-  )
+  const body = { title, situation, requirement, publish }
+  const { data } = await axiosInstance.put(`/api/admin/practice-problems/${practiceProblemId}`, body)
+  return data
 }
 
 // 서버가 문제 하나를 만드는 데 쓰는 시간은 최대 20분이다. 서버가 먼저 답하도록 1분 더 기다린다

@@ -87,11 +87,15 @@ const GENERATE_KEY = ['admin', 'practice-generate']
 
 // AI로 연습 문제 만들기. mutate({ fieldId, difficulty })로 부른다
 export function useGeneratePracticeProblem() {
+  const queryClient = useQueryClient()
+
   return useMutation({
     mutationKey: GENERATE_KEY,
     mutationFn: generateAdminPracticeProblem,
     // 다른 화면에 오래 있다가 돌아와도 결과를 볼 수 있게 지우지 않는다
     gcTime: Infinity,
+    // 응답을 못 받아도 서버에는 만들어졌을 수 있어 항상 목록을 다시 받는다
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['admin', 'practice-problems'] }),
   })
 }
 
