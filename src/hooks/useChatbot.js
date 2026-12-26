@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { getChatMessages, getChatSessions, sendChatMessage } from '../api/chatbotAPI.js'
+import { getChatMessages, getChatSessions, saveConsult, sendChatMessage } from '../api/chatbotAPI.js'
 
 const chatbotKeys = {
   sessions: ['chatbot', 'sessions'],
@@ -13,6 +13,17 @@ export function useSendChatMessage() {
   return useMutation({
     mutationFn: sendChatMessage,
     // 인터넷이 끊기면 기다리지 않고 바로 실패를 알린다
+    networkMode: 'always',
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: chatbotKeys.sessions }),
+  })
+}
+
+// 끝난 분야 상담 저장하기. mutateAsync({ sessionId, answers })로 부른다
+export function useSaveConsult() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: saveConsult,
     networkMode: 'always',
     onSuccess: () => queryClient.invalidateQueries({ queryKey: chatbotKeys.sessions }),
   })

@@ -7,6 +7,13 @@ export async function sendChatMessage({ sessionId, content }) {
   return data
 }
 
+// 끝난 분야 상담을 저장한다. sessionId가 null이면 서버가 새 대화를 만들고, 아니면 그 대화 끝에 붙인다
+// answers: 질문 순서대로 고른 답 3개 [{ content: 답 문구, field: 분야 이름 }], 응답: { sessionId }
+export async function saveConsult({ sessionId, answers }) {
+  const { data } = await axiosInstance.post('/api/chatbot/consults', { sessionId, answers })
+  return data
+}
+
 // 지난 대화 목록 (최신순). [{ sessionId, title, createdAt }]
 export async function getChatSessions() {
   const { data } = await axiosInstance.get('/api/chatbot/sessions')

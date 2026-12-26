@@ -233,7 +233,7 @@ pages/user/mypage/
 - `크게 보기`(1024px보다 넓을 때)는 `/chat` 페이지(`pages/user/chat/ChatPage.jsx`)로 간다. 왼쪽에 지난 대화와 오리(`ChatSidebar`), 오른쪽에 작은 창과 같은 대화 칸(`ChatView`)이 있다. `작게 보기`는 들어올 때 넘긴 `state.from`이 있으면 보던 화면으로 돌아가 작은 창을 연다. 글자 크기와 여백은 칸 폭에 따라 `@xl:`로 바뀐다.
 - 챗봇 이름과 버튼 문구는 `constants/chatbot.js`에 있다. 이름을 바꿀 때는 여기만 고친다.
 - 대화 상태는 `UserLayout`의 `ChatbotProvider`가 들고 있어 작은 창과 페이지가 같은 대화를 본다. 쓰던 글과 분야 상담까지 `sessionStorage`에 보관해(`utils/chatDraft.js`) 새로고침하거나 헤더가 없는 화면에 다녀와도 이어진다. 로그아웃하거나 다른 회원이 로그인하면 지운다.
-- 분야 상담(질문 3개와 결과)은 서버를 부르지 않고 `utils/consult.js`가 계산하므로 지난 대화에 저장되지 않는다.
+- 분야 상담(질문 3개와 결과)은 `utils/consult.js`가 계산하고, 결과가 나오면 한 번 저장한다(`POST /api/chatbot/consults`). 서버는 질문·답·결과를 글로 저장하고, 다시 열 때 `restoreConsults`가 질문 문구를 보고 결과 카드를 다시 그린다. 질문 문구를 바꿀 때는 백엔드와 함께 바꾼다. 중간에 그만둔 상담은 저장하지 않는다.
 - 상담 연못은 작은 창이면 연잎(`ConsultPond`), 크게 보기 페이지면 이름표(`ConsultLane`)다. 페이지의 헤엄치는 오리는 옆으로 도는 그림 7장을 이어 붙인 `participant-turn.webp`를 쓴다.
 - 3D 오리는 메인 화면의 모델(`duck.json`)과 그리는 코드(`duckRenderer.js`)를 같이 쓰고 마이크(`mic-parts.json`)만 더한다. 마이크 부품은 머리와 함께 돌도록 이름을 `headset`, `pad`로 둔다. 작은 창에서는 고개로 커서를 보고 정지할 수 있으며, 크게 보기 페이지에서는 말할 때 부리만 움직인다.
 
