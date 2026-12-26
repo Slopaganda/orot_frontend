@@ -14,6 +14,7 @@
   --animate-blue-pulse: blue-pulse 2.2s ease-in-out infinite;
   --animate-float: float 3.4s ease-in-out infinite;
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-cards-left: cards-left 40s linear infinite;
   --font-sans: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
   /* =====  대표 색상 ===== */
@@ -190,6 +191,13 @@ body {
 @keyframes float {
   50% {
     transform: translateY(-6px);
+  }
+}
+
+/* 관리자 로그인의 메뉴 카드가 오른쪽에서 왼쪽으로 흐른다. 같은 목록을 네 번 붙였으므로 절반만 밀면 이어진다 */
+@keyframes cards-left {
+  to {
+    transform: translateX(-50%);
   }
 }
 
