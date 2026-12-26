@@ -1,22 +1,14 @@
-import { CircleCheck, ListChecks } from 'lucide-react'
+import { CircleCheck } from 'lucide-react'
 import Button from '../../../../components/ui/Button.jsx'
 import FieldLabel from '../../../../components/ui/FieldLabel.jsx'
 import MarkdownEditor from '../../../../components/ui/MarkdownEditor.jsx'
+import CriteriaField from '../components/CriteriaField.jsx'
 import CriteriaFlow from '../components/CriteriaFlow.jsx'
-
-// [작성 시작하기]를 누르면 평가 기준 칸에 채워지는 틀
-const CRITERIA_GUIDE = `통과하려면 꼭 포함돼야 해요
--
-
-이런 내용이 있으면 탈락이에요
--
-
-애매할 땐 이렇게 봐 주세요
-- `
+import { CRITERIA_SECTIONS } from '../utils/criteria.js'
 
 // 문제 출제 2단계: 요구 사항과 평가 기준을 입력한다
 // - form: 모든 단계의 입력값. 이 단계에서는 requirement, criteria만 쓴다
-// - onChange: 바뀐 항목만 넘겨 부른다. 예) onChange({ criteria: '...' })
+// - onChange: 바뀐 항목만 넘겨 부른다. 예) onChange({ requirement: '...' })
 // - onPrev: [← 이전]을 눌렀을 때 실행할 동작
 // - onNext: [다음 →]을 눌렀을 때 실행할 동작
 // - canNext: false면 [다음 →]을 막는다(3단계의 AI 추천에 필요한 상황·요구사항이 비었을 때)
@@ -48,23 +40,20 @@ export default function RubricStep({ form, onChange, onPrev, onNext, canNext, sa
               />
             </div>
 
-            {/* 평가 기준: 남는 높이를 요구 사항 칸과 반씩 나눈다 */}
-            <div className="mt-5.5 flex flex-1 flex-col">
-              <FieldLabel id="problem-criteria" title="평가 기준" text="AI 평가에 쓰여요" tone="green" />
-              {/* [작성 시작하기]를 누르면 가이드 틀이 자동으로 채워진다 */}
-              <MarkdownEditor
-                id="problem-criteria"
-                value={criteria}
-                onChange={(text) => onChange({ criteria: text })}
-                readOnly={saving}
-                placeholder="어떤 풀이를 받아 보고 싶은지 적어 주세요."
-                empty={{
-                  icon: ListChecks,
-                  text: '아직 작성한 평가 기준이 없어요.\n어떤 풀이를 받아 보고 싶은지 적어 주세요.',
-                }}
-                className="mt-2.5 min-h-60 flex-1"
-                onStart={() => onChange({ criteria: CRITERIA_GUIDE })}
-              />
+            {/* 평가 기준: 항목마다 제목을 고정하고 내용만 받는다 */}
+            <div className="mt-5.5">
+              <FieldLabel title="평가 기준" text="AI 평가에 쓰여요" tone="green" />
+              <div className="flex flex-col gap-3">
+                {CRITERIA_SECTIONS.map((section) => (
+                  <CriteriaField
+                    key={section.key}
+                    section={section}
+                    value={criteria[section.key]}
+                    onChange={(text) => onChange({ criteria: { ...criteria, [section.key]: text } })}
+                    readOnly={saving}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>

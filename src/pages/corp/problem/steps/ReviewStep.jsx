@@ -8,6 +8,7 @@ import PublishPreview from '../components/PublishPreview.jsx'
 import ReviewCard from '../components/ReviewCard.jsx'
 import TagEditor from '../components/TagEditor.jsx'
 import { toDeadlineText } from '../../../../utils/date.js'
+import { hasRequiredCriteria } from '../utils/criteria.js'
 import { isPastDeadline } from '../utils/problemForm.js'
 
 // AI 분석 화면을 최소한 보여 주는 시간(ms). 답이 더 빨리 와도 이만큼은 기다린다
@@ -67,7 +68,7 @@ export default function ReviewStep({ form, onChange, onSave, onMove, onPublish, 
     !situation.trim() && '문제 상황',
     (!deadlineDate || isPastDeadline(deadlineDate, deadlineTime)) && '마감일',
   ].filter(Boolean)
-  const missingRubric = [!requirement.trim() && '요구 사항', !criteria.trim() && '평가 기준'].filter(Boolean)
+  const missingRubric = [!requirement.trim() && '요구 사항', !hasRequiredCriteria(criteria) && '평가 기준(꼭 포함할 내용)'].filter(Boolean)
   const missing = [
     ...missingWrite,
     ...missingRubric,

@@ -1,4 +1,6 @@
 
+import { joinCriteria, splitCriteria } from './criteria.js'
+
 // 입력값의 처음 모양. 모든 단계의 값을 한 객체에 담는다
 export const EMPTY_FORM = {
   title: '',
@@ -10,7 +12,7 @@ export const EMPTY_FORM = {
     deadlineTime: '18:00',
   },
   requirement: '',
-  criteria: '',
+  criteria: splitCriteria(''),
   fieldNames: [],
   tags: [],
 }
@@ -43,7 +45,7 @@ export function toUpdateRequest(form) {
   return {
     ...toCreateRequest(form),
     requirement: form.requirement,
-    criteria: form.criteria,
+    criteria: joinCriteria(form.criteria),
     tags: form.tags,
     fieldNames: form.fieldNames,
   }
@@ -61,7 +63,7 @@ export function toForm({ title, situation, requirement, criteria, deadlineAt, ti
       deadlineTime: deadlineAt?.slice(11, 16) ?? EMPTY_FORM.settings.deadlineTime,
     },
     requirement: requirement ?? '',
-    criteria: criteria ?? '',
+    criteria: splitCriteria(criteria),
     fieldNames,
     tags,
   }
