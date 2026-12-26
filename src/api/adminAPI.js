@@ -1,7 +1,7 @@
 import axiosInstance from '../axios/axiosInstance.js'
 
 // 관리자 서버 호출. 아직 연결하지 않은 기능은 아래 임시 데이터를 돌려준다.
-// TODO: ADMIN-002 ~ ADMIN-004도 함수 안을 axiosInstance 호출로 바꾼다
+// TODO: ADMIN-003, ADMIN-004도 함수 안을 axiosInstance 호출로 바꾼다
 
 // 서버처럼 잠깐 기다리게 해서 '불러오는 중' 화면을 확인할 수 있게 함
 const wait = () => new Promise((resolve) => setTimeout(resolve, 300))
@@ -19,55 +19,15 @@ export async function processAdminCompany({ companyId, status, reason }) {
   return data
 }
 
-// AI 평가 임시 데이터. 블라인드 규칙에 따라 참여자는 익명 번호만 둔다
-let evaluations = [
-  {
-    evaluationId: 1182,
-    problemId: 12,
-    anonymousNo: 'A-2741',
-    status: 'FAILED',
-    retryCount: 2,
-    createdAt: '2026-12-15T18:02:00',
-  },
-  {
-    evaluationId: 1179,
-    problemId: 12,
-    anonymousNo: 'A-1093',
-    status: 'FAILED',
-    retryCount: 3,
-    createdAt: '2026-12-15T18:01:00',
-  },
-  {
-    evaluationId: 1175,
-    problemId: 9,
-    anonymousNo: 'A-5520',
-    status: 'FAILED',
-    retryCount: 1,
-    createdAt: '2026-12-14T09:40:00',
-  },
-]
-
-// 실패한 평가 목록. 최근에 등록한 작업이 앞에 온다
+// GET: 실패한 평가 목록. 최근에 등록한 작업이 앞에 온다
 export async function getFailedEvaluations() {
-  await wait()
-  return evaluations
-    .filter((evaluation) => evaluation.status === 'FAILED')
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const { data } = await axiosInstance.get('/api/admin/evaluations/failed')
+  return data
 }
 
-// 실패한 평가를 다시 대기열에 넣기
+// POST: 실패한 평가를 다시 대기열에 넣기
 export async function retryEvaluation(evaluationId) {
-  await wait()
-  const target = evaluations.find((evaluation) => evaluation.evaluationId === evaluationId)
-
-  // 이미 대기 중이면 중복 평가가 되므로 거절
-  if (target?.status !== 'FAILED') {
-    throw { response: { data: { code: 'NOT_FAILED', message: '실패한 평가만 다시 시도할 수 있어요.' } } }
-  }
-
-  evaluations = evaluations.map((evaluation) =>
-    evaluation.evaluationId === evaluationId ? { ...evaluation, status: 'PENDING' } : evaluation,
-  )
+  await axiosInstance.post(`/api/admin/evaluations/${evaluationId}/retry`)
 }
 
 // 연습 문제의 평가 기준 예시. 배점 합계는 100점
