@@ -1,6 +1,6 @@
 import { Maximize2, MessageSquareText, Minimize2, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import helperFace from '../../assets/chatbot/helper-face.webp'
 import { CHATBOT_NAME } from '../../constants/chatbot.js'
 import ChatHistory from './components/ChatHistory.jsx'
@@ -28,12 +28,20 @@ const isFloating = () => window.matchMedia('(min-width: 40rem)').matches
 export default function ChatbotPanel({ chat, duckPaused, onDuckPausedChange, onClose }) {
   const navigate = useNavigate()
   const panelRef = useRef(null)
+  const { key: locationKey } = useLocation()
   const [expanded, setExpanded] = useState(false)
+  const [openedAt, setOpenedAt] = useState(locationKey)
   const large = useIsWide() && expanded
   const { picks, entries, waiting } = chat
   const view = large && chat.view === 'history' ? 'home' : chat.view
   const consulting = view === 'consult'
   const consultDone = picks.length >= STEPS.length
+
+  // 뒤로 가기로 화면이 바뀌어도 큰 창이 새 화면을 가리지 않게 작게 줄인다
+  if (openedAt !== locationKey) {
+    setOpenedAt(locationKey)
+    setExpanded(false)
+  }
 
   // 창이 열리거나, 누른 버튼이 화면이 바뀌며 사라지면 초점을 창에 둔다. 그래야 Esc와 Tab이 창 안에서 이어진다
   // 입력칸에 두면 모바일에서 키보드가 바로 올라온다
@@ -41,10 +49,9 @@ export default function ChatbotPanel({ chat, duckPaused, onDuckPausedChange, onC
     if (!panelRef.current.contains(document.activeElement)) panelRef.current.focus()
   }, [view, large, entries.length, waiting])
 
-  // 다른 화면으로 이동한다. 창이 화면을 가득 채우고 있으면 가려지지 않게 닫고, 큰 창이면 작게 줄인다
+  // 다른 화면으로 이동한다. 창이 화면을 가득 채우고 있으면 가려지지 않게 닫는다
   const goTo = (path) => {
     navigate(path)
-    setExpanded(false)
     if (!isFloating()) onClose()
   }
 
