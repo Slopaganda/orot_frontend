@@ -123,7 +123,7 @@ src/
 │   ├── companyAPI.js          # 기업 정보, 대표 이미지
 │   ├── problemAPI.js          # 문제 출제·목록·상세, 분야/태그
 │   ├── submissionAPI.js       # 풀이 시작·임시저장·제출·취소, 첨부 올리기·받기, 결과
-│   ├── answerReviewAPI.js     # 기업 답안 검토, 첨부 받기, 연락처 요청
+│   ├── answerReviewAPI.js     # 기업 답안 검토, 첨부 받기, 연락처 요청, 관심 풀이
 │   ├── practiceAPI.js         # AI 연습 문제
 │   ├── evaluationAPI.js       # AI 평가 결과 (예정)
 │   ├── contactAPI.js          # 기업 연락 요청, 수락/보류 (예정)
@@ -157,7 +157,7 @@ src/
 │       ├── signup/            # 회사 이메일 인증 → 기업 정보 입력 → 계정 설정
 │       ├── info/              # 기업 정보, 대표 이미지
 │       ├── problem/           # 문제 출제
-│       └── answer/            # 답안 검토 목록·상세, 이메일 요청 (통과 답안이 없을 때 `NoPassedNotice`)
+│       └── answer/            # 답안 검토 목록·상세, 관심 풀이, 이메일 요청 (통과 답안이 없을 때 `NoPassedNotice`)
 │
 ├── components/                # 여러 페이지가 같이 쓰는 것만
 │   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, Badge, FilterSelect,
@@ -361,6 +361,7 @@ export function useProblems(params) {
 | `/corp/problem/:problemId/view`  | 문제 상세 (모집 중·마감). 상황·요구사항·평가 기준 탭, 모집 현황(D-day, 제한 시간, 게시일, 마감일, 제출된 답안). 마감이면 답안 검토 카드(통과 답안 수, `/corp/answer/:problemId`로 이동). 임시 저장 문제는 막음 | 기업   | 있음 |
 | `/corp/answer?review=&sort=&page=` | 답안 검토 목록                              | 기업   | 있음   |
 | `/corp/answer/:problemId?submission=` | 답안 검토 상세 (통과 답안, 이메일 요청). 뒤로는 들어온 화면으로 감 | 기업   | 있음   |
+| `/corp/favorites?page=`          | 관심 풀이. 답안 검토 상세에서 별로 담은 답안을 최근에 담은 순서로 모아 봄 | 기업   | 있음   |
 | `/submissions/:submissionId`     | 실무 풀이 상세. 마이페이지 안의 탭으로 열리고 풀이 상태에 맞는 왼쪽 메뉴가 선택됨 | 참여자 | 있음   |
 | `/mypage?tab=`                   | 마이페이지 (`account`, `contact`, `draft`, `submitted`, `waiting`, `evaluated`, `practice`, `hexagon`). 없는 값은 `account` | 참여자 | 있음   |
 | `/login`                         | 참여자 로그인                                | 누구나 | (제안) |
@@ -402,7 +403,7 @@ export function useProblems(params) {
 ### 기업 화면 틀
 
 - 본문 폭은 구직자 화면과 같다(`max-w-340`, 양옆 `px-4 md:px-6 lg:px-8`). 헤더(`CorpHeader`)도 같은 폭이고 높이는 `h-18`이다. 기업 메인(`/corp`)만 헤더를 투명하게 화면 위에 올려 쓴다(`overlay`, 로고·메뉴 흰색).
-- 위쪽 메뉴는 `문제 관리 · 답안 검토 · 기업 관리`다(`/corp/info`가 `기업 관리`).
+- 위쪽 메뉴는 `문제 관리 · 답안 검토 · 관심 풀이 · 포지션 제안 · 기업 관리`다(`/corp/info`가 `기업 관리`).
 - 목록 화면(답안 검토, 문제 관리 상태별 목록, 답안 상세)은 PC에서 화면 높이에 맞추고(`lg:h-[calc(100dvh-8rem)]`, 헤더 72 + 위 8 + 아래 48) 목록 칸 안에서만 스크롤한다. 페이지 번호는 표 아래 같은 높이(42px)의 자리를 항상 차지해서 표 끝 위치가 같고, 번호의 한가운데가 아래 여백 시작선에 온다.
 - 답안 검토 제목 줄은 공통 `PageHeading`이다. 요약 카드(`검토 가능 문제`, `AI 평가 중인 문제`)와 필터 탭은 숫자가 겹치지 않게 탭에는 숫자를 두지 않는다.
 - 기업 관리(`/corp/info`)는 제목 줄(`{기업명}님, 안녕하세요`) 아래에 왼쪽 기업 카드와 오른쪽 탭을 2.5 : 7.5로 둔다. 카드·글자 크기는 마이페이지(`내 계정`)와 같다. 승인된 기업은 `기업 정보` 카드 아래 안내 카드로 알리고, 그 밖의 상태(미신청·심사 중·반려)는 위쪽 띠(`VerificationBand`)로 알린다.

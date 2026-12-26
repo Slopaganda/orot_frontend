@@ -5,6 +5,7 @@ import { useReviewEvaluation, useReviewSubmission } from '../../../../hooks/useA
 import ContactBox from './ContactBox.jsx'
 import ContentTab from './ContentTab.jsx'
 import EvaluationTab from './EvaluationTab.jsx'
+import FavoriteButton from './FavoriteButton.jsx'
 import MaterialsTab from './MaterialsTab.jsx'
 
 const TABS = [
@@ -16,7 +17,7 @@ const TABS = [
 const isNotFound = (query) => query.error?.response?.status === 404
 
 // 오른쪽의 선택한 답안. answer는 통과 답안 목록의 한 건이고, 답안을 바꿔도 보던 탭은 유지한다
-export default function AnswerPanel({ problemId, answer }) {
+export default function AnswerPanel({ problemId, answer, onToggleFavorite, favoritePending }) {
   const [tab, setTab] = useState('evaluation')
   const submission = useReviewSubmission(problemId, answer.submissionId)
   const evaluation = useReviewEvaluation(problemId, answer.submissionId)
@@ -32,9 +33,17 @@ export default function AnswerPanel({ problemId, answer }) {
       aria-label="선택한 답안"
       className="flex flex-col rounded-3xl border border-gray-line bg-surface p-5 sm:p-6 lg:h-full lg:overflow-y-auto"
     >
-      {/* 위쪽 줄: 익명 번호는 왼쪽, 이메일 상태는 오른쪽 끝 */}
+      {/* 위쪽 줄: 익명 번호와 관심 풀이 별은 왼쪽, 이메일 상태는 오른쪽 끝 */}
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <h2 className="text-xl font-extrabold tabular-nums">{answer.anonymousNo}</h2>
+        <div className="flex items-center gap-1">
+          <h2 className="text-xl font-extrabold tabular-nums">{answer.anonymousNo}</h2>
+          <FavoriteButton
+            favorite={answer.favorite}
+            anonymousNo={answer.anonymousNo}
+            disabled={favoritePending}
+            onClick={() => onToggleFavorite(answer)}
+          />
+        </div>
         {submission.data && !isNotFound(submission) && (
           <ContactBox
             key={answer.submissionId}
