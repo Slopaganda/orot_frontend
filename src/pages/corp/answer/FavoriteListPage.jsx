@@ -44,7 +44,8 @@ export default function FavoriteListPage() {
         </Message>
       )}
 
-      {data && (
+      {/* 다시 불러오지 못하면 이미 뺀 답안이 남아 있을 수 있어 목록을 숨긴다 */}
+      {data && !isError && (
         <>
           {data.items.length > 0 ? (
             <section
