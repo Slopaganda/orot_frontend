@@ -4,7 +4,7 @@ import Input from '../../../../components/ui/Input.jsx'
 import { useSendSocialEmailCode, useVerifySocialEmailCode } from '../../../../hooks/useSocialSignup.js'
 import { getSignupErrorMessage } from '../../../../utils/signupError.js'
 
-// 소셜 가입의 이메일 인증. email은 서비스가 알려 준 이메일이고, 없으면(null) 직접 입력받는다
+// 소셜 가입의 이메일 인증. email은 서비스가 알려 준 이메일이라 바꿀 수 없고, 없으면(null) 직접 입력받는다
 export default function SocialEmailStep({ email: providerEmail }) {
   const [email, setEmail] = useState(providerEmail ?? '')
   const [code, setCode] = useState('')
@@ -47,7 +47,7 @@ export default function SocialEmailStep({ email: providerEmail }) {
           autoComplete="email"
           required
           value={email}
-          readOnly={isBusy}
+          readOnly={Boolean(providerEmail) || isBusy}
           onChange={handleEmailChange}
         />
         <Button

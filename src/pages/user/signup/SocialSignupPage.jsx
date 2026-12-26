@@ -9,13 +9,13 @@ import { useSocialSignup } from '../../../hooks/useSocialSignup.js'
 import useAuthStore from '../../../stores/authStore.js'
 import SocialEmailStep from './components/SocialEmailStep.jsx'
 import SocialInfoStep from './components/SocialInfoStep.jsx'
-import SocialLinkStep from './components/SocialLinkStep.jsx'
+import SocialJoinedStep from './components/SocialJoinedStep.jsx'
 
 // 서버가 알려 준 다음 단계별 제목, 설명, 내용
 const STEPS = {
   VERIFY_EMAIL: {
     title: (label) => `${label}로 가입하기`,
-    description: '이메일을 한 번 확인할게요. 같은 이메일로 가입한 계정이 있으면 하나로 연결돼요.',
+    description: '본인 이메일이 맞는지 인증번호로 한 번 확인할게요.',
     Content: SocialEmailStep,
   },
   SIGNUP: {
@@ -23,10 +23,10 @@ const STEPS = {
     description: '비밀번호 없이, 닉네임만 정하면 바로 시작할 수 있어요.',
     Content: SocialInfoStep,
   },
-  LINK: {
-    title: (label) => `${label} 계정 연결하기`,
-    description: '이미 가입한 계정이 있어요. 새로 가입하지 않고 하나로 연결할게요.',
-    Content: SocialLinkStep,
+  ALREADY_JOINED: {
+    title: () => '이미 가입한 이메일이에요',
+    description: '새로 가입하지 않고, 원래 쓰던 방법으로 로그인해 주세요.',
+    Content: SocialJoinedStep,
   },
 }
 
@@ -72,14 +72,16 @@ export default function SocialSignupPage() {
         <h1 className="text-2xl font-extrabold tracking-tight">{step.title(label)}</h1>
         <p className="mb-6 mt-1.5 text-[13.5px] text-muted">{step.description}</p>
 
-        <step.Content email={data.email} label={label} />
+        <step.Content email={data.email} joined={data.joined} />
 
-        <p className="mt-4 text-center text-[12.5px] text-muted">
-          다른 방법으로 로그인할까요?{' '}
-          <Link to={PATH.LOGIN} className="font-extrabold text-ink">
-            로그인
-          </Link>
-        </p>
+        {!data.joined && (
+          <p className="mt-4 text-center text-[12.5px] text-muted">
+            다른 방법으로 로그인할까요?{' '}
+            <Link to={PATH.LOGIN} className="font-extrabold text-ink">
+              로그인
+            </Link>
+          </p>
+        )}
       </>
     )
   }
