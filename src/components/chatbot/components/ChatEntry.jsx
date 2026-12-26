@@ -28,6 +28,8 @@ export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction
   const problems = sources.filter(({ type, problemId }) => type === 'PROBLEM' && problemId)
   // 예시 질문은 첫 화면에서만 보여 준다. 이전 버전에서 보관한 대화의 예시 질문도 숨긴다.
   const actions = options.filter(({ action }) => action.type !== 'ask')
+  // 상담 질문의 보기는 길이가 제각각이라 칸 크기를 맞추고, 긴 글은 칸 안에서 줄을 바꾼다
+  const isPick = actions.some(({ action }) => action.type === 'pick')
 
   return (
     <div className={`flex flex-col gap-3 ${APPEAR}`}>
@@ -68,7 +70,7 @@ export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction
       )}
 
       {showOptions && actions.length > 0 && (
-        <div className="flex flex-wrap gap-2">
+        <div className={isPick ? 'grid grid-cols-2 gap-2 break-keep @xl:grid-cols-3' : 'flex flex-wrap gap-2'}>
           {actions.map(({ label, action }) => (
             <button key={label} type="button" onClick={() => onAction(action)} className={CHIP}>
               {label}
