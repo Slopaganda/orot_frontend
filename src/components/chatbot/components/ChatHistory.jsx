@@ -33,11 +33,11 @@ export default function ChatHistory({ chat }) {
       )}
       {data?.length > 0 && (
         <ul className="mt-4 flex-none rounded-[22px] bg-surface shadow-lg ring-1 ring-ink/5">
-          {data.map(({ sessionId, title, createdAt }) => (
+          {data.map(({ sessionId, title, createdAt, purpose }) => (
             <li key={sessionId} className="flex items-center border-b border-line pr-2 last:border-b-0">
               <button
                 type="button"
-                onClick={() => chat.resume(sessionId)}
+                onClick={() => chat.resume(sessionId, purpose)}
                 className="flex min-h-15 min-w-0 flex-1 cursor-pointer items-center gap-3.5 px-5 py-2.5 text-left hover:bg-point-light focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-point"
               >
                 <span className="min-w-0 flex-1 truncate text-[15px] font-semibold tracking-tight">{title}</span>

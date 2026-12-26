@@ -24,7 +24,7 @@ export default function ChatHome({ chat, menu, large, duckPaused, onDuckPausedCh
   const title = menu?.title ?? ['무엇이', '궁금해요?']
   const description = menu?.description ?? ['골라도 되고,', '편하게 물어봐도 돼요.']
   const rows = menu?.questions
-    ? menu.questions.map((question) => ({ title: question, onClick: () => chat.ask(question) }))
+    ? menu.questions.map((question) => ({ title: question, onClick: () => chat.ask(question, menu.purpose) }))
     : starts
 
   const back = (menu || chat.entries.length > 0) && (
@@ -88,7 +88,7 @@ export default function ChatHome({ chat, menu, large, duckPaused, onDuckPausedCh
       <HelperDuck
         paused={duckPaused}
         onPausedChange={onDuckPausedChange}
-        onAsk={(question) => (question ? chat.ask(question) : chat.startConsult())}
+        onAsk={(question, purpose) => (question ? chat.ask(question, purpose) : chat.startConsult())}
       />
 
       {/* 글자 사이의 빈 곳을 눌러도 뒤의 오리가 눌리도록 버튼 칸만 클릭을 받는다 */}

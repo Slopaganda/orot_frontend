@@ -6,7 +6,7 @@ const chatbotKeys = {
   messages: (sessionId) => ['chatbot', 'messages', sessionId],
 }
 
-// 질문 보내기. mutateAsync({ sessionId, content })로 부른다
+// 질문 보내기. mutateAsync({ sessionId, content, purpose })로 부른다
 export function useSendChatMessage() {
   const queryClient = useQueryClient()
 

@@ -27,7 +27,7 @@ export default function ChatSidebar({ chat }) {
         large
         busy={chat.busy}
         replyCount={chat.replyCount}
-        onAsk={(question) => (question ? chat.ask(question) : chat.startConsult())}
+        onAsk={(question, purpose) => (question ? chat.ask(question, purpose) : chat.startConsult())}
       />
 
       <div className="relative flex h-16 flex-none items-center gap-2.5 px-4.5">
@@ -52,7 +52,7 @@ export default function ChatSidebar({ chat }) {
               <button
                 type="button"
                 aria-current={isCurrent || undefined}
-                onClick={() => isCurrent ? chat.continueConversation() : chat.resume(session.sessionId)}
+                onClick={() => isCurrent ? chat.continueConversation() : chat.resume(session.sessionId, session.purpose)}
                 className="flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-[14px] px-3 py-1.5 text-left hover:bg-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-point aria-[current]:bg-surface"
               >
                 <span className="min-w-0 flex-1 truncate text-sm font-semibold tracking-tight">{session.title}</span>
