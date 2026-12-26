@@ -25,6 +25,7 @@ import ForgotPasswordPage from '../pages/user/password/ForgotPasswordPage.jsx'
 import ResetPasswordPage from '../pages/user/password/ResetPasswordPage.jsx'
 import CorpForgotPasswordPage from '../pages/corp/password/CorpForgotPasswordPage.jsx'
 import CorpResetPasswordPage from '../pages/corp/password/CorpResetPasswordPage.jsx'
+import ChatPage from '../pages/user/chat/ChatPage.jsx'
 import MyPage from '../pages/user/mypage/MyPage.jsx'
 import PracticeStartPage from '../pages/user/practice/PracticeStartPage.jsx'
 import PracticeSolvePage from '../pages/user/practice/PracticeSolvePage.jsx'
@@ -66,6 +67,7 @@ export default function AppRoutes() {
           <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
           <Route path="/submissions/:submissionId" element={<MyPage />} />
           <Route path="/mypage" element={<MyPage />} />
+          <Route path="/chat" element={<ChatPage />} />
           <Route path="/practice" element={<PracticeStartPage />} />
           <Route path="/practice/submissions/:practiceSubmissionId" element={<MyPage />} />
         </Route>
