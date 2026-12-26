@@ -1,7 +1,8 @@
-import { ChevronDown, Mail } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { useState } from 'react'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
+import FilterSelect from '../../../../components/ui/FilterSelect.jsx'
 import Input from '../../../../components/ui/Input.jsx'
 import { EMPLOYMENT_TYPES } from '../../../../constants/headhunt.js'
 import { PRACTICE_FIELDS } from '../../../../constants/practice.js'
@@ -22,9 +23,8 @@ const ERROR_MESSAGES = {
   TALENT_NOT_FOUND: '구직자가 제안 받기를 꺼서 보낼 수 없어요.',
 }
 
-// 고르는 칸의 모양. 사파리는 기본 모양의 높이를 바꾸지 못해서 기본 모양을 지우고 화살표를 따로 그린다
-// Input의 읽기 전용 모양(회색)이 select에도 걸려서 입력칸과 같은 색으로 되돌린다
-const SELECT_STYLE = 'cursor-pointer appearance-none pr-10 read-only:bg-surface! read-only:text-ink!'
+// 분야 서랍의 항목
+const FIELD_OPTIONS = PRACTICE_FIELDS.map(({ id, name }) => ({ value: String(id), label: name }))
 
 // 꼭 적어야 하는 칸들
 const REQUIRED_FIELDS = [
@@ -72,13 +72,16 @@ export default function OfferFormDialog({ talent, onClose }) {
   // 쓰던 글이 있는데 닫으려 할 때 띄우는 확인 창이 열려 있는지
   const [isClosing, setIsClosing] = useState(false)
 
-  // 칸 하나의 값을 바꾸고 보관한다. 칸의 name이 form의 이름과 같다
-  const handleChange = (e) => {
-    const next = { ...form, [e.target.name]: e.target.value }
+  // 칸 하나의 값을 바꾸고 보관한다. name은 form의 이름이다
+  const changeValue = (name, value) => {
+    const next = { ...form, [name]: value }
     setForm(next)
     if (isBlank(next)) removeOfferDraft(talent.userId)
     else saveOfferDraft(talent.userId, next)
   }
+
+  // 입력칸에 적을 때. 칸의 name이 form의 이름과 같다
+  const handleChange = (e) => changeValue(e.target.name, e.target.value)
 
   // 쓰다 만 글을 지우고 빈 창으로 되돌린다
   const handleReset = () => {
@@ -165,23 +168,23 @@ export default function OfferFormDialog({ talent, onClose }) {
                   placeholder="예) 백엔드 개발자"
                 />
               </Field>
-              <Field label="분야">
-                <Select name="fieldId" value={form.fieldId} onChange={handleChange}>
-                  {PRACTICE_FIELDS.map(({ id, name }) => (
-                    <option key={id} value={id}>
-                      {name}
-                    </option>
-                  ))}
-                </Select>
+              <Field as="div" label="분야">
+                <FilterSelect
+                  variant="field"
+                  label="분야"
+                  options={FIELD_OPTIONS}
+                  value={String(form.fieldId)}
+                  onChange={(value) => changeValue('fieldId', value)}
+                />
               </Field>
-              <Field label="고용 형태">
-                <Select name="employmentType" value={form.employmentType} onChange={handleChange}>
-                  {EMPLOYMENT_TYPES.map(({ value, label }) => (
-                    <option key={value} value={value}>
-                      {label}
-                    </option>
-                  ))}
-                </Select>
+              <Field as="div" label="고용 형태">
+                <FilterSelect
+                  variant="field"
+                  label="고용 형태"
+                  options={EMPLOYMENT_TYPES}
+                  value={form.employmentType}
+                  onChange={(value) => changeValue('employmentType', value)}
+                />
               </Field>
               <Field label="근무지">
                 <Input
@@ -260,28 +263,12 @@ export default function OfferFormDialog({ talent, onClose }) {
   )
 }
 
-// 고르는 칸 한 개. 오른쪽에 화살표를 그린다
-function Select({ children, ...props }) {
+// 이름이 붙은 입력칸 한 개. 서랍은 label로 감싸면 빈 곳을 눌러도 열리고 닫혀서 as="div"로 쓴다
+function Field({ as: Tag = 'label', label, children }) {
   return (
-    <span className="relative">
-      <Input as="select" className={SELECT_STYLE} {...props}>
-        {children}
-      </Input>
-      <ChevronDown
-        aria-hidden="true"
-        size={16}
-        className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-muted"
-      />
-    </span>
-  )
-}
-
-// 이름이 붙은 입력칸 한 개
-function Field({ label, children }) {
-  return (
-    <label className="flex min-w-0 flex-col gap-1.5">
+    <Tag className="flex min-w-0 flex-col gap-1.5">
       <span className="text-sm font-bold">{label}</span>
       {children}
-    </label>
+    </Tag>
   )
 }

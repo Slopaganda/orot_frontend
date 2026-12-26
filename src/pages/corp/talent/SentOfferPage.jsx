@@ -8,7 +8,7 @@ import Pagination from '../../../components/ui/Pagination.jsx'
 import { EMPLOYMENT_TYPE_LABEL, OFFER_STATUS_OPTIONS } from '../../../constants/headhunt.js'
 import { corpTalentPath } from '../../../constants/paths.js'
 import { useSentOffers } from '../../../hooks/useTalents.js'
-import { toDayText } from '../../../utils/date.js'
+import { toFullDayText } from '../../../utils/date.js'
 import { readSeenOffers, saveSeenOffers } from '../../../utils/offerSeen.js'
 import FilterChips from './components/FilterChips.jsx'
 import OfferCancelDialog from './components/OfferCancelDialog.jsx'
@@ -17,8 +17,8 @@ import TalentHeader from './components/TalentHeader.jsx'
 
 // 넓은 화면의 칸 너비
 const COLUMNS =
-  'lg:grid-cols-[minmax(0,15fr)_minmax(0,22fr)_minmax(0,10fr)_minmax(0,10fr)_minmax(0,11fr)_minmax(0,24fr)_5.5rem]'
-const HEADS = ['닉네임', '포지션', '보낸 날', '답변 기한', '상태', '이메일', '취소']
+  'lg:grid-cols-[minmax(0,15fr)_minmax(0,10fr)_minmax(0,10fr)_minmax(0,15fr)_minmax(0,15fr)_minmax(0,10fr)_minmax(0,15fr)_minmax(0,10fr)]'
+const HEADS = ['닉네임', '포지션', '고용 형태', '보낸 날', '답변 기한', '상태', '이메일', '취소']
 
 // 아직 불러오지 못했을 때의 빈 목록. 그릴 때마다 새로 만들지 않게 밖에 둔다
 const NO_ITEMS = []
@@ -42,12 +42,6 @@ export default function SentOfferPage() {
   const offers = useSentOffers({ status: status || undefined, page })
   const { data, isPending, isPlaceholderData } = offers
 
-  // 상태 칩. 이름 옆에 그 상태의 제안 수를 붙인다
-  const statusOptions = OFFER_STATUS_OPTIONS.map((option) => ({
-    ...option,
-    count: data?.counts?.[option.value.toLowerCase() || 'all'],
-  }))
-
   // 이 화면을 열기 전에 답을 본 제안의 번호들. 여기에 없는 답에 '새 답'을 붙인다
   const [seenIds] = useState(readSeenOffers)
 
@@ -69,12 +63,13 @@ export default function SentOfferPage() {
 
       {!isPending && !data && <TalentError query={offers} label="보낸 제안을" />}
 
-      {/* 상태 칩. 보낸 제안이 하나도 없으면 두지 않는다 */}
+      {/* 상태 칩. 인재 목록의 분야 칩처럼 오른쪽 끝에 두고, 줄 높이를 검색창이 있는 줄과 같게 해 표가 같은 자리에서 시작한다.
+          보낸 제안이 하나도 없으면 두지 않는다 */}
       {data && (status || data.totalElements > 0) && (
-        <div className="mt-4 flex-none">
+        <div className="mt-4 flex min-h-11.5 flex-none items-center justify-end">
           <FilterChips
             label="제안 상태"
-            options={statusOptions}
+            options={OFFER_STATUS_OPTIONS}
             value={status}
             onChange={(value) => setSearchParams({ status: value })}
           />
@@ -90,26 +85,28 @@ export default function SentOfferPage() {
           aria-label="보낸 제안"
           className={`mt-3 overflow-hidden rounded-3xl border border-gray-line bg-surface lg:flex lg:min-h-0 lg:flex-col ${isPlaceholderData ? 'opacity-50' : ''}`}
         >
-          {/* 표 머리. 오른쪽에 스크롤 막대 자리(14px)를 더 비워 아래 칸과 맞춘다 */}
-          <div
-            aria-hidden="true"
-            className={`hidden flex-none gap-4 border-b border-line bg-canvas py-3 pr-9.5 pl-6 text-xs font-extrabold text-muted lg:grid ${COLUMNS}`}
-          >
-            {HEADS.map((head) => (
-              <span key={head}>{head}</span>
-            ))}
+          {/* 줄이 많으면 이 칸이 스크롤한다. 표 머리도 안에 두어, 스크롤 막대가 생겨도 머리와 줄의 칸이 맞는다 */}
+          <div className="scrollbar-card lg:min-h-0 lg:scroll-pt-10 lg:overflow-y-auto">
+            {/* 표 머리. 스크롤해도 위에 남는다 */}
+            <div
+              aria-hidden="true"
+              className={`sticky top-0 z-10 hidden gap-4 border-b border-line bg-canvas px-6 py-3 text-xs font-extrabold text-muted lg:grid ${COLUMNS}`}
+            >
+              {HEADS.map((head) => (
+                <span key={head}>{head}</span>
+              ))}
+            </div>
+            <ul className="relative">
+              {items.map((offer) => (
+                <SentOfferRow
+                  key={offer.offerId}
+                  offer={offer}
+                  isNew={Boolean(offer.respondedAt) && !seenIds.includes(offer.offerId)}
+                  onCancel={() => setCanceling(offer)}
+                />
+              ))}
+            </ul>
           </div>
-          {/* 줄이 많으면 표 머리는 두고 줄만 스크롤한다. 막대 자리는 줄이 적어도 늘 둔다 */}
-          <ul className="relative scrollbar-card lg:min-h-0 lg:overflow-y-scroll">
-            {items.map((offer) => (
-              <SentOfferRow
-                key={offer.offerId}
-                offer={offer}
-                isNew={Boolean(offer.respondedAt) && !seenIds.includes(offer.offerId)}
-                onCancel={() => setCanceling(offer)}
-              />
-            ))}
-          </ul>
         </section>
       )}
 
@@ -121,9 +118,8 @@ export default function SentOfferPage() {
             onChange={(next) => setSearchParams({ status, page: next })}
           />
           <p className="mt-3.5 px-1 text-sm leading-6 break-keep text-muted">
-            보낸 날부터 7일 안에 답이 없으면 만료돼요. 답변 대기 중인 제안만 취소할 수 있어요.
-            <br />
-            이메일은 이 포지션 제안을 위한 연락에만 사용해 주세요.
+            보낸 날부터 7일 안에 답이 없으면 만료돼요. 답변 대기 중인 제안만 취소할 수 있어요. 이메일은 이 포지션 제안을
+            위한 연락에만 사용해 주세요.
           </p>
         </>
       )}
@@ -161,10 +157,10 @@ function SentOfferRow({ offer, isNew, onCancel }) {
 
   return (
     <li
-      className={`flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-corp-divider px-5 py-4 text-sm tabular-nums last:border-b-0 lg:grid lg:min-h-16 lg:px-6 lg:py-2.5 ${COLUMNS}`}
+      className={`flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-corp-divider px-5 py-4 text-[14.5px] tabular-nums last:border-b-0 lg:grid lg:min-h-16 lg:px-6 lg:py-2.5 ${COLUMNS}`}
     >
       {/* 닉네임을 누르면 그 인재의 풀이로 간다. 좁은 화면에서는 닉네임 옆에 상태가 온다 */}
-      <b className="min-w-0 text-base font-extrabold wrap-anywhere max-lg:flex-1">
+      <b className="min-w-0 text-base font-extrabold tracking-[-0.01em] wrap-anywhere max-lg:flex-1">
         {isUserActive ? (
           <Link
             to={corpTalentPath(userId)}
@@ -177,17 +173,15 @@ function SentOfferRow({ offer, isNew, onCancel }) {
           nickname
         )}
       </b>
-      <span className="min-w-0 break-keep max-lg:order-1 max-lg:w-full">
-        <b className="block text-[15px] font-bold">{positionName}</b>
-        <span className="mt-0.5 block text-[13px] text-muted">{EMPLOYMENT_TYPE_LABEL[employmentType]}</span>
+      <b className="min-w-0 font-bold break-keep max-lg:order-1 max-lg:w-full">{positionName}</b>
+      <span className="font-bold max-lg:order-1 max-lg:w-full">{EMPLOYMENT_TYPE_LABEL[employmentType]}</span>
+      <span className="font-bold max-lg:order-1">
+        <span className="mr-1 text-[13px] font-semibold text-muted lg:sr-only">보낸 날</span>
+        {toFullDayText(new Date(createdAt))}
       </span>
-      <span className="text-label max-lg:order-1">
-        <span className="mr-1 text-muted lg:sr-only">보낸 날</span>
-        {toDayText(new Date(createdAt))}
-      </span>
-      <span className="text-label max-lg:order-1">
-        <span className="mr-1 text-muted lg:sr-only">답변 기한</span>
-        {toDayText(new Date(expiresAt))}
+      <span className="font-bold max-lg:order-1">
+        <span className="mr-1 text-[13px] font-semibold text-muted lg:sr-only">답변 기한</span>
+        {toFullDayText(new Date(expiresAt))}
       </span>
       <span className="flex flex-wrap gap-1">
         <OfferStatusBadge status={status} />
@@ -196,15 +190,18 @@ function SentOfferRow({ offer, isNew, onCancel }) {
       <span className={`min-w-0 wrap-anywhere max-lg:order-1 max-lg:w-full ${email ? 'font-bold' : 'text-muted'}`}>
         {getEmailText(offer)}
       </span>
-      {isPending && (
+      {isPending ? (
         <Button
           variant="outline"
           size="sm"
           onClick={onCancel}
-          className="whitespace-nowrap max-lg:order-1 max-lg:w-full lg:justify-self-end"
+          className="whitespace-nowrap max-lg:order-1 max-lg:w-full lg:w-26 lg:justify-self-start"
         >
           제안 취소
         </Button>
+      ) : (
+        // 좁은 화면에는 칸 머리가 없어 무엇이 안 되는지 알기 어려우므로 넓은 화면에서만 적는다
+        <span className="text-muted max-lg:hidden lg:w-26 lg:text-center">취소 불가</span>
       )}
     </li>
   )

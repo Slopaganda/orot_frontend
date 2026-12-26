@@ -9,7 +9,6 @@ import { PRACTICE_FIELDS } from '../../../constants/practice.js'
 import { useTalent } from '../../../hooks/useTalents.js'
 import OfferFormDialog from './components/OfferFormDialog.jsx'
 import TalentError from './components/TalentError.jsx'
-import TalentOffers from './components/TalentOffers.jsx'
 import TalentSolutionList from './components/TalentSolutionList.jsx'
 import TalentSolutionPanel from './components/TalentSolutionPanel.jsx'
 
@@ -92,10 +91,8 @@ export default function TalentDetailPage() {
             </Button>
           </div>
 
-          {talent.offers.length > 0 && <TalentOffers nickname={talent.nickname} offers={talent.offers} />}
-
           {/* 통과한 풀이 목록(왼쪽)과 고른 풀이(오른쪽) */}
-          <div className="mt-4 grid gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[20rem_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)]">
+          <div className="mt-4 grid gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] lg:grid-rows-[minmax(0,1fr)]">
             <TalentSolutionList
               fields={fields}
               field={field}

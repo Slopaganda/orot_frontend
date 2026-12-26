@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 
-// 목록 위의 걸러 보기 드롭다운
-// - label: 이름, options: [{ value, label }], value: 고른 값, onChange: 고른 값을 넘겨 부른다
-export default function FilterSelect({ label, options, value, onChange }) {
+// 칸의 모양. filter는 목록 위의 걸러 보기, field는 입력 창 안의 칸(Input과 같은 테두리와 높이)
+const TRIGGER_STYLES = {
+  filter: 'min-h-11 min-w-36 rounded-xl bg-canvas px-4 text-[13.5px] font-bold',
+  field: 'min-h-[46px] w-full rounded-[10px] border border-field bg-surface px-3.5 text-[14.5px]',
+}
+
+// 드롭다운. 목록 위의 걸러 보기와 입력 창의 고르는 칸이 같이 쓴다
+// label은 이름, options는 [{ value, label }], value는 고른 값이고, 고르면 onChange에 그 값을 넘겨 부른다
+export default function FilterSelect({ label, options, value, onChange, variant = 'filter' }) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef(null)
   const triggerRef = useRef(null)
@@ -32,7 +38,12 @@ export default function FilterSelect({ label, options, value, onChange }) {
     <div
       ref={rootRef}
       className="relative"
-      onKeyDown={(e) => e.key === 'Escape' && open && closeWithFocus()}
+      // Esc는 목록만 닫는다. 입력 창(dialog) 안에서는 창까지 닫히지 않게 기본 동작을 막는다
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape' || !open) return
+        e.preventDefault()
+        closeWithFocus()
+      }}
       // Tab 키로 벗어나도 닫는다
       onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
     >
@@ -41,8 +52,12 @@ export default function FilterSelect({ label, options, value, onChange }) {
         type="button"
         aria-label={`${label}: ${selected.label}`}
         aria-expanded={open}
-        onClick={() => setOpen((prev) => !prev)}
-        className="flex min-h-11 min-w-36 cursor-pointer items-center justify-between gap-2 rounded-xl bg-canvas px-4 text-[13.5px] font-bold"
+        onClick={(e) => {
+          // 사파리는 누른 버튼에 커서를 두지 않아, Esc가 목록이 아니라 뒤의 입력 창을 닫는다
+          e.currentTarget.focus()
+          setOpen((prev) => !prev)
+        }}
+        className={`flex cursor-pointer items-center justify-between gap-2 ${TRIGGER_STYLES[variant]}`}
       >
         {selected.label}
         <ChevronDown

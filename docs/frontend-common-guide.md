@@ -441,7 +441,7 @@ export function useProblems(params) {
 | `AdminHeading`  | 관리자 화면 맨 위 제목 줄 (제목·설명·오른쪽 칸). `PageHeading`과 같은 글자 모양이고 좁은 화면에서도 보인다 |
 | `AdminTabs`     | 관리자 목록 위의 알약 탭 (`tabs`는 `{ value, label }` 목록) |
 | `Badge`         | 상태 알약 (테두리 있음. `tone`: `gray`, `neutral`, `plain`, `point`, `blue`, `violet`, `success`, `error`, `rust`, `notice`, `orange`로 색을 고름) |
-| `FilterSelect`  | 목록 위의 걸러 보기 드롭다운      |
+| `FilterSelect`  | 드롭다운. 목록 위의 걸러 보기, 입력 창의 고르는 칸은 `variant="field"` |
 | `Input`         | 입력칸 (한 줄. 여러 줄은 `as="textarea"`로 같은 모양을 씀) |
 | `Button`        | 버튼 (`variant`: `primary`, `outline`, `ghost`(배경 없는 테두리. 메인의 크림색 바탕 위), `text`, `danger`, `dangerOutline` / `size`: `sm`, `md`, `lg`. 크기별 모서리는 8px, 10px, 12px. 이동하는 버튼은 `as={Link}`로 링크를 버튼 모양으로 그림) |
 | `Pagination`    | 목록 아래 페이지 번호 (3개씩 묶음) |

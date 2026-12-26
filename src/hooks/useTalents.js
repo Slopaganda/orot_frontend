@@ -1,7 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   cancelOffer,
-  getRecommendedTalents,
   getSentOffers,
   getTalent,
   getTalentSolution,
@@ -14,7 +13,6 @@ import { removeOfferDraft } from '../utils/offerDraft.js'
 const talentKeys = {
   all: ['talents'],
   list: (params) => ['talents', 'list', params],
-  recommendations: (fieldId) => ['talents', 'recommendations', fieldId ?? null],
   detail: (userId) => ['talents', 'detail', String(userId)],
   solution: (params) => ['talents', 'solution', params],
   sentOffers: (params) => ['talents', 'sent-offers', params],
@@ -32,15 +30,6 @@ export function useTalents(params) {
     queryKey: talentKeys.list(params),
     queryFn: () => getTalents(params),
     placeholderData: keepPreviousData,
-    retry: retryUnlessRefused,
-  })
-}
-
-// 추천 인재. fieldId가 없으면 우리 회사가 가장 많이 낸 분야로 추천한다
-export function useRecommendedTalents(fieldId) {
-  return useQuery({
-    queryKey: talentKeys.recommendations(fieldId),
-    queryFn: () => getRecommendedTalents({ fieldId }),
     retry: retryUnlessRefused,
   })
 }

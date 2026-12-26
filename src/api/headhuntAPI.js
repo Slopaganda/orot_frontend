@@ -53,13 +53,6 @@ export async function getTalents(params) {
   return data
 }
 
-// GET: 추천 인재(최대 3명). fieldId를 빼면 우리 회사가 가장 많이 낸 분야로 추천한다
-// 낸 문제가 없으면 fieldId와 fieldName이 null이다
-export async function getRecommendedTalents(params) {
-  const { data } = await axiosInstance.get('/api/companies/me/talents/recommendations', { params })
-  return data
-}
-
 // GET: 인재 상세. 통과한 풀이 목록과 우리가 보낸 제안이 함께 온다
 export async function getTalent(userId) {
   const { data } = await axiosInstance.get(`/api/companies/me/talents/${userId}`)
