@@ -125,6 +125,7 @@ src/
 │   ├── submissionAPI.js       # 풀이 시작·임시저장·제출·취소, 첨부 올리기·받기, 결과
 │   ├── answerReviewAPI.js     # 기업 답안 검토, 첨부 받기, 연락처 요청
 │   ├── practiceAPI.js         # AI 연습 문제
+│   ├── chatbotAPI.js          # 챗봇 질문, 지난 대화
 │   ├── evaluationAPI.js       # AI 평가 결과 (예정)
 │   ├── contactAPI.js          # 기업 연락 요청, 수락/보류 (예정)
 │   ├── bookmarkAPI.js         # 북마크 추가·삭제·목록 (예정)
@@ -164,6 +165,7 @@ src/
 │   │   │                      # AdminHeading, AdminTabs, LoginButton, LogoutButton 등
 │   │   ├── auth/              # 로그인·회원가입·비밀번호 재설정 공통 폼 (LoginForm, PasswordFields 등)
 │   │   └── guard/             # 403 접근 제한 처리 (ForbiddenBoundary, ForbiddenView)
+│   ├── chatbot/               # 구직자 챗봇 창 (아래 '챗봇')
 │   └── layout/                # UserLayout, CorpLayout, AdminLayout, UserHeader, CorpHeader, AdminHeader, AuthSplitLayout, WorkHeader
 │
 ├── routes/                    # 라우트 정의
@@ -174,7 +176,7 @@ src/
 │   └── authStore.js           # 토큰, 역할, 로그인 확인이 끝났는지(initialized)
 │
 ├── hooks/                     # react-query 훅. 도메인별로 묶는다
-│                              # (useAdmin, useAuth, useAccount, useSignup, useUser, useCompany, useProblems, useSubmission, usePractice, useAnswerReviews)
+│                              # (useAdmin, useAuth, useAccount, useSignup, useUser, useCompany, useProblems, useSubmission, usePractice, useAnswerReviews, useChatbot)
 ├── constants/                 # 주소(paths), 역할(role), 분야, 연습 문제 같은 고정값
 ├── assets/                    # 이미지
 └── utils/                     # 날짜, 문자열, 오류 판별 등 작은 함수 (남은 시간 계산 `getCountdown`은 date.js, 마크다운 서식 버튼 함수는 markdownTools.js)
@@ -223,6 +225,14 @@ pages/user/mypage/
 - 제안 받기 설정의 풀이 목록에서 풀이 상세를 열면 `state={{ from: 주소 }}`를 넘긴다. 상세의 `목록으로`는 그때만 제안 받기 설정으로 돌아가고, 그 밖에는 풀이 상태의 내역 탭이나 연습 기록으로 간다.
 - 풀이 작성 화면(`SolveWorkspace`)은 기업 출제 화면과 같은 틀이다. 헤더(공통 `WorkHeader`: 가운데 제목, 오른쪽에 저장 문구 12.5px와 공통 `ExitButton`), 본문 3 : 1, 카드(`border`, 바깥 모서리 26px·안쪽 20px)가 같고, 풀이 입력칸(`SolutionEditor`)은 공통 `MarkdownEditor`를 쓴다. 문제 카드(`ProblemCard`)는 분야·제목·태그와 `출제 기업`·`문제 보기` 버튼만 두고 기업 정보와 문제 내용은 각각 `ProblemCompanyDialog`·`ProblemDialog` 창으로 보며, 공개·비공개는 위쪽 시간 표시줄(`SolveTimer`) 안에서 알린다. 글자 수는 입력칸 오른쪽 아래에(`MarkdownEditor`의 `corner`), 풀이 취소는 `풀이` 이름 줄 오른쪽 끝에(`FieldLabel`의 `right`) 둔다. 제출·취소한 풀이는 `풀이` 옆에 자물쇠가 붙은 빨간 알약(`제출됨 · 수정 불가`)으로 알리고, 저장 상태 문구는 `임시 저장됨`이다. 오른쪽 안내 상자(`Notice`)는 상태와 관계없이 보인다. 첨부 영역(`AttachmentList`)은 점선 상자, 안내 문구, 올린 파일 목록 순서이고, 프롬프트 칸도 같은 점선 테두리다.
 - 날짜는 공통 `utils/date.js`가 `2026.12.21 14:10`처럼 요일 없이 보여 준다.
+
+### 챗봇
+
+- `UserHeader`의 `ChatbotLauncher`가 버튼과 창을 맡는다. 로그인한 구직자(`USER`)에게만 보이고, 640px보다 좁으면 창이 화면을 가득 채운다.
+- 챗봇 이름과 버튼 문구는 `constants/chatbot.js`에 있다. 이름을 바꿀 때는 여기만 고친다.
+- 대화 상태는 `hooks/useChatConversation.js`가 들고 있어 창을 닫거나 헤더가 있는 다른 화면으로 가도 남는다. 새로고침하면 `지난 대화`에서 다시 연다.
+- 분야 상담(질문 3개와 결과)은 서버를 부르지 않고 `utils/consult.js`가 계산하므로 지난 대화에 저장되지 않는다.
+- 3D 오리는 메인 화면의 모델(`duck.json`)과 그리는 코드(`duckRenderer.js`)를 같이 쓰고 마이크(`mic-parts.json`)만 더한다. 마이크 부품은 머리와 함께 돌도록 이름을 `headset`, `pad`로 둔다.
 
 ### 새 파일을 어디에 둘까
 
