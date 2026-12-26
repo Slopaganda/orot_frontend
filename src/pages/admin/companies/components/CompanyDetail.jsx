@@ -1,5 +1,4 @@
 import { Building2 } from 'lucide-react'
-import FieldLabel from '../../../../components/ui/FieldLabel.jsx'
 import Button from '../../../../components/ui/Button.jsx'
 import { toFullDateText } from '../../../../utils/date.js'
 import { toImageUrl } from '../../../../utils/imageUrl.js'
@@ -22,7 +21,7 @@ export default function CompanyDetail({ company, onProcess }) {
   return (
     <aside className="flex min-w-0 flex-col rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5 lg:min-h-0">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="min-w-0 text-[19px] font-extrabold">{companyName}</h2>
+        <h2 className="min-w-0 text-base font-extrabold">{companyName}</h2>
         <StatusBadge status={company.verificationStatus} />
       </div>
 
@@ -39,10 +38,9 @@ export default function CompanyDetail({ company, onProcess }) {
         <dl>
           {fields.map(({ label, value }) => (
             <div key={label}>
-              <dt className="mt-4">
-                <FieldLabel title={label} />
-              </dt>
-              <dd className="whitespace-pre-wrap wrap-anywhere rounded-xl bg-canvas px-3.5 py-2.5 font-bold text-label">
+              {/* 값보다 눈에 띄지 않게 공통 FieldLabel(16px) 대신 작은 소제목을 쓴다 */}
+              <dt className="mb-1.5 mt-4 text-[13px] font-bold text-muted">{label}</dt>
+              <dd className="whitespace-pre-wrap wrap-anywhere rounded-xl bg-canvas px-3.5 py-2.5 text-[13.5px] text-label">
                 {value || '-'}
               </dd>
             </div>
