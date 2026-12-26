@@ -125,10 +125,12 @@ design/
 | `AuthSplitLayout` | 왼쪽 사진·문구 + 오른쪽 폼. 좁으면 위아래로 쌓여요 | 구직자·기업 로그인과 회원가입          |
 | `UserLayout`      | `UserHeader` + 본문              | 실무 문제 목록·상세, 연습 문제, 마이페이지 |
 | `CorpLayout`      | `CorpHeader` + 본문              | 기업 문제 관리·상세, 기업 정보        |
+| `AdminLayout`     | `AdminHeader` + 본문             | 관리자 화면 (로그인 제외)            |
 
 - 기업 홈(`/corp`)은 우주 배경을 화면 가득 채우려고 `CorpLayout` 대신 `CorpHeader`를 화면이 직접 둬요.
-- 헤더는 `UserHeader`(구직자), `CorpHeader`(기업) 두 가지예요. 화면을 내려도 위에 붙어 있고, 모바일에서는 메뉴를 숨겨요.
+- 헤더는 `UserHeader`(구직자), `CorpHeader`(기업) 두 가지예요. 화면을 내리면 함께 올라가요. 모바일에서 `UserHeader`는 메뉴를 로고 아랫줄에 두고, `CorpHeader`는 숨겨요.
   - 둘 다 로고, 메뉴, 로그인·로그아웃 버튼(`LoginButton`, `LogoutButton`)으로 이루어져요. 로그인 여부에 따라 둘 중 하나만 보여요.
+- 관리자 헤더 `AdminHeader`는 위 두 헤더와 같은 모양이에요. 메뉴가 6개라 1024px 미만에서는 로고 아랫줄에 두고, 화면 제목은 `AdminHeading`을 써요.
 
 ## 4. UI 컴포넌트
 
@@ -144,6 +146,8 @@ design/
 - `FieldChip`: 직무 분야 알약 (분야별 색 + 작은 아이콘). 분야 이름·아이콘·색 연결은 `src/constants/fields.js`에 있어요
 - `NoticeBox`: 아이콘이 붙은 안내 상자 (출제 화면, 문제 상세 참여 칸 등). `tone`은 `notice`(기본), `success`, `error`, `size`는 `md`, `lg`, `icon`은 기본이 전구예요. 여러 줄이면 `<p>`를 나란히 넣어요
 - `ConfirmDialog`: 확인 창의 껍데기 (출제 나가기 확인, 게시 확인, 기업 정보 저장 확인·완료, 회원 탈퇴 확인). 문구와 버튼은 쓰는 쪽이 정해요
+- `AdminHeading`: 관리자 화면의 제목 줄. `PageHeading`과 같은 글자 모양이고 좁은 화면에서도 보여요
+- `AdminTabs`: 관리자 목록 위의 알약 탭 (기업 승인, 연습 문제, 회원·문제)
 - `Message`: 로딩·에러·빈 목록을 알리는 안내 칸 (실무 문제 목록, 상세). 글자와 버튼은 쓰는 쪽이 정해요
 - `ForbiddenView`: 접근할 수 없는 페이지 안내 (서버가 403을 줄 때). 직접 쓰지 않고 `ForbiddenBoundary`가 보여 줘요 (`ui/guard/`)
 - `ForbiddenBoundary`: 403 오류를 받아 `ForbiddenView`를 보여 주는 틀. 화면 틀이나 보호 화면을 감싸요 (`ui/guard/`)

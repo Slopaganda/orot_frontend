@@ -114,7 +114,7 @@ src/
 │   └── axiosInstance.js       # 공유 axios, 토큰 붙이기, 401 재발급
 │
 ├── api/                       # 서버 호출. 백엔드 domain 이름과 맞춘다
-│   ├── adminAPI.js            # 관리자 기능 (기업 승인, 연습 문제 생성만 실제 API. 나머지는 임시 데이터)
+│   ├── adminAPI.js            # 관리자 기능 (기업 승인, AI 평가, 연습 문제, 회원·문제)
 │   ├── authAPI.js             # 로그인, 토큰 재발급, 로그아웃, 비밀번호 재설정 메일 요청·재설정
 │   ├── accountAPI.js          # 로그인한 회원의 비밀번호 변경, 탈퇴와 탈퇴 인증번호 (/api/members/me)
 │   ├── socialAuthAPI.js       # 간편 로그인 시작 주소, 소셜 가입·연결 (/api/auth/social)
@@ -161,7 +161,7 @@ src/
 │
 ├── components/                # 여러 페이지가 같이 쓰는 것만
 │   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, Badge, FilterSelect,
-│   │   │                      # LoginButton, LogoutButton 등
+│   │   │                      # AdminHeading, AdminTabs, LoginButton, LogoutButton 등
 │   │   ├── auth/              # 로그인·회원가입·비밀번호 재설정 공통 폼 (LoginForm, PasswordFields 등)
 │   │   └── guard/             # 403 접근 제한 처리 (ForbiddenBoundary, ForbiddenView)
 │   └── layout/                # UserLayout, CorpLayout, AdminLayout, UserHeader, CorpHeader, AdminHeader, AuthSplitLayout, WorkHeader
@@ -374,9 +374,9 @@ export function useProblems(params) {
 | `/admin`                         | 기업 승인 화면으로 이동                      | 관리자 | 있음 |
 | `/admin/companies`               | 기업 승인                                    | 관리자 | 있음 |
 | `/admin/evaluations`             | 실패한 AI 평가                               | 관리자 | 있음 |
-| `/admin/practice-problems`       | 연습 문제 관리 (지금은 임시 데이터)          | 관리자 | 있음 |
+| `/admin/practice-problems`       | 연습 문제 관리          | 관리자 | 있음 |
 | `/admin/practice-problems/:practiceProblemId` | 연습 문제 검토·수정             | 관리자 | 있음 |
-| `/admin/members`                 | 회원·문제 관리 (지금은 임시 데이터)          | 관리자 | 있음 |
+| `/admin/members`                 | 회원·문제 관리          | 관리자 | 있음 |
 | `/admin/reports`                 | 신고 관리                                    | 관리자 | 임시 화면 |
 | `/admin/stats`                   | 서비스 통계                                  | 관리자 | 임시 화면 |
 
@@ -438,6 +438,8 @@ export function useProblems(params) {
 | `Markdown`      | 마크다운 글을 그리는 곳 (이미지는 그리지 않는다. `plugins`로 remark 플러그인을 더한다). 구직자 풀이 작성·마이페이지·기업 출제와 문제 상세가 쓴다 |
 | `ConfirmDialog` | 확인 창 (내용이 길면 `wide`)     |
 | `PageHeading`   | PC 화면 맨 위 제목 줄 (제목·설명·오른쪽 칸). 실무 문제 목록·마이페이지가 쓴다 |
+| `AdminHeading`  | 관리자 화면 맨 위 제목 줄 (제목·설명·오른쪽 칸). `PageHeading`과 같은 글자 모양이고 좁은 화면에서도 보인다 |
+| `AdminTabs`     | 관리자 목록 위의 알약 탭 (`tabs`는 `{ value, label }` 목록) |
 | `Badge`         | 상태 알약 (테두리 있음. `tone`: `gray`, `neutral`, `plain`, `point`, `blue`, `violet`, `success`, `error`, `rust`, `notice`, `orange`로 색을 고름) |
 | `FilterSelect`  | 목록 위의 걸러 보기 드롭다운      |
 | `Input`         | 입력칸 (한 줄. 여러 줄은 `as="textarea"`로 같은 모양을 씀) |

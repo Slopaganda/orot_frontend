@@ -1,3 +1,6 @@
+import NoticeBox from '../../../components/ui/NoticeBox.jsx'
+import Badge from '../../../components/ui/Badge.jsx'
+import AdminHeading from '../../../components/ui/AdminHeading.jsx'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
 import { useFailedEvaluations, useRetryEvaluation } from '../../../hooks/useAdmin.js'
@@ -11,8 +14,7 @@ export default function EvaluationPage() {
 
   return (
     <>
-      <h1 className="text-[28px] font-extrabold tracking-tight">AI 평가 관리</h1>
-      <p className="mt-1.5 mb-5 text-sm text-muted">실패한 평가 작업만 모아 다시 시도해요.</p>
+      <AdminHeading title="AI 평가 관리" description="실패한 평가 작업만 모아 다시 시도해요." />
 
       <section className="rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5">
         {retry.isError && (
@@ -57,9 +59,7 @@ export default function EvaluationPage() {
                     <td className="px-3 py-3 tabular-nums">문제 #{evaluation.problemId}</td>
                     <td className="px-3 py-3 tabular-nums">{evaluation.anonymousNo}</td>
                     <td className="px-3 py-3">
-                      <span className="inline-flex rounded-full bg-error/10 px-2.5 py-1 text-xs font-extrabold text-error">
-                        실패
-                      </span>
+                      <Badge tone="error">실패</Badge>
                     </td>
                     <td className="px-3 py-3 tabular-nums">{evaluation.retryCount}회</td>
                     <td className="px-3 py-3 tabular-nums">{toShortDateText(new Date(evaluation.createdAt))}</td>
@@ -82,9 +82,7 @@ export default function EvaluationPage() {
           </div>
         )}
 
-        <p className="mt-3.5 rounded-xl bg-notice px-3.5 py-3 text-[12.5px] font-semibold text-notice-ink">
-          이미 실행 중인 작업은 다시 시도할 수 없어요. (중복 평가 방지)
-        </p>
+        <NoticeBox className="mt-3.5">이미 실행 중인 작업은 다시 시도할 수 없어요. (중복 평가 방지)</NoticeBox>
       </section>
     </>
   )

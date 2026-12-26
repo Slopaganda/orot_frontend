@@ -9,11 +9,7 @@ export default function ProblemStatusDialog({ problem, onClose }) {
   return (
     <ReasonDialog
       title={hide ? `문제 #${problem.problemId} 숨김 처리할까요?` : `문제 #${problem.problemId} 숨김을 해제할까요?`}
-      description={
-        hide
-          ? '참여자에게 이 문제가 보이지 않아요.\n사유와 일시가 기록돼요.'
-          : '숨기기 전 상태로 돌아가요. 모집 중이었는데 마감일이 지났다면 마감이 돼요.\n사유와 일시가 기록돼요.'
-      }
+      description={hide ? '참여자에게 이 문제가 보이지 않아요.' : '마감일이 남았으면 모집 중, 지났으면 마감이 돼요.'}
       confirmText={hide ? '숨김' : '숨김 해제'}
       isPending={change.isPending}
       error={change.error}
