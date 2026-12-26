@@ -3,6 +3,7 @@ import useAuthStore from '../../stores/authStore.js'
 import { memberIdFromToken } from '../../utils/practiceDraft.js'
 import useChatConversation from './hooks/useChatConversation.js'
 import { ChatbotContext } from './hooks/useChatbotContext.js'
+import ChatNavigationConfirm from './components/ChatNavigationConfirm.jsx'
 
 // 챗봇 상태를 헤더의 작은 창과 크게 보기 페이지에 나눠 준다. 화면을 옮겨도 남도록 UserLayout에 둔다
 export default function ChatbotProvider({ children }) {
@@ -15,6 +16,7 @@ export default function ChatbotProvider({ children }) {
   return (
     <ChatbotContext value={{ chat, open: open && memberId !== null, setOpen, duckPaused, setDuckPaused }}>
       {children}
+      <ChatNavigationConfirm chat={chat} />
     </ChatbotContext>
   )
 }

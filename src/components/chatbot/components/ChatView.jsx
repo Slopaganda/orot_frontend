@@ -21,6 +21,12 @@ export default function ChatView({ large = false, onNavigate, children }) {
   const isHome = view === 'home' || view in MENUS
   const consulting = view === 'consult'
   const consultDone = picks.length >= STEPS.length
+  const placeholders = {
+    GUIDE: '오롯 이용 방법을 물어보세요',
+    PROBLEM: '원하는 분야나 기술을 알려 주세요',
+    FIELD: '관심 분야나 경험을 알려 주세요',
+    AUTO: '무엇이든 물어보세요',
+  }
 
   return (
     <div className="@container relative flex min-h-0 min-w-0 flex-1 flex-col">
@@ -46,17 +52,17 @@ export default function ChatView({ large = false, onNavigate, children }) {
           {!large && view !== 'history' && (
             <ChatHeaderButton icon={MessageSquareText} label="지난 대화" onClick={chat.showHistory} />
           )}
-          {!large && !isHome && <ChatHeaderButton icon={RotateCcw} label="처음으로" onClick={chat.reset} />}
+          {!large && !isHome && <ChatHeaderButton icon={RotateCcw} label="처음으로" onClick={chat.showHome} />}
           {children}
         </div>
       </header>
 
       {consulting && (large ? <ConsultLane picks={picks} /> : <ConsultPond picks={picks} />)}
       {(view === 'chat' || consulting) && <ChatLog chat={chat} large={large} onNavigate={onNavigate} />}
-      {view === 'history' && <ChatHistory onSelect={chat.resume} />}
+      {view === 'history' && <ChatHistory chat={chat} />}
 
       <ChatInput
-        placeholder={consulting && !consultDone ? '직접 써도 돼요' : '무엇이든 물어보세요'}
+        placeholder={consulting && !consultDone ? '직접 써도 돼요' : placeholders[chat.purpose] ?? placeholders.AUTO}
         draft={chat.draft}
         onDraftChange={chat.setDraft}
         busy={chat.busy}

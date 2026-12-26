@@ -5,6 +5,7 @@ import helperFace from '../../assets/chatbot/helper-face.webp'
 import { CHATBOT_BUTTON_LABEL, CHATBOT_NAME } from '../../constants/chatbot.js'
 import { PATH } from '../../constants/paths.js'
 import useAuthStore from '../../stores/authStore.js'
+import Button from '../ui/Button.jsx'
 import ChatbotPanel from './ChatbotPanel.jsx'
 import useChatbotContext from './hooks/useChatbotContext.js'
 
@@ -24,17 +25,17 @@ export default function ChatbotLauncher() {
 
   return (
     <>
-      <button
+      <Button
         ref={buttonRef}
-        type="button"
+        variant="outline"
         aria-label={`${CHATBOT_BUTTON_LABEL}, ${CHATBOT_NAME} 챗봇`}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-field bg-surface text-[14.5px] font-bold text-ink aria-expanded:border-point aria-expanded:bg-point-light md:pr-4 md:pl-1.5"
+        className="inline-flex items-center gap-2"
       >
-        <img src={helperFace} alt="" className="size-10.5 rounded-full md:size-8" />
+        <img src={helperFace} alt="" className="size-8 rounded-full" />
         <span className="hidden md:inline">{CHATBOT_BUTTON_LABEL}</span>
-      </button>
+      </Button>
 
       {open && createPortal(<ChatbotPanel onClose={close} />, document.body)}
     </>
