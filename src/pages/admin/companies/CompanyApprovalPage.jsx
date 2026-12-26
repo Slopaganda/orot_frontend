@@ -88,7 +88,12 @@ export default function CompanyApprovalPage() {
             ))}
         </section>
         {showDetail && (
-          <CompanyDetail company={selected} onProcess={(next) => setDialog({ company: selected, status: next })} />
+          <CompanyDetail
+            // 다른 기업을 고르면 새로 그려 스크롤이 맨 위에서 시작하게 한다
+            key={selected.companyId}
+            company={selected}
+            onProcess={(next) => setDialog({ company: selected, status: next })}
+          />
         )}
       </div>
       {/* 목록이 바뀌어도 창이 사라지지 않게 목록 밖에 둔다 */}

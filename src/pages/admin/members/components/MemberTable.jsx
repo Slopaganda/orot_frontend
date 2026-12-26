@@ -47,7 +47,8 @@ export default function MemberTable({ keyword, role, state, page, onPageChange }
       )}
 
       {members.length > 0 && (
-        <div className={TABLE_SCROLL}>
+        // 다른 쪽을 받으면 맨 위부터 보여 준다
+        <div key={data.page} className={TABLE_SCROLL}>
           <table className="w-full whitespace-nowrap text-left text-[13.5px]">
             <thead className={TABLE_HEAD}>
               <tr>
