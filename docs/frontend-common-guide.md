@@ -149,6 +149,7 @@ src/
 │   │   ├── submission/        # 실무 풀이 작성·제출
 │   │   ├── practice/          # AI 연습 문제 시작(고르기 + 풀던 문제)·풀이·결과
 │   │   ├── mypage/            # 마이페이지. 왼쪽 메뉴 + 오른쪽 탭 (아래 '마이페이지 구조')
+│   │   ├── chat/              # 챗봇 크게 보기 (아래 '챗봇')
 │   │   ├── bookmark/          # 북마크한 문제 (예정)
 │   │   ├── contact/           # 받은 연락 요청 수락·보류 (예정)
 │   │   └── notification/      # 알림 목록, 읽음 처리 (예정)
@@ -165,7 +166,7 @@ src/
 │   │   │                      # AdminHeading, AdminTabs, LoginButton, LogoutButton 등
 │   │   ├── auth/              # 로그인·회원가입·비밀번호 재설정 공통 폼 (LoginForm, PasswordFields 등)
 │   │   └── guard/             # 403 접근 제한 처리 (ForbiddenBoundary, ForbiddenView)
-│   ├── chatbot/               # 구직자 챗봇 창 (아래 '챗봇')
+│   ├── chatbot/               # 구직자 챗봇 (아래 '챗봇')
 │   └── layout/                # UserLayout, CorpLayout, AdminLayout, UserHeader, CorpHeader, AdminHeader, AuthSplitLayout, WorkHeader
 │
 ├── routes/                    # 라우트 정의
@@ -229,12 +230,12 @@ pages/user/mypage/
 ### 챗봇
 
 - `UserHeader`의 `ChatbotLauncher`가 버튼과 창을 맡는다. 로그인한 구직자(`USER`)에게만 보이고, 640px보다 좁으면 창이 화면을 가득 채운다.
-- 1024px보다 넓으면 `크게 보기`로 가운데 큰 창(왼쪽 지난 대화와 오리, 오른쪽 대화)에서 하던 대화를 이어 볼 수 있다. 큰 창에서 다른 화면으로 이동하면 작은 창으로 돌아간다. 글자 크기와 여백은 창 폭에 따라 `@xl:`로 바뀐다.
+- `크게 보기`(1024px보다 넓을 때)는 `/chat` 페이지(`pages/user/chat/ChatPage.jsx`)로 간다. 왼쪽에 지난 대화와 오리(`ChatSidebar`), 오른쪽에 작은 창과 같은 대화 칸(`ChatView`)이 있다. `작게 보기`는 들어올 때 넘긴 `state.from`이 있으면 보던 화면으로 돌아가 작은 창을 연다. 글자 크기와 여백은 칸 폭에 따라 `@xl:`로 바뀐다.
 - 챗봇 이름과 버튼 문구는 `constants/chatbot.js`에 있다. 이름을 바꿀 때는 여기만 고친다.
-- 대화 상태는 `hooks/useChatConversation.js`가 들고 있어 창을 닫거나 헤더가 있는 다른 화면으로 가도 남는다. 새로고침하면 `지난 대화`에서 다시 연다.
+- 대화 상태는 `UserLayout`의 `ChatbotProvider`가 들고 있어 작은 창과 페이지가 같은 대화를 본다. 쓰던 글과 분야 상담까지 `sessionStorage`에 보관해(`utils/chatDraft.js`) 새로고침하거나 헤더가 없는 화면에 다녀와도 이어진다. 로그아웃하거나 다른 회원이 로그인하면 지운다.
 - 분야 상담(질문 3개와 결과)은 서버를 부르지 않고 `utils/consult.js`가 계산하므로 지난 대화에 저장되지 않는다.
-- 상담 연못은 작은 창이면 연잎(`ConsultPond`), 큰 창이면 이름표(`ConsultLane`)다. 큰 창의 헤엄치는 오리는 옆으로 도는 그림 7장을 이어 붙인 `participant-turn.webp`를 쓴다.
-- 3D 오리는 메인 화면의 모델(`duck.json`)과 그리는 코드(`duckRenderer.js`)를 같이 쓰고 마이크(`mic-parts.json`)만 더한다. 마이크 부품은 머리와 함께 돌도록 이름을 `headset`, `pad`로 둔다. 작은 창에서는 고개로 커서를 보고 정지할 수 있으며, 큰 창에서는 말할 때 부리만 움직인다.
+- 상담 연못은 작은 창이면 연잎(`ConsultPond`), 크게 보기 페이지면 이름표(`ConsultLane`)다. 페이지의 헤엄치는 오리는 옆으로 도는 그림 7장을 이어 붙인 `participant-turn.webp`를 쓴다.
+- 3D 오리는 메인 화면의 모델(`duck.json`)과 그리는 코드(`duckRenderer.js`)를 같이 쓰고 마이크(`mic-parts.json`)만 더한다. 마이크 부품은 머리와 함께 돌도록 이름을 `headset`, `pad`로 둔다. 작은 창에서는 고개로 커서를 보고 정지할 수 있으며, 크게 보기 페이지에서는 말할 때 부리만 움직인다.
 
 ### 새 파일을 어디에 둘까
 
@@ -375,6 +376,7 @@ export function useProblems(params) {
 | `/corp/answer/:problemId?submission=` | 답안 검토 상세 (통과 답안, 이메일 요청). 뒤로는 들어온 화면으로 감 | 기업   | 있음   |
 | `/submissions/:submissionId`     | 실무 풀이 상세. 마이페이지 안의 탭으로 열리고 풀이 상태에 맞는 왼쪽 메뉴가 선택됨 | 참여자 | 있음   |
 | `/mypage?tab=`                   | 마이페이지 (`account`, `contact`, `draft`, `submitted`, `waiting`, `evaluated`, `practice`, `hexagon`). 없는 값은 `account` | 참여자 | 있음   |
+| `/chat`                          | 챗봇 크게 보기                               | 참여자 | 있음   |
 | `/login`                         | 참여자 로그인                                | 누구나 | (제안) |
 | `/corp/login`                    | 기업 로그인                                  | 누구나 | (제안) |
 | `/signup`                        | 참여자 회원가입                              | 누구나 | 있음 |
