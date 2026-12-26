@@ -78,7 +78,7 @@ export default function PracticeListPage() {
         {problems.length > 0 && (
           <div className="min-h-0 overflow-auto scrollbar-card lg:flex-1">
             <table className="w-full whitespace-nowrap text-left text-[13.5px]">
-              <thead className="sticky top-0 border-b border-line bg-canvas text-[12.5px] text-muted">
+              <thead className="sticky top-0 bg-canvas text-[12.5px] text-muted [&_th]:shadow-[inset_0_-1px_0_var(--color-line)]">
                 <tr>
                   <th className="px-3 py-2.5">제목</th>
                   <th className="px-3 py-2.5">분야</th>

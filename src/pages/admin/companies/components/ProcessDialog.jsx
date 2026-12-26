@@ -9,7 +9,7 @@ import { errorMessage } from '../../../../utils/apiError.js'
 const TEXTS = {
   APPROVED: {
     verb: '승인',
-    description: '승인하면 이 기업은 문제를 게시할 수 있어요.\n처리한 관리자와 일시가 기록돼요.',
+    description: '승인하면 이 기업은 문제를 게시할 수 있어요.\n처리한 일시가 기록돼요.',
     label: '승인 사유(선택)',
   },
   REJECTED: {

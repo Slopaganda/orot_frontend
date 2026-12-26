@@ -13,9 +13,8 @@ export default function PracticeReviewPage() {
   // 받아 둔 내용이 있으면 다시 받기에 실패해도 양식을 남겨, 고치던 글이 사라지지 않게 한다
   if (data) return <ReviewForm key={data.practiceProblemId} problem={data} />
 
-  if (isPending) return <Message>불러오는 중이에요.</Message>
-
-  if (error?.response?.status === 404) {
+  // 숫자가 아닌 주소는 서버에 묻지 않는다
+  if (!Number.isInteger(Number(practiceProblemId)) || error?.response?.status === 404) {
     return (
       <Message>
         연습 문제를 찾을 수 없어요.
@@ -25,6 +24,8 @@ export default function PracticeReviewPage() {
       </Message>
     )
   }
+
+  if (isPending) return <Message>불러오는 중이에요.</Message>
 
   return (
     <Message>

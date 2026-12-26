@@ -65,6 +65,7 @@ export function useAdminPracticeProblem(practiceProblemId) {
   return useQuery({
     queryKey: ['admin', 'practice-problems', practiceProblemId],
     queryFn: () => getAdminPracticeProblem(practiceProblemId),
+    enabled: Number.isInteger(practiceProblemId),
     // 화면을 벗어나면 버린다. 다시 열 때 저장 전 값으로 양식이 채워지지 않게 한다
     gcTime: 0,
     // 없는 문제는 다시 물어봐도 같으므로 재시도하지 않는다

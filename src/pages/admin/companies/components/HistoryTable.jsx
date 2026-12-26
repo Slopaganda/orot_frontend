@@ -12,7 +12,6 @@ export default function HistoryTable({ companies }) {
             <th className="px-3 py-2.5">기업명</th>
             <th className="px-3 py-2.5">사업자등록번호</th>
             <th className="px-3 py-2.5">결과</th>
-            <th className="px-3 py-2.5">처리 관리자</th>
             <th className="px-3 py-2.5">처리 일시</th>
             <th className="px-3 py-2.5">사유</th>
           </tr>
@@ -27,7 +26,6 @@ export default function HistoryTable({ companies }) {
               <td className="px-3 py-3">
                 <StatusBadge status={company.verificationStatus} />
               </td>
-              <td className="px-3 py-3 whitespace-nowrap">{company.adminId ? `관리자 #${company.adminId}` : '-'}</td>
               <td className="px-3 py-3 whitespace-nowrap tabular-nums">
                 {toFullDateText(new Date(company.processedAt))}
               </td>

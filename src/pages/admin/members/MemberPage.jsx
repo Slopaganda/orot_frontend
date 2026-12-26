@@ -5,6 +5,7 @@ import FilterSelect from '../../../components/ui/FilterSelect.jsx'
 import Input from '../../../components/ui/Input.jsx'
 import MemberTable from './components/MemberTable.jsx'
 import ProblemTable from './components/ProblemTable.jsx'
+import useDebouncedValue from './hooks/useDebouncedValue.js'
 import { MEMBER_STATE, ROLE_LABEL } from './utils/memberState.js'
 import { PROBLEM_STATUS } from './utils/problemStatus.js'
 
@@ -13,14 +14,14 @@ const TABS = [
   { value: 'problems', label: '문제' },
 ]
 
-// 드롭다운 항목. 빈 글자는 전체. 회원의 '전체 상태'에는 서버가 탈퇴 계정을 넣지 않는다
+// 드롭다운 항목. 빈 글자는 전체. 회원은 상태를 고르지 않으면 서버가 탈퇴 계정을 빼므로 '활성·비활성'이라고 적는다
 const toOptions = (allLabel, labels) => [
   { value: '', label: allLabel },
   ...Object.entries(labels).map(([value, label]) => ({ value, label })),
 ]
 const ROLE_OPTIONS = toOptions('전체 유형', ROLE_LABEL)
 const MEMBER_STATE_OPTIONS = toOptions(
-  '전체 상태',
+  '활성·비활성',
   Object.fromEntries(Object.entries(MEMBER_STATE).map(([value, { label }]) => [value, label])),
 )
 const PROBLEM_STATE_OPTIONS = toOptions(
@@ -42,6 +43,10 @@ export default function MemberPage() {
   const [state, setState] = useState('')
   // 화면의 페이지 번호는 0부터 센다
   const [page, setPage] = useState(0)
+
+  // 입력이 잠깐 멈춘 뒤에 검색한다. 검색어를 비우면 바로 반영한다
+  const debouncedKeyword = useDebouncedValue(keyword)
+  const searchWord = keyword ? debouncedKeyword : ''
 
   // 검색 조건을 바꾸면 첫 쪽부터 다시 본다
   const changeFilter = (setter) => (value) => {
@@ -90,9 +95,9 @@ export default function MemberPage() {
         </div>
 
         {tab === 'members' ? (
-          <MemberTable keyword={keyword} role={role} state={state} page={page} onPageChange={setPage} />
+          <MemberTable keyword={searchWord} role={role} state={state} page={page} onPageChange={setPage} />
         ) : (
-          <ProblemTable keyword={keyword} state={state} page={page} onPageChange={setPage} />
+          <ProblemTable keyword={searchWord} state={state} page={page} onPageChange={setPage} />
         )}
       </section>
     </>
