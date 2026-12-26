@@ -19,6 +19,22 @@ export async function getReviewSubmission(problemId, submissionId) {
   return data
 }
 
+// GET: 관심 풀이 모아 보기. { items, page, size, totalElements, totalPages }를 돌려준다
+export async function getFavoriteSubmissions(params) {
+  const { data } = await axiosInstance.get('/api/answer-reviews/favorites', { params })
+  return data
+}
+
+// PUT: 통과 답안을 관심 풀이에 담기. 이미 담았어도 성공한다
+export async function addFavoriteSubmission(problemId, submissionId) {
+  await axiosInstance.put(`/api/answer-reviews/${problemId}/submissions/${submissionId}/favorite`)
+}
+
+// DELETE: 관심 풀이에서 빼기. 담지 않았어도 성공한다
+export async function removeFavoriteSubmission(problemId, submissionId) {
+  await axiosInstance.delete(`/api/answer-reviews/${problemId}/submissions/${submissionId}/favorite`)
+}
+
 // GET: 통과 답안 한 건의 AI 평가 상세
 export async function getReviewEvaluation(problemId, submissionId) {
   const { data } = await axiosInstance.get(`/api/problems/me/${problemId}/submissions/${submissionId}/evaluation`)

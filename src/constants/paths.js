@@ -43,6 +43,8 @@ export const PATH = {
   CORP_PROBLEM_NEW: '/corp/problem/new',
   // 답안 검토 목록
   CORP_ANSWER: '/corp/answer',
+  // 관심 풀이 (답안 검토에서 담은 답안)
+  CORP_FAVORITE: '/corp/favorites',
   // 포지션 제안 인재 목록
   CORP_TALENT: '/corp/talent',
   // 보낸 포지션 제안
