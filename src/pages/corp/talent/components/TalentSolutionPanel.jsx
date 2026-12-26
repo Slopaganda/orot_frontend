@@ -5,7 +5,7 @@ import Message from '../../../../components/ui/Message.jsx'
 import PlainText from '../../../../components/ui/PlainText.jsx'
 import { DIFFICULTY_LABEL, VERDICT_LABEL } from '../../../../constants/practice.js'
 import { useTalentSolution } from '../../../../hooks/useTalents.js'
-import { toDayText } from '../../../../utils/date.js'
+import { toFullDayText } from '../../../../utils/date.js'
 import TalentError from './TalentError.jsx'
 
 // 탭 목록. 채점 결과는 연습 풀이에만 있다
@@ -40,7 +40,7 @@ export default function TalentSolutionPanel({ userId, solution }) {
     companyName && `${companyName} 출제`,
     ...fieldNames,
     DIFFICULTY_LABEL[difficulty],
-    `${toDayText(new Date(submittedAt))} 제출`,
+    `${toFullDayText(new Date(submittedAt))} 제출`,
   ]
 
   // 좌우 방향키로 옆 탭을 고르고 커서도 옮긴다. 끝에서는 반대쪽 끝으로 간다

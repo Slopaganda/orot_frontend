@@ -7,7 +7,6 @@ import { PRACTICE_FIELDS } from '../../../constants/practice.js'
 import { useTalents } from '../../../hooks/useTalents.js'
 import FilterChips from './components/FilterChips.jsx'
 import NicknameSearch from './components/NicknameSearch.jsx'
-import RecommendedTalents from './components/RecommendedTalents.jsx'
 import TalentError from './components/TalentError.jsx'
 import TalentHeader from './components/TalentHeader.jsx'
 import TalentTable from './components/TalentTable.jsx'
@@ -54,7 +53,16 @@ export default function TalentListPage() {
   return (
     // PC: 화면 높이에 맞추고(헤더·여백 8rem 제외), 표가 길어지면 표 안에서만 스크롤한다
     <div className="flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-110">
-      <TalentHeader />
+      <TalentHeader>
+        {data && (
+          <FilterSelect
+            label="정렬"
+            options={TALENT_SORT_OPTIONS}
+            value={sort}
+            onChange={(value) => changeParams({ sort: value })}
+          />
+        )}
+      </TalentHeader>
 
       {isPending && <Message>인재 목록을 불러오는 중이에요.</Message>}
 
@@ -62,26 +70,15 @@ export default function TalentListPage() {
 
       {data && (
         <>
-          <RecommendedTalents />
-
-          {/* 분야 칩(왼쪽), 닉네임 검색과 인원, 정렬(오른쪽) */}
+          {/* 닉네임 검색(왼쪽)과 분야 칩(오른쪽 끝). 문제 관리 목록처럼 분야를 오른쪽에 둔다. 정렬은 탭 줄에 있다 */}
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <NicknameSearch nickname={nickname} onSearch={(value) => changeParams({ nickname: value })} />
             <FilterChips
               label="분야"
               options={FIELD_OPTIONS}
               value={field}
               onChange={(value) => changeParams({ field: value })}
             />
-            <div className="flex flex-wrap items-center gap-3 max-sm:w-full max-sm:justify-between">
-              <NicknameSearch nickname={nickname} onSearch={(value) => changeParams({ nickname: value })} />
-              <b className="text-sm font-extrabold tabular-nums">{data.totalElements}명</b>
-              <FilterSelect
-                label="정렬"
-                options={TALENT_SORT_OPTIONS}
-                value={sort}
-                onChange={(value) => changeParams({ sort: value })}
-              />
-            </div>
           </div>
 
           {data.items.length > 0 ? (

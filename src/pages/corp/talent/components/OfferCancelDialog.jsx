@@ -10,7 +10,7 @@ const ERROR_MESSAGES = {
   HEADHUNT_OFFER_NOT_FOUND: '제안을 찾을 수 없어요.',
 }
 
-// 보낸 제안의 취소 확인 창. 인재 상세와 보낸 제안 목록이 같이 쓴다
+// 보낸 제안 목록의 취소 확인 창
 export default function OfferCancelDialog({ offer, nickname, onClose }) {
   // 취소 요청
   const cancel = useCancelOffer()
@@ -22,7 +22,7 @@ export default function OfferCancelDialog({ offer, nickname, onClose }) {
     <ConfirmDialog
       id="offer-cancel-dialog"
       title="이 제안을 취소할까요?"
-      description={`${nickname}님에게 보낸 ${offer.positionName} 제안이에요. 취소하면 구직자가 답할 수 없고, 되돌릴 수 없어요.`}
+      description={`${nickname}님에게 보낸 ${offer.positionName} 제안이에요.\n취소하면 구직자가 답할 수 없고, 되돌릴 수 없어요.`}
       dismissible={!cancel.isPending}
       onCancel={onClose}
     >

@@ -9,7 +9,7 @@ export default function NicknameSearch({ nickname, onSearch }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} role="search" className="relative w-full sm:w-52">
+    <form onSubmit={handleSubmit} role="search" className="relative w-full sm:w-72">
       <Search
         aria-hidden="true"
         size={17}

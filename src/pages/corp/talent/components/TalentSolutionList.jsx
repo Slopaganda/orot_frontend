@@ -1,3 +1,4 @@
+import FieldChip from '../../../../components/ui/FieldChip.jsx'
 import { DIFFICULTY_LABEL } from '../../../../constants/practice.js'
 import FilterChips from './FilterChips.jsx'
 
@@ -72,12 +73,20 @@ function Group({ title, description, items, emptyText, selected, onSelect }) {
               type="button"
               aria-current={item === selected ? 'true' : undefined}
               onClick={() => onSelect(item)}
-              className="w-full cursor-pointer rounded-2xl px-3.5 py-3 text-left hover:bg-corp-canvas aria-[current=true]:bg-corp-navy-soft"
+              className="w-full cursor-pointer rounded-2xl px-3.5 py-3 text-left hover:bg-corp-canvas aria-[current=true]:bg-corp-canvas"
             >
-              <b className="block text-[14.5px] leading-snug font-bold break-keep">{item.title}</b>
-              {/* 연습은 난이도와 점수, 실무는 통과 표시 */}
-              <span className="mt-1 flex justify-between gap-2 text-[13px] text-label tabular-nums">
-                <span>{[...item.fieldNames, DIFFICULTY_LABEL[item.difficulty]].filter(Boolean).join(' · ')}</span>
+              {/* 긴 제목은 한 줄에서 줄인다. 마우스를 올리면 전체가 보인다 */}
+              <b title={item.title} className="block truncate text-[14.5px] leading-snug font-bold">
+                {item.title}
+              </b>
+              {/* 분야 칩. 연습은 난이도와 점수, 실무는 통과 표시 */}
+              <span className="mt-1.5 flex items-center justify-between gap-2 text-[13px] text-label tabular-nums">
+                <span className="flex flex-wrap items-center gap-1.5">
+                  {item.fieldNames.map((name) => (
+                    <FieldChip key={name} name={name} />
+                  ))}
+                  {DIFFICULTY_LABEL[item.difficulty]}
+                </span>
                 <b className="flex-none text-ink">
                   {item.solutionType === 'PRACTICE' ? `${item.totalScore}점` : '통과'}
                 </b>
