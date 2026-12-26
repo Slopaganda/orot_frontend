@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Input from '../../../../components/ui/Input.jsx'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import { errorMessage } from '../../../../utils/apiError.js'
@@ -18,7 +19,8 @@ export default function ReasonDialog({ title, description, confirmText, isPendin
       <label htmlFor="admin-reason" className="text-[13px] font-bold text-label">
         사유(필수, 500자 이하)
       </label>
-      <textarea
+      <Input
+        as="textarea"
         id="admin-reason"
         rows={4}
         maxLength={500}
@@ -26,7 +28,7 @@ export default function ReasonDialog({ title, description, confirmText, isPendin
         value={reason}
         onChange={(e) => setReason(e.target.value)}
         readOnly={isPending}
-        className="w-full resize-none rounded-xl border border-field px-3.5 py-3 text-sm outline-none focus:border-ink"
+        className="resize-none py-3"
       />
 
       {error && (

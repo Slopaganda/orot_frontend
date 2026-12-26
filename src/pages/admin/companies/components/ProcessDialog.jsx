@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Input from '../../../../components/ui/Input.jsx'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import { useProcessCompany } from '../../../../hooks/useAdmin.js'
@@ -8,7 +9,7 @@ import { errorMessage } from '../../../../utils/apiError.js'
 const TEXTS = {
   APPROVED: {
     verb: '승인',
-    description: '승인하면 이 기업은 문제를 게시할 수 있어요.\n처리한 관리자와 일시가 기록돼요.',
+    description: '승인하면 이 기업은 문제를 게시할 수 있어요.\n처리한 일시가 기록돼요.',
     label: '승인 사유(선택)',
   },
   REJECTED: {
@@ -42,14 +43,15 @@ export default function ProcessDialog({ company, status, onClose }) {
       <label htmlFor="process-reason" className="text-[13px] font-bold text-label">
         {label}
       </label>
-      <textarea
+      <Input
+        as="textarea"
         id="process-reason"
         rows={4}
         maxLength={500}
         value={reason}
         onChange={(e) => setReason(e.target.value)}
         readOnly={processCompany.isPending}
-        className="w-full resize-none rounded-xl border border-field px-3.5 py-3 text-sm outline-none focus:border-ink"
+        className="resize-none py-3"
       />
 
       {processCompany.isError && (

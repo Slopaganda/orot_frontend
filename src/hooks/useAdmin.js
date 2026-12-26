@@ -1,4 +1,4 @@
-import { useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   generateAdminPracticeProblem,
   getAdminCompanies,
@@ -65,6 +65,7 @@ export function useAdminPracticeProblem(practiceProblemId) {
   return useQuery({
     queryKey: ['admin', 'practice-problems', practiceProblemId],
     queryFn: () => getAdminPracticeProblem(practiceProblemId),
+    enabled: Number.isInteger(practiceProblemId),
     // 화면을 벗어나면 버린다. 다시 열 때 저장 전 값으로 양식이 채워지지 않게 한다
     gcTime: 0,
     // 없는 문제는 다시 물어봐도 같으므로 재시도하지 않는다
@@ -87,11 +88,15 @@ const GENERATE_KEY = ['admin', 'practice-generate']
 
 // AI로 연습 문제 만들기. mutate({ fieldId, difficulty })로 부른다
 export function useGeneratePracticeProblem() {
+  const queryClient = useQueryClient()
+
   return useMutation({
     mutationKey: GENERATE_KEY,
     mutationFn: generateAdminPracticeProblem,
     // 다른 화면에 오래 있다가 돌아와도 결과를 볼 수 있게 지우지 않는다
     gcTime: Infinity,
+    // 응답을 못 받아도 서버에는 만들어졌을 수 있어 항상 목록을 다시 받는다
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['admin', 'practice-problems'] }),
   })
 }
 
@@ -100,11 +105,13 @@ export function useLastPracticeGeneration() {
   return useMutationState({ filters: { mutationKey: GENERATE_KEY } }).at(-1)
 }
 
-// 관리자용 회원 목록
-export function useAdminMembers() {
+// 관리자용 회원 목록. useAdminMembers({ role, status, keyword, page, size })로 부른다
+export function useAdminMembers(params) {
   return useQuery({
-    queryKey: ['admin', 'members'],
-    queryFn: getAdminMembers,
+    queryKey: ['admin', 'members', params],
+    queryFn: () => getAdminMembers(params),
+    // 쪽이나 조건을 바꿀 때 이전 목록을 남겨 화면이 깜빡이지 않게 한다
+    placeholderData: keepPreviousData,
   })
 }
 
@@ -119,11 +126,12 @@ export function useChangeMemberStatus() {
   })
 }
 
-// 관리자용 실무 문제 목록
-export function useAdminProblems() {
+// 관리자용 실무 문제 목록. useAdminProblems({ status, keyword, page, size })로 부른다
+export function useAdminProblems(params) {
   return useQuery({
-    queryKey: ['admin', 'problems'],
-    queryFn: getAdminProblems,
+    queryKey: ['admin', 'problems', params],
+    queryFn: () => getAdminProblems(params),
+    placeholderData: keepPreviousData,
   })
 }
 

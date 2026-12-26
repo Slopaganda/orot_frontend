@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import AdminTabs from '../../../components/ui/AdminTabs.jsx'
 import AdminHeading from '../../../components/ui/AdminHeading.jsx'
 import Button from '../../../components/ui/Button.jsx'
 import Input from '../../../components/ui/Input.jsx'
@@ -11,9 +12,9 @@ import ProcessDialog from './components/ProcessDialog.jsx'
 
 // 인증 상태 탭
 const TABS = [
-  { status: 'PENDING', label: '심사 중' },
-  { status: 'APPROVED', label: '승인' },
-  { status: 'REJECTED', label: '반려' },
+  { value: 'PENDING', label: '심사 중' },
+  { value: 'APPROVED', label: '승인' },
+  { value: 'REJECTED', label: '반려' },
 ]
 
 // 기업명이나 사업자등록번호(하이픈은 있어도 없어도 된다)에 검색어가 들어 있는지
@@ -50,21 +51,7 @@ export default function CompanyApprovalPage() {
       <div className={`grid items-start gap-5 ${columns}`}>
         <section className="min-w-0 rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5">
           <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex gap-0.5 rounded-xl bg-canvas p-1">
-              {TABS.map((tab) => (
-                <button
-                  key={tab.status}
-                  type="button"
-                  aria-pressed={status === tab.status}
-                  onClick={() => setStatus(tab.status)}
-                  className={`cursor-pointer rounded-[9px] px-3.5 py-1.5 text-[13px] font-bold ${
-                    status === tab.status ? 'bg-surface text-ink shadow-sm' : 'text-muted'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+            <AdminTabs tabs={TABS} value={status} onChange={setStatus} />
             <Input
               type="search"
               aria-label="기업명 또는 사업자등록번호 검색"

@@ -1,4 +1,12 @@
+import { Scale, Search } from 'lucide-react'
+import Badge from '../../../../components/ui/Badge.jsx'
 import { CRITERIA_TYPE_LABEL } from '../../../../constants/practice.js'
+
+// 평가 기준 종류별 알약 색과 아이콘. 구직자 연습 문제 화면(ProblemView)과 같다
+const CRITERIA_TYPE = {
+  FIND: { tone: 'blue', icon: Search },
+  JUDGE: { tone: 'violet', icon: Scale },
+}
 
 // 평가 기준표 (읽기 전용). 항목 아래에 참여자에게 보이지 않는 정답 값과 채점 조건을 보여 준다
 export default function CriteriaTable({ criteria }) {
@@ -14,7 +22,9 @@ export default function CriteriaTable({ criteria }) {
       <tbody>
         {criteria.map((criterion) => (
           <tr key={criterion.practiceCriteriaId} className="border-b border-line align-top">
-            <td className="px-3 py-3 whitespace-nowrap">{CRITERIA_TYPE_LABEL[criterion.itemType]}</td>
+            <td className="px-3 py-3 whitespace-nowrap">
+              <TypeBadge type={criterion.itemType} />
+            </td>
             <td className="px-3 py-3 wrap-anywhere">
               <p>{criterion.item}</p>
               {criterion.expectedValue && <p className="mt-1 text-xs text-muted">정답 값: {criterion.expectedValue}</p>}
@@ -31,5 +41,17 @@ export default function CriteriaTable({ criteria }) {
         ))}
       </tbody>
     </table>
+  )
+}
+
+// 항목 종류 알약
+function TypeBadge({ type }) {
+  const { tone, icon: Icon } = CRITERIA_TYPE[type] ?? { tone: 'neutral' }
+
+  return (
+    <Badge tone={tone}>
+      {Icon && <Icon aria-hidden="true" size={12} />}
+      {CRITERIA_TYPE_LABEL[type] ?? type}
+    </Badge>
   )
 }

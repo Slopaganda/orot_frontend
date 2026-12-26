@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import AdminTabs from '../../../components/ui/AdminTabs.jsx'
+import Badge from '../../../components/ui/Badge.jsx'
+import FieldChip from '../../../components/ui/FieldChip.jsx'
 import AdminHeading from '../../../components/ui/AdminHeading.jsx'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
@@ -9,13 +12,14 @@ import { DIFFICULTIES, DIFFICULTY_LABEL, PRACTICE_FIELDS } from '../../../consta
 import { useAdminPracticeProblems } from '../../../hooks/useAdmin.js'
 import PracticeGenerator from './components/PracticeGenerator.jsx'
 import PracticeStatusBadge from './components/PracticeStatusBadge.jsx'
+import { DIFFICULTY_TONE } from './utils/difficultyTone.js'
 import FilterSelect from '../../../components/ui/FilterSelect.jsx'
 
 // 상태 탭. 전체는 status가 null
 const TABS = [
-  { status: 'NEEDS_CHECK', label: '확인 필요' },
-  { status: 'PUBLISHED', label: '공개' },
-  { status: null, label: '전체' },
+  { value: null, label: '전체' },
+  { value: 'PUBLISHED', label: '공개' },
+  { value: 'NEEDS_CHECK', label: '확인 필요' },
 ]
 
 // 드롭다운 항목. 빈 글자는 전체
@@ -42,28 +46,15 @@ export default function PracticeListPage() {
     ) ?? []
 
   return (
-    <>
+    // PC: 화면 높이에 맞추고(헤더·여백 8rem 제외), 목록이 길면 카드 안에서 스크롤한다
+    <div className="flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-120">
       <AdminHeading title="연습 문제 관리" description="AI가 만든 문제와 평가 기준을 검토해요.">
         <PracticeGenerator />
       </AdminHeading>
 
-      <section className="rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5">
+      <section className="flex min-h-0 flex-col rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5 lg:flex-1">
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex gap-0.5 rounded-xl bg-canvas p-1">
-            {TABS.map((tab) => (
-              <button
-                key={tab.label}
-                type="button"
-                aria-pressed={status === tab.status}
-                onClick={() => setStatus(tab.status)}
-                className={`cursor-pointer rounded-[9px] px-3.5 py-1.5 text-[13px] font-bold ${
-                  status === tab.status ? 'bg-surface text-ink shadow-sm' : 'text-muted'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          <AdminTabs tabs={TABS} value={status} onChange={setStatus} />
 
           <div className="flex flex-wrap gap-2">
             <FilterSelect label="분야" options={FIELD_OPTIONS} value={fieldId} onChange={setFieldId} />
@@ -87,9 +78,9 @@ export default function PracticeListPage() {
         )}
 
         {problems.length > 0 && (
-          <div className="overflow-x-auto">
+          <div className="min-h-0 overflow-auto scrollbar-card lg:flex-1">
             <table className="w-full whitespace-nowrap text-left text-[13.5px]">
-              <thead className="border-b border-line bg-canvas text-[12.5px] text-muted">
+              <thead className="sticky top-0 bg-canvas text-[12.5px] text-muted [&_th]:shadow-[inset_0_-1px_0_var(--color-line)]">
                 <tr>
                   <th className="px-3 py-2.5">제목</th>
                   <th className="px-3 py-2.5">분야</th>
@@ -104,19 +95,25 @@ export default function PracticeListPage() {
                 {problems.map((problem) => (
                   <tr key={problem.practiceProblemId} className="border-b border-line">
                     <td className="min-w-52 px-3 py-3 font-bold whitespace-normal">{problem.title}</td>
-                    <td className="px-3 py-3">{problem.fieldName}</td>
-                    <td className="px-3 py-3">{DIFFICULTY_LABEL[problem.difficulty]}</td>
+                    <td className="px-3 py-3">
+                      <FieldChip name={problem.fieldName} />
+                    </td>
+                    <td className="px-3 py-3">
+                      <Badge tone={DIFFICULTY_TONE[problem.difficulty]}>{DIFFICULTY_LABEL[problem.difficulty]}</Badge>
+                    </td>
                     <td className="px-3 py-3">
                       <PracticeStatusBadge status={problem.status} />
                     </td>
                     <td className="px-3 py-3 text-right">
-                      <Link
+                      <Button
+                        as={Link}
+                        variant="outline"
+                        size="sm"
                         to={adminPracticeProblemPath(problem.practiceProblemId)}
                         aria-label={`${problem.title} 검토·수정`}
-                        className="inline-flex min-h-9 items-center rounded-[10px] border border-line bg-surface px-3 text-[13px] font-bold"
                       >
                         검토·수정
-                      </Link>
+                      </Button>
                     </td>
                   </tr>
                 ))}
@@ -125,8 +122,10 @@ export default function PracticeListPage() {
           </div>
         )}
 
-        <NoticeBox className="mt-3.5">‘확인 필요’ 문제는 수정·승인 전까지 참여자에게 공개되지 않아요.</NoticeBox>
+        <NoticeBox className="mt-3.5 shrink-0">
+          ‘확인 필요’ 문제는 수정·승인 전까지 참여자에게 공개되지 않아요.
+        </NoticeBox>
       </section>
-    </>
+    </div>
   )
 }

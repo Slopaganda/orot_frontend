@@ -1,26 +1,32 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Badge from '../../../../components/ui/Badge.jsx'
 import Button from '../../../../components/ui/Button.jsx'
 import Message from '../../../../components/ui/Message.jsx'
+import Pagination from '../../../../components/ui/Pagination.jsx'
 import { useAdminMembers } from '../../../../hooks/useAdmin.js'
-import { MEMBER_STATE, ROLE_LABEL, toMemberState } from '../utils/memberState.js'
+import { MEMBER_STATE, ROLE_LABEL } from '../utils/memberState.js'
 import MemberStatusDialog from './MemberStatusDialog.jsx'
 
 // 회원 목록. 검색어와 유형·상태로 걸러서 보여 준다 (빈 글자는 전체)
-export default function MemberTable({ keyword, role, state }) {
+export default function MemberTable({ keyword, role, state, page, onPageChange }) {
   // 확인 창에 띄운 회원. 닫혀 있으면 null
   const [target, setTarget] = useState(null)
-  const { data, isPending, isLoadingError, isRefetchError, refetch } = useAdminMembers()
+  const params = {
+    role: role || undefined,
+    status: state || undefined,
+    keyword: keyword.trim() || undefined,
+    page: page + 1,
+    size: 20,
+  }
+  const { data, isPending, isPlaceholderData, isLoadingError, isRefetchError, refetch } = useAdminMembers(params)
+  const members = data?.items ?? []
+  const isFiltered = Boolean(params.role || params.status || params.keyword)
 
-  // '#21'처럼 적어도 찾을 수 있게 #을 뺀다
-  const word = keyword.trim().replace('#', '')
-  const members =
-    data?.filter(
-      (member) =>
-        String(member.memberId).includes(word) &&
-        (!role || member.role === role) &&
-        (!state || toMemberState(member) === state),
-    ) ?? []
+  // 상태를 바꿔 마지막 쪽이 비면 앞 쪽으로 돌아간다
+  const lastPage = data && !isPlaceholderData ? Math.max(0, data.totalPages - 1) : null
+  useEffect(() => {
+    if (lastPage !== null && page > lastPage) onPageChange(lastPage)
+  }, [lastPage, page, onPageChange])
 
   return (
     <>
@@ -36,7 +42,7 @@ export default function MemberTable({ keyword, role, state }) {
       )}
 
       {data && members.length === 0 && (
-        <Message>{data.length === 0 ? '회원이 없어요.' : '조건에 맞는 회원이 없어요.'}</Message>
+        <Message>{isFiltered ? '조건에 맞는 회원이 없어요.' : '회원이 없어요.'}</Message>
       )}
 
       {members.length > 0 && (
@@ -55,9 +61,8 @@ export default function MemberTable({ keyword, role, state }) {
             </thead>
             <tbody>
               {members.map((member) => {
-                const memberState = toMemberState(member)
-                const { label, tone } = MEMBER_STATE[memberState]
-                const action = memberState === 'ACTIVE' ? '비활성화' : '활성화'
+                const { label, tone } = MEMBER_STATE[member.status]
+                const action = member.status === 'ACTIVE' ? '비활성화' : '활성화'
 
                 return (
                   <tr key={member.memberId} className="border-b border-line">
@@ -69,9 +74,9 @@ export default function MemberTable({ keyword, role, state }) {
                     <td className="px-3 py-3 tabular-nums">{member.createdAt.slice(5, 10)}</td>
                     <td className="h-15 px-3 py-3 text-right">
                       {/* 탈퇴한 계정은 관리자가 바꿀 수 없다 */}
-                      {memberState !== 'WITHDRAWN' && (
+                      {member.status !== 'INACTIVE' && (
                         <Button
-                          variant={memberState === 'ACTIVE' ? 'dangerOutline' : 'outline'}
+                          variant={member.status === 'ACTIVE' ? 'dangerOutline' : 'outline'}
                           size="sm"
                           aria-label={`회원 #${member.memberId} ${action}`}
                           onClick={() => setTarget(member)}
@@ -87,6 +92,8 @@ export default function MemberTable({ keyword, role, state }) {
           </table>
         </div>
       )}
+
+      {data && <Pagination page={page} totalPages={data.totalPages} onChange={onPageChange} />}
 
       {target && <MemberStatusDialog member={target} onClose={() => setTarget(null)} />}
     </>
