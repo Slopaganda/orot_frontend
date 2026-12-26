@@ -17,9 +17,11 @@ export default function ChatbotLauncher() {
   return isUser ? <Launcher key={memberId} /> : null
 }
 
-// 버튼과 창. 창을 닫아도 나누던 대화가 남도록 대화 상태는 여기서 들고 있다
+// 버튼과 창. 창을 닫아도 남도록 나누던 대화와 오리의 정지 상태는 여기서 들고 있다
+// 모션 줄이기 설정이면 오리가 멈춘 채로 시작한다
 function Launcher() {
   const [open, setOpen] = useState(false)
+  const [duckPaused, setDuckPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   const buttonRef = useRef(null)
   const chat = useChatConversation()
 
@@ -45,7 +47,7 @@ function Launcher() {
       {open &&
         createPortal(
           <Suspense fallback={null}>
-            <ChatbotPanel chat={chat} onClose={close} />
+            <ChatbotPanel chat={chat} duckPaused={duckPaused} onDuckPausedChange={setDuckPaused} onClose={close} />
           </Suspense>,
           document.body,
         )}

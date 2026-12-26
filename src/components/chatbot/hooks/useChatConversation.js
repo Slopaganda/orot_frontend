@@ -156,6 +156,9 @@ export default function useChatConversation() {
   return {
     view: chat.view,
     picks: chat.picks,
+    sessionId: chat.sessionId,
+    // 이 대화에서 새로 받은 답의 수
+    replyCount: chat.entries.filter(({ role }) => role === 'bot').length,
     waiting: chat.waiting,
     busy,
     entries,

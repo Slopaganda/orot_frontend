@@ -1,15 +1,7 @@
 import { useChatSessions } from '../../../hooks/useChatbot.js'
-import { toDayText } from '../../../utils/date.js'
 import Button from '../../ui/Button.jsx'
 import Message from '../../ui/Message.jsx'
-
-// 오늘이면 '오후 3:20', 아니면 '12.24'
-const toWhenText = (createdAt) => {
-  const date = new Date(createdAt)
-  return date.toDateString() === new Date().toDateString()
-    ? date.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' })
-    : toDayText(date)
-}
+import { toWhenText } from '../utils/when.js'
 
 // 지난 대화 목록. 고르면 onSelect(sessionId)를 부른다
 export default function ChatHistory({ onSelect }) {

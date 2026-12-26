@@ -61,6 +61,10 @@ export function findField(text, step) {
   return option?.[1] ?? FIELD_HINTS.find(([, pattern]) => pattern.test(text))?.[0]
 }
 
+// 연못의 오리가 있을 분야. 상담이 끝나면 추천 분야, 그 전에는 마지막에 고른 분야다. 아직 고르지 않았으면 undefined
+export const getCurrentField = (picks) =>
+  picks.length >= STEPS.length ? getConsultResult(picks).field : picks.at(-1)?.[1]
+
 // 고른 답(picks: [문구, 분야 이름] 목록)으로 어울리는 분야를 정한다. 수가 같으면 나중에 고른 쪽이 앞선다
 export function getConsultResult(picks) {
   const scores = {}

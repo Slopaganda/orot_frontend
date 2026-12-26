@@ -1,6 +1,6 @@
 import participantDuck from '../../../assets/chatbot/participant.webp'
 import pond from '../../../assets/chatbot/pond.webp'
-import { getConsultResult, STEPS } from '../utils/consult.js'
+import { getCurrentField } from '../utils/consult.js'
 
 // 연못 그림의 크기. 연잎의 x, y는 이 안의 좌표다
 const WIDTH = 420
@@ -19,11 +19,11 @@ const PAD_SHAPE = 'M90 32 L95.5 40.3 A56 22 0 1 1 108.8 33.3 Z'
 
 const position = (x, y) => ({ left: `${(x / WIDTH) * 100}%`, top: y })
 
-// 분야 상담의 연못. 답을 고를 때마다 참여자 오리가 그 분야의 연잎으로 헤엄친다
+// 작은 창의 분야 연못. 답을 고를 때마다 참여자 오리가 그 분야의 연잎으로 헤엄친다
 export default function ConsultPond({ picks }) {
   const route = picks.map(([, field]) => PADS.find(({ name }) => name === field))
-  const arrived = picks.length >= STEPS.length ? getConsultResult(picks).field : picks.at(-1)?.[1]
-  const target = PADS.find(({ name }) => name === arrived)
+  const current = getCurrentField(picks)
+  const target = PADS.find(({ name }) => name === current)
 
   return (
     <section

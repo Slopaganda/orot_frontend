@@ -15,7 +15,7 @@ export default function ChatInput({ placeholder, busy, onSubmit }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="relative flex-none px-4 pt-2 pb-2.5">
+    <form onSubmit={handleSubmit} className="relative flex-none px-4 pt-2 pb-2.5 @xl:px-[max(1rem,calc(50%-21.25rem))] @xl:pb-4">
       <div className="flex items-center gap-1.5 rounded-full border border-field bg-surface py-1 pr-1 pl-4.5 focus-within:border-ink">
         <input
           aria-label={`${CHATBOT_NAME}에게 물어보기`}

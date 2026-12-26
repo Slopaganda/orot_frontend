@@ -17,7 +17,7 @@ export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction
     return (
       <p
         data-last-question={isLastQuestion || undefined}
-        className={`max-w-[82%] self-end rounded-[20px] rounded-br-md bg-pond px-4 py-2.5 text-[15px] leading-normal font-semibold wrap-anywhere whitespace-pre-wrap ${APPEAR}`}
+        className={`max-w-[82%] self-end rounded-[20px] rounded-br-md bg-pond px-4 py-2.5 text-[15px] leading-normal @xl:text-base font-semibold wrap-anywhere whitespace-pre-wrap ${APPEAR}`}
       >
         {text}
       </p>
@@ -29,7 +29,7 @@ export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction
 
   return (
     <div className={`flex flex-col gap-3 ${APPEAR}`}>
-      <Markdown disableLinks className="text-[15px] leading-[1.65] wrap-anywhere">
+      <Markdown disableLinks className="text-[15px] leading-[1.65] wrap-anywhere @xl:text-base @xl:leading-[1.65]">
         {text}
       </Markdown>
 
@@ -40,19 +40,23 @@ export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction
         </p>
       )}
 
-      {problems.map(({ problemId, title }) => (
-        <article key={problemId} className={CARD}>
-          <h3 className="text-base font-extrabold tracking-tight">{title}</h3>
-          <button
-            type="button"
-            onClick={() => onNavigate(problemDetailPath(problemId))}
-            className={`mt-3 inline-flex items-center gap-2 ${CHIP}`}
-          >
-            문제 보러 가기
-            <ArrowRight aria-hidden="true" size={18} />
-          </button>
-        </article>
-      ))}
+      {problems.length > 0 && (
+        <div className="grid gap-3 @xl:grid-cols-2">
+          {problems.map(({ problemId, title }) => (
+            <article key={problemId} className={`flex flex-col items-start ${CARD}`}>
+              <h3 className="mb-3 text-base font-extrabold tracking-tight">{title}</h3>
+              <button
+                type="button"
+                onClick={() => onNavigate(problemDetailPath(problemId))}
+                className={`mt-auto inline-flex items-center gap-2 ${CHIP}`}
+              >
+                문제 보러 가기
+                <ArrowRight aria-hidden="true" size={18} />
+              </button>
+            </article>
+          ))}
+        </div>
+      )}
 
       {result && <ConsultResult result={result} onAction={onAction} onNavigate={onNavigate} />}
 

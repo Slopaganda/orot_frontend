@@ -3,8 +3,8 @@ import Button from '../../ui/Button.jsx'
 import Message from '../../ui/Message.jsx'
 import ChatEntry from './ChatEntry.jsx'
 
-// 대화 내용. 새 말이 생기면 마지막 질문이 위에 오도록 내린다
-export default function ChatLog({ chat, onNavigate }) {
+// 대화 내용. 새 말이 생기거나 창 크기(large)가 바뀌면 마지막 질문이 위에 오도록 내린다
+export default function ChatLog({ chat, large, onNavigate }) {
   const logRef = useRef(null)
   const { entries, waiting, busy, history } = chat
   const lastQuestion = entries.findLastIndex(({ role }) => role === 'user')
@@ -13,7 +13,7 @@ export default function ChatLog({ chat, onNavigate }) {
     const log = logRef.current
     const question = log.querySelector('[data-last-question]')
     if (question) log.scrollTop = question.offsetTop - 14
-  }, [entries.length, waiting])
+  }, [entries.length, waiting, large])
 
   return (
     <div
@@ -21,7 +21,7 @@ export default function ChatLog({ chat, onNavigate }) {
       role="log"
       tabIndex={0}
       aria-label="대화 내용"
-      className="relative flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 pt-3.5 pb-2.5 outline-none focus-visible:ring-2 focus-visible:ring-point focus-visible:ring-inset"
+      className="relative flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 pt-3.5 pb-2.5 outline-none @xl:gap-4 @xl:px-[max(1.5rem,calc(50%-20rem))] @xl:pt-6 focus-visible:ring-2 focus-visible:ring-point focus-visible:ring-inset"
     >
       {history.isLoading && <Message>지난 대화를 불러오는 중이에요.</Message>}
       {history.isError && (
