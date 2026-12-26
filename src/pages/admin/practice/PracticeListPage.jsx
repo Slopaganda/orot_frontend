@@ -14,6 +14,7 @@ import PracticeGenerator from './components/PracticeGenerator.jsx'
 import PracticeStatusBadge from './components/PracticeStatusBadge.jsx'
 import { DIFFICULTY_TONE } from './utils/difficultyTone.js'
 import FilterSelect from '../../../components/ui/FilterSelect.jsx'
+import { LIST_CARD, PAGE_FRAME, TABLE_HEAD, TABLE_SCROLL } from '../utils/listLayout.js'
 
 // 상태 탭. 전체는 status가 null
 const TABS = [
@@ -46,13 +47,12 @@ export default function PracticeListPage() {
     ) ?? []
 
   return (
-    // PC: 화면 높이에 맞추고(헤더·여백 8rem 제외), 목록이 길면 카드 안에서 스크롤한다
-    <div className="flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-120">
+    <div className={PAGE_FRAME}>
       <AdminHeading title="연습 문제 관리" description="AI가 만든 문제와 평가 기준을 검토해요.">
         <PracticeGenerator />
       </AdminHeading>
 
-      <section className="flex min-h-0 flex-col rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5 lg:flex-1">
+      <section className={LIST_CARD}>
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
           <AdminTabs tabs={TABS} value={status} onChange={setStatus} />
 
@@ -78,9 +78,9 @@ export default function PracticeListPage() {
         )}
 
         {problems.length > 0 && (
-          <div className="min-h-0 overflow-auto scrollbar-card lg:flex-1">
+          <div className={TABLE_SCROLL}>
             <table className="w-full whitespace-nowrap text-left text-[13.5px]">
-              <thead className="sticky top-0 bg-canvas text-[12.5px] text-muted [&_th]:shadow-[inset_0_-1px_0_var(--color-line)]">
+              <thead className={TABLE_HEAD}>
                 <tr>
                   <th className="px-3 py-2.5">제목</th>
                   <th className="px-3 py-2.5">분야</th>

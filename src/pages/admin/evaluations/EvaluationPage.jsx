@@ -6,6 +6,7 @@ import Message from '../../../components/ui/Message.jsx'
 import { useFailedEvaluations, useRetryEvaluation } from '../../../hooks/useAdmin.js'
 import { errorMessage } from '../../../utils/apiError.js'
 import { toShortDateText } from '../../../utils/date.js'
+import { LIST_CARD, PAGE_FRAME, TABLE_HEAD, TABLE_SCROLL } from '../utils/listLayout.js'
 
 // AI 평가 관리 (ADMIN-002). 실패한 평가만 모아 다시 시도한다
 export default function EvaluationPage() {
@@ -13,10 +14,10 @@ export default function EvaluationPage() {
   const retry = useRetryEvaluation()
 
   return (
-    <>
+    <div className={PAGE_FRAME}>
       <AdminHeading title="AI 평가 관리" description="실패한 평가 작업만 모아 다시 시도해요." />
 
-      <section className="rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5">
+      <section className={LIST_CARD}>
         {retry.isError && (
           <p role="alert" className="mb-3 text-[13px] text-error">
             {errorMessage(retry.error, '다시 시도하지 못했어요. 잠시 후 다시 시도해 주세요.')}
@@ -37,9 +38,9 @@ export default function EvaluationPage() {
         {data?.length === 0 && <Message>실패한 평가가 없어요.</Message>}
 
         {data?.length > 0 && (
-          <div className="overflow-x-auto">
+          <div className={TABLE_SCROLL}>
             <table className="w-full whitespace-nowrap text-left text-[13.5px]">
-              <thead className="border-b border-line bg-canvas text-[12.5px] text-muted">
+              <thead className={TABLE_HEAD}>
                 <tr>
                   <th className="px-3 py-2.5">작업</th>
                   <th className="px-3 py-2.5">문제</th>
@@ -82,8 +83,8 @@ export default function EvaluationPage() {
           </div>
         )}
 
-        <NoticeBox className="mt-3.5">이미 실행 중인 작업은 다시 시도할 수 없어요. (중복 평가 방지)</NoticeBox>
+        <NoticeBox className="mt-3.5 shrink-0">이미 실행 중인 작업은 다시 시도할 수 없어요. (중복 평가 방지)</NoticeBox>
       </section>
-    </>
+    </div>
   )
 }

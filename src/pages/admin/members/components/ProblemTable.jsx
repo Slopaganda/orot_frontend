@@ -7,6 +7,7 @@ import Pagination from '../../../../components/ui/Pagination.jsx'
 import { useAdminProblems } from '../../../../hooks/useAdmin.js'
 import { PROBLEM_STATUS } from '../utils/problemStatus.js'
 import ProblemStatusDialog from './ProblemStatusDialog.jsx'
+import { TABLE_HEAD, TABLE_SCROLL } from '../../utils/listLayout.js'
 
 // 문제 목록. 문제 ID·기업명 검색어와 상태로 걸러서 보여 준다 (빈 글자는 전체)
 export default function ProblemTable({ keyword, state, page, onPageChange }) {
@@ -46,9 +47,9 @@ export default function ProblemTable({ keyword, state, page, onPageChange }) {
       )}
 
       {problems.length > 0 && (
-        <div className="overflow-x-auto">
+        <div className={TABLE_SCROLL}>
           <table className="w-full whitespace-nowrap text-left text-[13.5px]">
-            <thead className="border-b border-line bg-canvas text-[12.5px] text-muted">
+            <thead className={TABLE_HEAD}>
               <tr>
                 <th className="px-3 py-2.5">문제 ID</th>
                 <th className="px-3 py-2.5">제목</th>
@@ -98,7 +99,7 @@ export default function ProblemTable({ keyword, state, page, onPageChange }) {
 
       {data && <Pagination page={page} totalPages={data.totalPages} onChange={onPageChange} />}
 
-      <NoticeBox className="mt-3.5">
+      <NoticeBox className="mt-3.5 shrink-0">
         숨김과 숨김 해제는 확인 창에서 사유를 입력해요. 해제하면 마감일에 따라 모집 중이나 마감이 돼요.
       </NoticeBox>
 

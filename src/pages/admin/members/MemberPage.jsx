@@ -8,6 +8,7 @@ import ProblemTable from './components/ProblemTable.jsx'
 import useDebouncedValue from './hooks/useDebouncedValue.js'
 import { MEMBER_STATE, ROLE_LABEL } from './utils/memberState.js'
 import { PROBLEM_STATUS } from './utils/problemStatus.js'
+import { LIST_CARD, PAGE_FRAME } from '../utils/listLayout.js'
 
 const TABS = [
   { value: 'members', label: '회원' },
@@ -64,10 +65,10 @@ export default function MemberPage() {
   }
 
   return (
-    <>
+    <div className={PAGE_FRAME}>
       <AdminHeading title="회원·문제 관리" description="계정 상태와 문제 공개 여부를 관리해요." />
 
-      <section className="rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5">
+      <section className={LIST_CARD}>
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
           <AdminTabs tabs={TABS} value={tab} onChange={changeTab} />
 
@@ -100,6 +101,6 @@ export default function MemberPage() {
           <ProblemTable keyword={searchWord} state={state} page={page} onPageChange={setPage} />
         )}
       </section>
-    </>
+    </div>
   )
 }
