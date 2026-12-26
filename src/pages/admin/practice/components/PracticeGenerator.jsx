@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import Button from '../../../../components/ui/Button.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
+import FieldChip from '../../../../components/ui/FieldChip.jsx'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
 import { DIFFICULTIES, DIFFICULTY_LABEL, PRACTICE_FIELDS } from '../../../../constants/practice.js'
 import { useGeneratePracticeProblem, useLastPracticeGeneration } from '../../../../hooks/useAdmin.js'
 import { errorMessage } from '../../../../utils/apiError.js'
-
-const FIELD_OPTIONS = PRACTICE_FIELDS.map(({ id, name }) => ({ value: id, label: name }))
 
 // AI로 문제 만들기 버튼, 분야·난이도를 고르는 창, 진행 상태 안내
 export default function PracticeGenerator() {
@@ -43,7 +42,20 @@ export default function PracticeGenerator() {
           description="몇 분에서 길게는 20분까지 걸려요. 만든 문제는 ‘확인 필요’로 저장되고 바로 공개되지 않아요."
           onCancel={() => setOpen(false)}
         >
-          <OptionGroup label="분야" options={FIELD_OPTIONS} value={fieldId} onChange={setFieldId} />
+          <fieldset>
+            <legend className="mb-2 text-[13px] font-bold text-label">분야</legend>
+            <div className="flex flex-wrap gap-2">
+              {PRACTICE_FIELDS.map(({ id, name }) => (
+                <FieldChip
+                  key={id}
+                  as="button"
+                  name={name}
+                  aria-pressed={fieldId === id}
+                  onClick={() => setFieldId(id)}
+                />
+              ))}
+            </div>
+          </fieldset>
           <OptionGroup label="난이도" options={DIFFICULTIES} value={difficulty} onChange={setDifficulty} />
 
           <Button className="mt-2" onClick={handleGenerate} disabled={!fieldId || !difficulty}>

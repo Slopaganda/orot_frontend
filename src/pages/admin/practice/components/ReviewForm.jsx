@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import FieldLabel from '../../../../components/ui/FieldLabel.jsx'
 import AdminHeading from '../../../../components/ui/AdminHeading.jsx'
 import Button from '../../../../components/ui/Button.jsx'
+import Badge from '../../../../components/ui/Badge.jsx'
+import FieldChip from '../../../../components/ui/FieldChip.jsx'
 import ConfirmDialog from '../../../../components/ui/ConfirmDialog.jsx'
 import Input from '../../../../components/ui/Input.jsx'
 import NoticeBox from '../../../../components/ui/NoticeBox.jsx'
@@ -11,10 +13,13 @@ import { DIFFICULTY_LABEL } from '../../../../constants/practice.js'
 import { useSaveAdminPracticeProblem } from '../../../../hooks/useAdmin.js'
 import { errorMessage } from '../../../../utils/apiError.js'
 import { sumMaxScore } from '../../../user/practice/utils/practiceFormat.js'
+import { DIFFICULTY_TONE } from '../utils/difficultyTone.js'
 import CriteriaTable from './CriteriaTable.jsx'
+import PracticeStatusBadge from './PracticeStatusBadge.jsx'
 
-const CARD_STYLE = 'min-w-0 rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5'
-const LABEL_STYLE = 'mt-3.5 mb-1.5 block text-[12.5px] font-bold text-muted'
+// PC에서는 카드 안에서만 스크롤한다
+const CARD_STYLE =
+  'min-w-0 rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain scrollbar-card'
 const TEXTAREA_STYLE = 'resize-y py-3 leading-6'
 const READONLY_STYLE = 'whitespace-pre-wrap wrap-anywhere rounded-xl bg-canvas px-3.5 py-2.5 text-[13.5px] text-label'
 
@@ -66,21 +71,28 @@ export default function ReviewForm({ problem }) {
   const goList = () => navigate(PATH.ADMIN_PRACTICE)
 
   return (
-    <>
+    // PC: 화면 높이에 맞추고(헤더·여백 8rem 제외), 뒤로 가기와 제목은 두고 카드 안만 스크롤한다
+    <div className="flex flex-col lg:h-[calc(100dvh-8rem)] lg:min-h-120">
       <Button
         variant="text"
         size="sm"
-        className="mb-1 px-0!"
+        className="mb-1 self-start px-0!"
         onClick={() => (isDirty ? openConfirm('leave') : goList())}
       >
         ← 목록으로
       </Button>
       <AdminHeading
         title="연습 문제 검토·수정"
-        description={`${problem.fieldName} · ${DIFFICULTY_LABEL[problem.difficulty]} · ${isPublished ? '공개' : '확인 필요'}`}
+        description={
+          <span className="flex flex-wrap items-center gap-1.5">
+            <FieldChip name={problem.fieldName} />
+            <Badge tone={DIFFICULTY_TONE[problem.difficulty]}>{DIFFICULTY_LABEL[problem.difficulty]}</Badge>
+            <PracticeStatusBadge status={isPublished ? 'PUBLISHED' : 'NEEDS_CHECK'} />
+          </span>
+        }
       />
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_420px]">
+      <div className="grid items-start gap-5 lg:min-h-0 lg:flex-1 lg:grid-rows-[minmax(0,1fr)] lg:items-stretch lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_420px]">
         <section className={CARD_STYLE}>
           <div className="mt-4">
             <FieldLabel id="practice-title" title="제목" />
@@ -122,9 +134,13 @@ export default function ReviewForm({ problem }) {
           />
 
           <h2 className="mt-6 text-[15px] font-extrabold">참여자에게 보이지 않는 정보</h2>
-          <p className={LABEL_STYLE}>출제 의도</p>
+          <div className="mt-4">
+            <FieldLabel title="출제 의도" />
+          </div>
           <p className={READONLY_STYLE}>{problem.intent}</p>
-          <p className={LABEL_STYLE}>계산식</p>
+          <div className="mt-4">
+            <FieldLabel title="계산식" />
+          </div>
           <p className={READONLY_STYLE}>{problem.formula}</p>
         </section>
 
@@ -206,6 +222,6 @@ export default function ReviewForm({ problem }) {
           </Button>
         </ConfirmDialog>
       )}
-    </>
+    </div>
   )
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import AdminTabs from '../../../components/ui/AdminTabs.jsx'
+import Badge from '../../../components/ui/Badge.jsx'
 import FieldChip from '../../../components/ui/FieldChip.jsx'
 import AdminHeading from '../../../components/ui/AdminHeading.jsx'
 import Button from '../../../components/ui/Button.jsx'
@@ -11,6 +12,7 @@ import { DIFFICULTIES, DIFFICULTY_LABEL, PRACTICE_FIELDS } from '../../../consta
 import { useAdminPracticeProblems } from '../../../hooks/useAdmin.js'
 import PracticeGenerator from './components/PracticeGenerator.jsx'
 import PracticeStatusBadge from './components/PracticeStatusBadge.jsx'
+import { DIFFICULTY_TONE } from './utils/difficultyTone.js'
 import FilterSelect from '../../../components/ui/FilterSelect.jsx'
 
 // 상태 탭. 전체는 status가 null
@@ -96,7 +98,9 @@ export default function PracticeListPage() {
                     <td className="px-3 py-3">
                       <FieldChip name={problem.fieldName} />
                     </td>
-                    <td className="px-3 py-3">{DIFFICULTY_LABEL[problem.difficulty]}</td>
+                    <td className="px-3 py-3">
+                      <Badge tone={DIFFICULTY_TONE[problem.difficulty]}>{DIFFICULTY_LABEL[problem.difficulty]}</Badge>
+                    </td>
                     <td className="px-3 py-3">
                       <PracticeStatusBadge status={problem.status} />
                     </td>
