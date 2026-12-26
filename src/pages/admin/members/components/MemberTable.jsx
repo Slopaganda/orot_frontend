@@ -52,7 +52,7 @@ export default function MemberTable({ keyword, role, state, page, onPageChange }
           <table className="w-full whitespace-nowrap text-left text-[13.5px]">
             <thead className={TABLE_HEAD}>
               <tr>
-                <th className="px-3 py-2.5">회원 ID</th>
+                <th className="px-3 py-2.5">이메일</th>
                 <th className="px-3 py-2.5">유형</th>
                 <th className="px-3 py-2.5">계정 상태</th>
                 <th className="px-3 py-2.5">가입일</th>
@@ -68,7 +68,7 @@ export default function MemberTable({ keyword, role, state, page, onPageChange }
 
                 return (
                   <tr key={member.memberId} className="border-b border-line">
-                    <td className="px-3 py-3 font-bold tabular-nums">#{member.memberId}</td>
+                    <td className="px-3 py-3 font-bold">{member.email}</td>
                     <td className="px-3 py-3">{ROLE_LABEL[member.role]}</td>
                     <td className="px-3 py-3">
                       <Badge tone={tone}>{label}</Badge>
@@ -80,7 +80,7 @@ export default function MemberTable({ keyword, role, state, page, onPageChange }
                         <Button
                           variant={member.status === 'ACTIVE' ? 'dangerOutline' : 'outline'}
                           size="sm"
-                          aria-label={`회원 #${member.memberId} ${action}`}
+                          aria-label={`${member.email} ${action}`}
                           onClick={() => setTarget(member)}
                         >
                           {action}
