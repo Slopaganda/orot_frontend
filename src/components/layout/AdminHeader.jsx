@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
+import logo from '../../assets/orot-logo.svg'
 import LogoutButton from '../ui/LogoutButton.jsx'
 import { PATH } from '../../constants/paths.js'
 
@@ -12,32 +13,30 @@ const MENUS = [
   { label: '통계', to: PATH.ADMIN_STATS },
 ]
 
+// 메뉴 글자의 공통 모양. 구직자·기업 헤더와 같다
+const MENU_BASE = 'border-b-2 py-1.5 text-base font-bold'
+
 // 관리자 화면 위쪽의 로고, 메뉴, 로그아웃
 export default function AdminHeader() {
   return (
-    <header className="sticky top-0 z-30 bg-surface/50 px-4.5 pt-4 pb-3 backdrop-blur-md md:px-6 md:pt-5.5 lg:px-8">
-      <div className="mx-auto grid max-w-340 grid-cols-[1fr_auto] items-center gap-y-3 lg:grid-cols-[1fr_auto_1fr]">
-        <Link to={PATH.ADMIN_HOME} className="flex items-center gap-2 justify-self-start text-lg font-extrabold">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs font-black text-surface">
-            O
-          </span>
-          OROT
-          <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] text-surface">관리자</span>
+    <header className="relative z-30 lg:h-18">
+      <div className="mx-auto grid max-w-340 grid-cols-[1fr_auto] grid-rows-[4.5rem_auto] items-center gap-x-6 px-4 md:px-6 lg:h-full lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-1 lg:px-8">
+        <Link to={PATH.ADMIN_HOME} aria-label="Orot 관리자 홈" className="flex items-center gap-2 justify-self-start">
+          <img src={logo} alt="" className="h-7.5 w-auto max-w-none" />
+          <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] font-extrabold text-surface">관리자</span>
         </Link>
 
         {/* 좁은 화면에서는 둘째 줄로 내려가고, 넘치면 옆으로 밀어서 본다 */}
         <nav
           aria-label="관리자 메뉴"
-          className="col-span-2 row-start-2 flex max-w-full gap-0.5 justify-self-center overflow-x-auto rounded-full border border-surface bg-surface/60 p-1.25 shadow-md backdrop-blur-lg lg:col-span-1 lg:col-start-2 lg:row-start-1"
+          className="col-span-2 row-start-2 flex justify-between gap-2 overflow-x-auto pt-1 pb-2 whitespace-nowrap lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:gap-10 lg:pb-1"
         >
           {MENUS.map(({ label, to }) => (
             <NavLink
               key={to}
               to={to}
               className={({ isActive }) =>
-                `flex h-10 flex-none items-center justify-center whitespace-nowrap rounded-full px-4 text-sm lg:min-w-23 ${
-                  isActive ? 'bg-surface font-extrabold text-ink shadow-sm' : 'font-semibold text-muted hover:text-ink'
-                }`
+                `${MENU_BASE} ${isActive ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`
               }
             >
               {label}

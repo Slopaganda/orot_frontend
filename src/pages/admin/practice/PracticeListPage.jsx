@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import AdminHeading from '../../../components/ui/AdminHeading.jsx'
 import Button from '../../../components/ui/Button.jsx'
 import Message from '../../../components/ui/Message.jsx'
 import NoticeBox from '../../../components/ui/NoticeBox.jsx'
@@ -42,13 +43,9 @@ export default function PracticeListPage() {
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-[28px] font-extrabold tracking-tight">연습 문제 관리</h1>
-          <p className="mt-1.5 text-sm text-muted">AI가 만든 문제와 평가 기준을 검토해요.</p>
-        </div>
+      <AdminHeading title="연습 문제 관리" description="AI가 만든 문제와 평가 기준을 검토해요.">
         <PracticeGenerator />
-      </div>
+      </AdminHeading>
 
       <section className="rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5">
         <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">

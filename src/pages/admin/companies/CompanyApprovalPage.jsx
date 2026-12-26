@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import AdminHeading from '../../../components/ui/AdminHeading.jsx'
 import Button from '../../../components/ui/Button.jsx'
 import Input from '../../../components/ui/Input.jsx'
 import Message from '../../../components/ui/Message.jsx'
@@ -44,8 +45,7 @@ export default function CompanyApprovalPage() {
 
   return (
     <>
-      <h1 className="text-[28px] font-extrabold tracking-tight">기업 승인</h1>
-      <p className="mt-1.5 mb-5 text-sm text-muted">인증을 신청한 기업을 확인하고 승인하거나 반려해요.</p>
+      <AdminHeading title="기업 승인" description="인증을 신청한 기업을 확인하고 승인하거나 반려해요." />
 
       <div className={`grid items-start gap-5 ${columns}`}>
         <section className="min-w-0 rounded-[22px] bg-surface p-5 shadow-sm ring-1 ring-ink/5">

@@ -161,7 +161,7 @@ src/
 │
 ├── components/                # 여러 페이지가 같이 쓰는 것만
 │   ├── ui/                    # Button, Input, ConfirmDialog, NoticeBox, Badge, FilterSelect,
-│   │   │                      # LoginButton, LogoutButton 등
+│   │   │                      # AdminHeading, LoginButton, LogoutButton 등
 │   │   ├── auth/              # 로그인·회원가입·비밀번호 재설정 공통 폼 (LoginForm, PasswordFields 등)
 │   │   └── guard/             # 403 접근 제한 처리 (ForbiddenBoundary, ForbiddenView)
 │   └── layout/                # UserLayout, CorpLayout, AdminLayout, UserHeader, CorpHeader, AdminHeader, AuthSplitLayout, WorkHeader
@@ -438,6 +438,7 @@ export function useProblems(params) {
 | `Markdown`      | 마크다운 글을 그리는 곳 (이미지는 그리지 않는다. `plugins`로 remark 플러그인을 더한다). 구직자 풀이 작성·마이페이지·기업 출제와 문제 상세가 쓴다 |
 | `ConfirmDialog` | 확인 창 (내용이 길면 `wide`)     |
 | `PageHeading`   | PC 화면 맨 위 제목 줄 (제목·설명·오른쪽 칸). 실무 문제 목록·마이페이지가 쓴다 |
+| `AdminHeading`  | 관리자 화면 맨 위 제목 줄 (제목·설명·오른쪽 칸). `PageHeading`과 같은 글자 모양이고 좁은 화면에서도 보인다 |
 | `Badge`         | 상태 알약 (테두리 있음. `tone`: `gray`, `neutral`, `plain`, `point`, `blue`, `violet`, `success`, `error`, `rust`, `notice`, `orange`로 색을 고름) |
 | `FilterSelect`  | 목록 위의 걸러 보기 드롭다운      |
 | `Input`         | 입력칸 (한 줄. 여러 줄은 `as="textarea"`로 같은 모양을 씀) |
