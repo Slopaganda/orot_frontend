@@ -8,6 +8,8 @@ export const GUIDE_QUESTIONS = [
 
 export const PROBLEM_QUESTIONS = ['느린 API 고치는 문제 있어요?', '트랜잭션 연습하고 싶어요', '처음인데 뭐부터 풀까요?']
 
+export const COMFORT_QUESTIONS = ['또 떨어졌어요', '뭘 해야 할지 모르겠어요', '남들보다 늦은 것 같아요', '그냥 지쳤어요']
+
 // 첫 화면에서 여는 메뉴. title은 좁은 창에서 두 줄로 나눠 쓴다
 export const MENUS = {
   guide: {
@@ -21,6 +23,12 @@ export const MENUS = {
     title: ['어떤 문제를', '찾아요?'],
     description: ['기술 이름이나 상황을', '편하게 말해 주세요.'],
     questions: PROBLEM_QUESTIONS,
+  },
+  comfort: {
+    purpose: 'COMFORT',
+    title: ['오늘 좀', '지쳤어요'],
+    description: ['아래에서 고르거나', '편하게 털어놔도 돼요.'],
+    questions: COMFORT_QUESTIONS,
   },
 }
 

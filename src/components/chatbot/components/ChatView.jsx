@@ -25,6 +25,7 @@ export default function ChatView({ large = false, onNavigate, children }) {
     GUIDE: '오롯 이용 방법을 물어보세요',
     PROBLEM: '원하는 분야나 기술을 알려 주세요',
     FIELD: '관심 분야나 경험을 알려 주세요',
+    COMFORT: '편하게 이야기해 주세요',
     AUTO: '무엇이든 물어보세요',
   }
 
