@@ -121,7 +121,7 @@ export default function HelperDuck({
 
   const handleAsk = () => {
     setTipOpen(false)
-    onAsk(tip.question)
+    onAsk(tip.question, tip.purpose)
   }
 
   const duck = (
