@@ -28,11 +28,21 @@ const EMPTY = {
 
 const CONSULT_OPTION = { label: '분야 상담 시작하기', action: { type: 'consult' } }
 
+const RESTART_OPTION = { label: '처음부터 다시 고를래요', action: { type: 'restart' } }
+
+// 상담 질문과 보기. 두 번째 질문부터는 처음부터 다시 고르는 버튼을 함께 보여 준다
 const askStep = (step, text = STEPS[step].question) => ({
   role: 'bot',
   text,
-  options: STEPS[step].options.map((pick) => ({ label: pick[0], action: { type: 'pick', pick } })),
+  options: [
+    ...STEPS[step].options.map((pick) => ({ label: pick[0], action: { type: 'pick', pick } })),
+    ...(step > 0 ? [RESTART_OPTION] : []),
+  ],
 })
+
+// 마지막으로 시작한 상담의 첫 질문 자리
+const findFirstStep = (entries) =>
+  entries.findLastIndex(({ role, text }) => role === 'bot' && text === STEPS[0].question)
 
 const toRetry = (question, purpose) => [{ label: '다시 물어보기', action: { type: 'retry', question, purpose } }]
 
@@ -260,6 +270,12 @@ export default function useChatConversation(memberId) {
     savingRef.current = save(picks, result)
   }
 
+  // 고르던 답을 지우고 첫 질문부터 다시 고른다. 상담 전에 나눈 대화는 그대로 둔다
+  const restartConsult = () =>
+    setChat((prev) => ({
+      ...prev, picks: [], consultDirty: false, entries: prev.entries.slice(0, findFirstStep(prev.entries) + 1),
+    }))
+
   // 입력칸에 직접 쓴 글. 상담 중이면 답으로 보고, 아니면 서버에 물어본다
   const submit = (text) => {
     if (chat.view !== 'consult' || chat.purpose !== 'FIELD' || chat.picks.length >= STEPS.length) return ask(text, chat.purpose, true)
@@ -292,6 +308,7 @@ export default function useChatConversation(memberId) {
     if (action.type === 'retry') retry(action.question, action.purpose)
     if (action.type === 'consult') startConsult(action.text)
     if (action.type === 'pick') pick(action.pick)
+    if (action.type === 'restart') restartConsult()
   }
 
   // 지금 대화를 접고 다른 화면으로 간다. 서버에 저장된 대화는 지난 대화에 남는다
@@ -305,6 +322,31 @@ export default function useChatConversation(memberId) {
   const requestMove = (next) => {
     if (chat.consultDirty || chat.consultSaving) setPendingNavigation(next)
     else moveTo(next)
+  }
+
+  // 상담만 끝내고 첫 화면으로 간다. 상담 앞뒤로 나눈 대화는 남겨 '대화로 돌아가기'로 이어 쓴다
+  const endConsult = () => {
+    // 상담은 첫 질문 바로 앞의 말로 시작하고, 끝까지 마쳤으면 결과에서 끝난다
+    const first = findFirstStep(chat.entries)
+    const result = chat.entries.findIndex((entry, index) => index > first && entry.result)
+    const rest = chat.entries.filter((_, index) => index < first - 1 || (result !== -1 && index > result))
+    if (rest.length === 0 && chat.sessionId === null) return moveTo({ view: 'home' })
+    // 저장 중이면 늦게 온 저장 결과를 버린다. 기다리던 답은 그대로 받는다
+    if (chat.consultSaving) {
+      conversationRef.current += 1
+      savingRef.current = null
+    }
+    purposeRevisionRef.current += 1
+    setChat((prev) => ({
+      ...prev, view: 'home', conversationView: 'chat', purpose: 'AUTO', conversationPurpose: 'AUTO',
+      picks: [], consultDirty: false, consultSaving: false, entries: rest,
+    }))
+  }
+
+  // 끝나지 않은 상담이 있으면 첫 화면으로 가기 전에 종료할지 확인한다. 없으면 대화를 남겨 두고 간다
+  const showHome = () => {
+    if (chat.consultDirty || chat.consultSaving) setPendingNavigation({ endConsult: true })
+    else leaveTo('home')
   }
 
   const continueConversation = () => {
@@ -329,7 +371,7 @@ export default function useChatConversation(memberId) {
     ask,
     startConsult,
     showMenu,
-    showHome: () => leaveTo('home'),
+    showHome,
     continueConversation,
     runAction,
     reset: () => requestMove({ view: 'home' }),
@@ -344,7 +386,8 @@ export default function useChatConversation(memberId) {
       if (pendingNavigation?.typed) setChat((prev) => ({ ...prev, draft: pendingNavigation.question }))
     },
     confirmNavigation: () => {
-      if (pendingNavigation?.question) askInNew(pendingNavigation.question, pendingNavigation.purpose)
+      if (pendingNavigation?.endConsult) endConsult()
+      else if (pendingNavigation?.question) askInNew(pendingNavigation.question, pendingNavigation.purpose)
       else if (pendingNavigation) moveTo(pendingNavigation)
       setPendingNavigation(null)
     },
