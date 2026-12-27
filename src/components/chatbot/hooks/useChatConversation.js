@@ -122,13 +122,13 @@ export default function useChatConversation(memberId) {
   const add = (newEntries, patch = {}) =>
     setChat((prev) => ({ ...prev, ...patch, entries: [...prev.entries, ...newEntries] }))
 
-  const request = async (question, purpose) => {
+  const request = async (question, purpose, currentId = chat.sessionId) => {
     const conversation = conversationRef.current
     const purposeRevision = purposeRevisionRef.current
     let reply
     try {
       const { sessionId, content, sources, purpose: resolvedPurpose = purpose } = await sendMessage({
-        sessionId: (await savingRef.current) ?? chat.sessionId,
+        sessionId: (await savingRef.current) ?? currentId,
         content: question,
         purpose,
       })
@@ -162,8 +162,30 @@ export default function useChatConversation(memberId) {
     }
   }
 
-  const ask = (question, purpose = chat.purpose) => {
+  // 대화가 보이지 않는 화면(첫 화면, 메뉴, 지난 대화 목록)에서 시작한 말은 이전 대화에 붙이지 않고 새 대화로 보낸다
+  // 이어서 쓰려면 '대화로 돌아가기'로 간다
+  const atStart = chat.view !== 'chat' && chat.view !== 'consult'
+
+  // 새 대화를 열면서 첫 질문을 보낸다
+  const askInNew = (question, purpose) => {
+    conversationRef.current += 1
+    purposeRevisionRef.current += 1
+    savingRef.current = null
+    setChat((prev) => ({
+      ...EMPTY, draft: prev.draft, view: 'chat', waiting: true, purpose, conversationPurpose: purpose,
+      entries: [{ role: 'user', text: question }],
+    }))
+    void request(question, purpose, null)
+  }
+
+  // typed는 입력칸에 직접 쓴 글일 때 true. 이동을 취소하면 입력칸에 되돌려 준다
+  const ask = (question, purpose = chat.purpose, typed = false) => {
     if (busy) return
+    if (atStart) {
+      if (chat.consultDirty) setPendingNavigation({ question, purpose, typed })
+      else askInNew(question, purpose)
+      return
+    }
     purposeRevisionRef.current += 1
     add([{ role: 'user', text: question }], {
       view: 'chat', conversationView: 'chat', waiting: true, purpose, conversationPurpose: purpose,
@@ -185,10 +207,18 @@ export default function useChatConversation(memberId) {
       setChat((prev) => ({ ...prev, view: 'consult', conversationView: 'consult', purpose: 'FIELD', conversationPurpose: 'FIELD' }))
       return
     }
+    if (atStart) {
+      conversationRef.current += 1
+      savingRef.current = null
+    }
     purposeRevisionRef.current += 1
-    add([{ role: 'user', text }, askStep(0)], {
-      view: 'consult', conversationView: 'consult', picks: [], consultDirty: false,
-      purpose: 'FIELD', conversationPurpose: 'FIELD',
+    setChat((prev) => {
+      const base = atStart ? { ...EMPTY, draft: prev.draft } : prev
+      return {
+        ...base, view: 'consult', conversationView: 'consult', picks: [], consultDirty: false,
+        purpose: 'FIELD', conversationPurpose: 'FIELD',
+        entries: [...base.entries, { role: 'user', text }, askStep(0)],
+      }
     })
   }
 
@@ -232,7 +262,7 @@ export default function useChatConversation(memberId) {
 
   // 입력칸에 직접 쓴 글. 상담 중이면 답으로 보고, 아니면 서버에 물어본다
   const submit = (text) => {
-    if (chat.view !== 'consult' || chat.purpose !== 'FIELD' || chat.picks.length >= STEPS.length) return ask(text)
+    if (chat.view !== 'consult' || chat.purpose !== 'FIELD' || chat.picks.length >= STEPS.length) return ask(text, chat.purpose, true)
 
     const field = findField(text, chat.picks.length)
     if (field) return pick([text, field])
@@ -249,6 +279,12 @@ export default function useChatConversation(memberId) {
   const showMenu = (menu) => {
     purposeRevisionRef.current += 1
     setChat((prev) => ({ ...prev, view: menu, purpose: MENUS[menu].purpose }))
+  }
+
+  // 첫 화면과 지난 대화 목록에서는 앞 대화의 목적을 쓰지 않는다. '대화로 돌아가기'를 누르면 원래 목적으로 되돌린다
+  const leaveTo = (view) => {
+    purposeRevisionRef.current += 1
+    setChat((prev) => ({ ...prev, view, purpose: 'AUTO' }))
   }
 
   const runAction = (action) => {
@@ -293,11 +329,11 @@ export default function useChatConversation(memberId) {
     ask,
     startConsult,
     showMenu,
-    showHome: () => setChat((prev) => ({ ...prev, view: 'home' })),
+    showHome: () => leaveTo('home'),
     continueConversation,
     runAction,
     reset: () => requestMove({ view: 'home' }),
-    showHistory: () => setChat((prev) => ({ ...prev, view: 'history' })),
+    showHistory: () => leaveTo('history'),
     resume: (sessionId, purpose = 'AUTO') => sessionId === chat.sessionId
       ? continueConversation()
       : requestMove({ view: 'chat', sessionId, resumedId: sessionId, purpose, conversationPurpose: purpose }),
@@ -305,9 +341,11 @@ export default function useChatConversation(memberId) {
     cancelNavigation: () => {
       setPendingNavigation(null)
       continueConversation()
+      if (pendingNavigation?.typed) setChat((prev) => ({ ...prev, draft: pendingNavigation.question }))
     },
     confirmNavigation: () => {
-      if (pendingNavigation) moveTo(pendingNavigation)
+      if (pendingNavigation?.question) askInNew(pendingNavigation.question, pendingNavigation.purpose)
+      else if (pendingNavigation) moveTo(pendingNavigation)
       setPendingNavigation(null)
     },
     sessionDeleted: (sessionId) => {

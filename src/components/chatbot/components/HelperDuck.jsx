@@ -129,7 +129,7 @@ export default function HelperDuck({
       className={`absolute ${
         large
           ? '-bottom-10 left-3.5 size-68'
-          : '-right-19 -bottom-8 size-106.5 origin-bottom-right [@media(height<44rem)]:scale-65'
+          : '-right-19 -bottom-8 size-106.5'
       }`}
     >
       <img src={duckShadow} alt="" className={`absolute inset-0 size-full ${hidden}`} />
@@ -148,7 +148,7 @@ export default function HelperDuck({
     <div
       ref={bubbleRef}
       role="status"
-      className={`absolute ${large ? 'inset-x-3 bottom-50 z-10 flex justify-center' : 'right-4 bottom-84 w-53 [@media(height<44rem)]:bottom-44'}`}
+      className={`absolute ${large ? 'inset-x-3 bottom-50 z-10 flex justify-center' : 'right-4 bottom-71 w-53 [@media(height<44rem)]:bottom-44'}`}
     >
       {tipOpen && (
         <button
@@ -186,14 +186,23 @@ export default function HelperDuck({
     <>
       <div
         className="absolute inset-x-0 top-0 bottom-67.5 overflow-hidden mask-[linear-gradient(#000_86%,transparent)] bg-right-bottom bg-no-repeat"
-        style={{ backgroundImage: `url(${ready ? water : helperPoster})`, backgroundSize: 'max(540px, 100%) 520px' }}
+        style={{ backgroundImage: `url(${water})`, backgroundSize: 'max(540px, 100%) 520px' }}
       >
-        {duck}
+        {/* 오리의 오른쪽 아래를 기준으로 줄인다. 3D가 준비되기 전의 그림도 같은 크기로 보이게 함께 묶는다 */}
+        <div className="absolute inset-0 origin-[calc(100%-28px)_calc(100%-84px)] scale-80 [@media(height<44rem)]:scale-50">
+          {!ready && (
+            <div
+              className="absolute right-0 -bottom-6 h-130 w-135 mask-[radial-gradient(160px_215px_at_406px_275px,#000_78%,transparent)]"
+              style={{ backgroundImage: `url(${helperPoster})`, backgroundSize: '540px 520px' }}
+            />
+          )}
+          {duck}
+        </div>
         {bubble}
       </div>
 
       {ready && (
-        <div className="absolute right-5 bottom-83 z-10 flex max-[22rem]:bottom-88 gap-2">
+        <div className="absolute right-5 bottom-88 z-10 flex max-[22rem]:bottom-92 gap-2">
           <button
             type="button"
             aria-label="오리 앞을 보게 되돌리기"

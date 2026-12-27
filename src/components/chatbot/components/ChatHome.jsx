@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, Plus } from 'lucide-react'
 import HelperDuck from './HelperDuck.jsx'
 
-// 챗봇 첫 화면. 시작 버튼 세 개를 보여 주고, 메뉴(menu)를 열면 그 자리에 고를 질문을 보여 준다
+// 챗봇 첫 화면. 시작 버튼 네 개를 보여 주고, 메뉴(menu)를 열면 그 자리에 고를 질문을 보여 준다
 // 크게 보기 페이지(large)에서는 오리가 왼쪽 칸에 있어 여기 두지 않는다
 export default function ChatHome({ chat, menu, large, duckPaused, onDuckPausedChange }) {
   const starts = [
@@ -19,6 +19,11 @@ export default function ChatHome({ chat, menu, large, duckPaused, onDuckPausedCh
       title: '나에게 맞는 분야 상담',
       description: '질문 3개로 6개 분야 중에 찾아요',
       onClick: () => chat.startConsult(),
+    },
+    {
+      title: '오늘 좀 지쳤어요',
+      description: '힘든 마음, 편하게 털어놔요',
+      onClick: () => chat.showMenu('comfort'),
     },
   ]
   const title = menu?.title ?? ['무엇이', '궁금해요?']
@@ -58,7 +63,7 @@ export default function ChatHome({ chat, menu, large, duckPaused, onDuckPausedCh
           key={title}
           type="button"
           onClick={onClick}
-          className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 border-b border-line px-5 py-3 text-left last:border-b-0 hover:bg-point-light focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-point"
+          className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 border-b border-line px-5 py-2 text-left last:border-b-0 hover:bg-point-light focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-point"
         >
           <span>
             <span className="block text-base leading-snug font-bold tracking-tight">{title}</span>
