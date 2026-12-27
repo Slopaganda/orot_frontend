@@ -1,4 +1,4 @@
-import { ArrowRight, FileText } from 'lucide-react'
+import { ArrowRight, FileText, RotateCcw } from 'lucide-react'
 import { PATH, problemDetailPath } from '../../../constants/paths.js'
 import { DIFFICULTIES, PRACTICE_FIELDS } from '../../../constants/practice.js'
 import { saveChoice } from '../../../utils/practiceChoice.js'
@@ -27,7 +27,8 @@ export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction
   const guides = sources.filter(({ type }) => type === 'GUIDE').map(({ title }) => title)
   const problems = sources.filter(({ type, problemId }) => type === 'PROBLEM' && problemId)
   // 예시 질문은 첫 화면에서만 보여 준다. 이전 버전에서 보관한 대화의 예시 질문도 숨긴다.
-  const actions = options.filter(({ action }) => action.type !== 'ask')
+  const actions = options.filter(({ action }) => action.type !== 'ask' && action.type !== 'restart')
+  const restart = options.find(({ action }) => action.type === 'restart')
   // 상담 질문의 보기는 길이가 제각각이라 칸 크기를 맞추고, 긴 글은 칸 안에서 줄을 바꾼다
   const isPick = actions.some(({ action }) => action.type === 'pick')
 
@@ -77,6 +78,16 @@ export default function ChatEntry({ entry, isLastQuestion, showOptions, onAction
             </button>
           ))}
         </div>
+      )}
+      {showOptions && restart && (
+        <button
+          type="button"
+          onClick={() => onAction(restart.action)}
+          className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 self-start px-1.5 text-sm font-bold text-label hover:text-ink focus-visible:outline-2 focus-visible:outline-point"
+        >
+          <RotateCcw aria-hidden="true" size={15} />
+          {restart.label}
+        </button>
       )}
     </div>
   )
