@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom'
 import { PATH } from '../../../../constants/paths.js'
 import { useShopItems } from '../../../../hooks/useVillage.js'
 import { formatPoint } from '../utils/format.js'
-import { getItemImage } from '../utils/itemImages.js'
 import { DARK_BUTTON, FOCUS, ICON_BUTTON, PANEL, SHORT_PANEL } from '../utils/villageStyle.js'
+import ItemImage from './ItemImage.jsx'
 
 // 포인트 상점. 탭을 골라 아이템을 보고, 짓기를 누르면 놓을 칸을 고르러 간다
 // - tab: 열어 둔 탭(BUILDING 등). 아직 고르지 않았으면 null, onTabChange: 탭을 바꿀 때 부른다
@@ -134,13 +134,7 @@ export default function ShopPanel({ tab, onTabChange, balance, isFull, onBuy, on
                 key={item.itemId}
                 className="grid grid-cols-[116px_1fr] items-center gap-3 rounded-[20px] bg-(--card) py-2.5 pr-3.5 pl-2 md:grid-cols-[148px_1fr]"
               >
-                <img
-                  src={getItemImage(item.modelName)}
-                  alt=""
-                  width="180"
-                  height="150"
-                  className="h-24 w-full object-contain md:h-28"
-                />
+                <ItemImage modelName={item.modelName} className="h-24 md:h-28" />
                 <div>
                   <h3 className="text-lg font-bold tracking-tight">{item.name}</h3>
                   <p className="mt-px mb-2 text-sm leading-snug text-(--card-text)">{item.description}</p>

@@ -1,6 +1,6 @@
 import { X } from 'lucide-react'
-import { getItemImage } from '../utils/itemImages.js'
 import { DARK_BUTTON, ICON_BUTTON, PANEL, SHORT_PANEL } from '../utils/villageStyle.js'
+import ItemImage from './ItemImage.jsx'
 
 // 꾸미기에서 여는 보관함. 보관함에 넣어 둔 아이템을 골라 빈칸에 다시 놓는다
 // 넓은 화면에서는 오른쪽 위, 좁은 화면에서는 아래에 뜬다
@@ -56,13 +56,7 @@ export default function StoragePanel({ items, isFull, onTake, onClose }) {
               key={item.villageItemId}
               className="grid grid-cols-[96px_1fr] items-center gap-3 rounded-[20px] bg-(--card) py-2 pr-3.5 pl-2"
             >
-              <img
-                src={getItemImage(item.modelName)}
-                alt=""
-                width="180"
-                height="150"
-                className="h-20 w-full object-contain"
-              />
+              <ItemImage modelName={item.modelName} className="h-20" />
               <div>
                 <h3 className="mb-2 text-lg font-bold tracking-tight">{item.name}</h3>
                 <button
