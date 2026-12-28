@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { CELL } from './ground.js'
 import { loadModel } from './models.js'
-import { DIRECTIONS, getLakePieces, getRoadPiece, LAKE_MODELS, ROAD_MODELS } from './tiles.js'
+import { DIRECTIONS, getLakePieces, getLots, getRoadPiece, LAKE_MODELS, ROAD_MODELS } from './tiles.js'
 
 // 바닥이 없어서 둘레에 풀이 자라는 것
 export const GRASSY_MODELS = ['cherry-tree', 'tree-bench', 'pine-grove']
@@ -23,18 +23,21 @@ export const createFinder = (items, modelNames) => {
 export async function createItems(items, landSize, level, isRoad, cache) {
   const group = new THREE.Group()
   const isLake = createFinder(items, LAKE_MODELS)
+  const lots = getLots(items, isRoad)
 
   await Promise.all(
     items.map(async ({ x, y, modelName, direction }) => {
       if (x === null) return
 
-      // 나루터는 물이 아닌 쪽에 저절로 붙는다
-      let turn = direction
+      // 주차장은 길 쪽을 보고, 나루터는 물이 아닌 쪽에 저절로 붙는다
+      let turn = lots.find((lot) => lot.x === x && lot.y === y)?.direction ?? direction
       if (modelName === 'dock-lake') turn = 3 - DIRECTIONS.findIndex(([dx, dy]) => !isLake(x + dx, y + dy))
 
       // 길과 호수는 바닥 조각을 깔고 그 위에 장식을 놓는다. 기본 호수(lake)는 장식 없이 바닥 조각만 있다
       const pieces = modelName === 'lake' ? [] : [{ modelName, turn }]
-      if (ROAD_MODELS.includes(modelName)) pieces.push(getRoadPiece(x, y, isRoad))
+      const isLot = (lotX, lotY) =>
+        lots.some((lot) => lot.x === lotX && lot.y === lotY && lot.gate.join() === `${x},${y}`)
+      if (ROAD_MODELS.includes(modelName)) pieces.push(getRoadPiece(x, y, isRoad, isLot))
       if (LAKE_MODELS.includes(modelName)) pieces.push(...getLakePieces(x, y, isLake))
 
       const item = new THREE.Group()

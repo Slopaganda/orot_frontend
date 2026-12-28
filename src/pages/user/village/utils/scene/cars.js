@@ -4,7 +4,7 @@ import { CELL } from './ground.js'
 import { toPosition } from './items.js'
 import { loadModel } from './models.js'
 import { countSteps, pickRandom } from './route.js'
-import { DIRECTIONS } from './tiles.js'
+import { DIRECTIONS, getLots } from './tiles.js'
 
 // 주차장 한 곳의 네 칸에 서는 차와, 주차장 가운데에서 칸까지의 거리
 const CAR_MODELS = ['car-yellow', 'car-blue', 'car-orange', 'car-van']
@@ -81,9 +81,9 @@ export async function createCars(items, landSize, exits, isRoad, cache) {
       .addScaledVector(toVector((side + 1) % 4), LANE)
 
   const cars = []
-  const lots = items.filter(({ x, modelName }) => x !== null && modelName === 'parking-lot')
+  const lots = getLots(items, isRoad)
   SLOTS.forEach((slot, i) => {
-    for (const { x, y, direction } of lots) {
+    for (const { x, y, direction, gate } of lots) {
       if (!models[i]) continue
       const object = models[i].clone()
       const center = new THREE.Vector3(toPosition(x, landSize), 0, toPosition(y, landSize))
@@ -95,7 +95,6 @@ export async function createCars(items, landSize, exits, isRoad, cache) {
 
       // 주차장이 바라보는 길. 길이 없거나 짧으면 차는 늘 서 있다
       const front = (5 - direction) % 4
-      const gate = move(x, y, front)
       const steps = countSteps([gate], getNext)
       if (!isRoad(...gate) || steps.size < MIN_ROAD) continue
       cars.push({
@@ -149,8 +148,9 @@ export async function createCars(items, landSize, exits, isRoad, cache) {
     setPath(car, createPath(from, side, getLane(cell, car.side, 1), car.side))
   }
 
-  // 주차장에서 나와 처음 들어설 방향. 주차장 쪽 차로로 나온다
-  const getExitSide = (car) => (car.inside + 3) % 4
+  // 주차장에서 나와 처음 들어설 방향. 주차장 쪽 차로로 나오되, 뒤로 나온 자리가 길이 아니면 다른 쪽으로 나온다
+  const getExitSide = ({ gate, inside }) =>
+    [3, 1, 0].map((turn) => (inside + turn) % 4).find((side) => canDrive(...move(...gate, (side + 2) % 4)))
 
   // 지금 구간에서 차가 있을 자리와 방향을 맞춘다. 나올 때는 들어가는 길을 거꾸로 간다
   const place = (car) => {

@@ -101,8 +101,11 @@ export default function useEditing(village, refetch) {
     setMessage(null)
   }
 
-  // 고른 아이템을 90도 돌린다
-  const turn = () => update(selected.villageItemId, { direction: (selected.direction + 1) % 4 })
+  // 고른 아이템을 90도 돌린다. 주차장은 옆에 도로가 있으면 돌지 않을 수 있어서 이유를 알려 준다
+  const turn = () => {
+    update(selected.villageItemId, { direction: (selected.direction + 1) % 4 })
+    if (selected.modelName === 'parking-lot') setMessage('주차장은 옆에 도로가 있으면 도로 쪽을 바라봐요.')
+  }
 
   // 고른 아이템을 보관함에 넣는다
   const stow = () => {
